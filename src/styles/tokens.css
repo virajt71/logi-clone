@@ -1,0 +1,34 @@
+/* Subset of spec section 2.1. Add tokens here; no raw hex elsewhere. */
+:root {
+  --bg-app: #1a1a1a;
+  --bg-surface: #000000;
+  --accent: #00e5cf;
+  --text-primary: #ffffff;
+  --text-secondary: #a8adb0;
+  --hairline: #333333;
+  --warning: #f5a623; /* not sampled in the original; placeholder */
+  --font: 'Outfit', 'Figtree', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 10px 20px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--text-primary);
+}
+button.primary { background: var(--accent); color: var(--bg-surface); border-color: var(--accent); }
+button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.flow { max-width: 640px; margin: 8vh auto; padding: 24px; text-align: center; }
+.flow .box { background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; padding: 24px; margin: 16px 0; }
+.flow .box.warn { border-color: var(--warning); }
+.flow .badge { font-size: 12px; letter-spacing: .08em; color: var(--text-secondary); }
+.flow .actions { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+.flow ol { text-align: left; display: inline-block; }
