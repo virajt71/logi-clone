@@ -1,0 +1,22 @@
+# Flow protocol v1 (our own design)
+
+Shape follows the publicly documented TwinDesk architecture (UDP discovery on 47801, one mutual-TLS WebSocket per
+link on TCP 47800, JSON control messages, 1 s ping / 8 s timeout). **Not wire-compatible** with TwinDesk: its
+discovery, pairing and hello/welcome schemas are only in its GPL source, which this project deliberately does not read.
+
+## Identity
+Each computer has a random `id` (uuid) and a self-signed certificate. Its fingerprint `fp` is the SHA-256 (hex) of the DER cert.
+
+## Discovery (UDP, default port 47801)
+Beacon every 1 s, JSON: `{ "t":"beacon", "v":1, "id", "name", "port", "fp" }`. Own beacons (same id) are ignored.
+Beacons are unauthenticated hints; trust comes only from the pinned fingerprint or the pairing check below.
+
+## Session (WSS, default port 47800)
+Both sides present certificates (mutual TLS, self-signed accepted at TLS level, identity checked by fingerprint).
+1. Guest -> `{t:"hello", v:1, id, name, nonce}`; host -> `{t:"welcome", v:1, id, name, nonce}` (nonce = 16 random bytes, hex).
+2. **Known peer** (id pinned with the same fp): both send `{t:"ready"}` and the link is connected. A pinned id whose fp differs closes the link (code 4003, certificate mismatch).
+3. **New peer**: both compute the same 6-digit SAS and show it; each user confirms it matches. Each sends `{t:"pair.decision", ok}`. Both ok -> both pin `{id, name, fp}` and send `ready`. Any decline, or 60 s without an answer, closes the link (4004).
+   `SAS = (first 4 bytes of SHA-256(sort([fpGuest, fpHost]).join("") + nonceGuest + nonceHost)) mod 10^6`, zero-padded. It binds both certificates and fresh nonces, so a man in the middle presents different fingerprints and the codes differ.
+4. Keepalive: `{t:"ping"}` every 1 s, close after 8 s without any message. Unknown fields and unknown `t` are ignored.
+
+Later feature messages (input crossing, clipboard, files) are added as new `t` values after `ready`.

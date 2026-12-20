@@ -5,5 +5,5 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   build: { outDir: 'dist' },
-  test: { include: ['shared/**/*.test.ts', 'src/**/*.test.ts'] }
+  test: { include: ['shared/**/*.test.ts', 'src/**/*.test.ts', 'electron/**/*.test.ts'] }
 });

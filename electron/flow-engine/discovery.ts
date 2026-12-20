@@ -1,0 +1,78 @@
+import dgram from 'node:dgram';
+
+export interface Beacon {
+  t: 'beacon';
+  v: 1;
+  id: string;
+  name: string;
+  port: number;
+  fp: string;
+}
+
+export interface Sighting extends Beacon {
+  address: string;
+}
+
+export interface DiscoveryOptions {
+  port?: number;
+  intervalMs?: number;
+  /** Where beacons are sent. Defaults to the IPv4 broadcast address. */
+  target?: string;
+}
+
+/** UDP beacons: announce ourselves and report others. Beacons are hints only (see docs/flow-protocol.md). */
+export class Discovery {
+  private socket: dgram.Socket | null = null;
+  private timer: ReturnType<typeof setInterval> | null = null;
+
+  constructor(
+    private readonly self: Omit<Beacon, 't' | 'v'>,
+    private readonly onSighting: (s: Sighting) => void,
+    private readonly opts: DiscoveryOptions = {}
+  ) {}
+
+  start(): Promise<void> {
+    const port = this.opts.port ?? 47801;
+    const target = this.opts.target ?? '255.255.255.255';
+    const socket = dgram.createSocket({ type: 'udp4', reuseAddr: true });
+    this.socket = socket;
+    socket.on('message', (msg, rinfo) => {
+      const b = parseBeacon(msg);
+      if (b && b.id !== this.self.id) this.onSighting({ ...b, address: rinfo.address });
+    });
+    socket.on('error', () => {});
+    return new Promise((resolve, reject) => {
+      socket.once('error', reject);
+      socket.bind(port, () => {
+        socket.removeListener('error', reject);
+        try { socket.setBroadcast(true); } catch { /* not fatal */ }
+        const send = () => {
+          const payload = Buffer.from(JSON.stringify({ t: 'beacon', v: 1, ...this.self }));
+          socket.send(payload, port, target, () => {});
+        };
+        send();
+        this.timer = setInterval(send, this.opts.intervalMs ?? 1000);
+        resolve();
+      });
+    });
+  }
+
+  stop(): void {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    try { this.socket?.close(); } catch { /* already closed */ }
+    this.socket = null;
+  }
+}
+
+export function parseBeacon(msg: Buffer): Beacon | null {
+  if (msg.length > 1024) return null;
+  try {
+    const b = JSON.parse(msg.toString('utf8'));
+    if (b?.t === 'beacon' && b.v === 1 && typeof b.id === 'string' && typeof b.name === 'string' &&
+        Number.isInteger(b.port) && b.port > 0 && b.port < 65536 && typeof b.fp === 'string') {
+      return { t: 'beacon', v: 1, id: b.id, name: b.name.slice(0, 64), port: b.port, fp: b.fp };
+    }
+  } catch { /* garbage */ }
+  return null;
+}

@@ -5,7 +5,9 @@ export interface FlowBridge {
   getSnapshot(): Promise<FlowSnapshot>;
   startDiscovery(): Promise<void>;
   cancelDiscovery(): Promise<void>;
-  pair(peerId: string, code: string): Promise<void>;
+  connect(peerId: string): Promise<void>;
+  confirmPairing(accept: boolean): Promise<void>;
+  forget(peerId: string): Promise<void>;
   onSnapshot(listener: (s: FlowSnapshot) => void): () => void;
 }
 
@@ -13,6 +15,8 @@ export const FLOW_CHANNELS = {
   getSnapshot: 'flow:get-snapshot',
   start: 'flow:start',
   cancel: 'flow:cancel',
-  pair: 'flow:pair',
+  connect: 'flow:connect',
+  confirmPairing: 'flow:confirm-pairing',
+  forget: 'flow:forget',
   snapshot: 'flow:snapshot'
 } as const;

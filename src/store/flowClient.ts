@@ -1,21 +1,19 @@
 import { MockFlowEngine } from '../../shared/flow/mock';
-import type { FlowEngine, FlowListener, FlowSnapshot } from '../../shared/flow/types';
+import { EMPTY_SNAPSHOT, type FlowEngine, type FlowListener, type FlowSnapshot } from '../../shared/flow/types';
 
 /** Uses the Electron bridge when present; falls back to an in-page mock so `vite` alone works in a browser. */
 export function createFlowClient(): FlowEngine {
   const bridge = window.flowBridge;
   if (!bridge) return new MockFlowEngine();
 
-  let snapshot: FlowSnapshot = { state: 'idle', peers: [] };
+  let snapshot: FlowSnapshot = EMPTY_SNAPSHOT;
   const listeners = new Set<FlowListener>();
-  const off = bridge.onSnapshot((s) => {
+  const push = (s: FlowSnapshot) => {
     snapshot = s;
     listeners.forEach((l) => l(s));
-  });
-  void bridge.getSnapshot().then((s) => {
-    snapshot = s;
-    listeners.forEach((l) => l(s));
-  });
+  };
+  const off = bridge.onSnapshot(push);
+  void bridge.getSnapshot().then(push);
 
   return {
     getSnapshot: () => snapshot,
@@ -25,7 +23,9 @@ export function createFlowClient(): FlowEngine {
     },
     startDiscovery: () => void bridge.startDiscovery(),
     cancelDiscovery: () => void bridge.cancelDiscovery(),
-    pair: (id, code) => bridge.pair(id, code),
+    connect: (id) => bridge.connect(id),
+    confirmPairing: (accept) => void bridge.confirmPairing(accept),
+    forget: (id) => void bridge.forget(id),
     dispose: () => {
       off();
       listeners.clear();

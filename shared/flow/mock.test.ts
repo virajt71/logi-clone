@@ -36,7 +36,7 @@ describe('MockFlowEngine', () => {
     expect(e.getSnapshot().state).toBe('searching');
   });
 
-  it('pair rejects', async () => {
-    await expect(new MockFlowEngine().pair()).rejects.toThrow();
+  it('connect rejects', async () => {
+    await expect(new MockFlowEngine().connect()).rejects.toThrow();
   });
 });

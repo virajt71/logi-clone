@@ -7,7 +7,9 @@ const CH = {
   getSnapshot: 'flow:get-snapshot',
   start: 'flow:start',
   cancel: 'flow:cancel',
-  pair: 'flow:pair',
+  connect: 'flow:connect',
+  confirmPairing: 'flow:confirm-pairing',
+  forget: 'flow:forget',
   snapshot: 'flow:snapshot'
 } as const;
 
@@ -15,7 +17,9 @@ const bridge: FlowBridge = {
   getSnapshot: () => ipcRenderer.invoke(CH.getSnapshot),
   startDiscovery: () => ipcRenderer.invoke(CH.start),
   cancelDiscovery: () => ipcRenderer.invoke(CH.cancel),
-  pair: (peerId, code) => ipcRenderer.invoke(CH.pair, peerId, code),
+  connect: (peerId) => ipcRenderer.invoke(CH.connect, peerId),
+  confirmPairing: (accept) => ipcRenderer.invoke(CH.confirmPairing, accept),
+  forget: (peerId) => ipcRenderer.invoke(CH.forget, peerId),
   onSnapshot: (listener) => {
     const handler = (_e: unknown, s: FlowSnapshot) => listener(s);
     ipcRenderer.on(CH.snapshot, handler);

@@ -1,5 +1,6 @@
 import {
   DEFAULT_SEARCH_TIMEOUT_MS,
+  EMPTY_SNAPSHOT,
   type FlowEngine,
   type FlowListener,
   type FlowSnapshot
@@ -7,7 +8,7 @@ import {
 
 /** Reproduces the four observed Flow screens: searching, then "not found" after the timeout. */
 export class MockFlowEngine implements FlowEngine {
-  private snapshot: FlowSnapshot = { state: 'idle', peers: [] };
+  private snapshot: FlowSnapshot = EMPTY_SNAPSHOT;
   private listeners = new Set<FlowListener>();
   private timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -24,18 +25,21 @@ export class MockFlowEngine implements FlowEngine {
 
   startDiscovery(): void {
     this.clearTimer();
-    this.set({ state: 'searching', peers: [] });
-    this.timer = setTimeout(() => this.set({ state: 'not-found', peers: [] }), this.searchTimeoutMs);
+    this.set({ ...EMPTY_SNAPSHOT, state: 'searching' });
+    this.timer = setTimeout(() => this.set({ ...EMPTY_SNAPSHOT, state: 'not-found' }), this.searchTimeoutMs);
   }
 
   cancelDiscovery(): void {
     this.clearTimer();
-    this.set({ state: 'idle', peers: [] });
+    this.set(EMPTY_SNAPSHOT);
   }
 
-  async pair(): Promise<void> {
-    throw new Error('Pairing is not available in the mock engine.');
+  async connect(): Promise<void> {
+    throw new Error('No computers are available in the mock engine.');
   }
+
+  confirmPairing(): void {}
+  forget(): void {}
 
   dispose(): void {
     this.clearTimer();

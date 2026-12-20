@@ -1,14 +1,32 @@
 import { useFlow } from '../../store/flow';
 
-/** Strings from spec 3.11 (observed). */
+/** Welcome, connect, searching and not-found strings are from spec 3.11 (observed); the rest are recreation extensions. */
 export function FlowScreen() {
-  const { step, setupFlow, continueFromConnect, tryAgain, cancel } = useFlow();
+  const { step, snapshot, connectError, setupFlow, continueFromConnect, tryAgain, cancel, connectPeer, confirmPairing, forget } =
+    useFlow();
+  const error = connectError ?? snapshot.error;
+
+  if (snapshot.pairing) {
+    const p = snapshot.pairing;
+    return (
+      <section className="flow" aria-labelledby="t" role="dialog" aria-modal="true">
+        <h1 id="t">Pair with {p.peerName}</h1>
+        <p>Check that this code is also shown on {p.peerName}.</p>
+        <div className="box"><span className="code" aria-label={`Pairing code ${p.sas.split('').join(' ')}`}>{p.sas}</span></div>
+        <div className="actions">
+          <button className="primary" onClick={() => confirmPairing(true)}>CODES MATCH</button>
+          <button onClick={() => confirmPairing(false)}>DON'T MATCH</button>
+        </div>
+      </section>
+    );
+  }
 
   if (step === 'welcome') {
     return (
       <section className="flow" aria-labelledby="t">
         <h1 id="t">Welcome to Logi Flow</h1>
         <p>Control multiple computers with one mouse.</p>
+        {error && <p role="alert" className="error">{error}</p>}
         <div className="actions"><button className="primary" onClick={setupFlow}>SETUP FLOW</button></div>
       </section>
     );
@@ -34,10 +52,24 @@ export function FlowScreen() {
     );
   }
   if (step === 'searching') {
+    const peers = snapshot.peers;
     return (
-      <section className="flow" aria-labelledby="t" aria-busy="true">
-        <h1 id="t">Searching for computers</h1>
-        <div className="box" role="status">Searching… This process may take up to a minute</div>
+      <section className="flow" aria-labelledby="t" aria-busy={peers.length === 0}>
+        <h1 id="t">{peers.length ? 'Computers found' : 'Searching for computers'}</h1>
+        {peers.length === 0 && <div className="box" role="status">Searching… This process may take up to a minute</div>}
+        {error && <p role="alert" className="error">{error}</p>}
+        <ul className="peers">
+          {peers.map((p) => (
+            <li key={p.id} className="box">
+              <span>{p.name}</span>{' '}
+              <span className="badge">{p.connected ? 'CONNECTED' : p.paired ? 'PAIRED' : 'NEW'}</span>
+              <div className="actions">
+                {!p.connected && <button className="primary" onClick={() => connectPeer(p.id)}>{p.paired ? 'CONNECT' : 'PAIR'}</button>}
+                {p.paired && <button onClick={() => forget(p.id)}>FORGET</button>}
+              </div>
+            </li>
+          ))}
+        </ul>
         <div className="actions"><button onClick={cancel}>CANCEL</button></div>
       </section>
     );

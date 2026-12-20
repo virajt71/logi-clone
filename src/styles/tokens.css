@@ -32,3 +32,6 @@ button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .flow .badge { font-size: 12px; letter-spacing: .08em; color: var(--text-secondary); }
 .flow .actions { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
 .flow ol { text-align: left; display: inline-block; }
+.flow .code { font-size: 48px; letter-spacing: .2em; color: var(--accent); }
+.flow .error { color: var(--warning); }
+.flow .peers { list-style: none; padding: 0; }
