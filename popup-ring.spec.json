@@ -1,0 +1,73 @@
+{
+  "$comment": "Pop-up ring (6B) spec. Every value is 'assumed' until replaced by a measurement from the device. Source of the defaults: the user's capture protocol; none of these were observed by the review. See logi-options-plus-ui-reference.md section 4.9.",
+  "version": 1,
+  "capture": {
+    "triggers": ["mouse", "keyboard"],
+    "note": "Capture both trigger types; they may differ. Use 100% display scaling for pixel measurements. Timing needs 60 fps or higher capture and frame-by-frame stepping (the review's own capture reached only about 27-47 fps, too slow for a 90-120 ms animation)."
+  },
+  "items": {
+    "ringDiameter": {
+      "value": 240,
+      "unit": "px",
+      "status": "assumed",
+      "measured": null,
+      "howToRecord": "Trigger the ring, screenshot at 100% display scaling, measure outer edge to outer edge."
+    },
+    "bubble": {
+      "diameter": { "value": 56, "unit": "px", "status": "assumed", "measured": null },
+      "gap": { "value": 8, "unit": "px", "status": "assumed", "measured": null },
+      "howToRecord": "Measure one bubble's diameter and the gap between neighbouring bubbles."
+    },
+    "slotCount": {
+      "value": 8,
+      "configurable": true,
+      "status": "assumed",
+      "measured": null,
+      "howToRecord": "Trigger the ring in 3 apps (general profile, a browser, an IDE) and count bubbles each time. Note: the editor observed in this review has 8 slots."
+    },
+    "timing": {
+      "open": { "value": 120, "unit": "ms", "easing": "ease-out", "status": "assumed", "measured": null },
+      "close": { "value": 90, "unit": "ms", "easing": "ease-out", "status": "assumed", "measured": null },
+      "howToRecord": "Record at 60 fps or higher, step frame by frame, note first and last frame of motion for open and for close."
+    },
+    "edgeBehavior": {
+      "value": "clamp-inside-screen",
+      "status": "assumed",
+      "measured": null,
+      "options": ["clamp-inside-screen", "shift", "clip", "flip"],
+      "howToRecord": "Trigger with the cursor at each corner and each edge; note whether the ring shifts, clips or flips."
+    },
+    "hover": {
+      "scale": 1.08,
+      "fill": "brighter",
+      "glow": null,
+      "labelVisible": true,
+      "status": "assumed",
+      "measured": null,
+      "howToRecord": "Capture one hovered and one idle bubble; record scale, fill, glow, label visibility."
+    },
+    "focus": {
+      "indicator": "outline",
+      "widthPx": 2,
+      "contrast": "high",
+      "status": "assumed",
+      "measured": null,
+      "howToRecord": "Open with the keyboard trigger, arrow through the bubbles, capture the focus indicator."
+    },
+    "dismiss": {
+      "esc": true,
+      "outsideClick": true,
+      "retrigger": true,
+      "status": "assumed",
+      "measured": null,
+      "howToRecord": "Test Esc, an outside click, and pressing the trigger again."
+    }
+  },
+  "settings": {
+    "flickFlow": {
+      "value": false,
+      "status": "unconfirmed",
+      "note": "Hold trigger, flick toward a slice, release to run. Reported by one third-party review only; build as an off-by-default setting."
+    }
+  }
+}
