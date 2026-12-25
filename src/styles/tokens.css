@@ -218,3 +218,4 @@ button:disabled { opacity: 0.4; cursor: default; }
 .window-controls button:hover { border-color: var(--accent); }
 .home header, .panel header { padding-top: 36px; }
 .stage-wrap { padding-top: 28px !important; }
+.content:has(.device-settings) { scrollbar-color: var(--accent) transparent; }
