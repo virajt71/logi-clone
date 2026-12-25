@@ -200,11 +200,10 @@ svg.legend.sub { width: 1.2cqw; height: 1.2cqw; }
 .cap:has(svg.legend) { padding-top: 0.26cqw; }
 .dash { width: 1.5cqw; height: 0.15cqw; margin-top: 0.4cqw; background: var(--legend); }
 button.cap.key { border-color: rgb(255 255 255 / 70%); }
-button.cap.key:hover, button.cap.key[aria-pressed='true'], .hints .cap.outlined:hover { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
-button.cap.key:hover::before, button.cap.key[aria-pressed='true']::before, .hints .cap.outlined:hover::before { background: none; }
-.cap.outlined { border: 2px solid var(--accent); }
-/* Backlighting marks its two keys with the same white box as the Keys screen. */
-.hints .cap.outlined { border: 1px solid rgb(255 255 255 / 70%); }
+button.cap.key:hover, button.cap.key[aria-pressed='true'], .cap.outlined:hover { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
+button.cap.key:hover::before, button.cap.key[aria-pressed='true']::before, .cap.outlined:hover::before { background: none; }
+/* Backlighting and Easy-Switch mark their keys with the same white box and teal hover as the Keys screen. */
+.cap.outlined { border: 1px solid rgb(255 255 255 / 70%); }
 .lit .cap { box-shadow: 0 0 6px var(--device-key); }
 .lit .legend { filter: drop-shadow(0 0 2px var(--legend)); }
 .lit .cap.outlined:hover .legend { filter: none; }
