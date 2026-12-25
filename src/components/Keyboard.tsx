@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 
-/** An original full-size layout with its legends, in key units. Not traced from Logitech art. */
+/**
+ * The MX Mechanical's full-size layout in key units, measured from a top-view photo: its spacing, two key
+ * shades and legend positions, with US/Linux labels. Drawn in CSS and SVG, with no Logitech art or logo.
+ */
 type Kind = 'letter' | 'mod';
 export interface Key {
   x: number;
@@ -10,11 +13,20 @@ export interface Key {
   /** Set for keys a screen may make interactive or outline. */
   id?: string;
   legend: string;
+  /** A second, dimmer legend under the first. */
+  sub?: string;
   kind: Kind;
 }
 
 /** Line icons for keys whose legend is a symbol, on a 24 x 24 grid. */
 const ICONS: Record<string, string> = {
+  kbdim: 'M4 17h16M8 17c0-5 8-5 8 0M12 8v1M6 11l1 1M18 11l-1 1',
+  kbbright: 'M4 18h16M8 18c0-6 8-6 8 0M12 5v4M4 9l3 3M20 9l-3 3M3 15h2M19 15h2',
+  dictate: 'M11 7a3.5 3.5 0 1 0 .1 0M5 21c0-7 12-7 12 0M17 6c2 2 2 6 0 8M20 4c3 3 3 9 0 12',
+  snip: 'M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4M12 9v6M9 12h6',
+  volup: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',
+  search: 'M10 4a6 6 0 1 0 .1 0M15 15l5 5',
+  devices: 'M3 6h12v9H3zM6 19h6M17 9h4v10h-4z',
   dim: 'M12 9a3 3 0 1 0 .1 0M12 4v1M12 19v1M4 12h1M19 12h1',
   bright: 'M12 8a4 4 0 1 0 .1 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
   tasks: 'M4 6h10v12H4zM17 8v8M20 9v6',
@@ -36,67 +48,82 @@ const ICONS: Record<string, string> = {
 
 type Cell = [legend: string, width?: number, id?: string];
 
-/** Lays cells left to right. A legend starting with ':' names an icon. */
+/** Lays cells left to right. A legend starting with ':' names an icon; '|' splits off a second legend. */
 function row(y: number, x: number, cells: Cell[]): Key[] {
-  return cells.map(([legend, w = 1, id]) => {
-    const key: Key = { x, y, w, h: 1, id, legend, kind: legend.length > 2 || legend.startsWith(':') ? 'mod' : 'letter' };
+  return cells.map(([text, w = 1, id]) => {
+    const [legend = '', sub] = text === '|' ? ['|'] : text.split('~');
+    const key: Key = { x, y, w, h: 1, id, legend, sub, kind: /^([a-z]{2}|:)/.test(legend) ? 'mod' : 'letter' };
     x += w;
     return key;
   });
 }
 const chars = (text: string): Cell[] => text.split(' ').map((c) => [c]);
-const F = 15 / 14;
-const F_ICONS = ['dim', 'bright', 'tasks', 'bell', 'mic', 'emoji', 'micoff', 'prev', 'play', 'next', 'mute', 'voldown'];
-const tall = (x: number, y: number, legend: string): Key => ({ x, y, w: 1, h: 2, legend, kind: 'mod' });
+const F_ICONS = ['dim', 'bright', 'kbdim', 'kbbright', 'dictate', 'emoji', 'snip', 'micoff', 'prev', 'play', 'next', 'mute'];
+const tall = (x: number, y: number, legend: string): Key => ({ x, y, w: 1, h: 2, legend, kind: /^[a-z]/.test(legend) ? 'mod' : 'letter' });
+const NAV_X = 15.2;
+const PAD_X = 18.4;
 
 export const LAYOUT: readonly Key[] = [
-  ...row(0, 0, [['esc', F], ...F_ICONS.map((icon, i): Cell => [`:${icon}`, F, `f${i + 1}`]), [':light', F, 'light']]),
-  ...row(0, 15.25, [['1', 1, 'switch1'], ['2', 1, 'switch2'], ['3', 1, 'switch3']]),
-  ...row(0, 18.5, [[':calc', 1, 'top1'], [':shot', 1, 'top2'], [':menu', 1, 'top3'], [':lock', 1, 'top4']]),
-  ...row(1.25, 0, [...chars('` 1 2 3 4 5 6 7 8 9 0 - ='), ['backspace', 2]]),
-  ...row(2.25, 0, [['tab', 1.5], ...chars('Q W E R T Y U I O P [ ]'), ['\\', 1.5]]),
-  ...row(3.25, 0, [['caps lock', 1.75], ...chars("A S D F G H J K L ; '"), ['enter', 2.25]]),
-  ...row(4.25, 0, [['shift', 2.25], ...chars('Z X C V B N M , . /'), ['shift', 2.75]]),
-  ...row(5.25, 0, [['ctrl', 1.25], ['super', 1.25], ['alt', 1.25], ['', 6.25], ['alt', 1.25], ['fn', 1.25, 'fn'], ['menu', 1.25], ['ctrl', 1.25]]),
-  ...row(1.25, 15.25, [['ins', 1, 'insert'], ['home', 1, 'home'], ['pg up', 1, 'page-up']]),
-  ...row(2.25, 15.25, [['del', 1, 'delete'], ['end', 1, 'end'], ['pg dn', 1, 'page-down']]),
-  ...row(4.25, 16.25, chars('↑')),
-  ...row(5.25, 15.25, chars('← ↓ →')),
-  ...row(1.25, 18.5, [['num'], ['/'], ['*'], ['−']]),
-  ...row(2.25, 18.5, chars('7 8 9')), tall(21.5, 2.25, '+'),
-  ...row(3.25, 18.5, chars('4 5 6')),
-  ...row(4.25, 18.5, chars('1 2 3')), tall(21.5, 4.25, 'enter'),
-  ...row(5.25, 18.5, [['0', 2], ['.']])
+  ...row(0, 0, [['esc~:lock'], ...F_ICONS.map((icon, i): Cell => [`:${icon}~F${i + 1}`, 1, `f${i + 1}`]), [':voldown~:light', 1, 'light'], [':volup']]),
+  ...row(0, NAV_X, [['1~:devices', 1, 'switch1'], ['2~:devices', 1, 'switch2'], ['3~:devices', 1, 'switch3']]),
+  ...row(0, PAD_X, [[':calc', 1, 'top1'], [':shot', 1, 'top2'], [':search~:menu', 1, 'top3'], [':lock', 1, 'top4']]),
+  ...row(1, 0, [...['` ~', '1 !', '2 @', '3 #', '4 $', '5 %', '6 ^', '7 &', '8 *', '9 (', '0 )', '- _', '= +'].map((c): Cell => [c]), ['←', 2]]),
+  ...row(2, 0, [['⇥', 1.5], ...chars('Q W E R T Y U I O P [ ]'), ['\\', 1.5]]),
+  ...row(3, 0, [['⇪', 1.75], ...chars("A S D F G H J K L ; '"), ['↵', 2.25]]),
+  ...row(4, 0, [['⇧', 2.25], ...chars('Z X C V B N M , . /'), ['⇧', 2.75]]),
+  ...row(5, 0, [['ctrl', 1.25], ['super', 1.25], ['alt', 1.25], ['', 6.25], ['alt', 1.25], ['fn', 1.25, 'fn'], ['menu', 1.25], ['ctrl', 1.25]]),
+  ...row(1, NAV_X, [['ins', 1, 'insert'], ['home', 1, 'home'], ['pg up', 1, 'page-up']]),
+  ...row(2, NAV_X, [['del', 1, 'delete'], ['end', 1, 'end'], ['pg dn', 1, 'page-down']]),
+  ...row(4, NAV_X + 1, chars('↑')),
+  ...row(5, NAV_X, chars('← ↓ →')),
+  ...row(1, PAD_X, [['num'], ['/'], ['*'], ['−']]),
+  ...row(2, PAD_X, [['7~home'], ['8~▲'], ['9~pg up']]), tall(PAD_X + 3, 2, '+'),
+  ...row(3, PAD_X, [['4~◀'], ['5'], ['6~▶']]),
+  ...row(4, PAD_X, [['1~end'], ['2~▼'], ['3~pg dn']]), tall(PAD_X + 3, 4, 'enter'),
+  ...row(5, PAD_X, [['0~ins', 2], ['.~del']])
 ];
 
-const W = 22.9;
-/** A bar above the keys, as on the real board. */
-const TOP = 0.6;
-const H = 6.65 + TOP;
+/** The lighter keys of the two-tone board: F1-F4, F9-F12, the typing block and the number pad's digits. */
+function shadeOf({ x, y, id, legend }: Key): 'cap' | 'cap dark' {
+  const mid = y === 0
+    ? /^f([1-4]|9|1[0-2])$/.test(id ?? '')
+    : x < 15 ? y < 5 && !'←⇥⇪↵⇧'.includes(legend) : x >= PAD_X && /^[0-9.]$/.test(legend);
+  return mid ? 'cap' : 'cap dark';
+}
+
+const W = 22.8;
+/** The bar above the keys, with the status light. */
+const TOP = 0.7;
+const H = 6.2 + TOP;
 const place = ({ x, y, w, h }: Key) => ({
   left: `${((x + 0.2) / W) * 100}%`,
-  top: `${((y + TOP + 0.2) / H) * 100}%`,
-  width: `${((w - 0.08) / W) * 100}%`,
-  height: `${((h - 0.08) / H) * 100}%`
+  top: `${((y + TOP + 0.1) / H) * 100}%`,
+  width: `${((w - 0.1) / W) * 100}%`,
+  height: `${((h - 0.1) / H) * 100}%`
 });
 
-function legendOf(key: Key): ReactNode {
-  if (!key.legend.startsWith(':')) return <span className={`legend ${key.kind}`}>{key.legend}</span>;
-  return (
-    <svg className="legend" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[key.legend.slice(1)]} /></svg>
-  );
+function legendPart(text: string, className: string): ReactNode {
+  if (!text.startsWith(':')) return <span className={className}>{text}</span>;
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[text.slice(1)]} /></svg>;
 }
+
+const legendOf = (key: Key): ReactNode => (
+  <>
+    {legendPart(key.legend, `legend ${key.kind}`)}
+    {key.sub && legendPart(key.sub, 'legend sub')}
+  </>
+);
 
 /** `render` turns a named key into something interactive (return null to leave it as drawn). */
 export function Keyboard({ render, outlined = [], children }:
-  { render?(id: string, style: object, legend: ReactNode): ReactNode; outlined?: string[]; children?: ReactNode }) {
+  { render?(id: string, style: object, legend: ReactNode, shade: string): ReactNode; outlined?: string[]; children?: ReactNode }) {
   return (
     <span className="keyboard-board art keyboard">
       <span className="board-bar" aria-hidden="true" />
       {LAYOUT.map((key, i) => {
-        const custom = key.id && render ? render(key.id, place(key), legendOf(key)) : null;
+        const shade = shadeOf(key);
+        const custom = key.id && render ? render(key.id, place(key), legendOf(key), shade) : null;
         if (custom) return custom;
-        const shade = key.kind === 'mod' ? 'cap dark' : 'cap';
         return (
           <span key={i} className={key.id && outlined.includes(key.id) ? `${shade} outlined` : shade} style={place(key)} aria-hidden="true">
             {legendOf(key)}

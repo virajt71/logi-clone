@@ -25,12 +25,12 @@ export function KeysScreen() {
           <p className="key-label" aria-live="polite">
             {control && <><strong>{calloutLines(keyboardKeys.assignmentOf(state, profile, control.id)).join(' · ')}</strong> {control.name}</>}
           </p>
-          <Keyboard render={(id, style, legend) => {
+          <Keyboard render={(id, style, legend, shade) => {
             const k = KEYS.find((c) => c.id === id);
             if (!k) return null;
             const label = `${k.name}: ${calloutLines(keyboardKeys.assignmentOf(state, profile, id)).join(' · ')}`;
             return (
-              <button key={id} className="cap key" style={style} aria-label={label} title={label} aria-pressed={panel === id}
+              <button key={id} className={`${shade} key`} style={style} aria-label={label} title={label} aria-pressed={panel === id}
                 onClick={() => { setTicked([]); setPanel(id); }}>{legend}</button>
             );
           }} />
