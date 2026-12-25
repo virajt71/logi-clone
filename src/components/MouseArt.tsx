@@ -46,8 +46,32 @@ function Paint({ id, clip }: { id: string; clip: string }) {
       <linearGradient id={`${id}plate`} x1="0" y1="0" x2="1" y2="0.6">
         {stops([0, 'var(--mouse-light)'], [0.4, 'var(--metal-dark)'], [1, 'var(--mouse-dark)'])}
       </linearGradient>
+      {/* darkens both ends of a wheel, so it reads as round */}
+      <linearGradient id={`${id}barrel`} x1="0" y1="0" x2="0" y2="1">
+        {stops([0, 'black', 0.55], [0.28, 'black', 0], [0.68, 'black', 0.05], [1, 'black', 0.65])}
+      </linearGradient>
+      <filter id={`${id}soft`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.5" /></filter>
+      {/* the fine grain of the matte coating */}
+      <filter id={`${id}grain`} x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" />
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0 0 0 -0.3" />
+      </filter>
       <radialGradient id={`${id}floor`}>{stops([0, 'black', 0.6], [1, 'black', 0])}</radialGradient>
     </defs>
+  );
+}
+
+type Stroke = [path: string, tone: 'white' | 'black', width: number, opacity: number];
+
+/** Soft highlights and shadows along the sculpted ridges, with the matte grain over them. */
+function Lighting({ id, strokes }: { id: string; strokes: Stroke[] }) {
+  return (
+    <g clipPath={`url(#${id}clip)`}>
+      <g filter={`url(#${id}soft)`} fill="none" strokeLinecap="round">
+        {strokes.map(([d, tone, width, opacity]) => <path key={d} d={d} stroke={tone} strokeWidth={width} opacity={opacity} />)}
+      </g>
+      <rect className="grain" width="460" height="420" filter={`url(#${id}grain)`} />
+    </g>
   );
 }
 
@@ -84,6 +108,7 @@ function AngledWheel({ id }: { id: string }) {
       <g clipPath={`url(#${id}front)`}>
       <pattern id={`${id}teeth`} width="10" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
         <rect className="tooth" width="10" height="1.05" />
+        <rect className="tooth-lit" y="1.05" width="10" height="0.55" />
       </pattern>
       <path fill={`url(#${id}metal)`} d="M254 57C264 60 274 70 278 84C281 93 280 102 278 111L275 111C270 92 263 74 254 57Z" />
       {rims.map((rim) => (
@@ -93,6 +118,7 @@ function AngledWheel({ id }: { id: string }) {
         </g>
       ))}
       <path className="gleam" d="M255 54.5C273 58 286 76 286.5 95C287 102 286 108 285 113" />
+      <path fill={`url(#${id}barrel)`} d={slot} />
       </g>
     </g>
   );
@@ -108,6 +134,7 @@ function ThumbWheel({ id, width, height }: { id: string; width: number; height: 
         <g key={top}>
           <rect fill={`url(#${id}metal)`} x={-width / 2} y={top} width={width} height={half} rx={2.5} />
           {steps(-width / 2, width / 2, 6).map((x) => <path key={x} className="rib" d={`M${x} ${top + 1}v${half - 2}`} />)}
+          <rect fill={`url(#${id}barrel)`} x={-width / 2} y={top} width={width} height={half} rx={2.5} />
         </g>
       ))}
     </>
@@ -142,14 +169,31 @@ export function MouseAngled() {
       <Waves clip={`${id}clip`} fade={`${id}fade`} x={104} y={196} />
       {/* base plate, under the line where it meets the grip */}
       <path fill={`url(#${id}plate)`} clipPath={`url(#${id}clip)`} d="M100 306C130 330 172 358 216 383C238 395 252 399 266 399C282 399 292 394 302 386L320 420H90Z" />
+      <path className="bevel" transform="translate(1.3 0.7)" clipPath={`url(#${id}clip)`} d="M105 309C130 330 172 358 216 383C238 395 252 399 266 399C282 399 292 394 301 387" />
       <path className="seam" clipPath={`url(#${id}clip)`} d="M105 309C130 330 172 358 216 383C238 395 252 399 266 399C282 399 292 394 301 387" />
+      <Lighting id={id} strokes={[
+        ['M188 34C191 80 204 132 224 172', 'white', 9, 0.2],
+        ['M236 164C254 208 272 250 270 272', 'white', 7, 0.2],
+        ['M302 56C328 108 346 168 350 226', 'white', 7, 0.18],
+        ['M110 196C120 176 148 168 170 142', 'white', 7, 0.24],
+        ['M118 326C152 362 208 397 264 404', 'white', 5, 0.55],
+        ['M128 190C150 230 176 296 214 372', 'white', 8, 0.09],
+        ['M160 176C188 232 222 300 262 360', 'white', 8, 0.09],
+        ['M196 168C204 220 222 268 250 284', 'black', 12, 0.45],
+        ['M186 128C206 204 244 280 300 338', 'black', 14, 0.22],
+        ['M106 210C101 262 103 302 126 330', 'black', 11, 0.28],
+        ['M352 240C346 312 320 372 288 402', 'black', 16, 0.3]
+      ]} />
       {/* button plates: centre split, the wheel slot, the squared left plate and the slanted right one */}
+      <path className="bevel" transform="translate(1.3 0.7)" d="M240 14C245 25 251 36 257 44M245 44C248 42 264 44 271 47C277 52 292 82 300 101C306 118 310 134 314 145C321 156 336 164 347 172M245 44C242 48 252 62 257 74L284 141C285 145 283 146 279 147L236 162" />
       <path className="seam" d="M240 14C245 25 251 36 257 44M245 44C248 42 264 44 271 47C277 52 292 82 300 101C306 118 310 134 314 145C321 156 336 164 347 172M245 44C242 48 252 62 257 74L284 141C285 145 283 146 279 147L236 162" />
+      <path className="bevel" transform="translate(1.3 0.7)" d="M184 28C188 52 199 92 212 130L236 166" />
       <path className="seam" d="M184 28C188 52 199 92 212 130L236 166" />
       <path className="well black" d="M251 52L269 54C284 62 296 80 297 100C297 106 296 111 294 116L277 114C270 94 261 72 251 52Z" />
       <AngledWheel id={id} />
       <g transform={`translate(${HOTSPOTS.shift}) rotate(-21)`}>
         <rect className="button" fill={`url(#${id}button)`} x="-5.5" y="-15" width="11" height="30" rx="3" />
+        <rect className="bevel" x="-5.5" y="-15" width="11" height="30" rx="3" transform="translate(1 1)" />
       </g>
       {/* thumb column: housing, the thumb wheel, then the nose with the status light */}
       <path className="well" d="M208 170C213 164 230 159 236 163C244 188 254 224 258 246C261 260 253 267 243 266C233 265 228 254 225 244C220 222 213 196 208 170Z" />
@@ -160,9 +204,11 @@ export function MouseAngled() {
       {/* Forward above Back: one slim bar in two parts, beside the wheel */}
       <g transform={`translate(${HOTSPOTS.forward}) rotate(-17)`}>
         <rect className="button" fill={`url(#${id}button)`} x="-4.5" y="-20" width="9" height="39" rx="4.5" />
+        <rect className="bevel" x="-4.5" y="-20" width="9" height="39" rx="4.5" transform="translate(1 1)" />
       </g>
       <g transform="translate(210 228) rotate(-17)">
         <rect className="button" fill={`url(#${id}button)`} x="-4.5" y="-19" width="9" height="40" rx="4.5" />
+        <rect className="bevel" x="-4.5" y="-19" width="9" height="40" rx="4.5" transform="translate(1 1)" />
       </g>
       <rect className="groove" x="121" y="239" width="4" height="19" rx="2" transform="rotate(3 123 248)" />
       <path className="edge" d="M186 12C192 6 200 6 209 7C224 9 238 13 250 17C270 24 286 33 298 43C308 57 316 74 323 91C332 114 340 142 346 168C351 188 354 208 354 226" />
@@ -186,11 +232,24 @@ export function MouseTop() {
       <path fill={`url(#${id}wing)`} d="M66 150C62 158 54 164 44 170C30 178 23 188 18 212C13 240 9 268 9 290C9 308 16 322 30 335C44 346 70 363 95 378C106 340 80 290 68 262C58 224 58 180 66 150Z" />
       <Waves clip={`${id}clip`} fade={`${id}fade`} x={4} y={236} />
       <path fill={`url(#${id}plate)`} clipPath={`url(#${id}clip)`} d="M6 304C40 328 86 362 132 383C160 393 186 392 212 380C234 366 248 346 256 318L290 420H0Z" />
+      <path className="bevel" transform="translate(1.3 0.7)" clipPath={`url(#${id}clip)`} d="M11 308C44 332 88 362 132 383C160 393 186 392 212 380C233 367 246 348 254 322" />
       <path className="seam" clipPath={`url(#${id}clip)`} d="M11 308C44 332 88 362 132 383C160 393 186 392 212 380C233 367 246 348 254 322" />
+      <Lighting id={id} strokes={[
+        ['M80 62C80 100 80 120 74 146', 'white', 8, 0.2],
+        ['M76 176C76 250 90 300 132 350', 'white', 9, 0.1],
+        ['M244 70C248 140 252 220 250 300', 'white', 6, 0.18],
+        ['M30 214C40 184 58 176 72 150', 'white', 7, 0.24],
+        ['M26 330C70 364 120 396 176 394', 'white', 4, 0.3],
+        ['M60 172C56 240 70 300 118 356', 'black', 14, 0.28],
+        ['M14 260C10 300 16 320 34 336', 'black', 10, 0.25],
+        ['M256 290C250 350 214 390 166 396', 'black', 16, 0.3]
+      ]} />
+      <path className="bevel" transform="translate(1.3 0.7)" d="M157 24V56M135 68C135 58 141 55 149 55H168C176 55 180 60 180 68V158C181 162 184 164 188 165L233 180C239 182 241 179 241 176C241 130 238 80 234 50M135 68V158C134 162 131 163 128 164L74 180" />
       <path className="seam" d="M157 24V56M135 68C135 58 141 55 149 55H168C176 55 180 60 180 68V158C181 162 184 164 188 165L233 180C239 182 241 179 241 176C241 130 238 80 234 50M135 68V158C134 162 131 163 128 164L74 180" />
       <rect className="well" x="144" y="65" width="28" height="60" rx="4" />
       <g transform="translate(158 96)"><Wheel id={id} width={22} height={55} ribs={18} /></g>
       <rect className="button" fill={`url(#${id}button)`} x="150" y="156" width="17" height="26" rx="4" />
+      <rect className="bevel" x="150" y="156" width="17" height="26" rx="4" transform="translate(1 1)" />
       {/* the thumb column seen edge-on */}
       <path className="well" d="M62 176C66 172 70 176 72 182L76 262C76 272 70 276 68 268C62 240 60 196 62 176Z" />
       <g transform="translate(69 208) rotate(-5)"><ThumbWheel id={id} width={10} height={50} /></g>

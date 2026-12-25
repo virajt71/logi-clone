@@ -252,7 +252,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 .art .shell { stroke: var(--mouse-dark); stroke-width: 0.8; }
 .art .seam { fill: none; stroke: var(--mouse-dark); stroke-width: 1.8; stroke-linecap: round; }
 .art .edge { fill: none; stroke: white; stroke-width: 1.2; opacity: 0.2; stroke-linecap: round; }
-.art .wave { fill: none; stroke-width: 9; opacity: 0.14; }
+.art .wave { fill: none; stroke-width: 8; opacity: 0.34; }
 .art .well { fill: var(--cap-dark); stroke: var(--mouse-dark); stroke-width: 1; }
 .art .rib { stroke: var(--metal-dark); stroke-width: 0.9; }
 .art .button { stroke: var(--mouse-dark); stroke-width: 1.2; }
@@ -260,6 +260,9 @@ button:disabled { opacity: 0.4; cursor: default; }
 .art .tooth { fill: var(--mouse-dark); opacity: 0.85; }
 .art .gleam { fill: none; stroke: white; stroke-width: 2.6; opacity: 0.85; }
 .art .well.black { fill: black; }
+.art .tooth-lit { fill: white; opacity: 0.7; }
+.art .bevel { fill: none; stroke: white; stroke-width: 0.9; opacity: 0.13; }
+.art .grain { opacity: 0.09; }
 .art .band { fill: var(--metal-dark); opacity: 0.65; }
 .art .lip { fill: none; stroke: var(--mouse-light); stroke-width: 3; opacity: 0.6; stroke-linecap: round; }
 .art .groove { fill: var(--mouse-dark); }
