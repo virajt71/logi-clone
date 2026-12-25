@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import type { DeviceId } from '../devices';
+import { Keyboard } from './Keyboard';
+import { MouseTop } from './MouseArt';
 
 /** Original placeholder art: neutral outlines and generic icons, no Logitech assets. */
 const icon = (children: ReactNode) => (
@@ -19,24 +21,7 @@ export const Icons = {
   battery: icon(<><rect x="7" y="5" width="10" height="16" rx="1.5" fill="currentColor" /><path d="M10 3h4" /></>)
 };
 
+/** The device as shown on Home. */
 export function DeviceArt({ id }: { id: DeviceId }) {
-  if (id === 'mouse') {
-    return (
-      <svg className="art mouse" viewBox="0 0 100 150" aria-hidden="true">
-        <path className="body" d="M55 6c24 0 38 20 38 52v36c0 30-16 50-40 50S14 126 8 100c-4-16 6-22 12-34C24 30 32 6 55 6Z" />
-        <path className="line" d="M55 6v46M20 66c18-4 30 8 30 26" />
-        <rect className="key" x="49" y="20" width="12" height="28" rx="6" />
-        <rect className="key" x="22" y="72" width="8" height="22" rx="4" />
-      </svg>
-    );
-  }
-  const rows = [15, 14, 13, 12, 9];
-  return (
-    <svg className="art keyboard" viewBox="0 0 320 100" aria-hidden="true">
-      <rect className="body" x="1" y="1" width="318" height="98" rx="8" />
-      {rows.flatMap((n, r) => Array.from({ length: n }, (_, c) => (
-        <rect key={`${r}-${c}`} className="key" x={8 + c * (304 / n)} y={9 + r * 17} width={304 / n - 3} height="13" rx="2" />
-      )))}
-    </svg>
-  );
+  return id === 'mouse' ? <MouseTop /> : <Keyboard />;
 }

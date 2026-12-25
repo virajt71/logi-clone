@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { DeviceArt } from '../../components/art';
+import { calloutStyle, dotStyle } from '../../components/hotspots';
+import { MouseAngled, type Hotspot } from '../../components/MouseArt';
 import { CONTROLS } from '../../buttonsData';
 import { calloutLines, GLOBAL, mouseButtons } from '../../store/buttons';
 import { ActionsPanel } from './ActionsPanel';
 import { AppTabs, SelectApplications } from './AppProfiles';
 
 type Panel = string | null;
+
+/** Which part of the drawing each control is, and the side its callout opens to. */
+const PLACES: Record<string, [Hotspot, 'left' | 'right']> = {
+  middle: ['wheel', 'right'], shift: ['shift', 'right'], forward: ['forward', 'left'],
+  back: ['back', 'right'], gesture: ['gesture', 'left'], thumbwheel: ['thumbwheel', 'right']
+};
 
 export function ButtonsScreen() {
   const state = mouseButtons.use();
@@ -29,10 +36,10 @@ export function ButtonsScreen() {
         <AppTabs store={mouseButtons} profile={profile} preview={ticked} adding={panel === 'apps'} onAdd={() => setPanel('apps')}
           onSelect={(p) => { setProfile(p); close(); }} />
         <div className="stage">
-          <DeviceArt id="mouse" />
-          {CONTROLS.map((c) => <span key={`dot-${c.id}`} className={`dot ${c.id}`} />)}
+          <MouseAngled />
+          {CONTROLS.map((c) => <span key={`dot-${c.id}`} className="dot" style={dotStyle(PLACES[c.id]![0])} />)}
           {CONTROLS.map((c) => (
-            <button key={c.id} className={`callout ${c.id}`} aria-expanded={panel === c.id}
+            <button key={c.id} className="callout" style={calloutStyle(...PLACES[c.id]!)} aria-expanded={panel === c.id}
               onClick={() => { setTicked([]); setPanel(c.id); }}>
               {calloutLines(mouseButtons.assignmentOf(state, profile, c.id)).map((line) => <strong key={line}>{line}</strong>)}
               <span>{c.name}</span>

@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { DeviceArt } from '../../components/art';
+import { calloutStyle, dotStyle } from '../../components/hotspots';
+import { MouseAngled, type Hotspot } from '../../components/MouseArt';
 import { Radios, Slider, Toggle } from '../../components/controls';
 import { calloutLines, PANEL_TITLES, pointScrollApps, settingsOf, update, usePointScroll, type PanelId } from '../../store/pointScroll';
 import { GLOBAL } from '../../store/profiles';
 import { AppTabs, SelectApplications } from './AppProfiles';
 
 const PANELS: PanelId[] = ['scroll', 'thumb', 'pointer'];
+const PLACES: Record<PanelId, [Hotspot, 'left' | 'right']> = {
+  scroll: ['wheel', 'right'], thumb: ['thumbwheel', 'left'], pointer: ['pointer', 'right']
+};
 
 export function PointScrollScreen() {
   const state = usePointScroll();
@@ -30,10 +34,10 @@ export function PointScrollScreen() {
         <AppTabs store={pointScrollApps} profile={profile} preview={ticked} adding={open === 'apps'} onAdd={() => setOpen('apps')}
           onSelect={(p) => { setProfile(p); close(); }} />
         <div className="stage">
-          <DeviceArt id="mouse" />
-          {PANELS.map((id) => <span key={`dot-${id}`} className={`dot ${id}`} />)}
+          <MouseAngled />
+          {PANELS.map((id) => <span key={`dot-${id}`} className="dot" style={dotStyle(PLACES[id][0])} />)}
           {PANELS.map((id) => (
-            <button key={id} className={`callout ${id}`} aria-expanded={open === id} onClick={() => { setTicked([]); setOpen(id); }}>
+            <button key={id} className="callout" style={calloutStyle(...PLACES[id])} aria-expanded={open === id} onClick={() => { setTicked([]); setOpen(id); }}>
               <strong>{PANEL_TITLES[id]}</strong>
               {calloutLines(id, settings).map((line) => <span key={line}>{line}</span>)}
             </button>
