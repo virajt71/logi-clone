@@ -15,7 +15,6 @@ button.chevron { border: 0; padding: 0 8px; font-size: 11px; }
 .profile-row { position: relative; display: flex; justify-content: space-between; }
 .dropdown .active { color: var(--accent); }
 .submenu { position: absolute; right: 0; top: 100%; z-index: 4; display: flex; flex-direction: column; align-items: stretch; background: var(--bg-surface); border: 1px solid var(--accent); border-radius: 4px; }
-.no-profiles { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--text-secondary); }
 .ring { position: relative; width: 0; height: 0; margin: auto; }
 .ring-center { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--node-bg); }
 button.slot { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; padding: 0; border-radius: 50%; background: var(--bg-surface); border-color: transparent; }

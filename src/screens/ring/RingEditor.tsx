@@ -17,7 +17,6 @@ export function RingEditor({ onClose }: { onClose(): void }) {
   const [adding, setAdding] = useState(false);
   const [popup, setPopup] = useState<'wrench' | 'gear' | null>(null);
   const [dragging, setDragging] = useState(false);
-  const [emptied, setEmptied] = useState(false);
   const profile = profileOf(state, app) ?? profileOf(state, '')!;
   const action = selected === null ? null : profile.slots[selected] ?? null;
   const deselect = useCallback(() => { setSelected(null); setPopup(null); }, []);
@@ -30,13 +29,7 @@ export function RingEditor({ onClose }: { onClose(): void }) {
       onDragStart={(e) => { if (isRingDrag(e)) setDragging(true); }} onDragEnd={() => setDragging(false)} onDrop={() => setDragging(false)}>
       <div className="stage-wrap">
         <button className="bare overlay-back" aria-label="Back to Actions Ring" onClick={onClose}>{Icons.back}</button>
-        <ProfileTabs app={app} onApp={(a) => { setApp(a); deselect(); }} onAdd={() => setAdding(true)} onEmptied={() => setEmptied(true)} />
-        {emptied && !state.profiles.some((p) => p.app) && (
-          <div className="no-profiles" role="status">
-            <p>No application profiles</p>
-            <button className="primary" onClick={() => setAdding(true)}>ADD PROFILE</button>
-          </div>
-        )}
+        <ProfileTabs app={app} onApp={(a) => { setApp(a); deselect(); }} onAdd={() => setAdding(true)} />
         <RingCanvas profile={profile} selected={selected} onSelect={setSelected} />
         {selected !== null && action && (
           <section className="slot-popover" aria-label={action}>

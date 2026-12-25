@@ -7,11 +7,7 @@ import { AppTile } from '../device/AppProfiles';
 import { DeleteProfile } from './DeleteProfile';
 
 /** Tabs per application with a profile dropdown. It stays open until Escape or an outside click (spec 7.2 row 6). */
-export function ProfileTabs({ app, onApp, onAdd, onEmptied }: {
-  app: string; onApp(a: string): void; onAdd(): void;
-  /** The last application profile has just been deleted. */
-  onEmptied(): void;
-}) {
+export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: string): void; onAdd(): void }) {
   const state = useRing();
   const apps = [...new Set(state.profiles.map((p) => p.app ?? ''))];
   if (!apps.includes('')) apps.unshift('');
@@ -53,7 +49,6 @@ export function ProfileTabs({ app, onApp, onAdd, onEmptied }: {
     onApp(left ? tab : '');
     setMenu(null);
     setOpen(left ? tab : null);
-    if (gone.app && !profiles.some((p) => p.app)) onEmptied();
   };
 
   return (
