@@ -6,6 +6,7 @@ import { currentSection, useNav } from '../../store/nav';
 import { ButtonsScreen } from './ButtonsScreen';
 import { FlowScreen } from '../flow/FlowScreen';
 import { BacklightingScreen } from './BacklightingScreen';
+import { DeviceSettingsScreen } from './DeviceSettingsScreen';
 import { EasySwitchScreen } from './EasySwitchScreen';
 import { KeysScreen } from './KeysScreen';
 import { PointScrollScreen } from './PointScrollScreen';
@@ -31,6 +32,7 @@ export function SectionScreen() {
   if (current === 'KEYS') content = <KeysScreen />;
   if (current === 'BACKLIGHTING') content = <BacklightingScreen />;
   if (current === 'EASY-SWITCH') content = <EasySwitchScreen />;
+  if (device && current === 'SETTINGS') content = <DeviceSettingsScreen key={device.id} id={device.id} />;
   if (current === 'FLOW') content = <FlowScreen />;
   if (current === 'POINT AND SCROLL') content = <PointScrollScreen />;
 

@@ -192,3 +192,14 @@ button:disabled { opacity: 0.4; cursor: default; }
 .overlay { position: fixed; inset: 0; background: var(--bg-app); z-index: 2; }
 .overlay .stage-wrap { position: relative; }
 .overlay-back { position: absolute; left: 24px; top: 24px; }
+
+/* Device Settings (spec 3.7) */
+.device-settings { max-width: 520px; margin-left: auto; padding: 24px 40px 48px 24px; font-size: 14px; }
+.device-settings h2 { font-size: 14px; color: var(--text-secondary); margin: 24px 0 16px; }
+.device-settings h3 { font-size: 16px; margin: 0 0 6px; }
+.device-settings .toggle-row { gap: 16px; margin: 16px 0 6px; }
+.device-settings p { margin: 4px 0 8px; line-height: 1.5; }
+.device-settings .block { margin: 20px 0; }
+.device-settings button.link { padding-left: 0; }
+.check { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
