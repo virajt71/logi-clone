@@ -16,16 +16,18 @@
   --warning: #f5a623; /* not sampled in the original; placeholder */
   --device-body: #3a3d40; /* placeholder art */
   --device-key: #8a9094;
-  --mouse-light: #dfe2e4; /* pale grey, as in the reference screenshots */
-  --mouse-mid: #b4b8bc;
-  --mouse-dark: #71767c;
-  --metal-light: #e4e7ea;
+  --mouse-light: #6d737a; /* graphite: chosen over the pale grey of the reference screenshots */
+  --mouse-mid: #3d4247;
+  --mouse-dark: #1e2124;
+  --metal-light: #c9ced3;
   --metal-dark: #676d73;
   --led: #35e06a;
   --board: #4b5055;
   --cap: #383c40;
   --cap-dark: #25282b;
   --legend: #e8eaec;
+  --board-edge: #b4b8bc;
+  --cap-shadow: #71767c;
   --battery: #4cd964; /* not sampled in the original */
   --backdrop: rgb(0 0 0 / 60%);
   --font: 'Outfit', 'Figtree', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -162,10 +164,10 @@ button.link { border: 0; padding: 6px 10px; color: var(--accent); font-weight: 7
 
 /* Keyboard screens (spec 3.5, 3.7) */
 .keyboard-stage { width: 100%; max-width: 760px; }
-.keyboard-board { display: block; container-type: inline-size; position: relative; width: 100%; aspect-ratio: 22.9 / 7.25; background: linear-gradient(var(--board), var(--mouse-mid)); border-radius: 1.4% / 4.4%; box-shadow: 0 10px 24px var(--backdrop); }
+.keyboard-board { display: block; container-type: inline-size; position: relative; width: 100%; aspect-ratio: 22.9 / 7.25; background: linear-gradient(var(--board), var(--board-edge)); border-radius: 1.4% / 4.4%; box-shadow: 0 10px 24px var(--backdrop); }
 .board-bar { position: absolute; left: 62%; right: 30%; top: 3.5%; height: 2%; border-radius: 4px; background: var(--metal-dark); }
-.cap { position: absolute; box-sizing: border-box; display: grid; place-items: center; padding: 0; border-radius: 0.5cqw; background: var(--cap); border: 1px solid transparent; box-shadow: inset 0 -0.35cqw 0 var(--cap-dark), 0 1px 0 var(--mouse-dark); color: var(--legend); }
-.cap.dark { background: var(--cap-dark); box-shadow: inset 0 -0.35cqw 0 var(--mouse-dark), 0 1px 0 var(--mouse-dark); }
+.cap { position: absolute; box-sizing: border-box; display: grid; place-items: center; padding: 0; border-radius: 0.5cqw; background: var(--cap); border: 1px solid transparent; box-shadow: inset 0 -0.35cqw 0 var(--cap-dark), 0 1px 0 var(--cap-shadow); color: var(--legend); }
+.cap.dark { background: var(--cap-dark); box-shadow: inset 0 -0.35cqw 0 var(--cap-shadow), 0 1px 0 var(--cap-shadow); }
 .legend { font-size: 1.7cqw; font-weight: 400; line-height: 1; white-space: nowrap; }
 .legend.mod { font-size: 1.15cqw; }
 svg.legend { width: 2cqw; height: 2cqw; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
