@@ -203,6 +203,8 @@ button.cap.key { border-color: rgb(255 255 255 / 70%); }
 button.cap.key:hover, button.cap.key[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
 button.cap.key:hover::before, button.cap.key[aria-pressed='true']::before { background: none; }
 .cap.outlined { border: 2px solid var(--accent); }
+/* Backlighting marks its two keys with the same white box as the Keys screen. */
+.hints .cap.outlined { border: 1px solid rgb(255 255 255 / 70%); }
 .lit .cap { box-shadow: 0 0 6px var(--device-key); }
 .lit .legend { filter: drop-shadow(0 0 2px var(--legend)); }
 .key-label { min-height: 24px; text-align: center; color: var(--text-secondary); font-size: 13px; }
