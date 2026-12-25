@@ -13,6 +13,8 @@ button.chevron { border: 0; padding: 0 8px; font-size: 11px; }
 .profile-row { position: relative; display: flex; justify-content: space-between; }
 .dropdown .active { color: var(--accent); }
 .submenu { position: absolute; right: 0; top: 100%; z-index: 4; display: flex; flex-direction: column; align-items: stretch; background: var(--bg-surface); border: 1px solid var(--accent); border-radius: 4px; }
+.profile-bar { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 34px; margin-top: 8px; }
+.no-profiles { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--text-secondary); }
 .ring { position: relative; width: 0; height: 0; margin: auto; }
 .ring-center { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--node-bg); }
 button.slot { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; padding: 0; border-radius: 50%; background: var(--bg-surface); border-color: transparent; }
@@ -49,6 +51,7 @@ button.category[aria-expanded='true'] { background: var(--accent-soft); color: v
 .add-profile .search, .add-profile select { max-width: 420px; }
 .add-profile .warning { max-width: 520px; padding: 12px; }
 .ring-tabs .warning { padding: 4px 12px; margin: 0; }
+dialog .warning { margin: 0 0 16px; padding: 10px 12px; }
 .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .cards button { display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 197px; height: 233px; background: var(--bg-surface); font-weight: 700; }
 .cards button:not(:disabled):hover { border-color: var(--accent); }

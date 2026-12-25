@@ -55,6 +55,8 @@ button {
   color: var(--text-primary);
 }
 button.primary { background: var(--accent); color: var(--bg-surface); border-color: var(--accent); }
+button.destructive { color: var(--warning); border-color: var(--warning); }
+button.destructive:hover:not(:disabled) { background: var(--warning); color: var(--bg-surface); }
 button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .flow { max-width: 640px; margin: 8vh auto; padding: 24px; text-align: center; }
 .flow .box { background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; padding: 24px; margin: 16px 0; }

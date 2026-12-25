@@ -119,3 +119,17 @@ export function removeProfile(id: string): void {
   });
   useHistory.setState((h) => ({ past: h.past.filter((e) => e.id !== id), future: h.future.filter((e) => e.id !== id) }));
 }
+
+/** Removes a profile and saves that. If saving fails, everything is put back and the error is passed on. */
+export async function deleteProfile(id: string): Promise<void> {
+  const { profiles } = useRing.getState();
+  const history = useHistory.getState();
+  try {
+    removeProfile(id);
+  } catch (error) {
+    // The same storage may refuse this write too; the screen still gets the profile back.
+    try { useRing.setState({ profiles }); } catch { /* already reported by the first error */ }
+    useHistory.setState(history);
+    throw error;
+  }
+}

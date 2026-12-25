@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icons } from '../../components/art';
 import { useEscape } from '../../components/useEscape';
-import { activate, canRemove, duplicateProfile, profileOf, removeProfile, renameProfile, useRing, type RingProfile } from '../../store/ring';
+import { activate, canRemove, duplicateProfile, profileOf, renameProfile, useRing, type RingProfile } from '../../store/ring';
 import { exportFileName, writePackage } from '../../profilePackage';
 import { AppTile } from '../device/AppProfiles';
+import { DeleteProfile } from './DeleteProfile';
 
 /** Tabs per application with a profile dropdown. It stays open until Escape or an outside click (spec 7.2 row 6). */
-export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: string): void; onAdd(): void }) {
+export function ProfileTabs({ app, onApp, onAdd, deleting, onDelete, onEmptied }: {
+  app: string; onApp(a: string): void; onAdd(): void;
+  /** The profile waiting for its delete confirmation, asked for here or from the editor. */
+  deleting: RingProfile | null; onDelete(p: RingProfile | null): void;
+  /** The last application profile has just been deleted. */
+  onEmptied(): void;
+}) {
   const state = useRing();
   const apps = [...new Set(state.profiles.map((p) => p.app ?? ''))];
   if (!apps.includes('')) apps.unshift('');
   const [open, setOpen] = useState<string | null>(null);
   const [menu, setMenu] = useState<string | null>(null);
-  const [target, setTarget] = useState<{ kind: 'rename' | 'remove'; profile: RingProfile } | null>(null);
+  const [target, setTarget] = useState<RingProfile | null>(null);
   const [name, setName] = useState('');
   const [taken, setTaken] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -34,8 +41,20 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
     void window.ringBridge?.exportProfile(writePackage(p), exportFileName(p.name)).catch(() => setFailed(true));
   };
 
-  const start = (kind: 'rename' | 'remove', profile: RingProfile) => {
-    setName(profile.name); setTaken(false); setTarget({ kind, profile }); close();
+  const rename = (profile: RingProfile) => {
+    setName(profile.name); setTaken(false); setTarget(profile); close();
+  };
+
+  // Stay on the application and show what it still has; with nothing left, go back to Global.
+  const deleted = (gone: RingProfile) => {
+    onDelete(null);
+    const { profiles } = useRing.getState();
+    const tab = gone.app ?? '';
+    const left = profiles.some((p) => (p.app ?? '') === tab);
+    onApp(left ? tab : '');
+    setMenu(null);
+    setOpen(left ? tab : null);
+    if (gone.app && !profiles.some((p) => p.app)) onEmptied();
   };
 
   return (
@@ -57,10 +76,10 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
                   <button className="bare" aria-label={`Options for ${p.name}`} aria-expanded={menu === p.id} onClick={() => setMenu(menu === p.id ? null : p.id)}>⋮</button>
                   {menu === p.id && (
                     <div className="submenu">
-                      <button className="bare" onClick={() => start('rename', p)}>Rename</button>
+                      <button className="bare" onClick={() => rename(p)}>Rename</button>
                       <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>Duplicate</button>
                       <button className="bare" onClick={() => exportProfile(p)}>Export</button>
-                      <button className="bare" disabled={!canRemove(state, p)} onClick={() => start('remove', p)}>Remove</button>
+                      <button className="bare" disabled={!canRemove(state, p)} onClick={() => { close(); onDelete(p); }}>Delete</button>
                     </div>
                   )}
                 </div>
@@ -76,28 +95,21 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
 
       {target && (
         <dialog ref={dialog} aria-labelledby="profile-dialog" onClose={() => setTarget(null)}>
-          {target.kind === 'rename' ? (
-            <form onSubmit={(e) => { e.preventDefault(); if (renameProfile(target.profile.id, name)) setTarget(null); else setTaken(true); }}>
-              <h2 id="profile-dialog">Rename your Profile</h2>
-              <p>Give your profile a name.</p>
-              <div className="field">
-                <input aria-label="Profile name" autoFocus value={name} onChange={(e) => { setName(e.target.value); setTaken(false); }} />
-              </div>
-              {taken && <p role="alert" className="warning">Another profile already has this name. Choose a different one.</p>}
-              <p>
-                <button type="submit" className="primary" disabled={!name.trim()}>CONFIRM</button>{' '}
-                <button type="button" onClick={() => setTarget(null)}>CANCEL</button>
-              </p>
-            </form>
-          ) : (
-            <>
-              <h2 id="profile-dialog">Are you sure you want to remove {target.profile.name}?</h2>
-              <button onClick={() => setTarget(null)}>NO</button>{' '}
-              <button className="primary" onClick={() => { removeProfile(target.profile.id); setTarget(null); onApp(''); }}>YES, REMOVE</button>
-            </>
-          )}
+          <form onSubmit={(e) => { e.preventDefault(); if (renameProfile(target.id, name)) setTarget(null); else setTaken(true); }}>
+            <h2 id="profile-dialog">Rename your Profile</h2>
+            <p>Give your profile a name.</p>
+            <div className="field">
+              <input aria-label="Profile name" autoFocus value={name} onChange={(e) => { setName(e.target.value); setTaken(false); }} />
+            </div>
+            {taken && <p role="alert" className="warning">Another profile already has this name. Choose a different one.</p>}
+            <p>
+              <button type="submit" className="primary" disabled={!name.trim()}>CONFIRM</button>{' '}
+              <button type="button" onClick={() => setTarget(null)}>CANCEL</button>
+            </p>
+          </form>
         </dialog>
       )}
+      {deleting && <DeleteProfile profile={deleting} onCancel={() => onDelete(null)} onDeleted={() => deleted(deleting)} />}
     </div>
   );
 }
