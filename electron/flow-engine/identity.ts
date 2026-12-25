@@ -22,7 +22,7 @@ export function fingerprintOfPem(pem: string): string {
 export async function createIdentity(name: string): Promise<Identity> {
   const id = crypto.randomUUID();
   const pems = await selfsigned.generate([{ name: 'commonName', value: `flow-${id}` }], {
-    days: 3650,
+    notAfterDate: new Date(Date.now() + 3650 * 86_400_000),
     keySize: 2048,
     algorithm: 'sha256'
   });

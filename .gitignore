@@ -2,3 +2,6 @@ node_modules/
 dist/
 dist-electron/
 *.log
+packaging/arch/src/
+packaging/arch/pkg/
+packaging/arch/*.pkg.tar.*

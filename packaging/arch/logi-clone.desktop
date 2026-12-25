@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Logi Clone
+Comment=Logi Options+ UI recreation with LAN Flow
+Exec=logi-clone
+Icon=input-mouse
+Terminal=false
+Categories=Utility;
+StartupWMClass=logi-options-recreation

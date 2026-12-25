@@ -23,6 +23,7 @@ function createWindow(engine: FlowEngine): void {
     minWidth: 944,
     minHeight: 540,
     backgroundColor: '#1A1A1A',
+    autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

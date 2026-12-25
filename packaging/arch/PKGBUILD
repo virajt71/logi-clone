@@ -1,0 +1,38 @@
+pkgname=logi-clone
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Logi Options+ UI recreation with a LAN Flow engine"
+arch=('any')
+url="file://$startdir"
+license=('LicenseRef-unknown')
+depends=('electron43')
+makedepends=('nodejs' 'npm')
+options=('!strip' '!debug')
+source=('logi-clone' 'logi-clone.desktop')
+sha256sums=('SKIP' 'SKIP')
+
+prepare() {
+  # Build from a clean copy of the checkout, so its node_modules are left alone.
+  rm -rf "$srcdir/app"
+  mkdir "$srcdir/app"
+  tar -C "$startdir/../.." --exclude=./.git --exclude=./node_modules --exclude=./dist \
+    --exclude=./dist-electron --exclude=./packaging --exclude=./graft -cf - . |
+    tar -C "$srcdir/app" -xf -
+}
+
+build() {
+  cd "$srcdir/app"
+  # The system Electron runs the app, so skip downloading a bundled one.
+  ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --cache "$srcdir/npm-cache"
+  npm run build
+  npm prune --omit=dev
+  find node_modules -type d -empty -delete
+}
+
+package() {
+  local appdir="$pkgdir/usr/lib/$pkgname"
+  install -d "$appdir"
+  cp -r --no-preserve=ownership "$srcdir"/app/{package.json,dist,dist-electron,node_modules} "$appdir/"
+  install -Dm755 "$srcdir/logi-clone" "$pkgdir/usr/bin/logi-clone"
+  install -Dm644 "$srcdir/logi-clone.desktop" "$pkgdir/usr/share/applications/logi-clone.desktop"
+}

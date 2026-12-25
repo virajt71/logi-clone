@@ -1,4 +1,5 @@
 import dgram from 'node:dgram';
+import os from 'node:os';
 
 export interface Beacon {
   t: 'beacon';
@@ -16,8 +17,23 @@ export interface Sighting extends Beacon {
 export interface DiscoveryOptions {
   port?: number;
   intervalMs?: number;
-  /** Where beacons are sent. Defaults to the IPv4 broadcast address. */
+  /** Where beacons are sent. Defaults to the broadcast address of every IPv4 interface. */
   target?: string;
+}
+
+/**
+ * Directed broadcast address of each external IPv4 interface. 255.255.255.255 only leaves through
+ * the default route, so a LAN behind another interface (VPN up, second NIC) would not hear us.
+ */
+export function broadcastAddresses(interfaces = os.networkInterfaces()): string[] {
+  const found = new Set<string>();
+  for (const a of Object.values(interfaces).flatMap((list) => list ?? [])) {
+    // /31 and /32 (point-to-point, VPN) have no broadcast address.
+    if (a.family !== 'IPv4' || a.internal || Number(a.cidr?.split('/')[1]) > 30) continue;
+    const mask = a.netmask.split('.').map(Number);
+    found.add(a.address.split('.').map((octet, i) => Number(octet) | (~mask[i] & 255)).join('.'));
+  }
+  return found.size ? [...found] : ['255.255.255.255'];
 }
 
 /** UDP beacons: announce ourselves and report others. Beacons are hints only (see docs/flow-protocol.md). */
@@ -33,7 +49,7 @@ export class Discovery {
 
   start(): Promise<void> {
     const port = this.opts.port ?? 47801;
-    const target = this.opts.target ?? '255.255.255.255';
+    const { target } = this.opts;
     const socket = dgram.createSocket({ type: 'udp4', reuseAddr: true });
     this.socket = socket;
     socket.on('message', (msg, rinfo) => {
@@ -48,7 +64,8 @@ export class Discovery {
         try { socket.setBroadcast(true); } catch { /* not fatal */ }
         const send = () => {
           const payload = Buffer.from(JSON.stringify({ t: 'beacon', v: 1, ...this.self }));
-          socket.send(payload, port, target, () => {});
+          // Re-read every time: interfaces come and go (Wi-Fi roaming, VPN, dock).
+          for (const to of target ? [target] : broadcastAddresses()) socket.send(payload, port, to, () => {});
         };
         send();
         this.timer = setInterval(send, this.opts.intervalMs ?? 1000);
