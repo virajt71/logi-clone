@@ -13,6 +13,7 @@ import { BacklightingScreen } from './BacklightingScreen';
 import { DeviceSettingsScreen } from './DeviceSettingsScreen';
 import { EasySwitchScreen } from './EasySwitchScreen';
 import { KeysScreen } from './KeysScreen';
+import { MENU_ICONS } from '../../components/menuIcons';
 import { PointScrollScreen } from './PointScrollScreen';
 
 /** Shell shared by device screens (spec 3.4) and top-bar pages: back arrow, title, left menu, content. */
@@ -50,7 +51,7 @@ export function SectionScreen() {
           <nav aria-label={title}>
             {menu.map((s) => (
               <button key={s} className="menu-item" aria-current={s === current ? 'page' : undefined}
-                onClick={() => selectSection(route.id, s)}>{s}</button>
+                onClick={() => selectSection(route.id, s)}>{MENU_ICONS[s]}<span>{s}</span></button>
             ))}
           </nav>
         )}

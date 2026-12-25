@@ -88,14 +88,15 @@ button.tile { display: flex; flex-direction: column; gap: 32px; width: 100%; }
 .device-badge span:not(.battery), .device-badge .battery { color: var(--battery); }
 dialog { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--hairline); border-radius: 4px; padding: 24px; max-width: 360px; }
 dialog::backdrop { background: var(--backdrop); }
-.section-screen { height: 100vh; display: grid; grid-template-columns: 220px 1fr; }
-.section-screen aside { display: flex; flex-direction: column; gap: 32px; padding: 24px; min-height: 0; }
+.section-screen { height: 100vh; display: grid; grid-template-columns: 240px 1fr; }
+.section-screen aside { display: flex; flex-direction: column; gap: 32px; padding: 24px 16px; min-height: 0; }
 .section-screen aside header { position: relative; z-index: 1; }
 .section-screen aside header { display: flex; align-items: center; gap: 12px; }
 .section-screen aside h1 { font-size: 32px; white-space: nowrap; }
-.section-screen aside nav { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.section-screen aside nav { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
 .section-screen aside .device-badge { margin-top: auto; align-self: flex-start; }
-button.menu-item { min-width: 110px; min-height: 40px; padding: 10px 14px; white-space: nowrap; text-align: left; border-color: transparent; font-weight: 700; font-size: 14px; }
+button.menu-item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; text-align: left; border-color: transparent; border-radius: 8px; font-weight: 700; font-size: 13px; }
+button.menu-item svg { flex: none; width: 18px; height: 18px; }
 button.menu-item:hover { color: var(--accent); }
 button.menu-item[aria-current] { background: var(--accent); color: var(--bg-surface); }
 .content { overflow: auto; min-width: 0; }
