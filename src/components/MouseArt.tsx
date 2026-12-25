@@ -79,6 +79,9 @@ function AngledWheel({ id }: { id: string }) {
   return (
     <g clipPath={`url(#${id}slot)`}>
       <clipPath id={`${id}slot`}><path d={slot} /></clipPath>
+      {/* The wheel starts short of the slot's front end, leaving it black there. */}
+      <clipPath id={`${id}front`}><path d="M250 64C260 60 271 61 280 67L300 80V120H240V70Z" /></clipPath>
+      <g clipPath={`url(#${id}front)`}>
       <pattern id={`${id}teeth`} width="10" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
         <rect className="tooth" width="10" height="1.05" />
       </pattern>
@@ -90,6 +93,7 @@ function AngledWheel({ id }: { id: string }) {
         </g>
       ))}
       <path className="gleam" d="M255 54.5C273 58 286 76 286.5 95C287 102 286 108 285 113" />
+      </g>
     </g>
   );
 }
@@ -142,7 +146,7 @@ export function MouseAngled() {
       {/* button plates: centre split, the wheel slot, the squared left plate and the slanted right one */}
       <path className="seam" d="M240 14C245 25 251 36 257 44M245 44C248 42 264 44 271 47C277 52 292 82 300 101C306 118 310 134 314 145C321 156 336 164 347 172M245 44C242 48 252 62 257 74L284 141C285 145 283 146 279 147L236 162" />
       <path className="seam" d="M184 28C188 52 199 92 212 130L236 166" />
-      <path className="well" d="M251 52L269 54C284 62 296 80 297 100C297 106 296 111 294 116L277 114C270 94 261 72 251 52Z" />
+      <path className="well black" d="M251 52L269 54C284 62 296 80 297 100C297 106 296 111 294 116L277 114C270 94 261 72 251 52Z" />
       <AngledWheel id={id} />
       <g transform={`translate(${HOTSPOTS.shift}) rotate(-21)`}>
         <rect className="button" fill={`url(#${id}button)`} x="-5.5" y="-15" width="11" height="30" rx="3" />
