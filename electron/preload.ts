@@ -14,7 +14,9 @@ const CH = {
   snapshot: 'flow:snapshot',
   ringShortcut: 'ring:set-shortcut',
   ringOpen: 'ring:open',
-  ringClose: 'ring:close'
+  ringClose: 'ring:close',
+  ringExport: 'ring:export-profile',
+  ringImport: 'ring:open-profile'
 } as const;
 
 const bridge: FlowBridge = {
@@ -36,7 +38,9 @@ contextBridge.exposeInMainWorld('flowBridge', bridge);
 const ring: RingBridge = {
   setShortcut: (shortcut, size) => ipcRenderer.invoke(CH.ringShortcut, shortcut, size),
   open: () => ipcRenderer.invoke(CH.ringOpen),
-  close: () => ipcRenderer.invoke(CH.ringClose)
+  close: () => ipcRenderer.invoke(CH.ringClose),
+  exportProfile: (bytes, fileName) => ipcRenderer.invoke(CH.ringExport, bytes, fileName),
+  openProfile: () => ipcRenderer.invoke(CH.ringImport)
 };
 
 contextBridge.exposeInMainWorld('ringBridge', ring);

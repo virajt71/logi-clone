@@ -2,20 +2,36 @@ import { useCallback, useState } from 'react';
 import { Icons } from '../../components/art';
 import { useEscape } from '../../components/useEscape';
 import { APPS } from '../../buttonsData';
+import { PackageError, readPackage, type PackagedProfile } from '../../profilePackage';
 import { addProfile } from '../../store/ring';
 import { AppTile } from '../device/AppProfiles';
 
-type Step = { at: 'cards' } | { at: 'apps' } | { at: 'template'; app: string };
+type Step = { at: 'cards' } | { at: 'apps' } | { at: 'template'; app: string } | { at: 'link'; profile: PackagedProfile };
 
 /** "Add New Profile for Actions Ring" (spec 3.9). `onDone` receives the tab to show, or nothing. */
 export function AddProfile({ onDone }: { onDone(app?: string): void }) {
   const [step, setStep] = useState<Step>({ at: 'cards' });
   const [query, setQuery] = useState('');
+  const [error, setError] = useState('');
+  const [link, setLink] = useState('');
   const back = useCallback(() => {
     if (step.at === 'cards') onDone();
     else setStep({ at: step.at === 'template' ? 'apps' : 'cards' });
   }, [step, onDone]);
   useEscape(true, back);
+  const pickFile = async () => {
+    setError('');
+    try {
+      const bytes = await window.ringBridge?.openProfile();
+      if (!bytes) return; // cancelled: stay silent (spec 7.2 row 1)
+      const profile = readPackage(bytes);
+      setLink(profile.app ?? '');
+      setStep({ at: 'link', profile });
+    } catch (e) {
+      setError(e instanceof PackageError ? e.message : 'The file could not be opened.');
+    }
+  };
+
   const found = APPS.filter((a) => a.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
@@ -30,8 +46,9 @@ export function AddProfile({ onDone }: { onDone(app?: string): void }) {
           <div className="cards">
             <button onClick={() => { addProfile(null, 'New General Profile'); onDone(''); }}>GENERAL PROFILE <span>→</span></button>
             <button onClick={() => setStep({ at: 'apps' })}>APPLICATION PROFILE <span>→</span></button>
-            <button disabled title="Profile import is not built yet">IMPORT PROFILE <span>→</span></button>
+            <button onClick={() => void pickFile()}>IMPORT PROFILE <span>→</span></button>
           </div>
+          {error && <p role="alert" className="warning">{error}</p>}
           <button className="link" onClick={() => onDone()}>CANCEL</button>
         </>
       )}
@@ -44,6 +61,20 @@ export function AddProfile({ onDone }: { onDone(app?: string): void }) {
               {found.map((a) => <button key={a} onClick={() => setStep({ at: 'template', app: a })}><AppTile name={a} /> {a}</button>)}
             </div>
           ) : <p>No supported applications found</p>}
+        </>
+      )}
+      {step.at === 'link' && (
+        <>
+          <h1>Select application</h1>
+          <p>Choose an application to link with this profile.</p>
+          <select aria-label="Application" value={link} onChange={(e) => setLink(e.target.value)}>
+            <option value="">General profile</option>
+            {[...new Set([...APPS, ...(step.profile.app ? [step.profile.app] : [])])].map((a) => <option key={a}>{a}</option>)}
+          </select>
+          <p>
+            <button className="primary" onClick={() => { addProfile(link || null, step.profile.name, step.profile.slots); onDone(link); }}>CONFIRM</button>{' '}
+            <button onClick={() => onDone()}>CANCEL</button>
+          </p>
         </>
       )}
       {step.at === 'template' && (

@@ -8,6 +8,7 @@ import { NetworkFlowEngine } from './flow-engine/network';
 import { FileStore } from './flow-engine/store';
 import { RING_CHANNELS } from '../shared/ring/bridge';
 import { DesktopShortcut } from './ring/desktop';
+import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
@@ -80,6 +81,7 @@ app.whenReady().then(async () => {
   });
   setUpRing();
   const win = createWindow(engine);
+  setUpProfileFiles(win);
   win.on('closed', closePopup);
   app.on('second-instance', () => { if (!win.isDestroyed()) { win.restore(); win.focus(); } });
 });

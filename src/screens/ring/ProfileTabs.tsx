@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icons } from '../../components/art';
 import { useEscape } from '../../components/useEscape';
 import { activate, canRemove, duplicateProfile, profileOf, removeProfile, renameProfile, useRing, type RingProfile } from '../../store/ring';
+import { exportFileName, writePackage } from '../../profilePackage';
 import { AppTile } from '../device/AppProfiles';
 
 /** Tabs per application with a profile dropdown. It stays open until Escape or an outside click (spec 7.2 row 6). */
@@ -14,6 +15,7 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
   const [target, setTarget] = useState<{ kind: 'rename' | 'remove'; profile: RingProfile } | null>(null);
   const [name, setName] = useState('');
   const [taken, setTaken] = useState(false);
+  const [failed, setFailed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const close = () => { setOpen(null); setMenu(null); };
@@ -25,6 +27,12 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
     return () => window.removeEventListener('pointerdown', outside);
   }, [open]);
   useEffect(() => { if (target) dialog.current?.showModal(); }, [target]);
+
+  const exportProfile = (p: RingProfile) => {
+    close();
+    setFailed(false);
+    void window.ringBridge?.exportProfile(writePackage(p), exportFileName(p.name)).catch(() => setFailed(true));
+  };
 
   const start = (kind: 'rename' | 'remove', profile: RingProfile) => {
     setName(profile.name); setTaken(false); setTarget({ kind, profile }); close();
@@ -51,7 +59,7 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
                     <div className="submenu">
                       <button className="bare" onClick={() => start('rename', p)}>Rename</button>
                       <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>Duplicate</button>
-                      <button className="bare" disabled title="Profile export is not built yet">Export</button>
+                      <button className="bare" onClick={() => exportProfile(p)}>Export</button>
                       <button className="bare" disabled={!canRemove(state, p)} onClick={() => start('remove', p)}>Remove</button>
                     </div>
                   )}
@@ -63,6 +71,8 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
         </span>
       ))}
       <button className="tab" aria-label="Add Profile" title="Add Profile" onClick={onAdd}>{Icons.plus}</button>
+
+      {failed && <p role="alert" className="warning">The profile could not be saved there.</p>}
 
       {target && (
         <dialog ref={dialog} aria-labelledby="profile-dialog" onClose={() => setTarget(null)}>
