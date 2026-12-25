@@ -4,6 +4,7 @@ import { Badge } from '../../components/Badge';
 import { DEVICES, PAGES } from '../../devices';
 import { currentSection, useNav } from '../../store/nav';
 import { ButtonsScreen } from './ButtonsScreen';
+import { RingPage } from '../ring/RingPage';
 import { FlowScreen } from '../flow/FlowScreen';
 import { BacklightingScreen } from './BacklightingScreen';
 import { DeviceSettingsScreen } from './DeviceSettingsScreen';
@@ -33,6 +34,7 @@ export function SectionScreen() {
   if (current === 'BACKLIGHTING') content = <BacklightingScreen />;
   if (current === 'EASY-SWITCH') content = <EasySwitchScreen />;
   if (device && current === 'SETTINGS') content = <DeviceSettingsScreen key={device.id} id={device.id} />;
+  if (route.id === 'actions-ring') content = <RingPage section={current} />;
   if (current === 'FLOW') content = <FlowScreen />;
   if (current === 'POINT AND SCROLL') content = <PointScrollScreen />;
 

@@ -1,0 +1,93 @@
+import { useEffect, useRef, useState } from 'react';
+import { Icons } from '../../components/art';
+import { useEscape } from '../../components/useEscape';
+import { activate, canRemove, duplicateProfile, profileOf, removeProfile, renameProfile, useRing, type RingProfile } from '../../store/ring';
+import { AppTile } from '../device/AppProfiles';
+
+/** Tabs per application with a profile dropdown. It stays open until Escape or an outside click (spec 7.2 row 6). */
+export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: string): void; onAdd(): void }) {
+  const state = useRing();
+  const apps = [...new Set(state.profiles.map((p) => p.app ?? ''))];
+  if (!apps.includes('')) apps.unshift('');
+  const [open, setOpen] = useState<string | null>(null);
+  const [menu, setMenu] = useState<string | null>(null);
+  const [target, setTarget] = useState<{ kind: 'rename' | 'remove'; profile: RingProfile } | null>(null);
+  const [name, setName] = useState('');
+  const [taken, setTaken] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const close = () => { setOpen(null); setMenu(null); };
+  useEscape(open !== null, close);
+  useEffect(() => {
+    if (open === null) return;
+    const outside = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) close(); };
+    window.addEventListener('pointerdown', outside);
+    return () => window.removeEventListener('pointerdown', outside);
+  }, [open]);
+  useEffect(() => { if (target) dialog.current?.showModal(); }, [target]);
+
+  const start = (kind: 'rename' | 'remove', profile: RingProfile) => {
+    setName(profile.name); setTaken(false); setTarget({ kind, profile }); close();
+  };
+
+  return (
+    <div className="app-tabs ring-tabs" ref={root}>
+      {apps.map((a) => (
+        <span key={a} className="ring-tab">
+          <button className="tab" aria-label={a || 'Global'} title={a || 'Global'} aria-current={app === a} onClick={() => { onApp(a); close(); }}>
+            {a ? <AppTile name={a} /> : Icons.grid}
+          </button>
+          <button className="chevron" aria-label={`${a || 'Global'} profiles`} aria-expanded={open === a}
+            onClick={() => { onApp(a); setMenu(null); setOpen(open === a ? null : a); }}>▾</button>
+          {open === a && (
+            <div className="dropdown">
+              {state.profiles.filter((p) => (p.app ?? '') === a).map((p) => (
+                <div key={p.id} className="profile-row">
+                  <button className={profileOf(state, a)?.id === p.id ? 'bare active' : 'bare'} onClick={() => { activate(p); close(); }}>
+                    {profileOf(state, a)?.id === p.id ? '✓ ' : ''}{p.name}
+                  </button>
+                  <button className="bare" aria-label={`Options for ${p.name}`} aria-expanded={menu === p.id} onClick={() => setMenu(menu === p.id ? null : p.id)}>⋮</button>
+                  {menu === p.id && (
+                    <div className="submenu">
+                      <button className="bare" onClick={() => start('rename', p)}>Rename</button>
+                      <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>Duplicate</button>
+                      <button className="bare" disabled title="Profile export is not built yet">Export</button>
+                      <button className="bare" disabled={!canRemove(state, p)} onClick={() => start('remove', p)}>Remove</button>
+                    </div>
+                  )}
+                </div>
+              ))}
+              <button className="bare" onClick={() => { close(); onAdd(); }}>+ ADD PROFILE</button>
+            </div>
+          )}
+        </span>
+      ))}
+      <button className="tab" aria-label="Add Profile" title="Add Profile" onClick={onAdd}>{Icons.plus}</button>
+
+      {target && (
+        <dialog ref={dialog} aria-labelledby="profile-dialog" onClose={() => setTarget(null)}>
+          {target.kind === 'rename' ? (
+            <form onSubmit={(e) => { e.preventDefault(); if (renameProfile(target.profile.id, name)) setTarget(null); else setTaken(true); }}>
+              <h2 id="profile-dialog">Rename your Profile</h2>
+              <p>Give your profile a name.</p>
+              <div className="field">
+                <input aria-label="Profile name" autoFocus value={name} onChange={(e) => { setName(e.target.value); setTaken(false); }} />
+              </div>
+              {taken && <p role="alert" className="warning">Another profile already has this name. Choose a different one.</p>}
+              <p>
+                <button type="submit" className="primary" disabled={!name.trim()}>CONFIRM</button>{' '}
+                <button type="button" onClick={() => setTarget(null)}>CANCEL</button>
+              </p>
+            </form>
+          ) : (
+            <>
+              <h2 id="profile-dialog">Are you sure you want to remove {target.profile.name}?</h2>
+              <button onClick={() => setTarget(null)}>NO</button>{' '}
+              <button className="primary" onClick={() => { removeProfile(target.profile.id); setTarget(null); onApp(''); }}>YES, REMOVE</button>
+            </>
+          )}
+        </dialog>
+      )}
+    </div>
+  );
+}

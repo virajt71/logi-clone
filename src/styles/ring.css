@@ -1,0 +1,55 @@
+/* Actions Ring (spec 3.8, 3.9, 4). Colours come from tokens.css. */
+.ring-landing { height: 100%; display: grid; place-items: center; }
+.ring-landing > * { grid-area: 1 / 1; }
+.ring-preview { position: relative; width: 0; height: 0; filter: blur(6px); }
+.ring-preview span { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--bg-surface); color: var(--accent); }
+button.pill { border-radius: 999px; padding: 22px 36px; font-weight: 700; z-index: 1; }
+.ring-settings { margin: 0 auto; overflow: visible; }
+.ring-editor .stage-wrap { flex-direction: column; justify-content: flex-start; }
+.ring-editor .ring-tabs { justify-content: center; align-items: flex-start; }
+.ring-tab { position: relative; display: flex; flex-direction: column; align-items: center; }
+button.chevron { border: 0; padding: 0 8px; font-size: 11px; }
+.dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 3; min-width: 280px; padding: 8px; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; }
+.profile-row { position: relative; display: flex; justify-content: space-between; }
+.dropdown .active { color: var(--accent); }
+.submenu { position: absolute; right: 0; top: 100%; z-index: 4; display: flex; flex-direction: column; align-items: stretch; background: var(--bg-surface); border: 1px solid var(--accent); border-radius: 4px; }
+.ring { position: relative; width: 0; height: 0; margin: auto; }
+.ring-center { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--node-bg); }
+button.slot { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; padding: 0; border-radius: 50%; background: var(--bg-surface); border-color: transparent; }
+button.slot.empty { background: transparent; border: 1.5px dashed var(--accent-outline); color: var(--accent-outline); }
+button.slot.empty:hover { background: var(--accent-soft); color: var(--bg-surface); }
+button.slot.selected { border-color: var(--accent); box-shadow: 0 0 8px var(--accent); }
+button.chip { position: absolute; white-space: nowrap; padding: 8px 10px; font-size: 13px; font-weight: 700; background: var(--bg-surface); }
+button.chip.empty { color: var(--text-secondary); }
+button.chip.selected { background: var(--accent); color: var(--bg-surface); border-color: var(--accent); }
+.dragging button.slot { border: 1.5px dashed var(--accent); }
+.dragging button.chip { border: 1px dashed var(--accent); }
+.slot-popover { position: absolute; right: 16px; bottom: 72px; width: 300px; padding: 12px 16px; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; font-size: 14px; }
+.slot-popover header { display: flex; align-items: center; gap: 8px; }
+.slot-popover header button { margin-left: auto; }
+.history, .tools { position: absolute; bottom: 16px; display: flex; gap: 8px; }
+.history { left: 24px; }
+.history button { font-size: 22px; }
+.tools { right: 24px; }
+.tool-popup { position: absolute; right: 0; bottom: 100%; width: 260px; display: flex; flex-direction: column; align-items: stretch; padding: 12px; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; font-size: 13px; }
+.browser-header { gap: 8px; }
+.browser-header button { font-weight: 700; padding: 12px 14px; }
+.hint { margin-top: 0; color: var(--text-secondary); font-size: 13px; }
+.badge-os { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 2px; border-radius: 4px; background: var(--text-primary); color: var(--bg-surface); font-size: 11px; font-weight: 700; }
+.plugin-title { display: flex; justify-content: space-between; align-items: center; }
+button.category { width: 100%; margin-top: 9px; text-align: left; font-weight: 700; background: var(--bg-surface); }
+button.category[aria-expanded='true'] { background: var(--accent-soft); color: var(--bg-surface); }
+.ring-actions { list-style: none; margin: 4px 0; padding: 0; }
+.ring-actions button { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 4px; padding: 8px 12px; text-align: left; background: var(--bg-surface); cursor: grab; }
+.ring-actions button:hover { border-color: var(--accent); }
+.plugins { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 24px; }
+.plugins button { flex: 1 1 120px; min-height: 100px; background: var(--bg-surface); }
+.add-profile { height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px; box-sizing: border-box; }
+.add-profile header { align-self: stretch; display: flex; justify-content: space-between; }
+.add-profile .search { max-width: 420px; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.cards button { display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 197px; height: 233px; background: var(--bg-surface); font-weight: 700; }
+.cards button:not(:disabled):hover { border-color: var(--accent); }
+.cards span { display: grid; place-items: center; width: 40px; height: 40px; background: var(--accent); color: var(--bg-surface); border-radius: 4px; }
+.app-grid { display: grid; grid-template-columns: repeat(4, 150px); gap: 12px; }
+.app-grid button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; background: var(--bg-surface); }
