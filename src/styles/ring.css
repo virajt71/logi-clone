@@ -6,7 +6,6 @@
 .ring-preview span.empty { background: transparent; border: 2px dashed var(--accent-outline); box-sizing: border-box; }
 .ring-preview span.hub { width: 26px; height: 26px; margin: -13px; background: var(--node-bg); }
 button.pill { border-radius: 999px; padding: 22px 36px; font-weight: 700; z-index: 1; }
-.ring-settings { margin: 0 auto; overflow: visible; }
 .ring-editor .stage-wrap { flex-direction: column; justify-content: flex-start; }
 .ring-editor .ring-tabs { justify-content: center; align-items: flex-start; }
 .ring-tab { position: relative; display: flex; flex-direction: column; align-items: center; }
