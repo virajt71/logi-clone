@@ -1,0 +1,155 @@
+/** Turns saved settings into the helper's configuration. Anything left out is not touched on the device. */
+import type { SavedAssignment, SavedSettings } from '../../shared/devices';
+import { PRESETS } from '../../src/buttonsData';
+
+type Binding = { action: string } | { gestures: { left: string; right: string; up: string; down: string; click: string } };
+
+export interface HelperConfig {
+  mouse: {
+    dpi?: number;
+    smartShift?: { mode: 1 | 2; threshold: number };
+    invertScroll?: boolean;
+    invertThumb?: boolean;
+    buttons?: Record<string, Binding>;
+    thumbwheel?: { right: string; left: string };
+  };
+  keyboard: { backlight?: { on: boolean; effect: number } };
+}
+
+/** App action names to helper action ids. Names missing here have no Linux equivalent yet. */
+const ACTIONS: Record<string, string> = {
+  'Advanced click': 'mouse_left_click',
+  Back: 'mouse_back_click',
+  Forward: 'mouse_forward_click',
+  'Middle button': 'mouse_middle_click',
+  'Show Actions Ring': 'actions_ring_open',
+  'Shift wheel mode': 'toggle_smart_shift',
+  'Do nothing': 'none',
+  'Brightness down': 'brightness_down',
+  'Brightness up': 'brightness_up',
+  Calculator: 'calculator',
+  'Close window': 'close_window',
+  Copy: 'copy',
+  Cut: 'cut',
+  'Desktop left': 'desktop_left',
+  'Desktop right': 'desktop_right',
+  Emoji: 'emoji',
+  'Emojis menu': 'emoji',
+  'Home folder': 'home_folder',
+  Lock: 'lock',
+  'Maximize window': 'maximize_window',
+  'Minimize window': 'minimize_window',
+  'Mute/Unmute speaker': 'volume_mute',
+  'New browser tab': 'new_tab',
+  Next: 'next_track',
+  Paste: 'paste',
+  'Play/Pause': 'play_pause',
+  Previous: 'prev_track',
+  'Print screen': 'print_screen',
+  Redo: 'redo',
+  'Right Ctrl': 'right_ctrl',
+  'Screen capture': 'print_screen',
+  'Screenshot area': 'screenshot_area',
+  'Show/hide desktop': 'show_desktop',
+  'Snap left': 'snap_left',
+  'Snap right': 'snap_right',
+  'Start menu': 'start_menu',
+  Stop: 'stop',
+  'Switch application': 'switch_application',
+  'Task view': 'task_view',
+  Undo: 'undo',
+  'Volume down': 'volume_down',
+  'Volume up': 'volume_up',
+  'Zoom in': 'zoom_in',
+  'Zoom out': 'zoom_out',
+  'Zoom reset': 'zoom_reset'
+};
+
+/** Gesture presets reuse a name for both directions; the direction decides. */
+const DIRECTIONAL: Record<string, readonly string[]> = {
+  Pan: ['pan_left', 'pan_right', 'pan_up', 'pan_down'],
+  Rotate: ['rotate_left', 'rotate_right']
+};
+
+/** What the control already does without us, so assigning it changes nothing. */
+const NATIVE: Record<string, string> = {
+  middle: 'Middle button',
+  shift: 'Shift wheel mode',
+  forward: 'Forward',
+  back: 'Back'
+};
+
+const THUMBWHEEL: Record<string, { right: string; left: string }> = {
+  'Zoom in/out': { right: 'zoom_in', left: 'zoom_out' },
+  'Volume up/down': { right: 'volume_up', left: 'volume_down' },
+  'Navigate between tabs': { right: 'tab_next', left: 'tab_prev' },
+  'Brightness up/down': { right: 'brightness_up', left: 'brightness_down' },
+  'Do nothing': { right: 'none', left: 'none' }
+};
+
+const EFFECTS = ['Static', 'Contrast', 'Breathing', 'Waves', 'Reaction', 'Random'];
+
+/** "Ctrl + Shift + A" as saved, to "custom:ctrl+shift+a". */
+function shortcutId(shortcut: string | undefined): string | undefined {
+  return shortcut ? `custom:${shortcut.split(' + ').map((k) => k.toLowerCase()).join('+')}` : undefined;
+}
+
+function actionId(name: string, shortcut?: string, direction?: number): string | undefined {
+  if (name === 'Keyboard shortcut') return shortcutId(shortcut);
+  if (direction !== undefined && DIRECTIONAL[name]) return DIRECTIONAL[name]![direction];
+  return ACTIONS[name];
+}
+
+function binding(control: string, a: SavedAssignment): Binding | undefined {
+  if (a.action === NATIVE[control]) return undefined;
+  if (a.action !== 'Gestures') {
+    const id = actionId(a.action, a.shortcut);
+    return id ? { action: id } : undefined;
+  }
+  // The top button reports no movement, so it cannot gesture.
+  if (control === 'shift') return undefined;
+  const names = PRESETS[a.preset ?? 'Virtual desktops'] ?? a.custom ?? [];
+  const [left, right, up, down, click] = [0, 1, 2, 3, 4].map((i) => actionId(names[i] ?? 'Do nothing', a.shortcut, i) ?? 'none');
+  return { gestures: { left: left!, right: right!, up: up!, down: down!, click: click! } };
+}
+
+const clamp = (n: number) => Math.min(100, Math.max(0, n));
+
+/** 0% is 200 DPI, the default 50% is the usual 1000, 100% is 4000; in the sensor's steps of 50. */
+export function dpiFor(speed: number): number {
+  const s = clamp(speed);
+  const dpi = s <= 50 ? 200 + s * 16 : 1000 + (s - 50) * 60;
+  return Math.round(dpi / 50) * 50;
+}
+
+export function helperConfig({ pointScroll = {}, buttons = {}, backlight }: SavedSettings): HelperConfig {
+  const mouse: HelperConfig['mouse'] = {};
+  const { pointerSpeed, smartShift, sensitivity, scrollMode } = pointScroll;
+  if (typeof pointerSpeed === 'number') mouse.dpi = dpiFor(pointerSpeed);
+  if (smartShift !== undefined || sensitivity !== undefined || scrollMode !== undefined) {
+    // A lower threshold lets the wheel spin free sooner; 255 never does.
+    const threshold = smartShift === false ? 255 : Math.round(1 + (100 - clamp(sensitivity ?? 83)) * 0.49);
+    mouse.smartShift = { mode: scrollMode === 'Free spin' ? 1 : 2, threshold };
+  }
+  if (pointScroll.scrollDirection === 'Inverted') mouse.invertScroll = true;
+  if (pointScroll.thumbDirection === 'Inverted') mouse.invertThumb = true;
+
+  const bound: Record<string, Binding> = {};
+  for (const control of ['middle', 'shift', 'forward', 'back', 'gesture']) {
+    const saved = buttons[control];
+    const b = saved && binding(control, saved);
+    if (b) bound[control] = b;
+  }
+  if (Object.keys(bound).length) mouse.buttons = bound;
+
+  const wheel = buttons.thumbwheel;
+  if (wheel) {
+    const shortcut = wheel.action === 'Keyboard shortcut' ? shortcutId(wheel.shortcut) : undefined;
+    const turns = shortcut ? { right: shortcut, left: shortcut } : THUMBWHEEL[wheel.action];
+    if (turns) mouse.thumbwheel = turns;
+  }
+
+  const keyboard: HelperConfig['keyboard'] = {};
+  if (backlight) keyboard.backlight = { on: backlight.on, effect: Math.max(0, EFFECTS.indexOf(backlight.pattern)) + 1 };
+  return { mouse, keyboard };
+}

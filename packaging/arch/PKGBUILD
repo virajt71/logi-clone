@@ -1,14 +1,16 @@
 pkgname=logi-clone
 pkgver=0.1.0
-pkgrel=1
-pkgdesc="Logi Options+ UI recreation with a LAN Flow engine"
-arch=('any')
+pkgrel=2
+pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
+arch=('x86_64')
 url="file://$startdir"
-license=('LicenseRef-unknown')
-depends=('electron43')
+# The device helper in native/hidpp-helper is MIT.
+license=('LicenseRef-unknown' 'MIT')
+depends=('electron43' 'systemd-libs' 'gcc-libs' 'glibc')
 optdepends=('qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma')
-makedepends=('nodejs' 'npm')
-options=('!strip' '!debug')
+makedepends=('nodejs' 'npm' 'cargo')
+# !lto: makepkg's C flags would hand the Rust linker objects it cannot read.
+options=('!strip' '!debug' '!lto')
 source=('logi-clone' 'logi-clone.desktop')
 sha256sums=('SKIP' 'SKIP')
 
@@ -17,7 +19,7 @@ prepare() {
   rm -rf "$srcdir/app"
   mkdir "$srcdir/app"
   tar -C "$startdir/../.." --exclude=./.git --exclude=./node_modules --exclude=./dist \
-    --exclude=./dist-electron --exclude=./packaging --exclude=./graft -cf - . |
+    --exclude=./dist-electron --exclude=./packaging --exclude=./graft --exclude=./native/hidpp-helper/target -cf - . |
     tar -C "$srcdir/app" -xf -
 }
 
@@ -28,12 +30,16 @@ build() {
   npm run build
   npm prune --omit=dev
   find node_modules -type d -empty -delete
+  cargo build --release --locked --manifest-path native/hidpp-helper/Cargo.toml --target-dir "$srcdir/cargo-target"
 }
 
 package() {
   local appdir="$pkgdir/usr/lib/$pkgname"
   install -d "$appdir"
   cp -r --no-preserve=ownership "$srcdir"/app/{package.json,dist,dist-electron,node_modules} "$appdir/"
+  install -Dm755 "$srcdir/cargo-target/release/hidpp-helper" "$appdir/hidpp-helper"
+  install -Dm644 "$srcdir/app/native/hidpp-helper/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.mouser-rs"
+  install -Dm644 "$startdir/../69-logi-clone.rules" "$pkgdir/usr/lib/udev/rules.d/69-logi-clone.rules"
   install -Dm755 "$srcdir/logi-clone" "$pkgdir/usr/bin/logi-clone"
   install -Dm644 "$srcdir/logi-clone.desktop" "$pkgdir/usr/share/applications/logi-clone.desktop"
 }

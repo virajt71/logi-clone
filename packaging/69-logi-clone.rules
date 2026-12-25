@@ -1,0 +1,5 @@
+# Lets the person logged in at this computer talk to Logitech devices and create the virtual input device
+# that carries remapped buttons. Adapted from mouser-rs, narrowed from a group to the active session.
+KERNEL=="hidraw*", ATTRS{idVendor}=="046d", TAG+="uaccess"
+KERNEL=="hidraw*", KERNELS=="*:046D:*", TAG+="uaccess"
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

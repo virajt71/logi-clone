@@ -1,0 +1,248 @@
+//! Takes over a Logitech mouse's input device, passing everything through except what has been remapped.
+//! The kernel drops the grab by itself if this process dies.
+
+use crate::inject::{self, Output};
+use anyhow::{Context, Result};
+use evdev::{Device, EventType, InputEvent, Key, PropType, RelativeAxisType};
+use nix::fcntl::{fcntl, FcntlArg, OFlag};
+use nix::poll::{poll, PollFd, PollFlags, PollTimeout};
+use std::collections::HashSet;
+use std::os::fd::{AsFd, AsRawFd, BorrowedFd};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::Sender;
+use std::sync::{Arc, Mutex};
+use std::thread::{self, JoinHandle};
+
+#[derive(Debug, Default, Clone, PartialEq)]
+pub struct Rules {
+    pub invert_wheel: bool,
+    pub invert_thumb: bool,
+    /// The thumb wheel has actions, so its scrolling is not passed on.
+    pub take_thumb: bool,
+    /// Buttons with their own action.
+    pub taken: HashSet<u16>,
+    /// The taken buttons whose movement is a gesture rather than cursor motion.
+    pub gestures: HashSet<u16>,
+}
+
+impl Rules {
+    pub fn needs_grab(&self) -> bool {
+        self.invert_wheel || self.invert_thumb || self.take_thumb || !self.taken.is_empty()
+    }
+}
+
+pub enum HookEvent {
+    Button { key: u16, down: bool },
+    /// Whole thumb wheel notches, positive to the right.
+    Thumb(i32),
+    Motion { dx: i32, dy: i32 },
+}
+
+/// The filtering itself, kept apart from the device so it can be tested.
+#[derive(Default)]
+pub struct Filter {
+    held_taken: HashSet<u16>,
+    held_passed: HashSet<u16>,
+}
+
+impl Filter {
+    /// Returns the event to pass on, if any.
+    pub fn apply(&mut self, rules: &Rules, event: InputEvent, send: &mut impl FnMut(HookEvent)) -> Option<InputEvent> {
+        let (kind, code, value) = (event.event_type(), event.code(), event.value());
+        if kind == EventType::KEY {
+            // A release follows its press, even if the rules changed while the button was down.
+            let taken = self.held_taken.contains(&code) || (value == 1 && rules.taken.contains(&code));
+            if taken {
+                if value != 2 {
+                    if value == 1 { self.held_taken.insert(code) } else { self.held_taken.remove(&code) };
+                    send(HookEvent::Button { key: code, down: value == 1 });
+                }
+                return None;
+            }
+            if value == 0 { self.held_passed.remove(&code) } else { self.held_passed.insert(code) };
+            return Some(event);
+        }
+        if kind != EventType::RELATIVE {
+            return Some(event);
+        }
+        let axis = RelativeAxisType(code);
+        let wheel = axis == RelativeAxisType::REL_WHEEL || axis == RelativeAxisType::REL_WHEEL_HI_RES;
+        let thumb = axis == RelativeAxisType::REL_HWHEEL || axis == RelativeAxisType::REL_HWHEEL_HI_RES;
+        if (axis == RelativeAxisType::REL_X || axis == RelativeAxisType::REL_Y)
+            && self.held_taken.iter().any(|k| rules.gestures.contains(k))
+        {
+            let (dx, dy) = if axis == RelativeAxisType::REL_X { (value, 0) } else { (0, value) };
+            send(HookEvent::Motion { dx, dy });
+            return None;
+        }
+        if thumb && rules.take_thumb {
+            // Count the low resolution notches only; the high resolution ones repeat the same turn.
+            if axis == RelativeAxisType::REL_HWHEEL {
+                send(HookEvent::Thumb(if rules.invert_thumb { -value } else { value }));
+            }
+            return None;
+        }
+        if (wheel && rules.invert_wheel) || (thumb && rules.invert_thumb) {
+            return Some(InputEvent::new(kind, code, -value));
+        }
+        Some(event)
+    }
+
+    /// Releases for buttons still down on the virtual device.
+    fn releases(&self) -> Vec<InputEvent> {
+        self.held_passed.iter().map(|&code| InputEvent::new(EventType::KEY, code, 0)).collect()
+    }
+}
+
+pub struct Hook {
+    pub path: String,
+    running: Arc<AtomicBool>,
+    thread: Option<JoinHandle<()>>,
+}
+
+/// Event nodes of Logitech mice whose product id is one of `products`.
+pub fn mice(products: &HashSet<u16>) -> Vec<String> {
+    evdev::enumerate()
+        .filter(|(_, d)| d.input_id().vendor() == crate::hidpp::protocol::LOGI_VID)
+        .filter(|(_, d)| products.contains(&d.input_id().product()) && is_mouse(d))
+        .map(|(path, _)| path.to_string_lossy().into_owned())
+        .collect()
+}
+
+fn is_mouse(dev: &Device) -> bool {
+    let moves = dev
+        .supported_relative_axes()
+        .is_some_and(|a| a.contains(RelativeAxisType::REL_X) && a.contains(RelativeAxisType::REL_Y));
+    let clicks = dev.supported_keys().is_some_and(|k| k.contains(Key::BTN_LEFT) && !k.contains(Key::BTN_TOUCH));
+    moves && clicks && !dev.properties().contains(PropType::POINTING_STICK) && dev.name() != Some(inject::NAME)
+}
+
+impl Hook {
+    /// `output` exists before the grab, so a grabbed mouse always has somewhere to go.
+    pub fn start(
+        path: String,
+        rules: Arc<Mutex<Rules>>,
+        output: Output,
+        events: Sender<crate::Message>,
+    ) -> Result<Hook> {
+        let mut dev = Device::open(&path).with_context(|| format!("open {path}"))?;
+        let flags = OFlag::from_bits_truncate(fcntl(dev.as_raw_fd(), FcntlArg::F_GETFL)?);
+        fcntl(dev.as_raw_fd(), FcntlArg::F_SETFL(flags | OFlag::O_NONBLOCK))?;
+        dev.grab().with_context(|| format!("grab {path}"))?;
+        let running = Arc::new(AtomicBool::new(true));
+        let flag = running.clone();
+        // If spawning fails the device is dropped with the closure, which releases the grab.
+        let thread = thread::Builder::new()
+            .name("mouse".into())
+            .spawn(move || {
+                run(&mut dev, &rules, &output, &events, &flag);
+                flag.store(false, Ordering::Release);
+                let _ = dev.ungrab();
+            })?;
+        Ok(Hook { path, running, thread: Some(thread) })
+    }
+
+    pub fn is_running(&self) -> bool {
+        self.running.load(Ordering::Acquire)
+    }
+}
+
+impl Drop for Hook {
+    fn drop(&mut self) {
+        self.running.store(false, Ordering::Release);
+        if let Some(thread) = self.thread.take() {
+            let _ = thread.join();
+        }
+    }
+}
+
+fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<crate::Message>, running: &AtomicBool) {
+    let mut filter = Filter::default();
+    let mut frame = Vec::new();
+    let raw = dev.as_raw_fd();
+    while running.load(Ordering::Acquire) {
+        // SAFETY: `dev` owns the descriptor and outlives this borrow.
+        let fd = unsafe { BorrowedFd::borrow_raw(raw) };
+        let mut fds = [PollFd::new(fd.as_fd(), PollFlags::POLLIN)];
+        match poll(&mut fds, PollTimeout::from(200u8)) {
+            Ok(0) | Err(nix::errno::Errno::EINTR) => continue,
+            Ok(_) if fds[0].revents().is_some_and(|r| r.intersects(PollFlags::POLLERR | PollFlags::POLLHUP)) => break,
+            Ok(_) => {}
+            Err(_) => break,
+        }
+        let batch: Vec<InputEvent> = match dev.fetch_events() {
+            Ok(batch) => batch.collect(),
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => continue,
+            Err(e) => {
+                log::info!("[mouse] stopped reading: {e}");
+                break;
+            }
+        };
+        let rules = rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clone();
+        for event in batch {
+            if event.event_type() == EventType::SYNCHRONIZATION {
+                // One report in, one report out, so diagonal movement stays diagonal.
+                if !frame.is_empty() {
+                    inject::emit(output, &frame);
+                    frame.clear();
+                }
+                continue;
+            }
+            let mut send = |e| {
+                let _ = events.send(crate::Message::Hook(e));
+            };
+            if let Some(pass) = filter.apply(&rules, event, &mut send) {
+                frame.push(pass);
+            }
+        }
+    }
+    let releases = filter.releases();
+    if !releases.is_empty() {
+        inject::emit(output, &releases);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn key(k: Key, value: i32) -> InputEvent {
+        InputEvent::new(EventType::KEY, k.0, value)
+    }
+    fn rel(a: RelativeAxisType, value: i32) -> InputEvent {
+        InputEvent::new(EventType::RELATIVE, a.0, value)
+    }
+
+    #[test]
+    fn passes_everything_without_rules() {
+        let (mut f, rules) = (Filter::default(), Rules::default());
+        assert!(!rules.needs_grab());
+        assert!(f.apply(&rules, key(Key::BTN_SIDE, 1), &mut |_| panic!()).is_some());
+        assert_eq!(f.apply(&rules, rel(RelativeAxisType::REL_WHEEL, 1), &mut |_| panic!()).unwrap().value(), 1);
+    }
+
+    #[test]
+    fn a_taken_button_is_reported_not_passed_and_its_release_follows() {
+        let mut rules = Rules { taken: [Key::BTN_SIDE.0].into(), gestures: [Key::BTN_SIDE.0].into(), ..Rules::default() };
+        let mut f = Filter::default();
+        let mut seen = 0;
+        assert!(f.apply(&rules, key(Key::BTN_SIDE, 1), &mut |_| seen += 1).is_none());
+        assert!(f.apply(&rules, rel(RelativeAxisType::REL_X, 9), &mut |_| seen += 1).is_none());
+        rules.taken.clear();
+        assert!(f.apply(&rules, key(Key::BTN_SIDE, 0), &mut |_| seen += 1).is_none());
+        assert_eq!(seen, 3);
+        assert!(f.apply(&rules, rel(RelativeAxisType::REL_X, 9), &mut |_| panic!()).is_some());
+    }
+
+    #[test]
+    fn inverts_the_wheel_and_takes_the_thumb_wheel() {
+        let rules = Rules { invert_wheel: true, take_thumb: true, ..Rules::default() };
+        let mut f = Filter::default();
+        assert_eq!(f.apply(&rules, rel(RelativeAxisType::REL_WHEEL_HI_RES, 120), &mut |_| panic!()).unwrap().value(), -120);
+        let mut ticks = 0;
+        for e in [rel(RelativeAxisType::REL_HWHEEL_HI_RES, 120), rel(RelativeAxisType::REL_HWHEEL, 1)] {
+            assert!(f.apply(&rules, e, &mut |m| if let HookEvent::Thumb(n) = m { ticks += n }).is_none());
+        }
+        assert_eq!(ticks, 1);
+    }
+}

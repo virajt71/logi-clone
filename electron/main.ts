@@ -10,6 +10,9 @@ import { RING_CHANNELS } from '../shared/ring/bridge';
 import { DesktopShortcut } from './ring/desktop';
 import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
+import { DEVICE_CHANNELS, type SavedSettings } from '../shared/devices';
+import { helperConfig } from './devices/config';
+import { DeviceHelper, helperPath } from './devices/helper';
 import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
 import { APPS_CHANNELS } from '../shared/apps';
 import { appFromFile, listApps } from './apps';
@@ -60,8 +63,8 @@ function createWindow(engine: FlowEngine): BrowserWindow {
   return win;
 }
 
-/** The ring shortcut and pop-up. The renderer owns the settings and passes them along. */
-function setUpRing(): void {
+/** The ring shortcut and pop-up. The renderer owns the settings and passes them along. Returns how to open it. */
+function setUpRing(): () => void {
   let size = 'Medium (Default)';
   const shortcut = new DesktopShortcut(app.getPath('userData'), () => togglePopup(size));
   ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
@@ -71,6 +74,18 @@ function setUpRing(): void {
   ipcMain.handle(RING_CHANNELS.open, () => togglePopup(size));
   ipcMain.handle(RING_CHANNELS.close, () => closePopup());
   app.on('will-quit', () => shortcut.dispose());
+  return () => togglePopup(size);
+}
+
+/** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
+function setUpDevices(openRing: () => void): void {
+  const helper = new DeviceHelper(helperPath(app.getAppPath()), openRing);
+  ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
+    if (settings && typeof settings === 'object') helper.apply(helperConfig(settings as SavedSettings));
+  });
+  ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
+  app.on('will-quit', () => helper.dispose());
+  helper.start();
 }
 
 // A second copy would take over the first one's shortcut.
@@ -93,7 +108,7 @@ app.whenReady().then(async () => {
     engine.dispose();
     app.quit();
   });
-  setUpRing();
+  setUpDevices(setUpRing());
   const win = createWindow(engine);
   setUpProfileFiles(win);
   ipcMain.handle(APPS_CHANNELS.list, () => listApps());

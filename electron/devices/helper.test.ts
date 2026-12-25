@@ -1,0 +1,32 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DeviceHelper, helperPath } from './helper';
+
+/** A stand-in helper: reports a device, asks for the ring when configured, and exits with its input. */
+const FAKE = `
+const say = (m) => console.log(JSON.stringify(m));
+say({ type: 'devices', devices: [{ name: 'Fake', kind: 'mouse', battery: null }] });
+console.log('not json');
+require('readline').createInterface({ input: process.stdin }).on('line', (l) => { if (JSON.parse(l).type === 'config') say({ type: 'ring' }); });
+`;
+
+let helper: DeviceHelper | undefined;
+afterEach(() => helper?.dispose());
+
+describe('DeviceHelper', () => {
+  it('passes the configuration on and reads devices and ring requests', async () => {
+    const ring = vi.fn();
+    helper = new DeviceHelper(process.execPath, ring, ['-e', FAKE]);
+    helper.apply({ mouse: {}, keyboard: {} });
+    helper.start();
+    await vi.waitFor(() => expect(ring).toHaveBeenCalled(), { timeout: 5000 });
+    expect(helper.devices.map((d) => d.name)).toEqual(['Fake']);
+  });
+
+  it('does nothing without a binary', () => {
+    helper = new DeviceHelper(null, () => {});
+    helper.start();
+    expect(helper.devices).toEqual([]);
+    expect(helperPath('/nowhere', 'off')).toBeNull();
+    expect(helperPath('/nowhere', '/nowhere/helper')).toBeNull();
+  });
+});
