@@ -79,7 +79,10 @@ button.bare:hover { border-color: var(--accent); }
 .devices { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; gap: 8vw; list-style: none; margin: 0; padding: 0 32px 10vh; }
 .devices li { min-width: 0; }
 .devices li.keyboard { flex: 0 1 560px; }
-button.tile { display: flex; flex-direction: column; gap: 32px; width: 100%; }
+button.tile { display: flex; flex-direction: column; gap: 32px; width: 100%; transition: transform 140ms ease-out; }
+/* No box around a device: it grows a little under the pointer or keyboard focus (spec, Update 17). */
+button.tile:hover, button.tile:focus-visible { border-color: transparent; outline: none; transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { button.tile { transition: none; } }
 .art { max-width: 100%; }
 .art.mouse { height: min(46vh, 320px); }
 .devices .art.keyboard { display: block; }
