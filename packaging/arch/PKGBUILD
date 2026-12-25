@@ -6,6 +6,7 @@ arch=('any')
 url="file://$startdir"
 license=('LicenseRef-unknown')
 depends=('electron43')
+optdepends=('qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma')
 makedepends=('nodejs' 'npm')
 options=('!strip' '!debug')
 source=('logi-clone' 'logi-clone.desktop')

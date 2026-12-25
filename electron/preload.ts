@@ -1,6 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import type { FlowBridge } from '../shared/flow/bridge';
 import type { FlowSnapshot } from '../shared/flow/types';
+import type { RingBridge } from '../shared/ring/bridge';
 
 // Sandboxed preload cannot require local files, so channel names are inlined (keep in sync with shared/flow/bridge.ts).
 const CH = {
@@ -10,7 +11,10 @@ const CH = {
   connect: 'flow:connect',
   confirmPairing: 'flow:confirm-pairing',
   forget: 'flow:forget',
-  snapshot: 'flow:snapshot'
+  snapshot: 'flow:snapshot',
+  ringShortcut: 'ring:set-shortcut',
+  ringOpen: 'ring:open',
+  ringClose: 'ring:close'
 } as const;
 
 const bridge: FlowBridge = {
@@ -28,3 +32,11 @@ const bridge: FlowBridge = {
 };
 
 contextBridge.exposeInMainWorld('flowBridge', bridge);
+
+const ring: RingBridge = {
+  setShortcut: (shortcut, size) => ipcRenderer.invoke(CH.ringShortcut, shortcut, size),
+  open: () => ipcRenderer.invoke(CH.ringOpen),
+  close: () => ipcRenderer.invoke(CH.ringClose)
+};
+
+contextBridge.exposeInMainWorld('ringBridge', ring);

@@ -23,3 +23,10 @@ Flow needs UDP 47801 (discovery) and TCP 47800 (sessions) open between the two c
 ```bash
 sudo firewall-cmd --permanent --add-port=47801/udp --add-port=47800/tcp && sudo firewall-cmd --reload
 ```
+
+## Actions Ring shortcut (KDE Plasma)
+
+Set it under Actions Ring > SETTINGS. It opens the ring at the cursor while the app is running. Electron's own global
+shortcuts do not fire on KDE Wayland, so the app loads a small KWin script (needs `qdbus6` from `qt6-tools`) and reads
+its signal from the user journal. The script and shortcut are removed when the app quits. Other desktops have no
+system-wide shortcut; "TRY THE RING" still works there.

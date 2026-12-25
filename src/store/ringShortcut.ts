@@ -1,0 +1,23 @@
+import { useEffect } from 'react';
+import { create } from 'zustand';
+import type { ShortcutStatus } from '../../shared/ring/bridge';
+import { useRing } from './ring';
+
+export const useShortcutStatus = create<{ status: ShortcutStatus }>()(() => ({ status: 'none' }));
+
+export const STATUS_TEXT: Record<ShortcutStatus, string> = {
+  active: 'Active while Logi Clone is running.',
+  none: 'No shortcut set.',
+  taken: 'Another shortcut already uses these keys. Choose different ones.',
+  invalid: 'These keys cannot be used. Use letters, digits, F1-F12 or the navigation keys.',
+  unsupported: 'The system-wide shortcut works on KDE Plasma only.'
+};
+
+/** Hands the saved shortcut to the desktop, at start and whenever it or the ring size changes. */
+export function useRingShortcut(): void {
+  const shortcut = useRing((s) => s.shortcut);
+  const size = useRing((s) => s.size);
+  useEffect(() => {
+    void window.ringBridge?.setShortcut(shortcut, size).then((status) => useShortcutStatus.setState({ status }));
+  }, [shortcut, size]);
+}

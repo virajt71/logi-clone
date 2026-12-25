@@ -6,6 +6,9 @@ import { MockFlowEngine } from '../shared/flow/mock';
 import type { FlowEngine } from '../shared/flow/types';
 import { NetworkFlowEngine } from './flow-engine/network';
 import { FileStore } from './flow-engine/store';
+import { RING_CHANNELS } from '../shared/ring/bridge';
+import { DesktopShortcut } from './ring/desktop';
+import { closePopup, togglePopup } from './ring/popup';
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
 async function createEngine(): Promise<FlowEngine> {
@@ -16,7 +19,7 @@ async function createEngine(): Promise<FlowEngine> {
   });
 }
 
-function createWindow(engine: FlowEngine): void {
+function createWindow(engine: FlowEngine): BrowserWindow {
   const win = new BrowserWindow({
     width: 1194,
     height: 678,
@@ -39,7 +42,24 @@ function createWindow(engine: FlowEngine): void {
   const devUrl = process.env.VITE_DEV_SERVER_URL;
   if (devUrl) void win.loadURL(devUrl);
   else void win.loadFile(path.join(__dirname, '../../dist/index.html'));
+  return win;
 }
+
+/** The ring shortcut and pop-up. The renderer owns the settings and passes them along. */
+function setUpRing(): void {
+  let size = 'Medium (Default)';
+  const shortcut = new DesktopShortcut(app.getPath('userData'), () => togglePopup(size));
+  ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
+    if (typeof nextSize === 'string') size = nextSize;
+    return shortcut.set(typeof key === 'string' ? key : '');
+  });
+  ipcMain.handle(RING_CHANNELS.open, () => togglePopup(size));
+  ipcMain.handle(RING_CHANNELS.close, () => closePopup());
+  app.on('will-quit', () => shortcut.dispose());
+}
+
+// A second copy would take over the first one's shortcut.
+if (!app.requestSingleInstanceLock()) app.exit();
 
 app.whenReady().then(async () => {
   const engine = await createEngine();
@@ -58,5 +78,8 @@ app.whenReady().then(async () => {
     engine.dispose();
     app.quit();
   });
-  createWindow(engine);
+  setUpRing();
+  const win = createWindow(engine);
+  win.on('closed', closePopup);
+  app.on('second-instance', () => { if (!win.isDestroyed()) { win.restore(); win.focus(); } });
 });

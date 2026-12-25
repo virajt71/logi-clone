@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Radios } from '../../components/controls';
 import { shortcutFrom } from '../../store/buttons';
 import { profileOf, useRing } from '../../store/ring';
+import { STATUS_TEXT, useShortcutStatus } from '../../store/ringShortcut';
 import { ActionIcon } from './ActionIcon';
 import { RingEditor } from './RingEditor';
 
@@ -24,6 +25,7 @@ function Layout() {
 function Settings() {
   const { size, shortcut } = useRing();
   const [problem, setProblem] = useState(false);
+  const status = useShortcutStatus((s) => s.status);
   return (
     <div className="device-settings panel-body ring-settings">
       <h2>GENERAL</h2>
@@ -49,7 +51,8 @@ function Settings() {
         {shortcut && <button aria-label="Clear shortcut" onClick={() => useRing.setState({ shortcut: '' })}>✕</button>}
       </div>
       {problem && <p role="alert" className="warning">Add Ctrl, Alt or Super to the key.</p>}
-      <p>The shortcut is saved, but the pop-up ring it would open is not built yet.</p>
+      <p role="status">{STATUS_TEXT[status]}</p>
+      <button className="link" onClick={() => void window.ringBridge?.open()}>TRY THE RING</button>
     </div>
   );
 }
