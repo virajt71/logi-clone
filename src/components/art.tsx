@@ -9,6 +9,7 @@ const icon = (children: ReactNode) => (
 
 export const Icons = {
   back: icon(<path d="M20 12H4m6-6-6 6 6 6" />),
+  grid: icon(<><circle cx="7" cy="7" r="3" /><circle cx="17" cy="7" r="3" /><circle cx="7" cy="17" r="3" /><circle cx="17" cy="17" r="3" /></>),
   plus: icon(<path d="M12 5v14M5 12h14" />),
   smartActions: icon(<><circle cx="12" cy="12" r="8" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>),
   actionsRing: icon(<circle cx="12" cy="12" r="8" strokeDasharray="1.5 4.8" strokeWidth="3" />),

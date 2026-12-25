@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
+import { localSettings } from './storage';
 
 /** Mouse settings (spec 3.6). Stored locally only; nothing is sent to a device. Percentages are 0-100. */
 export interface PointScrollSettings {
@@ -24,13 +25,10 @@ export const DEFAULTS: PointScrollSettings = {
   pointerSpeed: 50
 };
 
-// Tests run without a window, so they keep the settings in memory.
-const memory: StateStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
-
 export const usePointScroll = create<PointScrollSettings>()(
   persist(() => DEFAULTS, {
     name: 'point-scroll',
-    storage: createJSONStorage(() => (typeof window === 'undefined' ? memory : window.localStorage))
+    storage: localSettings<PointScrollSettings>()
   })
 );
 

@@ -4,6 +4,7 @@
   --bg-app: #1a1a1a;
   --bg-surface: #000000;
   --accent: #00e5cf;
+  --accent-soft: #cafbf5;
   --text-primary: #ffffff;
   --text-secondary: #a8adb0;
   --hairline: #333333;
@@ -114,3 +115,45 @@ button.toggle[aria-checked='true']::after { left: 18px; background: var(--text-p
 .slider input { appearance: none; width: 100%; height: 4px; margin: 20px 0 0; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), var(--hairline) var(--fill)); }
 .slider input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--accent); background: var(--bg-surface); }
 .slider input:focus-visible { outline: 1px solid var(--accent); outline-offset: 8px; }
+
+/* Buttons (spec 3.5) */
+.buttons .stage-wrap { flex-direction: column; }
+.app-tabs { align-self: stretch; display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tab { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 4px; border: 0; border-radius: 0; border-bottom: 2px solid transparent; }
+.tab[aria-current='true'] { border-bottom-color: var(--accent); }
+.tab-wrap { position: relative; }
+.tab-wrap .remove { position: absolute; top: -4px; right: -6px; width: 16px; height: 16px; padding: 0; line-height: 12px; border: 0; border-radius: 50%; background: var(--accent); color: var(--bg-surface); opacity: 0; }
+.tab-wrap:hover .remove, .tab-wrap .remove:focus-visible { opacity: 1; }
+.app-tile { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--device-key); color: var(--bg-surface); font-weight: 700; }
+.dot.middle { left: 53%; top: 23%; }
+.dot.shift { left: 54%; top: 39%; }
+.dot.thumbwheel { left: 37%; top: 54%; }
+.dot.forward { left: 35%; top: 44%; }
+.dot.gesture { left: 31%; top: 67%; }
+.dot.back { left: 41%; top: 74%; }
+button.callout.middle { left: calc(53% + 14px); top: 14%; }
+button.callout.shift { left: calc(54% + 14px); top: 35%; }
+button.callout.thumbwheel { left: calc(37% + 14px); top: 49%; }
+button.callout.forward { right: calc(65% + 14px); top: 39%; }
+button.callout.gesture { right: calc(69% + 14px); top: 61%; }
+button.callout.back { left: calc(41% + 14px); top: 70%; }
+.panel-body h3 { margin: 20px 0 10px; font-size: 14px; }
+.search, .field input, select { box-sizing: border-box; width: 100%; padding: 10px 12px; font: inherit; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; }
+.search:focus, .field input:focus, select:focus { outline: none; border-color: var(--accent); }
+.field { display: flex; gap: 8px; }
+.actions-list, .gestures { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 4px; }
+.row:hover { border-color: var(--accent); }
+.row.selected { background: var(--accent); color: var(--bg-surface); font-weight: 700; }
+.row.selected input { accent-color: var(--bg-surface); }
+.new { margin-left: auto; font-size: 11px; padding: 2px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--bg-surface); }
+button.group-header { display: flex; justify-content: space-between; width: 100%; margin: 8px 0; padding: 12px 10px; border: 0; border-top: 1px solid var(--hairline); font-weight: 700; }
+button.group-header:hover { color: var(--accent); }
+button.link { border: 0; padding: 6px 10px; color: var(--accent); font-weight: 700; }
+.detail { padding: 0 4px 8px; }
+.detail p, .warning p { margin: 10px 0; }
+.warning { border: 1px solid var(--warning); border-radius: 4px; padding: 4px 12px 12px; margin-top: 8px; }
+.gestures li > * { display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; text-align: left; padding: 8px 12px; margin-top: -1px; border: 1px solid var(--hairline); border-radius: 0; }
+.gestures li span { display: flex; flex-direction: column; }
+.gestures small { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+.confirm { position: sticky; bottom: -24px; display: flex; flex-direction: column; gap: 10px; padding: 16px 0 24px; background: var(--bg-surface); }

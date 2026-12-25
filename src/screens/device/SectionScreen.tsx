@@ -3,6 +3,7 @@ import { DeviceArt, Icons } from '../../components/art';
 import { Badge } from '../../components/Badge';
 import { DEVICES, PAGES } from '../../devices';
 import { currentSection, useNav } from '../../store/nav';
+import { ButtonsScreen } from './ButtonsScreen';
 import { FlowScreen } from '../flow/FlowScreen';
 import { PointScrollScreen } from './PointScrollScreen';
 
@@ -23,6 +24,7 @@ export function SectionScreen() {
       <p>This screen is not built yet.</p>
     </div>
   );
+  if (current === 'BUTTONS') content = <ButtonsScreen />;
   if (current === 'FLOW') content = <FlowScreen />;
   if (current === 'POINT AND SCROLL') content = <PointScrollScreen />;
 
