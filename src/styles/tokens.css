@@ -16,11 +16,11 @@
   --warning: #f5a623; /* not sampled in the original; placeholder */
   --device-body: #3a3d40; /* placeholder art */
   --device-key: #8a9094;
-  --mouse-light: #6b7076;
-  --mouse-mid: #3c4045;
-  --mouse-dark: #1f2225;
-  --metal-light: #f1f3f5;
-  --metal-dark: #6f757b;
+  --mouse-light: #dfe2e4; /* pale grey, as in the reference screenshots */
+  --mouse-mid: #b4b8bc;
+  --mouse-dark: #71767c;
+  --metal-light: #e4e7ea;
+  --metal-dark: #676d73;
   --led: #35e06a;
   --board: #4b5055;
   --cap: #383c40;
@@ -98,7 +98,7 @@ button.menu-item[aria-current] { background: var(--accent); color: var(--bg-surf
 .point-scroll { height: 100%; display: flex; }
 .stage-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
 /* Fixed shape, so the percentage positions of dots and callouts stay on the drawing. */
-.stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 460 / 420; }
+.stage { position: relative; width: 100%; max-width: 580px; aspect-ratio: 460 / 420; }
 .stage .art.mouse { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dot { position: absolute; width: 10px; height: 10px; margin: -7px; border: 2px solid var(--text-primary); border-radius: 50%; }
 button.callout { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-weight: 400; text-align: left; padding: 10px 12px; font-size: 13px; background: var(--bg-surface); }
@@ -218,12 +218,17 @@ button:disabled { opacity: 0.4; cursor: default; }
 .content:has(.device-settings) { scrollbar-color: var(--accent) transparent; }
 
 /* Mouse drawing */
-.art .shell { stroke: var(--mouse-light); stroke-width: 1; }
-.art .seam { fill: none; stroke: var(--mouse-dark); stroke-width: 2.5; }
-.art .edge { fill: none; stroke: var(--metal-light); stroke-width: 1.5; opacity: 0.25; }
-.art .texture { fill: none; stroke: var(--mouse-light); stroke-width: 2; opacity: 0.45; stroke-linecap: round; }
-.art .scoop { fill: var(--mouse-dark); }
-.art .well { fill: var(--cap-dark); }
-.art .rib { stroke: var(--mouse-mid); stroke-width: 1.6; }
-.art .button { stroke: var(--metal-dark); stroke-width: 1.2; }
-.art .led { fill: var(--led); }
+.art .shell { stroke: var(--mouse-dark); stroke-width: 0.8; }
+.art .seam { fill: none; stroke: var(--mouse-dark); stroke-width: 1.8; stroke-linecap: round; }
+.art .edge { fill: none; stroke: white; stroke-width: 1.4; opacity: 0.55; stroke-linecap: round; }
+.art .rim { fill: none; stroke: var(--metal-light); stroke-width: 4.5; stroke-linecap: round; }
+.art .wave { fill: none; stroke-width: 9; opacity: 0.14; }
+.art .well { fill: var(--cap-dark); stroke: var(--mouse-dark); stroke-width: 1; }
+.art .rib { stroke: var(--metal-dark); stroke-width: 0.9; }
+.art .hub { stroke: var(--metal-dark); stroke-width: 1.6; opacity: 0.55; }
+.art .button { stroke: var(--mouse-dark); stroke-width: 1.2; }
+.art .groove { fill: var(--mouse-dark); }
+.art .strip { fill: var(--metal-light); }
+.art .led { stroke: var(--led); stroke-width: 3; stroke-linecap: round; }
+/* a dark edge keeps the white dots visible on the pale drawing */
+.dot { box-shadow: 0 0 0 1.5px var(--cap-dark), inset 0 0 0 1.5px var(--cap-dark); }
