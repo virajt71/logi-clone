@@ -1,5 +1,6 @@
 /* Subset of spec section 2.1. Add tokens here; no raw hex elsewhere. */
 :root {
+  color-scheme: dark;
   --bg-app: #1a1a1a;
   --bg-surface: #000000;
   --accent: #00e5cf;
@@ -63,10 +64,10 @@ button.tile { display: flex; flex-direction: column; gap: 32px; width: 100%; }
 .device-badge span:not(.battery), .device-badge .battery { color: var(--battery); }
 dialog { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--hairline); border-radius: 4px; padding: 24px; max-width: 360px; }
 dialog::backdrop { background: var(--backdrop); }
-.section-screen { height: 100vh; display: grid; grid-template-columns: 280px 1fr; }
+.section-screen { height: 100vh; display: grid; grid-template-columns: 220px 1fr; }
 .section-screen aside { display: flex; flex-direction: column; gap: 32px; padding: 24px; min-height: 0; overflow: auto; }
 .section-screen aside header { display: flex; align-items: center; gap: 12px; }
-.section-screen aside h1 { font-size: 24px; }
+.section-screen aside h1 { font-size: 20px; white-space: nowrap; }
 .section-screen aside nav { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .section-screen aside .device-badge { margin-top: auto; align-self: flex-start; }
 button.menu-item { min-width: 110px; min-height: 40px; text-align: left; border-color: transparent; font-weight: 700; font-size: 14px; }
@@ -75,3 +76,41 @@ button.menu-item[aria-current] { background: var(--accent); color: var(--bg-surf
 .content { overflow: auto; min-width: 0; }
 .placeholder { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text-secondary); }
 .placeholder .art.keyboard { width: min(440px, 80%); }
+
+/* Point and Scroll (spec 3.6) */
+.point-scroll { height: 100%; display: flex; }
+.stage-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+/* Fixed shape, so the percentage positions of dots and callouts stay on the drawing. */
+.stage { position: relative; width: 100%; max-width: 460px; aspect-ratio: 460 / 420; }
+.stage .art.mouse { position: absolute; height: 90%; width: 100%; top: 5%; }
+.dot { position: absolute; width: 10px; height: 10px; margin: -7px; border: 2px solid var(--text-primary); border-radius: 50%; }
+.dot.scroll { left: 53%; top: 25%; }
+.dot.thumb { left: 37%; top: 54%; }
+.dot.pointer { left: 61%; top: 59%; }
+button.callout { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; text-align: left; padding: 10px 12px; font-size: 13px; background: var(--bg-surface); }
+button.callout[aria-expanded='true'] { background: var(--accent); color: var(--bg-surface); border-color: var(--accent); }
+/* Each callout starts 14px beside its dot, so it never covers it. */
+button.callout.scroll { left: calc(53% + 14px); top: 18%; }
+button.callout.thumb { right: calc(63% + 14px); top: 46%; }
+button.callout.pointer { left: calc(61% + 14px); top: 54%; }
+.panel { width: 396px; flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--bg-surface); }
+@media (max-width: 1100px) { .panel { width: 314px; } button.callout { font-size: 11px; padding: 6px 8px; } }
+.panel header { display: flex; justify-content: space-between; align-items: center; padding: 24px; border-bottom: 1px solid var(--hairline); }
+.panel h2 { margin: 0; font-size: 22px; }
+.panel h3, .panel legend { font-size: 16px; font-weight: 700; margin: 0; padding: 0; }
+.panel-body { overflow: auto; padding: 24px; font-size: 14px; }
+.panel fieldset { border: 0; margin: 0 0 32px; padding: 0; }
+.panel fieldset label { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+input[type='radio'] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; }
+.panel p { line-height: 1.5; margin: 14px 0 32px; }
+button.toggle { position: relative; width: 36px; height: 20px; padding: 0; border-radius: 10px; background: var(--hairline); }
+button.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-secondary); }
+button.toggle[aria-checked='true'] { background: var(--accent); border-color: var(--accent); }
+button.toggle[aria-checked='true']::after { left: 18px; background: var(--text-primary); }
+.slider { display: block; margin-bottom: 32px; font-weight: 700; }
+.slider > span { display: flex; justify-content: space-between; }
+.slider output { color: var(--accent); }
+.slider input { appearance: none; width: 100%; height: 4px; margin: 20px 0 0; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), var(--hairline) var(--fill)); }
+.slider input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--accent); background: var(--bg-surface); }
+.slider input:focus-visible { outline: 1px solid var(--accent); outline-offset: 8px; }

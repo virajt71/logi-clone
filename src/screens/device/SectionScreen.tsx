@@ -4,6 +4,7 @@ import { Badge } from '../../components/Badge';
 import { DEVICES, PAGES } from '../../devices';
 import { currentSection, useNav } from '../../store/nav';
 import { FlowScreen } from '../flow/FlowScreen';
+import { PointScrollScreen } from './PointScrollScreen';
 
 /** Shell shared by device screens (spec 3.4) and top-bar pages: back arrow, title, left menu, content. */
 export function SectionScreen() {
@@ -23,6 +24,7 @@ export function SectionScreen() {
     </div>
   );
   if (current === 'FLOW') content = <FlowScreen />;
+  if (current === 'POINT AND SCROLL') content = <PointScrollScreen />;
 
   return (
     <main className="section-screen">

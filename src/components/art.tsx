@@ -25,6 +25,7 @@ export function DeviceArt({ id }: { id: DeviceId }) {
         <path className="body" d="M55 6c24 0 38 20 38 52v36c0 30-16 50-40 50S14 126 8 100c-4-16 6-22 12-34C24 30 32 6 55 6Z" />
         <path className="line" d="M55 6v46M20 66c18-4 30 8 30 26" />
         <rect className="key" x="49" y="20" width="12" height="28" rx="6" />
+        <rect className="key" x="22" y="72" width="8" height="22" rx="4" />
       </svg>
     );
   }
