@@ -1,21 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Toggle } from '../../components/controls';
+import { Block } from '../../components/settings';
 import { DEVICES, type DeviceId } from '../../devices';
 import { DISABLEABLE_KEYS, resetDevice, update, useDeviceSettings } from '../../store/deviceSettings';
 
 /** Placeholder values: there is no device to read them from. */
 const FIRMWARE: Record<DeviceId, string> = { mouse: '19.1.15', keyboard: '71.3.21' };
 const SERIAL = 'SN-0000-DEMO';
-
-function Block({ title, text, children }: { title: string; text?: string; children?: ReactNode }) {
-  return (
-    <div className="block">
-      <h3>{title}</h3>
-      {text && <p>{text}</p>}
-      {children}
-    </div>
-  );
-}
 
 /** One scrolling page per device: ABOUT, GENERAL, OTHER (spec 3.7, Update 27). */
 export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
