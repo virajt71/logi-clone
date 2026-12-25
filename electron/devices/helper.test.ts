@@ -22,6 +22,16 @@ describe('DeviceHelper', () => {
     expect(helper.devices.map((d) => d.name)).toEqual(['Fake']);
   });
 
+  it('restarts a helper that dies and gives it the configuration again', async () => {
+    const ring = vi.fn();
+    // Asks for the ring once it has the configuration, then crashes.
+    const crashing = `require('readline').createInterface({ input: process.stdin }).on('line', () => { console.log('{"type":"ring"}'); setTimeout(() => process.exit(1), 20); });`;
+    helper = new DeviceHelper(process.execPath, ring, ['-e', crashing]);
+    helper.apply({ mouse: {}, keyboard: {} });
+    helper.start();
+    await vi.waitFor(() => expect(ring.mock.calls.length).toBeGreaterThanOrEqual(2), { timeout: 8000, interval: 100 });
+  }, 10_000);
+
   it('does nothing without a binary', () => {
     helper = new DeviceHelper(null, () => {});
     helper.start();

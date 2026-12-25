@@ -1,0 +1,58 @@
+/** Every action and shortcut the app can save must become something the helper understands. */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { CONTROLS, PRESETS } from '../../src/buttonsData';
+import { GESTURE_ACTIONS } from '../../src/gestureActions';
+import { shortcutFrom } from '../../src/store/buttons';
+import { helperConfig } from './config';
+
+const rust = readFileSync('native/hidpp-helper/src/actions.rs', 'utf8');
+const known = (id: string): boolean => {
+  if (!id.startsWith('custom:')) return rust.includes(`"${id}"`);
+  return id.slice(7).split('+').every((k) => (k.length === 1 && /[a-z0-9]/.test(k)) || /^f([1-9]|1[0-2])$/.test(k) || rust.includes(`"${k.replace('\\', '\\\\')}"`));
+};
+const ids = (value: unknown): string[] =>
+  typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(ids) : [];
+
+/** No Linux equivalent yet: the control is left as it is. */
+const UNSUPPORTED = [
+  'Spotlight Effects', 'Notifications', 'Add desktop', 'Change pointer speed', 'Close desktop', 'Dictation', 'Input language',
+  'Open application', 'Open file', 'Open folder', 'Open web page', 'Set screen brightness'
+];
+
+describe('everything the app can save', () => {
+  it('maps every action, except the listed ones', () => {
+    const names = [...new Set([...CONTROLS.filter((c) => c.id !== 'thumbwheel').flatMap((c) => [...c.recommended, ...c.other]), ...GESTURE_ACTIONS])]
+      .filter((n) => n !== 'Gestures' && n !== 'Keyboard shortcut');
+    // "gesture" has no native action, so every assignment to it has to be mapped.
+    const unmapped = names.filter((action) => !helperConfig({ buttons: { gesture: { action } } }).mouse.buttons);
+    expect(unmapped.sort()).toEqual([...UNSUPPORTED].sort());
+    for (const action of names) ids(helperConfig({ buttons: { gesture: { action } } }).mouse).forEach((id) => expect(known(id), id).toBe(true));
+  });
+
+  it('maps every gesture preset and thumb wheel choice', () => {
+    for (const preset of Object.keys(PRESETS)) {
+      const { buttons } = helperConfig({ buttons: { gesture: { action: 'Gestures', preset } } }).mouse;
+      expect(buttons, preset).toBeDefined();
+      ids(buttons).forEach((id) => expect(known(id), `${preset}: ${id}`).toBe(true));
+    }
+    const wheel = CONTROLS.find((c) => c.id === 'thumbwheel')!;
+    for (const action of [...wheel.recommended, ...wheel.other]) {
+      const { thumbwheel } = helperConfig({ buttons: { thumbwheel: { action, shortcut: 'Ctrl + Z' } } }).mouse;
+      if (action !== 'Horizontal scroll') expect(thumbwheel, action).toBeDefined();
+      ids(thumbwheel).forEach((id) => expect(known(id), id).toBe(true));
+    }
+  });
+
+  it('understands recorded shortcuts, shifted symbols included', () => {
+    const plain = ['a', 'Z', '7', 'F5', ' ', 'Enter', 'Escape', 'Tab', 'Backspace', 'Delete', 'Insert', 'Home', 'End', 'PageUp', 'PageDown',
+      'ArrowLeft', 'ArrowUp', 'PrintScreen', '-', '=', '[', ']', ';', "'", '`', '\\', ',', '.', '/'];
+    const shifted = [...'!@#$%^&*()_+{}:"~|<>?'];
+    const failed = [...plain, ...shifted].filter((key) => {
+      const shortcut = shortcutFrom({ key, ctrlKey: true, altKey: false, shiftKey: shifted.includes(key), metaKey: false })!;
+      const id = ids(helperConfig({ buttons: { gesture: { action: 'Keyboard shortcut', shortcut } } }).mouse)[0];
+      return !id || !known(id);
+    });
+    expect(failed).toEqual([]);
+  });
+});

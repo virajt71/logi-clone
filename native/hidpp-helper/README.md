@@ -12,4 +12,6 @@ Changes from the original:
 - backlight writes use the set function (the original sent the get function);
 - the virtual input device must exist before the mouse is grabbed.
 
+`cargo test -- --ignored --test-threads=1` drives the remapping with a made-up mouse (needs `/dev/uinput`).
+
 `hidpp-helper --probe` prints the connected devices and their current settings without writing anything.

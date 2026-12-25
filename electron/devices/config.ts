@@ -89,9 +89,12 @@ const THUMBWHEEL: Record<string, { right: string; left: string }> = {
 
 const EFFECTS = ['Static', 'Contrast', 'Breathing', 'Waves', 'Reaction', 'Random'];
 
+/** A shortcut records the symbol that was typed; the helper wants the key it is on (US layout). */
+const UNSHIFTED: Record<string, string> = Object.fromEntries([...'!@#$%^&*()_+{}:"~|<>?'].map((c, i) => [c, "1234567890-=[];'`\\,./"[i]!]));
+
 /** "Ctrl + Shift + A" as saved, to "custom:ctrl+shift+a". */
 function shortcutId(shortcut: string | undefined): string | undefined {
-  return shortcut ? `custom:${shortcut.split(' + ').map((k) => k.toLowerCase()).join('+')}` : undefined;
+  return shortcut ? `custom:${shortcut.split(' + ').map((k) => UNSHIFTED[k] ?? k.toLowerCase()).join('+')}` : undefined;
 }
 
 function actionId(name: string, shortcut?: string, direction?: number): string | undefined {
