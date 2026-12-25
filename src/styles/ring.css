@@ -19,7 +19,7 @@ button.slot { position: absolute; display: grid; place-items: center; width: 44p
 button.slot.empty { background: transparent; border: 1.5px dashed var(--accent-outline); color: var(--accent-outline); }
 button.slot.empty:hover { background: var(--accent-soft); color: var(--bg-surface); }
 button.slot.selected { border-color: var(--accent); box-shadow: 0 0 8px var(--accent); }
-button.chip { position: absolute; white-space: nowrap; padding: 8px 10px; font-size: 13px; font-weight: 700; background: var(--bg-surface); }
+button.chip { position: absolute; white-space: nowrap; padding: 8px 10px; font-size: 15px; font-weight: 700; background: var(--bg-surface); }
 button.chip.empty { color: var(--text-secondary); }
 button.chip.selected { background: var(--accent); color: var(--bg-surface); border-color: var(--accent); }
 .dragging button.slot { border: 1.5px dashed var(--accent); }
@@ -40,11 +40,11 @@ button.chip.selected { background: var(--accent); color: var(--bg-surface); bord
 button.category { width: 100%; margin-top: 9px; text-align: left; font-weight: 700; background: var(--bg-surface); }
 button.category[aria-expanded='true'] { background: var(--accent-soft); color: var(--bg-surface); }
 .ring-actions { list-style: none; margin: 4px 0; padding: 0; }
-.ring-actions button { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 4px; padding: 8px 12px; text-align: left; background: var(--bg-surface); cursor: grab; }
+.ring-actions button { font-weight: 400; display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 4px; padding: 8px 12px; text-align: left; background: var(--bg-surface); cursor: grab; }
 .ring-actions button:hover { border-color: var(--accent); }
 .plugins { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 24px; }
 .plugins button { flex: 1 1 120px; min-height: 100px; background: var(--bg-surface); }
-.add-profile { height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px; box-sizing: border-box; }
+.add-profile { height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 36px 24px 24px; box-sizing: border-box; }
 .add-profile header { align-self: stretch; display: flex; justify-content: space-between; }
 .add-profile .search, .add-profile select { max-width: 420px; }
 .add-profile .warning { max-width: 520px; padding: 12px; }
@@ -54,4 +54,4 @@ button.category[aria-expanded='true'] { background: var(--accent-soft); color: v
 .cards button:not(:disabled):hover { border-color: var(--accent); }
 .cards span { display: grid; place-items: center; width: 40px; height: 40px; background: var(--accent); color: var(--bg-surface); border-radius: 4px; }
 .app-grid { display: grid; grid-template-columns: repeat(4, 150px); gap: 12px; }
-.app-grid button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; background: var(--bg-surface); }
+.app-grid button { font-weight: 400; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; background: var(--bg-surface); }

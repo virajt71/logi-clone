@@ -1,6 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/700.css';
 import { App } from './App';
+import { WindowControls } from './components/WindowControls';
 import { RingPopup } from './screens/popup/RingPopup';
 import './styles/tokens.css';
 import './styles/ring.css';
@@ -12,6 +15,6 @@ if (popup) document.documentElement.classList.add('popup');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {popup ? <RingPopup /> : <App />}
+    {popup ? <RingPopup /> : <><WindowControls /><App /></>}
   </StrictMode>
 );

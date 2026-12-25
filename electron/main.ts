@@ -10,6 +10,7 @@ import { RING_CHANNELS } from '../shared/ring/bridge';
 import { DesktopShortcut } from './ring/desktop';
 import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
+import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
 async function createEngine(): Promise<FlowEngine> {
@@ -22,10 +23,13 @@ async function createEngine(): Promise<FlowEngine> {
 
 function createWindow(engine: FlowEngine): BrowserWindow {
   const win = new BrowserWindow({
-    width: 1194,
-    height: 678,
-    minWidth: 944,
-    minHeight: 540,
+    ...WINDOW_SIZE,
+    useContentSize: true,
+    // No system title bar, so there is no maximize button; the page draws minimize and close (spec section 1).
+    frame: false,
+    maximizable: false,
+    fullscreenable: false,
+    title: 'Logi Clone',
     backgroundColor: '#1A1A1A',
     autoHideMenuBar: true,
     webPreferences: {
@@ -35,6 +39,12 @@ function createWindow(engine: FlowEngine): BrowserWindow {
       sandbox: true
     }
   });
+
+  win.removeMenu();
+  // KDE ignores `maximizable`, and a double-click on the drag strip or a window shortcut can still maximize.
+  win.on('maximize', () => win.unmaximize());
+  ipcMain.handle(WINDOW_CHANNELS.minimize, () => win.minimize());
+  ipcMain.handle(WINDOW_CHANNELS.close, () => win.close());
 
   engine.subscribe((s) => {
     if (!win.isDestroyed()) win.webContents.send(FLOW_CHANNELS.snapshot, s);

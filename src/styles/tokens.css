@@ -4,6 +4,7 @@
   --bg-app: #1a1a1a;
   --bg-surface: #000000;
   --accent: #00e5cf;
+  --scroll-thumb: #7f7f7f;
   --accent-soft: #cafbf5;
   --accent-outline: #94f7e3;
   --node-bg: #2a2a2a;
@@ -24,9 +25,14 @@ body {
   background: var(--bg-app);
   color: var(--text-primary);
   font-family: var(--font);
+  font-size: 14px;
 }
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+dialog h2 { font-size: 20px; margin-top: 0; }
 button {
   font: inherit;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
   border-radius: 4px;
   padding: 10px 20px;
@@ -70,12 +76,13 @@ button.tile { display: flex; flex-direction: column; gap: 32px; width: 100%; }
 dialog { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--hairline); border-radius: 4px; padding: 24px; max-width: 360px; }
 dialog::backdrop { background: var(--backdrop); }
 .section-screen { height: 100vh; display: grid; grid-template-columns: 220px 1fr; }
-.section-screen aside { display: flex; flex-direction: column; gap: 32px; padding: 24px; min-height: 0; overflow: auto; }
+.section-screen aside { display: flex; flex-direction: column; gap: 32px; padding: 24px; min-height: 0; }
+.section-screen aside header { position: relative; z-index: 1; }
 .section-screen aside header { display: flex; align-items: center; gap: 12px; }
-.section-screen aside h1 { font-size: 20px; white-space: nowrap; }
+.section-screen aside h1 { font-size: 32px; white-space: nowrap; }
 .section-screen aside nav { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .section-screen aside .device-badge { margin-top: auto; align-self: flex-start; }
-button.menu-item { min-width: 110px; min-height: 40px; text-align: left; border-color: transparent; font-weight: 700; font-size: 14px; }
+button.menu-item { min-width: 110px; min-height: 40px; padding: 10px 14px; white-space: nowrap; text-align: left; border-color: transparent; font-weight: 700; font-size: 14px; }
 button.menu-item:hover { color: var(--accent); }
 button.menu-item[aria-current] { background: var(--accent); color: var(--bg-surface); }
 .content { overflow: auto; min-width: 0; }
@@ -90,7 +97,7 @@ button.menu-item[aria-current] { background: var(--accent); color: var(--bg-surf
 .dot.scroll { left: 53%; top: 25%; }
 .dot.thumb { left: 37%; top: 54%; }
 .dot.pointer { left: 61%; top: 59%; }
-button.callout { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; text-align: left; padding: 10px 12px; font-size: 13px; background: var(--bg-surface); }
+button.callout { position: absolute; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-weight: 400; text-align: left; padding: 10px 12px; font-size: 13px; background: var(--bg-surface); }
 button.callout[aria-expanded='true'] { background: var(--accent); color: var(--bg-surface); border-color: var(--accent); }
 /* Each callout starts 14px beside its dot, so it never covers it. */
 button.callout.scroll { left: calc(53% + 14px); top: 18%; }
@@ -203,3 +210,11 @@ button:disabled { opacity: 0.4; cursor: default; }
 .device-settings button.link { padding-left: 0; }
 .check { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+/* Window chrome: the system title bar is off (spec section 1). */
+.drag-strip { position: fixed; top: 0; left: 0; right: 88px; height: 22px; z-index: 5; -webkit-app-region: drag; }
+.window-controls { position: fixed; top: 4px; right: 4px; z-index: 6; display: flex; gap: 4px; -webkit-app-region: no-drag; }
+.window-controls button { width: 36px; height: 26px; padding: 0; border-color: transparent; }
+.window-controls button:hover { border-color: var(--accent); }
+.home header, .panel header { padding-top: 36px; }
+.stage-wrap { padding-top: 28px !important; }

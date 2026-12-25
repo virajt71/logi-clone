@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { FlowBridge } from '../shared/flow/bridge';
 import type { FlowSnapshot } from '../shared/flow/types';
 import type { RingBridge } from '../shared/ring/bridge';
+import type { WindowBridge } from '../shared/window';
 
 // Sandboxed preload cannot require local files, so channel names are inlined (keep in sync with shared/flow/bridge.ts).
 const CH = {
@@ -16,7 +17,9 @@ const CH = {
   ringOpen: 'ring:open',
   ringClose: 'ring:close',
   ringExport: 'ring:export-profile',
-  ringImport: 'ring:open-profile'
+  ringImport: 'ring:open-profile',
+  minimize: 'window:minimize',
+  close: 'window:close'
 } as const;
 
 const bridge: FlowBridge = {
@@ -44,3 +47,10 @@ const ring: RingBridge = {
 };
 
 contextBridge.exposeInMainWorld('ringBridge', ring);
+
+const windowBridge: WindowBridge = {
+  minimize: () => ipcRenderer.invoke(CH.minimize),
+  close: () => ipcRenderer.invoke(CH.close)
+};
+
+contextBridge.exposeInMainWorld('windowBridge', windowBridge);
