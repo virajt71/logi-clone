@@ -79,8 +79,6 @@ button.menu-item { min-width: 110px; min-height: 40px; text-align: left; border-
 button.menu-item:hover { color: var(--accent); }
 button.menu-item[aria-current] { background: var(--accent); color: var(--bg-surface); }
 .content { overflow: auto; min-width: 0; }
-.placeholder { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text-secondary); }
-.placeholder .art.keyboard { width: min(440px, 80%); }
 
 /* Point and Scroll (spec 3.6) */
 .point-scroll { height: 100%; display: flex; }

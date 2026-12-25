@@ -1,0 +1,33 @@
+/* Add Device, Smart Actions, Application Settings (spec 3.3, 3.10, 3.12). Colours come from tokens.css. */
+.spaced { margin-top: 24px !important; }
+.section-screen aside h1.wraps { white-space: normal; }
+.wizard { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; text-align: center; }
+.wizard-bar { align-self: stretch; display: flex; justify-content: space-between; }
+button.wizard-tile { display: flex; justify-content: space-between; align-items: center; width: min(100%, 420px); background: var(--bg-surface); text-align: left; padding: 16px 20px; }
+button.wizard-tile:hover { border-color: var(--accent); }
+.wizard-tile span { display: flex; flex-direction: column; }
+.wizard small { color: var(--text-secondary); }
+.spinner { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--hairline); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.wizard-warning { font-size: 40px; color: var(--warning); }
+.smart-list, .smart-editor { padding: 24px; font-size: 14px; }
+.smart-bar { display: flex; gap: 12px; align-items: center; }
+.smart-bar .search { flex: 1; }
+.banner { display: flex; justify-content: space-between; align-items: center; margin: 16px 0; padding: 8px 16px; border: 1px solid var(--accent); border-radius: 4px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.choices button[aria-pressed='true'] { background: var(--accent); color: var(--bg-surface); border-color: var(--accent); }
+button.pill-small { border-radius: 999px; padding: 6px 16px; }
+.template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.template-grid article { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; background: var(--bg-surface); border-radius: 4px; }
+.template-grid h3, .template-grid p { margin: 0; }
+.template-grid small, .saved small { color: var(--text-secondary); }
+.template-grid button { margin-top: auto; }
+.smart-list select { width: auto; margin-top: 16px; }
+.saved { list-style: none; padding: 0; }
+.saved li { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 12px 16px; background: var(--bg-surface); border-radius: 4px; }
+.saved li span { display: flex; flex-direction: column; }
+.empty { text-align: center; color: var(--text-secondary); margin-top: 64px; }
+.smart-editor { max-width: 560px; margin: 0 auto; }
+.smart-editor:focus { outline: none; }
+.smart-editor section { margin: 16px 0; padding: 16px; background: var(--bg-surface); border-radius: 4px; }
+.smart-editor h2 { margin: 0; }

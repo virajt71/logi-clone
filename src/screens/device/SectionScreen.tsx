@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
-import { DeviceArt, Icons } from '../../components/art';
+import { Icons } from '../../components/art';
 import { Badge } from '../../components/Badge';
 import { DEVICES, PAGES } from '../../devices';
 import { currentSection, useNav } from '../../store/nav';
 import { ButtonsScreen } from './ButtonsScreen';
 import { RingPage } from '../ring/RingPage';
+import { AddDeviceScreen } from '../pages/AddDeviceScreen';
+import { AppSettingsScreen } from '../pages/AppSettingsScreen';
+import { SmartActionsScreen } from '../pages/SmartActionsScreen';
 import { FlowScreen } from '../flow/FlowScreen';
 import { BacklightingScreen } from './BacklightingScreen';
 import { DeviceSettingsScreen } from './DeviceSettingsScreen';
@@ -22,28 +25,26 @@ export function SectionScreen() {
     : PAGES[route.id];
   const current = currentSection(sections, route.id);
 
-  let content: ReactNode = (
-    <div className="placeholder">
-      {device && <DeviceArt id={device.id} />}
-      <h2>{current || title}</h2>
-      <p>This screen is not built yet.</p>
-    </div>
-  );
-  if (current === 'BUTTONS') content = <ButtonsScreen />;
-  if (current === 'KEYS') content = <KeysScreen />;
-  if (current === 'BACKLIGHTING') content = <BacklightingScreen />;
-  if (current === 'EASY-SWITCH') content = <EasySwitchScreen />;
-  if (device && current === 'SETTINGS') content = <DeviceSettingsScreen key={device.id} id={device.id} />;
-  if (route.id === 'actions-ring') content = <RingPage section={current} />;
-  if (current === 'FLOW') content = <FlowScreen />;
-  if (current === 'POINT AND SCROLL') content = <PointScrollScreen />;
+  const content: ReactNode =
+    route.screen === 'page' ? (
+      route.id === 'actions-ring' ? <RingPage section={current} />
+        : route.id === 'smart-actions' ? <SmartActionsScreen section={current} />
+        : route.id === 'settings' ? <AppSettingsScreen section={current} />
+        : <AddDeviceScreen />
+    ) : current === 'BUTTONS' ? <ButtonsScreen />
+      : current === 'POINT AND SCROLL' ? <PointScrollScreen />
+      : current === 'FLOW' ? <FlowScreen />
+      : current === 'KEYS' ? <KeysScreen />
+      : current === 'BACKLIGHTING' ? <BacklightingScreen />
+      : current === 'EASY-SWITCH' ? <EasySwitchScreen />
+      : <DeviceSettingsScreen key={route.id} id={route.id} />;
 
   return (
     <main className="section-screen">
       <aside>
         <header>
           <button className="bare" aria-label="Back to Home" onClick={back}>{Icons.back}</button>
-          <h1>{title}</h1>
+          <h1 className={device ? undefined : 'wraps'}>{title}</h1>
         </header>
         {menu.length > 0 && (
           <nav aria-label={title}>
