@@ -27,6 +27,8 @@ function createWindow(engine: FlowEngine): BrowserWindow {
     useContentSize: true,
     // No system title bar, so there is no maximize button; the page draws minimize and close (spec section 1).
     frame: false,
+    // One fixed size, at the user's request (the spec lets the original be resized from a corner).
+    resizable: false,
     maximizable: false,
     fullscreenable: false,
     title: 'Logi Clone',
@@ -41,7 +43,7 @@ function createWindow(engine: FlowEngine): BrowserWindow {
   });
 
   win.removeMenu();
-  // KDE ignores `maximizable`, and a double-click on the drag strip or a window shortcut can still maximize.
+  // KDE ignores `maximizable`; should the window manager maximize anyway, undo it.
   win.on('maximize', () => win.unmaximize());
   ipcMain.handle(WINDOW_CHANNELS.minimize, () => win.minimize());
   ipcMain.handle(WINDOW_CHANNELS.close, () => win.close());
