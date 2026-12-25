@@ -3,7 +3,7 @@ import { GESTURE_ACTIONS } from './gestureActions';
 
 /**
  * Programmable MX Mechanical keys (spec 3.5): F1-F12, volume down and up, four top-right keys and the
- * navigation cluster. The Easy-Switch keys are not programmable. Some default functions were read from the original (Brightness down, Emojis menu,
+ * navigation cluster. The Easy-Switch keys and Delete are not programmable. Some default functions were read from the original (Brightness down, Emojis menu,
  * Previous, Calculator, Home); the others follow the legends printed on this keyboard's F keys.
  */
 const key = (id: string, name: string, defaultAction: string): Control => ({
@@ -19,7 +19,7 @@ const F_ROW = [
   'Mute/Unmute microphone', 'Previous', 'Play/Pause', 'Next', 'Mute/Unmute speaker'
 ];
 const TOP_RIGHT = ['Calculator', 'Screenshot area', 'Context menu', 'Lock'];
-const NAV = ['Insert', 'Home', 'Page up', 'Delete', 'End', 'Page down'];
+const NAV = ['Insert', 'Home', 'Page up', 'End', 'Page down'];
 
 export const KEYS: readonly Control[] = [
   ...F_ROW.map((a, i) => key(`f${i + 1}`, `F${i + 1}`, a)),
