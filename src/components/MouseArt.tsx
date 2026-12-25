@@ -208,10 +208,13 @@ export function MouseAngled() {
       <path className="seam" d="M184 28C188 52 199 92 212 130L236 166" />
       <path className="well black" d="M251 52L269 54C284 62 296 80 297 100C297 106 296 111 294 116L277 114C270 94 261 72 251 52Z" />
       <AngledWheel id={id} />
-      <g transform={`translate(${HOTSPOTS.shift}) rotate(-21)`}>
-        <rect className="button" fill={`url(#${id}button)`} x="-5.5" y="-15" width="11" height="30" rx="3" />
-        <rect className="bevel" x="-5.5" y="-15" width="11" height="30" rx="3" transform="translate(1 1)" />
-      </g>
+      {/* the wheel-mode button: a raised key in its gap, lit down the left side, with a knurled lower end */}
+      <path className="gap" d="M294.3 142.6C295 141.6 297 141.8 303 143C305 143.6 306 145 306.6 146.8L313.4 167C314 170 313 171.6 310.4 171.2L304.8 170C303 169.5 302 168.2 301.4 166.4L294.6 145.4C294 144 293.9 143.2 294.3 142.6Z" />
+      <path className="key-face" d="M295.8 144L305.9 145.7L313.3 167.3L303.4 165.8Z" />
+      <path className="key-side" d="M295.8 144L299.4 144.7L306.2 166.2L303.4 165.8Z" />
+      <path className="key-top" d="M299.4 144.7L305.9 145.7L313.3 167.3L306.2 166.2Z" />
+      <path className="key-end" d="M303.4 165.8L313.3 167.3L312.2 169.8L304.8 168.8Z" />
+      <path className="key-knurl" d="M304.9 167.4L311.8 168.5" />
       {/* thumb column: housing, the thumb wheel, then the nose with the status light */}
       <path className="well" d="M208 170C213 164 230 159 236 163C244 188 254 224 258 246C261 260 253 267 243 266C233 265 228 254 225 244C220 222 213 196 208 170Z" />
       <path className="lip" d="M202 171C207 161 232 154 240 162C248 188 259 224 263 246C266 264 255 273 242 272C229 271 222 258 219 245C214 222 208 196 202 171" />
