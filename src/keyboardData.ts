@@ -1,0 +1,29 @@
+import type { Control } from './buttonsData';
+import { GESTURE_ACTIONS } from './gestureActions';
+
+/**
+ * Programmable MX Mechanical keys (spec 3.5): F1-F12, three Easy-Switch keys, four top-right keys and the
+ * navigation cluster. Only some default functions were read from the original (Brightness down, Emojis menu,
+ * Previous, Calculator, Home); the others are assumed from the usual layout of this keyboard.
+ */
+const key = (id: string, name: string, defaultAction: string): Control => ({
+  id,
+  name,
+  defaultAction,
+  recommended: [defaultAction, 'Keyboard shortcut', 'Show Actions Ring'],
+  other: GESTURE_ACTIONS.filter((a) => ![defaultAction, 'Keyboard shortcut', 'Show Actions Ring'].includes(a))
+});
+
+const F_ROW = [
+  'Brightness down', 'Brightness up', 'Task view', 'Action center', 'Dictation', 'Emojis menu', 'Mute/Unmute microphone',
+  'Previous', 'Play/Pause', 'Next', 'Mute/Unmute speaker', 'Volume down'
+];
+const TOP_RIGHT = ['Calculator', 'Screen snip', 'Context menu', 'Lock'];
+const NAV = ['Insert', 'Home', 'Page up', 'Delete', 'End', 'Page down'];
+
+export const KEYS: readonly Control[] = [
+  ...F_ROW.map((a, i) => key(`f${i + 1}`, `F${i + 1}`, a)),
+  ...[1, 2, 3].map((n) => key(`switch${n}`, `Easy-Switch ${n}`, `Easy-Switch ${n}`)),
+  ...TOP_RIGHT.map((a, i) => key(`top${i + 1}`, a, a)),
+  ...NAV.map((a) => key(a.toLowerCase().replace(' ', '-'), a, a))
+];

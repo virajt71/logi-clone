@@ -24,12 +24,13 @@ export function Radios<T extends string>({ name, legend, options, value, onChang
 }
 
 /** Native range input: arrow keys, Home and End work (spec 7.2 row 3). */
-export function Slider({ label, value, onChange }: { label: string; value: number; onChange(v: number): void }) {
+export function Slider({ label, value, onChange, min = 0, max = 100, format = (v: number) => `${v}%`, disabled = false }:
+  { label: string; value: number; onChange(v: number): void; min?: number; max?: number; format?(v: number): string; disabled?: boolean }) {
   return (
-    <label className="slider">
-      <span><span>{label}</span><output>{value}%</output></span>
-      <input type="range" min={0} max={100} step={1} value={value} aria-label={label}
-        style={{ '--fill': `${value}%` } as CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
+    <label className={disabled ? 'slider disabled' : 'slider'}>
+      <span><span>{label}</span><output>{format(value)}</output></span>
+      <input type="range" min={min} max={max} step={1} value={value} disabled={disabled} aria-label={label} aria-valuetext={format(value)}
+        style={{ '--fill': `${((value - min) / (max - min)) * 100}%` } as CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   );
 }

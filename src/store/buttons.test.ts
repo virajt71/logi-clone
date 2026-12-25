@@ -1,8 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import {
-  addApps, assign, assignmentOf, calloutLines, conflicts, gestureActions, GLOBAL, INITIAL, removeApp, shortcutFrom, useButtons
-} from './buttons';
+import { calloutLines, gestureActions, GLOBAL, INITIAL, keyboardKeys, mouseButtons, shortcutFrom } from './buttons';
 
+const { use: useButtons, addApps, assign, assignmentOf, conflicts, removeApp } = mouseButtons;
 const state = () => useButtons.getState();
 const lines = (id: Parameters<typeof assignmentOf>[2], profile = GLOBAL) => calloutLines(assignmentOf(state(), profile, id));
 
@@ -38,6 +37,13 @@ describe('mouse buttons', () => {
     expect(gestureActions(assignmentOf(state(), GLOBAL, 'gesture'))[4]).toBe('Play/Pause');
     assign(GLOBAL, 'gesture', { preset: 'Custom' });
     expect(gestureActions(assignmentOf(state(), GLOBAL, 'gesture'))).toEqual(Array(5).fill('Do nothing'));
+  });
+
+  it('keeps keyboard keys and their application list apart from the mouse', () => {
+    keyboardKeys.addApps(['Zoom']);
+    keyboardKeys.assign(GLOBAL, 'f1', { action: 'Back' });
+    expect(keyboardKeys.conflicts(keyboardKeys.use.getState(), GLOBAL, 'f1')).toEqual([]);
+    expect(state().apps).toEqual([]);
   });
 
   it('records shortcuts and clears the assignment with the field', () => {

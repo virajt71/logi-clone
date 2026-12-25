@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { DeviceArt } from '../../components/art';
-import { CONTROLS, type ControlId } from '../../buttonsData';
-import { addApps, assignmentOf, calloutLines, GLOBAL, useButtons } from '../../store/buttons';
+import { CONTROLS } from '../../buttonsData';
+import { calloutLines, GLOBAL, mouseButtons } from '../../store/buttons';
 import { ActionsPanel } from './ActionsPanel';
 import { AppTabs, SelectApplications } from './AppProfiles';
 
-type Panel = ControlId | 'apps' | null;
+type Panel = string | null;
 
 export function ButtonsScreen() {
-  const state = useButtons();
+  const state = mouseButtons.use();
   const [profile, setProfile] = useState(GLOBAL);
   const [panel, setPanel] = useState<Panel>(null);
   const [ticked, setTicked] = useState<string[]>([]);
@@ -26,7 +26,7 @@ export function ButtonsScreen() {
   return (
     <div className="point-scroll buttons">
       <div className="stage-wrap">
-        <AppTabs profile={profile} preview={ticked} adding={panel === 'apps'} onAdd={() => setPanel('apps')}
+        <AppTabs store={mouseButtons} profile={profile} preview={ticked} adding={panel === 'apps'} onAdd={() => setPanel('apps')}
           onSelect={(p) => { setProfile(p); close(); }} />
         <div className="stage">
           <DeviceArt id="mouse" />
@@ -34,7 +34,7 @@ export function ButtonsScreen() {
           {CONTROLS.map((c) => (
             <button key={c.id} className={`callout ${c.id}`} aria-expanded={panel === c.id}
               onClick={() => { setTicked([]); setPanel(c.id); }}>
-              {calloutLines(assignmentOf(state, profile, c.id)).map((line) => <strong key={line}>{line}</strong>)}
+              {calloutLines(mouseButtons.assignmentOf(state, profile, c.id)).map((line) => <strong key={line}>{line}</strong>)}
               <span>{c.name}</span>
             </button>
           ))}
@@ -48,9 +48,9 @@ export function ButtonsScreen() {
           </header>
           <div className="panel-body">
             {control
-              ? <ActionsPanel key={`${profile}-${control.id}`} control={control} profile={profile} />
-              : <SelectApplications ticked={ticked} onTick={setTicked} onDiscard={close}
-                  onConfirm={() => { addApps(ticked); close(); done.current?.showModal(); }} />}
+              ? <ActionsPanel store={mouseButtons} key={`${profile}-${control.id}`} control={control} profile={profile} />
+              : <SelectApplications store={mouseButtons} ticked={ticked} onTick={setTicked} onDiscard={close}
+                  onConfirm={() => { mouseButtons.addApps(ticked); close(); done.current?.showModal(); }} />}
           </div>
         </section>
       )}

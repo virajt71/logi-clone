@@ -1,8 +1,9 @@
 /** Mouse button data as observed in the original (spec 3.5 and Update 20). */
-export type ControlId = 'middle' | 'shift' | 'forward' | 'back' | 'gesture' | 'thumbwheel';
+import { OTHER } from './gestureActions';
 
+export { GESTURE_ACTIONS } from './gestureActions';
 export interface Control {
-  id: ControlId;
+  id: string;
   /** Physical name shown under the action on the device image. */
   name: string;
   defaultAction: string;
@@ -10,19 +11,9 @@ export interface Control {
   other: readonly string[];
 }
 
-const OTHER = [
-  'Action center', 'Add desktop', 'Advanced click', 'Back', 'Brightness down', 'Brightness up', 'Calculator',
-  'Change pointer speed', 'Close desktop', 'Close window', 'Copy', 'Cut', 'Desktop left', 'Desktop right', 'Dictation',
-  'Do nothing', 'Emoji', 'Emojis menu', 'Forward', 'Input language', 'Lock', 'Maximize window', 'Minimize window',
-  'Mute/Unmute speaker', 'New browser tab', 'Next', 'Open application', 'Open file', 'Open folder', 'Open web page',
-  'Paste', 'Play/Pause', 'Previous', 'Print screen', 'Redo', 'Right Ctrl', 'Screen capture', 'Screen snip',
-  'Set screen brightness', 'Stop', 'Switch application', 'This PC', 'Undo', 'Volume down', 'Volume up',
-  'Windows Copilot', 'Zoom in', 'Zoom out'
-];
-
 const COMMON = ['Keyboard shortcut', 'Spotlight Effects', 'Show Actions Ring'];
 
-function button(id: ControlId, name: string, defaultAction: string, recommended: string[]): Control {
+function button(id: string, name: string, defaultAction: string, recommended: string[]): Control {
   // Gestures can go on any button; it leads the list when it is not already recommended.
   const other = [...(recommended.includes('Gestures') ? [] : ['Gestures']), ...OTHER];
   return { id, name, defaultAction, recommended, other: other.filter((a) => !recommended.includes(a)) };
@@ -63,12 +54,6 @@ export const PRESETS: Record<string, readonly string[]> = {
   Pan: ['Pan', 'Pan', 'Pan', 'Pan', 'Middle button'],
   'Arrange windows': ['Snap left', 'Snap right', 'Maximize window', 'Minimize window', 'Switch application']
 };
-
-/** Actions offered for one direction of a custom gesture. */
-export const GESTURE_ACTIONS: readonly string[] = [
-  'Task view', 'Show/hide desktop', 'Screen capture', 'Print screen', 'Switch application', 'Keyboard shortcut',
-  'Show Actions Ring', ...OTHER.filter((a) => !['Print screen', 'Screen capture', 'Switch application'].includes(a))
-];
 
 /** Sample applications; the recreation does not scan the computer. */
 export const APPS = ['Brave Browser', 'Calculator', 'Camera', 'Google Chrome', 'Microsoft Edge', 'Visual Studio Code', 'Zoom'];

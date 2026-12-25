@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icons } from '../../components/art';
 import { APPS } from '../../buttonsData';
-import { GLOBAL, removeApp, useButtons } from '../../store/buttons';
+import { GLOBAL, type Assignments } from '../../store/buttons';
 
 export const AppTile = ({ name }: { name: string }) => <span className="app-tile" aria-hidden="true">{name[0]}</span>;
 
 /** Per-application tabs (spec 3.5). `preview` holds apps ticked but not yet confirmed. */
-export function AppTabs({ profile, preview, adding, onSelect, onAdd }:
-  { profile: string; preview: string[]; adding: boolean; onSelect(p: string): void; onAdd(): void }) {
-  const apps = useButtons((s) => s.apps);
+export function AppTabs({ store, profile, preview, adding, onSelect, onAdd }:
+  { store: Assignments; profile: string; preview: string[]; adding: boolean; onSelect(p: string): void; onAdd(): void }) {
+  const apps = store.use((s) => s.apps);
   const [removing, setRemoving] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (removing) dialog.current?.showModal(); }, [removing]);
@@ -31,7 +31,7 @@ export function AppTabs({ profile, preview, adding, onSelect, onAdd }:
         <dialog ref={dialog} aria-labelledby="remove-title" onClose={() => setRemoving(null)}>
           <h2 id="remove-title">Remove custom settings?</h2>
           <p>This will permanently remove custom settings for the buttons for the app {removing}.</p>
-          <button className="primary" onClick={() => { removeApp(removing); onSelect(GLOBAL); setRemoving(null); }}>REMOVE</button>{' '}
+          <button className="primary" onClick={() => { store.removeApp(removing); onSelect(GLOBAL); setRemoving(null); }}>REMOVE</button>{' '}
           <button onClick={() => setRemoving(null)}>CANCEL</button>
         </dialog>
       )}
@@ -39,9 +39,9 @@ export function AppTabs({ profile, preview, adding, onSelect, onAdd }:
   );
 }
 
-export function SelectApplications({ ticked, onTick, onConfirm, onDiscard }:
-  { ticked: string[]; onTick(apps: string[]): void; onConfirm(): void; onDiscard(): void }) {
-  const apps = useButtons((s) => s.apps);
+export function SelectApplications({ store, ticked, onTick, onConfirm, onDiscard }:
+  { store: Assignments; ticked: string[]; onTick(apps: string[]): void; onConfirm(): void; onDiscard(): void }) {
+  const apps = store.use((s) => s.apps);
   const [open, setOpen] = useState(true);
   return (
     <>

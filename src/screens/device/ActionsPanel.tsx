@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { DIRECTIONS, GESTURE_ACTIONS, PRESETS, type Control } from '../../buttonsData';
-import { assign, assignmentOf, conflicts, gestureActions, presetOf, shortcutFrom, useButtons, type Assignment } from '../../store/buttons';
+import { gestureActions, presetOf, shortcutFrom, type Assignment, type Assignments } from '../../store/buttons';
 import { useNav } from '../../store/nav';
 
 function ActionList({ actions, selected, onPick, detail }:
@@ -31,8 +31,9 @@ function Group({ title, open, onToggle, children }: { title: string; open: boole
 }
 
 /** Actions picker for one mouse control (spec 3.5). Changes apply immediately. */
-export function ActionsPanel({ control, profile }: { control: Control; profile: string }) {
-  const state = useButtons();
+export function ActionsPanel({ store, control, profile }: { store: Assignments; control: Control; profile: string }) {
+  const { assign, assignmentOf, conflicts } = store;
+  const state = store.use();
   const open = useNav((s) => s.open);
   const current = assignmentOf(state, profile, control.id);
   const [query, setQuery] = useState('');
