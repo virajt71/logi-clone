@@ -66,6 +66,34 @@ function Wheel({ id, width, height, ribs }: { id: string; width: number; height:
   );
 }
 
+/**
+ * The main wheel seen from the thumb side: a curved disc with a smooth side face and two toothed rims.
+ * Drawn in the angled view's own units. The teeth are a striped paint on each rim, so they stay nearly level.
+ */
+function AngledWheel({ id }: { id: string }) {
+  const rims = [
+    { d: 'M252 56C268 59 281 76 282 95C282.5 101 282 106 281 111', width: 7 },
+    { d: 'M256 53C276 56 291 74 291.5 95C292 102 291 108 289.5 113', width: 6.5 }
+  ];
+  const slot = 'M251 52L269 54C284 62 296 80 297 100C297 106 296 111 294 116L277 114C270 94 261 72 251 52Z';
+  return (
+    <g clipPath={`url(#${id}slot)`}>
+      <clipPath id={`${id}slot`}><path d={slot} /></clipPath>
+      <pattern id={`${id}teeth`} width="10" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+        <rect className="tooth" width="10" height="1.05" />
+      </pattern>
+      <path fill={`url(#${id}metal)`} d="M254 57C264 60 274 70 278 84C281 93 280 102 278 111L275 111C270 92 263 74 254 57Z" />
+      {rims.map((rim) => (
+        <g key={rim.d}>
+          <path className="tyre" strokeWidth={rim.width} d={rim.d} />
+          <path fill="none" stroke={`url(#${id}teeth)`} strokeWidth={rim.width} d={rim.d} />
+        </g>
+      ))}
+      <path className="gleam" d="M255 54.5C273 58 286 76 286.5 95C287 102 286 108 285 113" />
+    </g>
+  );
+}
+
 /** The thumb wheel: ridged along its length, with a smooth ring round the middle. */
 function ThumbWheel({ id, width, height }: { id: string; width: number; height: number }) {
   const half = height / 2 - 2.5;
@@ -114,8 +142,8 @@ export function MouseAngled() {
       {/* button plates: centre split, the wheel slot, the squared left plate and the slanted right one */}
       <path className="seam" d="M240 14C245 25 251 36 257 44M245 44C248 42 264 44 271 47C277 52 292 82 300 101C306 118 310 134 314 145C321 156 336 164 347 172M245 44C242 48 252 62 257 74L284 141C285 145 283 146 279 147L236 162" />
       <path className="seam" d="M184 28C188 52 199 92 212 130L236 166" />
-      <path className="well" d="M252 52L270 55C280 72 292 98 297 114L280 113C272 96 260 70 252 52Z" />
-      <g transform="translate(275 86) rotate(-23)"><Wheel id={id} width={20} height={58} ribs={17} /></g>
+      <path className="well" d="M251 52L269 54C284 62 296 80 297 100C297 106 296 111 294 116L277 114C270 94 261 72 251 52Z" />
+      <AngledWheel id={id} />
       <g transform={`translate(${HOTSPOTS.shift}) rotate(-21)`}>
         <rect className="button" fill={`url(#${id}button)`} x="-5.5" y="-15" width="11" height="30" rx="3" />
       </g>

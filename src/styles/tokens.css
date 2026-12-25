@@ -256,6 +256,9 @@ button:disabled { opacity: 0.4; cursor: default; }
 .art .well { fill: var(--cap-dark); stroke: var(--mouse-dark); stroke-width: 1; }
 .art .rib { stroke: var(--metal-dark); stroke-width: 0.9; }
 .art .button { stroke: var(--mouse-dark); stroke-width: 1.2; }
+.art .tyre { fill: none; stroke: var(--metal-light); }
+.art .tooth { fill: var(--mouse-dark); opacity: 0.85; }
+.art .gleam { fill: none; stroke: white; stroke-width: 2.6; opacity: 0.85; }
 .art .band { fill: var(--metal-dark); opacity: 0.65; }
 .art .lip { fill: none; stroke: var(--mouse-light); stroke-width: 3; opacity: 0.6; stroke-linecap: round; }
 .art .groove { fill: var(--mouse-dark); }
