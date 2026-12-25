@@ -2,8 +2,8 @@ import type { Control } from './buttonsData';
 import { GESTURE_ACTIONS } from './gestureActions';
 
 /**
- * Programmable MX Mechanical keys (spec 3.5): F1-F12, three Easy-Switch keys, four top-right keys and the
- * navigation cluster. Some default functions were read from the original (Brightness down, Emojis menu,
+ * Programmable MX Mechanical keys (spec 3.5): F1-F12, volume down and up, four top-right keys and the
+ * navigation cluster. The Easy-Switch keys are not programmable. Some default functions were read from the original (Brightness down, Emojis menu,
  * Previous, Calculator, Home); the others follow the legends printed on this keyboard's F keys.
  */
 const key = (id: string, name: string, defaultAction: string): Control => ({
@@ -23,7 +23,9 @@ const NAV = ['Insert', 'Home', 'Page up', 'Delete', 'End', 'Page down'];
 
 export const KEYS: readonly Control[] = [
   ...F_ROW.map((a, i) => key(`f${i + 1}`, `F${i + 1}`, a)),
-  ...[1, 2, 3].map((n) => key(`switch${n}`, `Easy-Switch ${n}`, `Easy-Switch ${n}`)),
+  // 'light' is the volume-down key: the Backlighting screen outlines it by the light symbol printed on it.
+  key('light', 'Volume down', 'Volume down'),
+  key('volume-up', 'Volume up', 'Volume up'),
   ...TOP_RIGHT.map((a, i) => key(`top${i + 1}`, a, a)),
   ...NAV.map((a) => key(a.toLowerCase().replace(' ', '-'), a, a))
 ];

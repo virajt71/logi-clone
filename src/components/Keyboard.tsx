@@ -93,7 +93,7 @@ const NAV_X = 15.2;
 const PAD_X = 18.4;
 
 export const LAYOUT: readonly Key[] = [
-  ...row(0, 0, [['esc¦:fnlock'], ...F_ICONS.map((icon, i): Cell => [`:${icon}¦F${i + 1}`, 1, `f${i + 1}`]), [':voldown¦:light', 1, 'light'], [':volup']]),
+  ...row(0, 0, [['esc¦:fnlock'], ...F_ICONS.map((icon, i): Cell => [`:${icon}¦F${i + 1}`, 1, `f${i + 1}`]), [':voldown¦:light', 1, 'light'], [':volup', 1, 'volume-up']]),
   ...row(0, NAV_X, [['1¦:devices', 1, 'switch1'], ['2¦:devices', 1, 'switch2'], ['3¦:devices', 1, 'switch3']]),
   ...row(0, PAD_X, [[':calc', 1, 'top1'], [':shot¦:sclock', 1, 'top2'], [':search¦:menu', 1, 'top3'], [':lock', 1, 'top4']]),
   ...row(1, 0, [...['` ~', '1 !', '2 @', '3 #', '4 $', '5 %', '6 ^', '7 &', '8 *', '9 (', '0 )', '- _', '= +'].map((c): Cell => [c]), [':back', 2]]),
