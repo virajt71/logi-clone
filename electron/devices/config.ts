@@ -110,6 +110,8 @@ function binding(control: string, a: SavedAssignment): Binding | undefined {
   if (control === 'shift') return undefined;
   const names = PRESETS[a.preset ?? 'Virtual desktops'] ?? a.custom ?? [];
   const [left, right, up, down, click] = [0, 1, 2, 3, 4].map((i) => actionId(names[i] ?? 'Do nothing', a.shortcut, i) ?? 'none');
+  // A custom preset with nothing filled in would swallow the button, so leave it as it is.
+  if ([left, right, up, down, click].every((id) => id === 'none')) return undefined;
   return { gestures: { left: left!, right: right!, up: up!, down: down!, click: click! } };
 }
 

@@ -12,6 +12,10 @@ describe('helperConfig', () => {
     expect(helperConfig({ buttons }).mouse).toEqual({});
   });
 
+  it('leaves a button alone while its custom gestures are empty', () => {
+    expect(helperConfig({ buttons: { middle: { action: 'Gestures', preset: 'Custom' } } }).mouse).toEqual({});
+  });
+
   it('maps actions, shortcuts and gesture presets', () => {
     const { mouse } = helperConfig({
       buttons: {
