@@ -230,6 +230,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 .art .hub { stroke: var(--metal-dark); stroke-width: 1.6; opacity: 0.55; }
 .art .button { stroke: var(--mouse-dark); stroke-width: 1.2; }
 .art .groove { fill: var(--mouse-dark); }
+.art .ridge { fill: var(--metal-light); opacity: 0.45; }
 .art .strip { fill: var(--metal-light); }
 .art .led { stroke: var(--led); stroke-width: 3; stroke-linecap: round; }
 /* a dark edge keeps the white dots visible on the pale drawing */

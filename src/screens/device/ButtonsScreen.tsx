@@ -8,10 +8,10 @@ import { AppTabs, SelectApplications } from './AppProfiles';
 
 type Panel = string | null;
 
-/** Which part of the drawing each control is, and the side its callout opens to. */
-const PLACES: Record<string, [Hotspot, 'left' | 'right']> = {
+/** Which part of the drawing each control is, and where its callout opens. */
+const PLACES: Record<string, [Hotspot, 'left' | 'right' | 'below']> = {
   middle: ['wheel', 'right'], shift: ['shift', 'right'], forward: ['forward', 'left'],
-  back: ['back', 'right'], gesture: ['gesture', 'left'], thumbwheel: ['thumbwheel', 'right']
+  back: ['back', 'below'], gesture: ['gesture', 'left'], thumbwheel: ['thumbwheel', 'right']
 };
 
 export function ButtonsScreen() {

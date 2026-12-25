@@ -8,13 +8,13 @@ export const ANGLED_VIEW = { width: 460, height: 420 } as const;
 
 /** Where each control sits in the angled drawing; dots and callouts are placed from these. */
 export const HOTSPOTS = {
-  wheel: [278, 90],
-  shift: [301, 160],
-  forward: [193, 172],
-  thumbwheel: [239, 216],
-  back: [214, 266],
-  gesture: [132, 240],
-  pointer: [312, 252]
+  wheel: [272, 87],
+  shift: [298, 156],
+  forward: [195, 181],
+  thumbwheel: [236, 207],
+  back: [216, 241],
+  gesture: [134, 237],
+  pointer: [308, 222]
 } as const satisfies Record<string, readonly [number, number]>;
 
 export type Hotspot = keyof typeof HOTSPOTS;
@@ -43,12 +43,15 @@ function Paint({ id, clip }: { id: string; clip: string }) {
       <linearGradient id={`${id}button`} x1="0" y1="0" x2="1" y2="1">
         {stops([0, 'var(--mouse-light)'], [1, 'var(--mouse-dark)'])}
       </linearGradient>
+      <linearGradient id={`${id}plate`} x1="0" y1="0" x2="1" y2="0.6">
+        {stops([0, 'var(--metal-dark)'], [0.3, 'var(--metal-light)'], [0.6, 'white'], [1, 'var(--metal-dark)'])}
+      </linearGradient>
       <radialGradient id={`${id}floor`}>{stops([0, 'black', 0.6], [1, 'black', 0])}</radialGradient>
     </defs>
   );
 }
 
-/** A knurled metal drum centred on (0, 0), ribs running across its travel. */
+/** A knurled metal wheel centred on (0, 0), ribs running across its travel. */
 function Drum({ id, width, height, ribs }: { id: string; width: number; height: number; ribs: number }) {
   return (
     <>
@@ -73,50 +76,52 @@ const Waves = ({ clip, fade, x, y }: { clip: string; fade: string; x: number; y:
 
 export function MouseAngled() {
   const id = useId();
-  const body = 'M182 24C186 12 196 9 206 10C236 13 268 31 296 70C326 112 350 170 352 228C354 286 330 340 296 382C280 402 268 409 250 409C222 408 190 394 158 368C122 338 104 308 105 270C106 236 106 206 112 188C120 172 148 166 166 152C180 140 182 120 181 92C181 66 179 40 182 24Z';
-  const wing = 'M112 188C120 172 148 166 166 152C172 148 176 142 178 136C190 170 206 218 236 268C258 306 288 340 318 353C298 380 278 409 250 409C222 408 190 394 158 368C122 338 104 308 105 270C106 236 106 206 112 188Z';
+  // Outline and part lines measured from the reference screenshots, in viewBox units.
+  const body = 'M181 34C181 17 189 9 200 10C222 13 243 19 262 27C284 39 299 58 308 80C318 107 332 133 339 165C346 196 350 222 348 250C346 275 341 293 335 311C323 343 311 366 297 385C288 399 276 404 262 404C250 404 240 399 222 392C194 381 166 366 140 345C121 329 108 315 106 296C104 270 105 232 108 200C110 184 115 176 125 170C140 165 156 157 168 147C177 139 184 133 186 126C186 108 183 88 182 72Z';
+  const wing = 'M186 127C200 150 209 184 214 212C219 243 232 270 252 292C276 318 292 352 297 385C288 399 276 404 262 404C250 404 240 399 222 392C194 381 166 366 140 345C121 329 108 315 106 296C104 270 105 232 108 200C110 184 115 176 125 170C140 165 156 157 168 147C177 139 184 133 186 127Z';
   return (
     <svg className="art mouse angled" viewBox={`0 0 ${ANGLED_VIEW.width} ${ANGLED_VIEW.height}`} aria-hidden="true">
       <Paint id={id} clip={body} />
-      <ellipse cx="236" cy="394" rx="170" ry="28" fill={`url(#${id}floor)`} />
+      <ellipse cx="236" cy="396" rx="170" ry="24" fill={`url(#${id}floor)`} />
       <path className="shell" fill={`url(#${id}shell)`} d={body} />
       <g clipPath={`url(#${id}clip)`}>
-        <ellipse cx="232" cy="80" rx="62" ry="100" fill={`url(#${id}shine)`} />
-        <ellipse cx="362" cy="285" rx="80" ry="150" fill={`url(#${id}shade)`} />
+        <ellipse cx="236" cy="70" rx="58" ry="96" fill={`url(#${id}shine)`} />
+        <ellipse cx="362" cy="290" rx="78" ry="150" fill={`url(#${id}shade)`} />
       </g>
       <path fill={`url(#${id}wing)`} d={wing} />
-      <Waves clip={`${id}clip`} fade={`${id}fade`} x={88} y={258} />
-      {/* polished base rim */}
-      <path className="rim" d="M108 284C112 314 132 344 162 368C194 394 224 408 250 408C268 408 278 402 294 385" />
-      {/* the two button plates, their curved lower seam, and the central column */}
-      <path className="seam" d="M182 92C182 128 190 154 214 166C234 174 252 167 263 154M296 141C312 150 332 170 348 194M203 11C226 36 242 52 256 66M263 154C272 166 290 176 306 176C316 172 318 160 312 148" />
-      <path className="well" d="M250 60C256 52 266 54 272 62L312 140C316 150 312 158 302 164C294 168 286 166 282 158L246 80C243 72 245 66 250 60Z" />
-      <g transform={`translate(${HOTSPOTS.wheel}) rotate(-28)`}><Drum id={id} width={25} height={60} ribs={16} /></g>
-      <g transform={`translate(${HOTSPOTS.shift}) rotate(-27)`}>
-        <rect className="button" fill={`url(#${id}button)`} x="-8" y="-13" width="16" height="26" rx="5" />
+      <Waves clip={`${id}clip`} fade={`${id}fade`} x={88} y={252} />
+      {/* the lit ridge above the thumb, and the lit left edge */}
+      <path className="ridge" d="M183 40C185 62 188 86 190 112C197 122 209 140 220 161L214 172C205 152 196 137 188 128C187 98 183 66 183 40Z" />
+      {/* polished base plate along the lower left */}
+      <path fill={`url(#${id}plate)`} clipPath={`url(#${id}clip)`} d="M106 305C116 322 135 341 160 356C186 372 214 385 240 390C252 392 262 392 272 389C270 399 266 404 258 404C246 403 236 398 222 392C194 381 166 366 140 345C122 330 110 318 106 305Z" />
+      {/* button plates: centre split, the wheel slot, the squared left plate and the slanted right one */}
+      <path className="seam" d="M236 19C243 34 250 48 256 55M242 50C245 47 262 48 268 52C272 56 290 100 295 118C297 126 305 146 311 154C320 162 332 168 341 175M242 50C240 53 247 68 251 76L280 142C281 147 279 149 275 150L233 164" />
+      <path className="seam" d="M186 33C192 58 201 89 210 110L231 156L233 164" />
+      <path className="well" d="M250 58L265 60C274 76 286 100 290 114L275 112C268 96 256 74 250 58Z" />
+      <g transform="translate(271 87) rotate(-25)"><Drum id={id} width={12} height={56} ribs={19} /></g>
+      <g transform={`translate(${HOTSPOTS.shift}) rotate(-24)`}>
+        <rect className="button" fill={`url(#${id}button)`} x="-5" y="-15" width="10" height="30" rx="3" />
       </g>
-      {/* thumb channel: two drums, then the bright strip with the status light */}
-      <path className="well" d="M214 156C224 154 232 162 240 178C250 198 262 228 266 246C270 262 262 272 252 268C244 262 232 238 222 214C212 192 204 172 206 164C208 159 210 157 214 156Z" />
-      <g transform="translate(229 184) rotate(-23)"><Drum id={id} width={23} height={33} ribs={9} /></g>
-      <g transform="translate(243 217) rotate(-23)"><Drum id={id} width={23} height={33} ribs={9} /></g>
-      <path className="strip" d="M248 235C255 232 262 244 264 252C266 262 260 268 254 264C248 258 243 240 248 235Z" />
-      <path className="led" d="M252 241L256 252" />
-      {/* side buttons */}
-      <g transform={`translate(${HOTSPOTS.forward}) rotate(-31)`}>
-        <rect className="button" fill={`url(#${id}button)`} x="-8" y="-21" width="16" height="42" rx="8" />
+      {/* thumb column: housing, the one thumb wheel, then the bright strip with the status light */}
+      <path className="well" d="M213 172C217 164 229 161 234 166C242 190 252 224 257 247C260 262 252 272 241 271C232 269 225 260 223 249C219 222 215 194 213 172Z" />
+      <g transform="translate(230 197) rotate(-16)"><Drum id={id} width={18} height={56} ribs={20} /></g>
+      <path className="strip" d="M223 228C229 224 241 221 245 224C250 232 255 246 255 254C255 264 248 269 241 268C232 266 227 258 226 249Z" />
+      <path className="led" d="M242 235L244 246" />
+      {/* side buttons, stacked tight beside the wheel: Forward above, Back below */}
+      <g transform={`translate(${HOTSPOTS.forward}) rotate(-19)`}>
+        <rect className="button" fill={`url(#${id}button)`} x="-4.5" y="-15" width="9" height="30" rx="4.5" />
       </g>
-      <g transform={`translate(${HOTSPOTS.back}) rotate(-38)`}>
-        <rect className="button" fill={`url(#${id}button)`} x="-9" y="-23" width="18" height="46" rx="9" />
+      <g transform="translate(209 226) rotate(-19)">
+        <rect className="button" fill={`url(#${id}button)`} x="-5" y="-30" width="10" height="60" rx="5" />
       </g>
-      <g transform={`translate(${HOTSPOTS.gesture}) rotate(-52)`}><rect className="groove" x="-16" y="-4" width="32" height="8" rx="4" /></g>
-      <path className="edge" d="M205 12C236 15 267 33 294 71C324 112 348 170 350 228" />
+      <path className="edge" d="M205 11C225 14 244 20 261 28C283 40 298 58 307 80C317 107 331 133 338 165C345 196 349 222 347 250" />
     </svg>
   );
 }
 
 export function MouseTop() {
   const id = useId();
-  const body = 'M99 24C100 18 104 17 112 17H180C214 19 246 30 257 44C268 70 272 120 275 165C280 205 286 240 284 278C282 318 270 345 250 362C232 382 214 401 190 401C168 401 148 396 126 386C92 372 66 350 46 326C28 308 16 296 18 270C20 244 24 222 32 204C40 184 52 170 68 164C82 159 90 148 93 130C98 100 98 56 99 24Z';
+  const body = 'M96 40C99 26 112 18 126 18C150 18 176 24 200 30C222 36 240 43 250 52C260 62 262 80 264 110C266 130 265 154 266 175C270 205 276 232 276 262C276 290 273 317 262 345C249 376 214 399 178 399C152 398 130 386 104 370C74 352 46 335 30 320C20 308 18 296 18 282C19 256 24 222 33 188C38 176 48 171 64 166C76 160 80 150 84 138C87 132 93 130 93 122C94 96 94 62 96 40Z';
   return (
     <svg className="art mouse top" viewBox="0 0 300 420" aria-hidden="true">
       <Paint id={id} clip={body} />
@@ -124,20 +129,20 @@ export function MouseTop() {
       <path className="shell" fill={`url(#${id}shell)`} d={body} />
       <g clipPath={`url(#${id}clip)`}>
         <ellipse cx="146" cy="96" rx="60" ry="124" fill={`url(#${id}shine)`} />
-        <ellipse cx="292" cy="280" rx="74" ry="160" fill={`url(#${id}shade)`} />
+        <ellipse cx="292" cy="280" rx="70" ry="160" fill={`url(#${id}shade)`} />
       </g>
-      <path fill={`url(#${id}wing)`} d="M93 130C90 148 82 159 68 164C52 170 40 184 32 204C24 222 20 244 18 270C16 296 28 308 46 326C66 350 92 372 126 386C112 346 102 300 96 268C90 232 90 170 93 130Z" />
+      <path fill={`url(#${id}wing)`} d="M86 136C80 150 76 160 64 166C48 171 38 176 33 188C24 222 19 256 18 282C18 296 20 308 30 320C46 335 74 352 104 370C110 340 100 296 90 262C82 230 82 180 86 136Z" />
       <Waves clip={`${id}clip`} fade={`${id}fade`} x={4} y={250} />
-      <path className="rim" d="M20 286C24 302 34 312 46 326C66 350 92 372 126 386C148 396 168 401 190 401C208 401 224 390 238 376" />
-      <path className="seam" d="M181 17V51M96 168C116 170 140 164 160 152M203 154C222 164 244 174 262 180" />
-      <path className="well" d="M160 58C160 50 164 48 172 48H192C200 48 204 52 204 60V174C204 182 200 184 192 184H170C162 184 160 180 160 172Z" />
-      <g transform="translate(182 94)"><Drum id={id} width={24} height={60} ribs={17} /></g>
-      <rect className="button" fill={`url(#${id}button)`} x="173" y="150" width="18" height="29" rx="5" />
-      <rect className="well" x="80" y="140" width="19" height="130" rx="9" />
-      <g transform="translate(90 188)"><Drum id={id} width={12} height={27} ribs={8} /></g>
-      <g transform="translate(90 217)"><Drum id={id} width={12} height={27} ribs={8} /></g>
-      <rect className="groove" x="35" y="234" width="6" height="20" rx="3" transform="rotate(14 38 244)" />
-      <path className="edge" d="M184 19C216 21 244 31 255 45C266 70 270 120 273 165C278 205 284 240 282 278" />
+      <path fill={`url(#${id}plate)`} clipPath={`url(#${id}clip)`} d="M21 303C30 318 52 334 80 351C112 372 148 392 180 392C214 392 244 374 259 348C270 326 275 300 275 275C279 300 274 325 262 345C249 376 214 399 178 399C152 398 130 386 104 370C74 352 46 335 30 320C24 314 21 309 21 303Z" />
+      <path className="seam" d="M175 24L176 58M156 62C156 58 160 57 164 57H188C194 57 196 60 196 66V162C214 168 232 174 250 178C255 150 255 90 249 54M156 62V150C156 156 152 158 146 159L90 170" />
+      <rect className="well" x="164" y="68" width="25" height="55" rx="4" />
+      <g transform="translate(176.5 96)"><Drum id={id} width={13} height={50} ribs={18} /></g>
+      <rect className="button" fill={`url(#${id}button)`} x="168" y="154" width="17" height="26" rx="4" />
+      {/* the thumb column seen edge-on */}
+      <path className="ridge" d="M86 136C92 134 92 160 92 182L94 262C90 268 86 262 84 250C82 214 82 166 86 136Z" />
+      <rect className="well" x="83" y="183" width="10" height="50" rx="4" />
+      <g transform="translate(88 208)"><Drum id={id} width={7} height={44} ribs={16} /></g>
+      <path className="edge" d="M200 31C222 37 240 44 249 53C259 63 261 81 263 110C265 130 264 154 265 175C269 205 275 232 275 262" />
     </svg>
   );
 }
