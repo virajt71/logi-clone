@@ -15,10 +15,10 @@ const key = (id: string, name: string, defaultAction: string): Control => ({
 });
 
 const F_ROW = [
-  'Brightness down', 'Brightness up', 'Task view', 'Action center', 'Dictation', 'Emojis menu', 'Mute/Unmute microphone',
+  'Brightness down', 'Brightness up', 'Task view', 'Notifications', 'Dictation', 'Emojis menu', 'Mute/Unmute microphone',
   'Previous', 'Play/Pause', 'Next', 'Mute/Unmute speaker', 'Volume down'
 ];
-const TOP_RIGHT = ['Calculator', 'Screen snip', 'Context menu', 'Lock'];
+const TOP_RIGHT = ['Calculator', 'Screenshot area', 'Context menu', 'Lock'];
 const NAV = ['Insert', 'Home', 'Page up', 'Delete', 'End', 'Page down'];
 
 export const KEYS: readonly Control[] = [

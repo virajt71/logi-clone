@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain } from 'electron';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -11,6 +11,8 @@ import { DesktopShortcut } from './ring/desktop';
 import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
 import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
+import { APPS_CHANNELS } from '../shared/apps';
+import { appFromFile, listApps } from './apps';
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
 async function createEngine(): Promise<FlowEngine> {
@@ -94,6 +96,16 @@ app.whenReady().then(async () => {
   setUpRing();
   const win = createWindow(engine);
   setUpProfileFiles(win);
+  ipcMain.handle(APPS_CHANNELS.list, () => listApps());
+  ipcMain.handle(APPS_CHANNELS.pick, async () => {
+    const { filePaths } = await dialog.showOpenDialog(win, {
+      title: 'Add other application',
+      properties: ['openFile'],
+      defaultPath: '/usr/share/applications',
+      filters: [{ name: 'All files', extensions: ['*'] }]
+    });
+    return filePaths[0] ? appFromFile(filePaths[0]) : null;
+  });
   win.on('closed', closePopup);
   app.on('second-instance', () => { if (!win.isDestroyed()) { win.restore(); win.focus(); } });
 });

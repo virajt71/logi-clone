@@ -48,12 +48,9 @@ export const DIRECTIONS = [
 export const PRESETS: Record<string, readonly string[]> = {
   'Virtual desktops': ['Desktop left', 'Desktop right', 'Start menu', 'Show/hide desktop', 'Task view'],
   'Media controls': ['Previous', 'Next', 'Volume up', 'Volume down', 'Play/Pause'],
-  'Windows management': ['Snap left', 'Snap right', 'Maximize window', 'Show/hide desktop', 'Switch application'],
+  'Window management': ['Snap left', 'Snap right', 'Maximize window', 'Show/hide desktop', 'Switch application'],
   'App navigation': ['Switch application', 'Switch application', 'Start menu', 'Show/hide desktop', 'Switch application'],
   'Zoom / Rotate': ['Rotate', 'Rotate', 'Zoom in', 'Zoom out', 'Zoom reset'],
   Pan: ['Pan', 'Pan', 'Pan', 'Pan', 'Middle button'],
   'Arrange windows': ['Snap left', 'Snap right', 'Maximize window', 'Minimize window', 'Switch application']
 };
-
-/** Sample applications; the recreation does not scan the computer. */
-export const APPS = ['Brave Browser', 'Calculator', 'Camera', 'Google Chrome', 'Microsoft Edge', 'Visual Studio Code', 'Zoom'];

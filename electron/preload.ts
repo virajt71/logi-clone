@@ -3,6 +3,7 @@ import type { FlowBridge } from '../shared/flow/bridge';
 import type { FlowSnapshot } from '../shared/flow/types';
 import type { RingBridge } from '../shared/ring/bridge';
 import type { WindowBridge } from '../shared/window';
+import type { AppsBridge } from '../shared/apps';
 
 // Sandboxed preload cannot require local files, so channel names are inlined (keep in sync with shared/flow/bridge.ts).
 const CH = {
@@ -19,7 +20,9 @@ const CH = {
   ringExport: 'ring:export-profile',
   ringImport: 'ring:open-profile',
   minimize: 'window:minimize',
-  close: 'window:close'
+  close: 'window:close',
+  appsList: 'apps:list',
+  appsPick: 'apps:pick'
 } as const;
 
 const bridge: FlowBridge = {
@@ -54,3 +57,10 @@ const windowBridge: WindowBridge = {
 };
 
 contextBridge.exposeInMainWorld('windowBridge', windowBridge);
+
+const apps: AppsBridge = {
+  list: () => ipcRenderer.invoke(CH.appsList),
+  pick: () => ipcRenderer.invoke(CH.appsPick)
+};
+
+contextBridge.exposeInMainWorld('appsBridge', apps);

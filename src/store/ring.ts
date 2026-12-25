@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DEFAULT_SLOTS, SLOT_COUNT } from '../ringData';
+import { linuxNames } from './linuxNames';
 import { localSettings } from './storage';
 
 export type Slots = (string | null)[];
@@ -30,7 +31,7 @@ export const INITIAL: RingState = {
   shortcut: ''
 };
 
-export const useRing = create<RingState>()(persist(() => INITIAL, { name: 'actions-ring', storage: localSettings<RingState>() }));
+export const useRing = create<RingState>()(persist(() => INITIAL, { name: 'actions-ring', ...linuxNames<RingState>(), storage: localSettings<RingState>() }));
 
 /** Slot edits only; kept for this session. */
 interface Edit { id: string; before: Slots; after: Slots }

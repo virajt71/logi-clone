@@ -3,10 +3,11 @@ import { persist } from 'zustand/middleware';
 import type { DeviceId } from '../devices';
 import { DEFAULTS as BACKLIGHT, useBacklight } from './backlight';
 import { INITIAL as NO_ASSIGNMENTS, keyboardKeys, mouseButtons } from './buttons';
-import { DEFAULTS as POINT_SCROLL, usePointScroll } from './pointScroll';
+import { linuxNames } from './linuxNames';
+import { INITIAL as POINT_SCROLL, usePointScroll } from './pointScroll';
 import { localSettings } from './storage';
 
-export const DISABLEABLE_KEYS = ['Num lock', 'Caps lock', 'Scroll lock', 'Insert', 'Windows/Start key'] as const;
+export const DISABLEABLE_KEYS = ['Num lock', 'Caps lock', 'Scroll lock', 'Insert', 'Super (Meta) key'] as const;
 
 /** General and backup settings (spec 3.7, Update 27). Saved only; nothing is applied to a device. */
 export interface DeviceSettings {
@@ -26,7 +27,7 @@ export const DEFAULTS: DeviceSettings = {
 };
 
 export const useDeviceSettings = create<DeviceSettings>()(
-  persist(() => DEFAULTS, { name: 'device-settings', storage: localSettings<DeviceSettings>() })
+  persist(() => DEFAULTS, { name: 'device-settings', ...linuxNames<DeviceSettings>(), storage: localSettings<DeviceSettings>() })
 );
 
 export const update = (patch: Partial<DeviceSettings>) => useDeviceSettings.setState(patch);

@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Icons } from '../../components/art';
 import { useEscape } from '../../components/useEscape';
-import { APPS } from '../../buttonsData';
+import { refreshApps, useAppList } from '../../store/apps';
 import { PackageError, readPackage, type PackagedProfile } from '../../profilePackage';
 import { addProfile } from '../../store/ring';
 import { AppTile } from '../device/AppProfiles';
@@ -32,7 +32,9 @@ export function AddProfile({ onDone }: { onDone(app?: string): void }) {
     }
   };
 
-  const found = APPS.filter((a) => a.toLowerCase().includes(query.trim().toLowerCase()));
+  const names = useAppList().map((a) => a.name);
+  useEffect(refreshApps, []);
+  const found = names.filter((a) => a.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
     <div className="add-profile">
@@ -69,7 +71,7 @@ export function AddProfile({ onDone }: { onDone(app?: string): void }) {
           <p>Choose an application to link with this profile.</p>
           <select aria-label="Application" value={link} onChange={(e) => setLink(e.target.value)}>
             <option value="">General profile</option>
-            {[...new Set([...APPS, ...(step.profile.app ? [step.profile.app] : [])])].map((a) => <option key={a}>{a}</option>)}
+            {[...new Set([...names, ...(step.profile.app ? [step.profile.app] : [])])].map((a) => <option key={a}>{a}</option>)}
           </select>
           <p>
             <button className="primary" onClick={() => { addProfile(link || null, step.profile.name, step.profile.slots); onDone(link); }}>CONFIRM</button>{' '}

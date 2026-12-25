@@ -24,8 +24,8 @@ export function ButtonsScreen() {
   }, [panel]);
 
   return (
-    <div className="point-scroll buttons">
-      <div className="stage-wrap">
+    <div className="point-scroll">
+      <div className="stage-wrap tabbed">
         <AppTabs store={mouseButtons} profile={profile} preview={ticked} adding={panel === 'apps'} onAdd={() => setPanel('apps')}
           onSelect={(p) => { setProfile(p); close(); }} />
         <div className="stage">

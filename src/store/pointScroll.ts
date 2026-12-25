@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { GLOBAL, type AppStore } from './profiles';
 import { localSettings } from './storage';
 
 /** Mouse settings (spec 3.6). Stored locally only; nothing is sent to a device. Percentages are 0-100. */
@@ -25,14 +26,41 @@ export const DEFAULTS: PointScrollSettings = {
   pointerSpeed: 50
 };
 
-export const usePointScroll = create<PointScrollSettings>()(
-  persist(() => DEFAULTS, {
+interface PointScrollState {
+  apps: string[];
+  profiles: Record<string, Partial<PointScrollSettings>>;
+}
+
+export const INITIAL: PointScrollState = { apps: [], profiles: {} };
+
+/** Version 0 was one flat set of values; it becomes the global profile. */
+export function migratePointScroll(saved: unknown, version: number): PointScrollState {
+  return version === 0 ? { apps: [], profiles: { [GLOBAL]: saved as PointScrollSettings } } : (saved as PointScrollState);
+}
+
+export const usePointScroll = create<PointScrollState>()(
+  persist(() => INITIAL, {
     name: 'point-scroll',
-    storage: localSettings<PointScrollSettings>()
+    version: 1,
+    migrate: migratePointScroll,
+    storage: localSettings<PointScrollState>()
   })
 );
 
-export const update = (patch: Partial<PointScrollSettings>) => usePointScroll.setState(patch);
+export const settingsOf = (s: PointScrollState, profile: string): PointScrollSettings => ({ ...DEFAULTS, ...s.profiles[profile] });
+
+export const update = (profile: string, patch: Partial<PointScrollSettings>) =>
+  usePointScroll.setState((s) => ({ profiles: { ...s.profiles, [profile]: { ...s.profiles[profile], ...patch } } }));
+
+export const pointScrollApps: AppStore = {
+  useApps: () => usePointScroll((s) => s.apps),
+  addApps: (names) => usePointScroll.setState((s) => ({ apps: [...s.apps, ...names.filter((n) => !s.apps.includes(n))] })),
+  removeApp: (app) =>
+    usePointScroll.setState((s) => {
+      const { [app]: _removed, ...profiles } = s.profiles;
+      return { apps: s.apps.filter((a) => a !== app), profiles };
+    })
+};
 
 export type PanelId = 'scroll' | 'thumb' | 'pointer';
 

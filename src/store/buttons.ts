@@ -2,9 +2,11 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CONTROLS, DIRECTIONS, PRESETS, type Control } from '../buttonsData';
 import { KEYS } from '../keyboardData';
+import { linuxNames } from './linuxNames';
+import { GLOBAL } from './profiles';
 import { localSettings } from './storage';
 
-export const GLOBAL = 'global';
+export { GLOBAL };
 
 export interface Assignment {
   action: string;
@@ -27,7 +29,7 @@ export const INITIAL: AssignmentState = { apps: [], profiles: {} };
 
 /** Assignments and application profiles for one device's controls. */
 export function createAssignments(controls: readonly Control[], name: string) {
-  const use = create<AssignmentState>()(persist(() => INITIAL, { name, storage: localSettings<AssignmentState>() }));
+  const use = create<AssignmentState>()(persist(() => INITIAL, { name, ...linuxNames<AssignmentState>(), storage: localSettings<AssignmentState>() }));
 
   function assignmentOf(state: AssignmentState, profile: string, id: string): Assignment {
     return state.profiles[profile]?.[id] ?? { action: controls.find((c) => c.id === id)!.defaultAction };
@@ -35,6 +37,7 @@ export function createAssignments(controls: readonly Control[], name: string) {
 
   return {
     use,
+    useApps: () => use((s) => s.apps),
     assignmentOf,
     assign(profile: string, id: string, patch: Partial<Assignment>): void {
       use.setState((s) => ({

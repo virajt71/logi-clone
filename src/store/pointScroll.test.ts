@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { calloutLines, DEFAULTS, update, usePointScroll } from './pointScroll';
+import { calloutLines, INITIAL, pointScrollApps, settingsOf, update, usePointScroll } from './pointScroll';
 
-const lines = (id: 'scroll' | 'thumb' | 'pointer') => calloutLines(id, usePointScroll.getState());
+const lines = (id: 'scroll' | 'thumb' | 'pointer', profile = 'global') => calloutLines(id, settingsOf(usePointScroll.getState(), profile));
 
 describe('point and scroll', () => {
-  beforeEach(() => update(DEFAULTS));
+  beforeEach(() => usePointScroll.setState(INITIAL));
 
   it('starts with the observed values', () => {
     expect(lines('scroll')).toEqual(['Scroll direction: Standard', 'Smooth scrolling: Off', 'SmartShift: On']);
@@ -13,9 +13,18 @@ describe('point and scroll', () => {
   });
 
   it('mirrors changes in the callouts', () => {
-    update({ smartShift: false, scrollMode: 'Free spin', pointerSpeed: 72 });
+    update('global', { smartShift: false, scrollMode: 'Free spin', pointerSpeed: 72 });
     expect(lines('scroll')).toContain('SmartShift: Off');
     expect(lines('scroll').join()).not.toContain('Free spin');
     expect(lines('pointer')).toEqual(['Speed: 72%']);
+  });
+
+  it('keeps each application separate', () => {
+    pointScrollApps.addApps(['Zed']);
+    update('Zed', { pointerSpeed: 10 });
+    expect(lines('pointer', 'Zed')).toEqual(['Speed: 10%']);
+    expect(lines('pointer')).toEqual(['Speed: 50%']);
+    pointScrollApps.removeApp('Zed');
+    expect(lines('pointer', 'Zed')).toEqual(['Speed: 50%']);
   });
 });

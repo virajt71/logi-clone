@@ -126,7 +126,12 @@ button.toggle[aria-checked='true']::after { left: 18px; background: var(--text-p
 .slider input:focus-visible { outline: 1px solid var(--accent); outline-offset: 8px; }
 
 /* Buttons (spec 3.5) */
-.buttons .stage-wrap { flex-direction: column; }
+/* The application row sits at the top, level with the back arrow, in the same place on every screen. */
+.stage-wrap.tabbed { position: relative; flex-direction: column; padding-top: 72px !important; }
+.profile-tabs { position: absolute; top: 24px; left: 0; right: 0; justify-content: center !important; }
+.profile-tabs .divider { margin: 0 8px; }
+.tab.labelled { gap: 8px; padding: 4px 8px; }
+.app-icon { width: 24px; height: 24px; object-fit: contain; }
 .app-tabs { align-self: stretch; display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tab { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 4px; border: 0; border-radius: 0; border-bottom: 2px solid transparent; }
 .tab[aria-current='true'] { border-bottom-color: var(--accent); }

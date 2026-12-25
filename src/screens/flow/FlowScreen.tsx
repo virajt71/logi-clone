@@ -38,7 +38,7 @@ export function FlowScreen() {
         <div className="box"><span className="badge">READY</span><div>This computer</div></div>
         <div className="box"><div>Other computer(s)</div>
           <ol>
-            <li>Install Options+</li>
+            <li>Install Logi Clone</li>
             <li>Pair mouse on different channel</li>
             <li>Connect to same network</li>
           </ol>
