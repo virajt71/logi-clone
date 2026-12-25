@@ -9,6 +9,8 @@ export interface SavedAssignment {
 }
 
 /** The saved settings the device backend acts on. A missing part was never changed by the user. */
+export type SavedProfile = Pick<SavedSettings, 'pointScroll' | 'buttons'>;
+
 export interface SavedSettings {
   /** The global Point and Scroll profile, holding only the values that were set. */
   pointScroll?: {
@@ -22,6 +24,8 @@ export interface SavedSettings {
   /** The global button profile, by control id. */
   buttons?: Partial<Record<string, SavedAssignment>>;
   backlight?: { on: boolean; pattern: string };
+  /** Application profiles, by the name the application is listed by. */
+  apps?: Record<string, SavedProfile>;
 }
 
 export interface ConnectedDevice {

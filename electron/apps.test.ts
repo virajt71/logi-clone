@@ -14,12 +14,12 @@ const entry = (name: string, extra = '') => `[Desktop Entry]\nType=Application\n
 
 describe('installed applications', () => {
   it('skips what a menu would not show', () => {
-    expect(parseDesktop(entry('A'), ['KDE'])).toEqual({ name: 'A', icon: 'a' });
+    expect(parseDesktop(entry('A'), ['KDE'])).toEqual({ name: 'A', icon: 'a', windowIds: [] });
     for (const extra of ['NoDisplay=true', 'Hidden=true', 'OnlyShowIn=GNOME;', 'NotShowIn=KDE;']) {
       expect(parseDesktop(entry('A', extra), ['KDE'])).toBeNull();
     }
     expect(parseDesktop('[Desktop Entry]\nType=Link\nName=A', [])).toBeNull();
-    expect(parseDesktop(' [Desktop Entry]\n  Name=B\n#  Icon=x\n  Type=Application', [])).toEqual({ name: 'B', icon: '' });
+    expect(parseDesktop(' [Desktop Entry]\n  Name=B\n#  Icon=x\n  Type=Application', [])).toEqual({ name: 'B', icon: '', windowIds: [] });
     // keys of a later action group must not overwrite the main entry
     expect(parseDesktop(entry('A', '[Desktop Action new]\nName=New window'), [])?.name).toBe('A');
   });

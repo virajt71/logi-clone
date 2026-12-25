@@ -11,11 +11,12 @@ import { DesktopShortcut } from './ring/desktop';
 import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
 import { DEVICE_CHANNELS, type SavedSettings } from '../shared/devices';
-import { helperConfig } from './devices/config';
+import { helperConfig, settingsFor } from './devices/config';
+import { FocusWatcher } from './devices/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
 import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
 import { APPS_CHANNELS } from '../shared/apps';
-import { appFromFile, listApps } from './apps';
+import { appFromFile, listApps, windowNames } from './apps';
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
 async function createEngine(): Promise<FlowEngine> {
@@ -80,9 +81,29 @@ function setUpRing(): () => void {
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
 function setUpDevices(openRing: () => void): void {
   const helper = new DeviceHelper(helperPath(app.getAppPath()), openRing);
-  ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
-    if (settings && typeof settings === 'object') helper.apply(helperConfig(settings as SavedSettings));
+  let saved: SavedSettings = {};
+  let front: string | null = null;
+  let names: Map<string, string> | null = null;
+  const apply = () => helper.apply(helperConfig(settingsFor(saved, front)));
+  const focus = new FocusWatcher(app.getPath('userData'), (ids) => {
+    names ??= windowNames();
+    const profiles = Object.keys(saved.apps ?? {});
+    // By desktop entry, else by the name itself, for programs added by hand.
+    const next = ids.map((id) => names!.get(id.toLowerCase()) ?? profiles.find((p) => p.toLowerCase() === id.toLowerCase()))
+      .find((name) => name !== undefined && profiles.includes(name)) ?? null;
+    if (next === front) return;
+    front = next;
+    apply();
   });
+  ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
+    if (!settings || typeof settings !== 'object') return;
+    saved = settings as SavedSettings;
+    // Windows are only watched while there is an application profile to switch to.
+    if (Object.keys(saved.apps ?? {}).length) focus.start();
+    else { focus.stop(); front = null; }
+    apply();
+  });
+  app.on('will-quit', () => focus.stop());
   ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
   app.on('will-quit', () => helper.dispose());
   helper.start();

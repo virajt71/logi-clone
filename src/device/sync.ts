@@ -4,11 +4,20 @@ import { useBacklight } from '../store/backlight';
 import { GLOBAL, mouseButtons } from '../store/buttons';
 import { usePointScroll } from '../store/pointScroll';
 
+function appProfiles(): SavedSettings['apps'] {
+  const buttons = mouseButtons.use.getState();
+  const pointScroll = usePointScroll.getState();
+  return Object.fromEntries(
+    [...new Set([...buttons.apps, ...pointScroll.apps])].map((app) => [app, { buttons: buttons.profiles[app], pointScroll: pointScroll.profiles[app] }])
+  );
+}
+
 function saved(): SavedSettings {
   const { on, pattern } = useBacklight.getState();
   return {
     pointScroll: usePointScroll.getState().profiles[GLOBAL],
     buttons: mouseButtons.use.getState().profiles[GLOBAL],
+    apps: appProfiles(),
     // Nothing is stored until a backlight setting is changed; until then the keyboard is left alone.
     backlight: window.localStorage.getItem('backlight') === null ? undefined : { on, pattern }
   };

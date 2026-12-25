@@ -6,9 +6,9 @@ import path from 'node:path';
 import type { ShortcutStatus } from '../../shared/ring/bridge';
 import { kwinScript, SCRIPT_NAME, toKdeKey } from './kwin';
 
-const isKde = () => process.platform === 'linux' && (process.env.XDG_CURRENT_DESKTOP ?? '').split(':').includes('KDE');
+export const isKde = () => process.platform === 'linux' && (process.env.XDG_CURRENT_DESKTOP ?? '').split(':').includes('KDE');
 
-const qdbus = (...args: string[]) => execFileSync('qdbus6', args, { encoding: 'utf8', timeout: 3000, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+export const qdbus = (...args: string[]) => execFileSync('qdbus6', args, { encoding: 'utf8', timeout: 3000, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 
 /** Removes our script and shortcut. Also clears what a crashed run left behind. */
 function unload(): void {

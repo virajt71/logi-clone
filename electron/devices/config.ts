@@ -1,5 +1,5 @@
 /** Turns saved settings into the helper's configuration. Anything left out is not touched on the device. */
-import type { SavedAssignment, SavedSettings } from '../../shared/devices';
+import type { SavedAssignment, SavedProfile, SavedSettings } from '../../shared/devices';
 import { PRESETS } from '../../src/buttonsData';
 
 type Binding = { action: string } | { gestures: { left: string; right: string; up: string; down: string; click: string } };
@@ -122,6 +122,30 @@ export function dpiFor(speed: number): number {
   const s = clamp(speed);
   const dpi = s <= 50 ? 200 + s * 16 : 1000 + (s - 50) * 60;
   return Math.round(dpi / 50) * 50;
+}
+
+/** What the sensor and wheel do before anything is set, to go back to after an application that changed them. */
+const DEFAULTS: Required<NonNullable<SavedProfile['pointScroll']>> = {
+  scrollDirection: 'Standard',
+  smartShift: true,
+  sensitivity: 83,
+  scrollMode: 'Ratchet',
+  thumbDirection: 'Default',
+  pointerSpeed: 50
+};
+
+/** The settings in force while `app` is in front. Its buttons are its own; unset pointer values come from global. */
+export function settingsFor(saved: SavedSettings, app: string | null): SavedSettings {
+  const profile = app ? saved.apps?.[app] : undefined;
+  const global: Record<string, unknown> = { ...saved.pointScroll };
+  for (const other of Object.values(saved.apps ?? {})) {
+    for (const key of Object.keys(other.pointScroll ?? {}) as (keyof typeof DEFAULTS)[]) global[key] ??= DEFAULTS[key];
+  }
+  return {
+    pointScroll: { ...global, ...profile?.pointScroll },
+    buttons: profile ? (profile.buttons ?? {}) : saved.buttons,
+    backlight: saved.backlight
+  };
 }
 
 export function helperConfig({ pointScroll = {}, buttons = {}, backlight }: SavedSettings): HelperConfig {

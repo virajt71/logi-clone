@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dpiFor, helperConfig } from './config';
+import { dpiFor, helperConfig, settingsFor } from './config';
 
 describe('helperConfig', () => {
   it('asks for nothing when nothing was changed', () => {
@@ -44,5 +44,22 @@ describe('helperConfig', () => {
 
   it('sends the backlight pattern by number', () => {
     expect(helperConfig({ backlight: { on: true, pattern: 'Waves' } }).keyboard).toEqual({ backlight: { on: true, effect: 4 } });
+  });
+});
+
+describe('settingsFor', () => {
+  const saved = {
+    buttons: { back: { action: 'Volume down' } },
+    apps: { Brave: { buttons: { back: { action: 'Copy' } }, pointScroll: { pointerSpeed: 80 } } }
+  };
+
+  it('gives an application its own buttons and pointer values', () => {
+    expect(helperConfig(settingsFor(saved, 'Brave')).mouse).toEqual({ dpi: 2800, buttons: { back: { action: 'copy' } } });
+  });
+
+  it('goes back to global, and to the default speed, elsewhere', () => {
+    for (const app of [null, 'Kate']) {
+      expect(helperConfig(settingsFor(saved, app)).mouse).toEqual({ dpi: 1000, buttons: { back: { action: 'volume_down' } } });
+    }
   });
 });

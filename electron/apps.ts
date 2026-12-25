@@ -18,7 +18,7 @@ export function dataDirs(env: Env = process.env, home = os.homedir()): string[] 
 }
 
 /** null for anything an application menu would not show. */
-export function parseDesktop(text: string, desktops: string[]): { name: string; icon: string } | null {
+export function parseDesktop(text: string, desktops: string[]): { name: string; icon: string; windowIds: string[] } | null {
   const entry = new Map<string, string>();
   let inMain = false;
   for (const raw of text.split('\n')) {
@@ -37,7 +37,11 @@ export function parseDesktop(text: string, desktops: string[]): { name: string; 
   if (only.length && !only.some((d) => desktops.includes(d))) return null;
   if (listed('NotShowIn').some((d) => desktops.includes(d))) return null;
   const name = entry.get('Name');
-  return name ? { name, icon: entry.get('Icon') ?? '' } : null;
+  if (!name) return null;
+  const program = path.basename(entry.get('Exec')?.split(' ')[0]?.replaceAll('"', '') ?? '');
+  // What this application's windows may call themselves. A launcher like flatpak or env says nothing.
+  const windowIds = [entry.get('StartupWMClass') ?? '', ['env', 'flatpak', 'sh', 'bash'].includes(program) ? '' : program].filter(Boolean);
+  return { name, icon: entry.get('Icon') ?? '', windowIds };
 }
 
 function filesUnder(dir: string): string[] {
@@ -161,4 +165,27 @@ export function appFromFile(file: string, env: Env = process.env, home = os.home
     if (app) return { name: app.name, icon: dataUrl(iconFinder(kdeIconTheme(env, home), dataDirs(env, home))(app.icon)) };
   }
   return { name: path.basename(file).replace(/\.(AppImage|desktop|sh|bin)$/i, '') };
+}
+
+/** Window ids (desktop file, window class or program name, lower-cased) to the name the application is listed by. */
+export function windowNames(env: Env = process.env, home = os.homedir(), dirs = dataDirs(env, home)): Map<string, string> {
+  const desktops = (env.XDG_CURRENT_DESKTOP ?? '').split(':');
+  const ids = new Map<string, string>();
+  const programs = new Map<string, string>();
+  const seen = new Set<string>();
+  for (const dir of dirs) {
+    const root = path.join(dir, 'applications');
+    for (const file of filesUnder(root)) {
+      if (!file.endsWith('.desktop') || seen.has(file)) continue;
+      seen.add(file);
+      try {
+        const app = parseDesktop(fs.readFileSync(path.join(root, file), 'utf8'), desktops);
+        if (!app) continue;
+        ids.set(path.basename(file, '.desktop').toLowerCase(), app.name);
+        for (const id of app.windowIds) if (!programs.has(id.toLowerCase())) programs.set(id.toLowerCase(), app.name);
+      } catch { /* unreadable entry */ }
+    }
+  }
+  // A desktop file's own id is the surest match.
+  return new Map([...programs, ...ids]);
 }
