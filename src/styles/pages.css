@@ -27,7 +27,7 @@ button.pill-small { border-radius: 999px; padding: 6px 16px; }
 .saved { list-style: none; padding: 0; }
 .saved li { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 12px 16px; background: var(--bg-surface); border-radius: 4px; }
 .saved li span { display: flex; flex-direction: column; }
-.empty { text-align: center; color: var(--text-secondary); margin-top: 64px; }
+p.empty { text-align: center; color: var(--text-secondary); margin-top: 64px; }
 .smart-editor { max-width: 560px; margin: 0 auto; }
 .smart-editor:focus { outline: none; }
 .smart-editor section { margin: 16px 0; padding: 16px; background: var(--bg-surface); border-radius: 4px; }

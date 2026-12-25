@@ -4,11 +4,24 @@ import { dragged, isRingDrag, startDrag } from './drag';
 
 const RADIUS = 74;
 
-/** Label placement: centred above and below the end slots, outside all the others (spec 4.2). */
+/**
+ * Where each label sits from its slot, measured from the original (spec 4.2): centred above and below the end
+ * slots, beside the side ones, and off the outer corner of the diagonal ones. Clockwise from the top.
+ */
+const LABELS: readonly [dx: number, dy: number, transform: string][] = [
+  [0, -45, 'translate(-50%, -100%)'],
+  [20, -21, 'translate(0, -100%)'],
+  [38, 0, 'translate(0, -50%)'],
+  [20, 21, 'translate(0, 0)'],
+  [0, 43, 'translate(-50%, 0)'],
+  [-20, 21, 'translate(-100%, 0)'],
+  [-32, 0, 'translate(-100%, -50%)'],
+  [-20, -21, 'translate(-100%, -100%)']
+];
+
 function labelStyle(i: number, x: number, y: number) {
-  if (i === 0) return { left: x, top: y - 36, transform: 'translate(-50%, -100%)' };
-  if (i === 4) return { left: x, top: y + 36, transform: 'translate(-50%, 0)' };
-  return i < 4 ? { left: x + 36, top: y, transform: 'translate(0, -50%)' } : { left: x - 36, top: y, transform: 'translate(-100%, -50%)' };
+  const [dx, dy, transform] = LABELS[i]!;
+  return { left: x + dx, top: y + dy, transform };
 }
 
 export function RingCanvas({ profile, selected, onSelect }: { profile: RingProfile; selected: number | null; onSelect(i: number | null): void }) {
