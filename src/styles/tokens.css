@@ -257,10 +257,12 @@ button:disabled { opacity: 0.4; cursor: default; }
 .art .rib { stroke: var(--metal-dark); stroke-width: 0.9; }
 .art .button { stroke: var(--mouse-dark); stroke-width: 1.2; }
 .art .tyre { fill: none; stroke: var(--metal-light); }
-.art .tooth { fill: var(--mouse-dark); opacity: 0.85; }
 .art .gleam { fill: none; stroke: white; stroke-width: 2.6; opacity: 0.85; }
+.art .rim-shadow { fill: none; stroke: black; opacity: 0.45; }
+.art .serration { fill: none; stroke: var(--metal-light); stroke-dasharray: 0.9 1.5; }
+.art .teeth { fill: none; stroke-dasharray: 1 1.4; stroke-dashoffset: -1.1; }
+.art .teeth-lit { fill: none; stroke: white; stroke-dasharray: 0.45 1.95; stroke-dashoffset: -2.1; opacity: 0.6; }
 .art .well.black { fill: black; }
-.art .tooth-lit { fill: white; opacity: 0.7; }
 .art .bevel { fill: none; stroke: white; stroke-width: 0.9; opacity: 0.13; }
 .art .grain { opacity: 0.09; }
 .art .band { fill: var(--metal-dark); opacity: 0.65; }

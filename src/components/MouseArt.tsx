@@ -91,35 +91,37 @@ function Wheel({ id, width, height, ribs }: { id: string; width: number; height:
 }
 
 /**
- * The main wheel seen from the thumb side: a curved disc with a smooth side face and two toothed rims.
- * Drawn in the angled view's own units. The teeth are a striped paint on each rim, so they stay nearly level.
+ * The main wheel seen from the thumb side: a curved disc with a smooth side face and two toothed rims, each
+ * curving over on its own into the black front of the slot. Drawn in the angled view's own units; dashed
+ * strokes along a rim make its teeth, so they turn with the curve.
  */
 function AngledWheel({ id }: { id: string }) {
   const rims = [
-    { d: 'M252 56C268 59 281 76 282 95C282.5 101 282 106 281 111', width: 7 },
-    { d: 'M256 53C276 56 291 74 291.5 95C292 102 291 108 289.5 113', width: 6.5 }
+    { d: 'M255 59.5C268 61 280 75 280.3 92C280.5 100 280 106 279 111', width: 7 },
+    { d: 'M262 58.5C278 59 290.5 76 290.3 94C290.2 102 289.5 107 288.5 112', width: 6.3 }
   ];
   const slot = 'M251 52L269 54C284 62 296 80 297 100C297 106 296 111 294 116L277 114C270 94 261 72 251 52Z';
   return (
     <g clipPath={`url(#${id}slot)`}>
       <clipPath id={`${id}slot`}><path d={slot} /></clipPath>
-      {/* The wheel starts short of the slot's front end, leaving it black there. */}
-      <clipPath id={`${id}front`}><path d="M250 64C260 60 271 61 280 67L300 80V120H240V70Z" /></clipPath>
-      <g clipPath={`url(#${id}front)`}>
-      <pattern id={`${id}teeth`} width="10" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
-        <rect className="tooth" width="10" height="1.05" />
-        <rect className="tooth-lit" y="1.05" width="10" height="0.55" />
-      </pattern>
-      <path fill={`url(#${id}metal)`} d="M254 57C264 60 274 70 278 84C281 93 280 102 278 111L275 111C270 92 263 74 254 57Z" />
-      {rims.map((rim) => (
+      <path fill={`url(#${id}metal)`} d="M256 60C267 63 275 77 277 92C278 99 277.5 104 277.5 108C271 92 264 75 256 60Z" />
+      {/* teeth: faint where the rim faces up into the light, deep where it faces the viewer */}
+      <linearGradient id={`${id}teeth`} gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="84">
+        <stop offset="0" stopColor="var(--mouse-dark)" stopOpacity="0.22" />
+        <stop offset="1" stopColor="var(--mouse-dark)" stopOpacity="0.92" />
+      </linearGradient>
+      {/* the far rim first, so the near one overlaps it with a shadow between */}
+      {[...rims].reverse().map((rim) => (
         <g key={rim.d}>
+          <path className="rim-shadow" strokeWidth={rim.width + 1.4} d={rim.d} />
+          <path className="serration" strokeWidth={rim.width + 0.7} d={rim.d} />
           <path className="tyre" strokeWidth={rim.width} d={rim.d} />
-          <path fill="none" stroke={`url(#${id}teeth)`} strokeWidth={rim.width} d={rim.d} />
+          <path className="teeth" stroke={`url(#${id}teeth)`} strokeWidth={rim.width - 0.8} d={rim.d} />
+          <path className="teeth-lit" strokeWidth={rim.width - 0.8} d={rim.d} />
         </g>
       ))}
-      <path className="gleam" d="M255 54.5C273 58 286 76 286.5 95C287 102 286 108 285 113" />
+      <path className="gleam" d="M260 59C274 60 285.5 76 285.3 93C285.2 101 284.8 107 283.8 112" />
       <path fill={`url(#${id}barrel)`} d={slot} />
-      </g>
     </g>
   );
 }
