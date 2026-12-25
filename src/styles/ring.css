@@ -1,8 +1,10 @@
 /* Actions Ring (spec 3.8, 3.9, 4). Colours come from tokens.css. */
 .ring-landing { height: 100%; display: grid; place-items: center; }
 .ring-landing > * { grid-area: 1 / 1; }
-.ring-preview { position: relative; width: 0; height: 0; filter: blur(6px); }
+.ring-preview { position: relative; width: 0; height: 0; filter: blur(4px); }
 .ring-preview span { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--bg-surface); color: var(--accent); }
+.ring-preview span.empty { background: transparent; border: 2px dashed var(--accent-outline); box-sizing: border-box; }
+.ring-preview span.hub { width: 26px; height: 26px; margin: -13px; background: var(--node-bg); }
 button.pill { border-radius: 999px; padding: 22px 36px; font-weight: 700; z-index: 1; }
 .ring-settings { margin: 0 auto; overflow: visible; }
 .ring-editor .stage-wrap { flex-direction: column; justify-content: flex-start; }
@@ -13,7 +15,6 @@ button.chevron { border: 0; padding: 0 8px; font-size: 11px; }
 .profile-row { position: relative; display: flex; justify-content: space-between; }
 .dropdown .active { color: var(--accent); }
 .submenu { position: absolute; right: 0; top: 100%; z-index: 4; display: flex; flex-direction: column; align-items: stretch; background: var(--bg-surface); border: 1px solid var(--accent); border-radius: 4px; }
-.profile-bar { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 34px; margin-top: 8px; }
 .no-profiles { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--text-secondary); }
 .ring { position: relative; width: 0; height: 0; margin: auto; }
 .ring-center { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--node-bg); }

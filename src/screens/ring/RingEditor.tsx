@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Icons } from '../../components/art';
 import { Toggle } from '../../components/controls';
 import { useEscape } from '../../components/useEscape';
-import { canRemove, profileOf, redo, setSlot, undo, useHistory, useRing, type RingProfile } from '../../store/ring';
+import { profileOf, redo, setSlot, undo, useHistory, useRing } from '../../store/ring';
 import { ActionBrowser } from './ActionBrowser';
 import { AddProfile } from './AddProfile';
 import { ProfileTabs } from './ProfileTabs';
@@ -17,7 +17,6 @@ export function RingEditor({ onClose }: { onClose(): void }) {
   const [adding, setAdding] = useState(false);
   const [popup, setPopup] = useState<'wrench' | 'gear' | null>(null);
   const [dragging, setDragging] = useState(false);
-  const [deleting, setDeleting] = useState<RingProfile | null>(null);
   const [emptied, setEmptied] = useState(false);
   const profile = profileOf(state, app) ?? profileOf(state, '')!;
   const action = selected === null ? null : profile.slots[selected] ?? null;
@@ -31,12 +30,7 @@ export function RingEditor({ onClose }: { onClose(): void }) {
       onDragStart={(e) => { if (isRingDrag(e)) setDragging(true); }} onDragEnd={() => setDragging(false)} onDrop={() => setDragging(false)}>
       <div className="stage-wrap">
         <button className="bare overlay-back" aria-label="Back to Actions Ring" onClick={onClose}>{Icons.back}</button>
-        <ProfileTabs app={app} onApp={(a) => { setApp(a); deselect(); }} onAdd={() => setAdding(true)}
-          deleting={deleting} onDelete={setDeleting} onEmptied={() => setEmptied(true)} />
-        <div className="profile-bar">
-          <strong>{profile.name}</strong>
-          {canRemove(state, profile) && <button className="destructive" onClick={() => setDeleting(profile)}>Delete profile</button>}
-        </div>
+        <ProfileTabs app={app} onApp={(a) => { setApp(a); deselect(); }} onAdd={() => setAdding(true)} onEmptied={() => setEmptied(true)} />
         {emptied && !state.profiles.some((p) => p.app) && (
           <div className="no-profiles" role="status">
             <p>No application profiles</p>

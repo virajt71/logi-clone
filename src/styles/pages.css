@@ -1,6 +1,6 @@
 /* Add Device, Smart Actions, Application Settings (spec 3.3, 3.10, 3.12). Colours come from tokens.css. */
 .spaced { margin-top: 24px !important; }
-.section-screen aside h1.wraps { white-space: normal; font-size: 24px; }
+.section-screen aside h1.wraps { white-space: normal; font-size: 20px; }
 .wizard { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; text-align: center; }
 .wizard-bar { align-self: stretch; display: flex; justify-content: space-between; }
 button.wizard-tile { display: flex; justify-content: space-between; align-items: center; width: min(100%, 420px); background: var(--bg-surface); text-align: left; padding: 16px 20px; }

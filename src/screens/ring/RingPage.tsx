@@ -13,8 +13,10 @@ function Layout() {
   return (
     <div className="ring-landing">
       <div className="ring-preview" aria-hidden="true">
-        {slots.map((a, i) => a && (
-          <span key={i} style={{ left: Math.sin((i * Math.PI) / 4) * 90, top: -Math.cos((i * Math.PI) / 4) * 90 }}><ActionIcon name={a} /></span>
+        <span className="hub" />
+        {slots.map((a, i) => (
+          <span key={i} className={a ? undefined : 'empty'}
+            style={{ left: Math.sin((i * Math.PI) / 4) * 120, top: -Math.cos((i * Math.PI) / 4) * 120 }}>{a && <ActionIcon name={a} />}</span>
         ))}
       </div>
       <button className="primary pill" onClick={() => setEditing(true)}>CUSTOMIZE RING →</button>
