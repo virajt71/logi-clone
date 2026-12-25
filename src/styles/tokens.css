@@ -166,27 +166,30 @@ button.link { border: 0; padding: 6px 10px; color: var(--accent); font-weight: 7
 
 /* Keyboard screens (spec 3.5, 3.7) */
 .keyboard-stage { width: 100%; max-width: 760px; }
-.keyboard-board { display: block; container-type: inline-size; position: relative; isolation: isolate; width: 100%; aspect-ratio: 22.8 / 6.9; background: var(--key-bar); border-radius: 1.2% / 4%; box-shadow: 0 10px 24px var(--backdrop); }
+.keyboard-board { display: block; container-type: inline-size; position: relative; isolation: isolate; width: 100%; aspect-ratio: 22.66 / 6.9; background: var(--key-bar); border-radius: 1.2% / 4%; box-shadow: 0 10px 24px var(--backdrop); }
 /* the metal plate, set into the case */
 .keyboard-board::before { content: ''; position: absolute; z-index: -1; inset: 7.4% 0.45% 1% 0.45%; border-radius: 1.2% / 4%; background: radial-gradient(ellipse 30% 60% at 70% 75%, rgb(255 255 255 / 12%), transparent), linear-gradient(rgb(255 255 255 / 10%), transparent 25%), var(--key-plate); }
 .board-bar { position: absolute; left: 94.3%; top: 3.2%; width: 1.2%; height: 1.5%; border-radius: 4px; background: var(--led); opacity: 0.8; }
 /* a keycap: sloped sides, then the top face it carries */
-.cap { position: absolute; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.35cqw; padding: 0.55cqw 0 0; border-radius: 0.4cqw; background: var(--key-mid-side); border: 1px solid transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 0.25cqw 0.35cqw rgb(0 0 0 / 55%); color: var(--legend); }
+.cap { position: absolute; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.46cqw; padding: 0.42cqw 0 0; border-radius: 0.4cqw; background: var(--key-mid-side); border: 1px solid transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 0.25cqw 0.35cqw rgb(0 0 0 / 55%); color: var(--legend); }
 .cap::before { content: ''; position: absolute; z-index: -1; inset: 0 0.4cqw 0.3cqw; border-radius: 0.35cqw; background: linear-gradient(rgb(255 255 255 / 2%), rgb(255 255 255 / 8%)), var(--key-mid); }
 .cap.dark { background: var(--key-dark-side); }
 .cap.dark::before { background: linear-gradient(rgb(255 255 255 / 1%), rgb(255 255 255 / 6%)), var(--key-dark); }
 .legend { font-size: 1.3cqw; font-weight: 400; line-height: 1; white-space: pre; }
 .legend.letter { word-spacing: 0.35cqw; }
-.legend.mod { font-size: 1.05cqw; }
+.legend.mod { font-size: 1cqw; }
 svg.legend { width: 1.3cqw; height: 1.3cqw; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 svg.legend.filled { fill: currentColor; stroke: none; }
+svg.legend.wide { width: 1.9cqw; height: 1.7cqw; stroke-width: 1.5; }
+svg.legend .solid { fill: currentColor; fill-rule: evenodd; stroke: none; }
 .legend.sub { font-size: 1.05cqw; opacity: 0.55; }
 svg.legend.sub { width: 1.2cqw; height: 1.2cqw; }
 .pair { display: flex; align-items: center; gap: 0.25cqw; }
 .pair .legend.sub { opacity: 1; width: 1.4cqw; height: 1.4cqw; }
 .homing { position: absolute; bottom: 1cqw; width: 1.1cqw; height: 0.15cqw; background: rgb(255 255 255 / 45%); }
-.tall { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.tall { display: flex; flex-direction: column; margin-top: 2.2cqw; }
 .tall .legend.sub { position: absolute; bottom: 0.9cqw; left: 0; right: 0; text-align: center; }
+.cap:has(svg.legend) { padding-top: 0.26cqw; }
 .dash { width: 1.5cqw; height: 0.15cqw; margin-top: 0.4cqw; background: var(--legend); }
 button.cap.key { border-color: rgb(255 255 255 / 70%); }
 button.cap.key:hover, button.cap.key[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
