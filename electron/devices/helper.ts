@@ -18,6 +18,18 @@ export function helperPath(appPath: string, env = process.env.LOGI_CLONE_HIDPP_H
   return candidates.find((p) => existsSync(p)) ?? null;
 }
 
+/** Closes a helper's input and waits for it to leave, killing one that does not. */
+export function stopChild(child: ChildProcessWithoutNullStreams | null, patience = 3000): Promise<void> {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
+  return new Promise((resolve) => {
+    const kill = setTimeout(() => child.kill('SIGKILL'), patience);
+    const gone = () => { clearTimeout(kill); resolve(); };
+    child.once('exit', gone);
+    child.once('error', gone);
+    child.stdin.end();
+  });
+}
+
 export class DeviceHelper {
   devices: ConnectedDevice[] = [];
   private child: ChildProcessWithoutNullStreams | null = null;
@@ -56,11 +68,14 @@ export class DeviceHelper {
     this.send();
   }
 
-  /** Closing its input lets the helper give the mouse back before it exits. */
-  dispose(): void {
+  /**
+   * Closing its input lets the helper give the mouse back before it exits. Resolves once it is gone;
+   * one that does not leave in time is killed.
+   */
+  dispose(patience = 3000): Promise<void> {
     this.disposed = true;
     clearTimeout(this.timer);
-    this.child?.stdin.end();
+    return stopChild(this.child, patience);
   }
 
   private send(): void {

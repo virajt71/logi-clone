@@ -7,6 +7,7 @@ mod gesture;
 mod hidpp;
 mod hook;
 mod inject;
+mod tray;
 
 use std::io::{BufRead, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -52,6 +53,11 @@ fn say(value: serde_json::Value) -> bool {
 
 fn main() -> anyhow::Result<()> {
     let _ = log::set_logger(&Stderr);
+    // The tray is a process of its own, so that it stays while the device side restarts.
+    let mut args = std::env::args().skip(1);
+    if args.next().as_deref() == Some("--tray") {
+        return tray::run(args.next().unwrap_or_default());
+    }
     log::set_max_level(if std::env::var_os("HIDPP_DEBUG").is_some() { log::LevelFilter::Debug } else { log::LevelFilter::Info });
     let (tx, rx) = channel();
     let mut engine = engine::Engine::new(tx.clone())?;

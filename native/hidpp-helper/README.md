@@ -15,3 +15,5 @@ Changes from the original:
 `cargo test -- --ignored --test-threads=1` drives the remapping with a made-up mouse (needs `/dev/uinput`).
 
 `hidpp-helper --probe` prints the connected devices and their current settings without writing anything.
+
+`hidpp-helper --tray <name>` is separate from the above: it shows the app's tray icon (with `ksni`), prints `{"type":"open"}` or `{"type":"exit"}` for a menu choice, and leaves when its input closes.

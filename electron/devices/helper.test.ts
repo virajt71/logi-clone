@@ -32,6 +32,18 @@ describe('DeviceHelper', () => {
     await vi.waitFor(() => expect(ring.mock.calls.length).toBeGreaterThanOrEqual(2), { timeout: 8000, interval: 100 });
   }, 10_000);
 
+  it('is gone once disposed, even one that ignores its closing input', async () => {
+    const stubborn = `console.log('{"type":"ring"}'); setInterval(() => {}, 1000);`;
+    const ring = vi.fn();
+    helper = new DeviceHelper(process.execPath, ring, ['-e', stubborn]);
+    helper.start();
+    await vi.waitFor(() => expect(ring).toHaveBeenCalled(), { timeout: 5000 });
+    const before = Date.now();
+    await helper.dispose(200);
+    expect(Date.now() - before).toBeGreaterThanOrEqual(150);
+    await helper.dispose();
+  });
+
   it('does nothing without a binary', () => {
     helper = new DeviceHelper(null, () => {});
     helper.start();

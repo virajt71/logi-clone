@@ -17,6 +17,8 @@ import { DeviceHelper, helperPath } from './devices/helper';
 import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
 import { APPS_CHANNELS } from '../shared/apps';
 import { appFromFile, listApps, windowNames } from './apps';
+import { APP_NAME, createTray } from './tray';
+import { raiseWindows, unloadRaise } from './raise';
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
 async function createEngine(): Promise<FlowEngine> {
@@ -37,7 +39,7 @@ function createWindow(engine: FlowEngine): BrowserWindow {
     resizable: false,
     maximizable: false,
     fullscreenable: false,
-    title: 'Logi Clone',
+    title: APP_NAME,
     backgroundColor: '#1A1A1A',
     autoHideMenuBar: true,
     webPreferences: {
@@ -79,7 +81,7 @@ function setUpRing(): () => void {
 }
 
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
-function setUpDevices(openRing: () => void): void {
+function setUpDevices(openRing: () => void): () => Promise<void> {
   const helper = new DeviceHelper(helperPath(app.getAppPath()), openRing);
   let saved: SavedSettings = {};
   let front: string | null = null;
@@ -105,14 +107,25 @@ function setUpDevices(openRing: () => void): void {
   });
   app.on('will-quit', () => focus.stop());
   ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
-  app.on('will-quit', () => helper.dispose());
   helper.start();
+  return () => helper.dispose();
 }
 
-// A second copy would take over the first one's shortcut.
-if (!app.requestSingleInstanceLock()) app.exit();
+let mainWindow: BrowserWindow | null = null;
+let quitting = false;
 
-app.whenReady().then(async () => {
+/** Brings back the one window, whether it is hidden, minimized or behind others. */
+function showWindow(): void {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  // A hidden window comes up in front by being shown. One already on the desktop has to be raised.
+  const onDesktop = mainWindow.isVisible();
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+  if (onDesktop) raiseWindows(app.getPath('userData'));
+}
+
+async function start(): Promise<void> {
   const engine = await createEngine();
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());
   ipcMain.handle(FLOW_CHANNELS.start, () => engine.startDiscovery());
@@ -125,12 +138,25 @@ app.whenReady().then(async () => {
   ipcMain.handle(FLOW_CHANNELS.forget, (_e, peerId: unknown) => {
     if (typeof peerId === 'string') engine.forget(peerId);
   });
-  app.on('window-all-closed', () => {
-    engine.dispose();
-    app.quit();
-  });
-  setUpDevices(setUpRing());
+  const stopDevices = setUpDevices(setUpRing());
   const win = createWindow(engine);
+  mainWindow = win;
+  // Closing only hides the window. The app carries on until Exit in the tray, or the session ends.
+  win.on('close', (e) => {
+    if (quitting) return;
+    e.preventDefault();
+    closePopup();
+    win.hide();
+  });
+  const removeTray = createTray(helperPath(app.getAppPath()), showWindow, () => app.quit());
+
+  // Every way of quitting ends here. Wait for the device helper to give the mouse back before leaving.
+  app.once('will-quit', (e) => {
+    e.preventDefault();
+    engine.dispose();
+    unloadRaise();
+    void Promise.allSettled([removeTray(), stopDevices()]).then(() => app.exit());
+  });
   setUpProfileFiles(win);
   ipcMain.handle(APPS_CHANNELS.list, () => listApps());
   ipcMain.handle(APPS_CHANNELS.pick, async () => {
@@ -143,5 +169,14 @@ app.whenReady().then(async () => {
     return filePaths[0] ? appFromFile(filePaths[0]) : null;
   });
   win.on('closed', closePopup);
-  app.on('second-instance', () => { if (!win.isDestroyed()) { win.restore(); win.focus(); } });
-});
+}
+
+// One instance per user: a later launch only hands over to the first and ends. Electron takes the
+// lock atomically, so two launches at the same moment cannot both get it.
+if (!app.requestSingleInstanceLock()) {
+  app.exit();
+} else {
+  app.on('second-instance', showWindow);
+  app.on('before-quit', () => { quitting = true; });
+  void app.whenReady().then(start);
+}
