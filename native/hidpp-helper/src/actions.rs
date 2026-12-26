@@ -28,6 +28,7 @@ pub fn output(id: &str) -> Option<Output> {
         "toggle_smart_shift" => Output::ToggleSmartShift,
         "mouse_left_click" => Output::Mouse(K::BTN_LEFT),
         "mouse_middle_click" => Output::Mouse(K::BTN_MIDDLE),
+        "mouse_right_click" => Output::Mouse(K::BTN_RIGHT),
         "mouse_back_click" => Output::Mouse(K::BTN_SIDE),
         "mouse_forward_click" => Output::Mouse(K::BTN_EXTRA),
         _ => Output::Keys(match id {

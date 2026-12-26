@@ -7,11 +7,11 @@ import { ActionIcon } from '../ring/ActionIcon';
 const RADIUS = 92;
 const CLOSE_MS = 90;
 
-/** The ring that opens at the cursor. It shows the general profile; choosing runs nothing (actions are mocked). */
+/** The ring that opens at the cursor. It shows the general profile. */
 export function RingPopup() {
   const slots = useRing((s) => profileOf(s, '')!.slots);
   const [current, setCurrent] = useState<number | null>(null);
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [picked, setPicked] = useState(false);
   const [closing, setClosing] = useState(false);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const filled = slots.flatMap((a, i) => (a ? [i] : []));
@@ -35,9 +35,13 @@ export function RingPopup() {
     return () => window.removeEventListener('keydown', onKey);
   }, [current, filled, close]);
 
+  // No message on picking: the ring just goes, and the item runs.
   const choose = (action: string) => {
-    setChosen(action);
-    setTimeout(close, 600);
+    setPicked(true);
+    const bridge = window.ringBridge;
+    if (!bridge) return close();
+    // The app closes the ring itself before it runs the item; one it cannot run is closed here.
+    void bridge.run(action).then((ran) => { if (!ran) close(); });
   };
 
   return (
@@ -55,9 +59,7 @@ export function RingPopup() {
           ) : <span key={i} className="bubble empty" style={style} />;
         })}
         <button className="bubble-center" aria-label="Close the ring" onClick={close}>×</button>
-        {(chosen ?? (current !== null && slots[current])) && (
-          <output className="ring-label">{chosen ? `✓ ${chosen}` : slots[current!]}</output>
-        )}
+        {!picked && current !== null && slots[current] && <output className="ring-label">{slots[current]}</output>}
       </div>
     </main>
   );

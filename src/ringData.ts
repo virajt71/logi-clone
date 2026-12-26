@@ -1,4 +1,4 @@
-/** Actions Ring plugins and actions (spec 3.8). All mocked: nothing runs. */
+/** Actions Ring plugins and actions (spec 3.8). What they do is in electron/ring/run.ts. */
 export interface Category { name: string; actions: readonly string[] }
 export interface Plugin { id: string; badge: string; name: string; title: string; categories: Category[] }
 

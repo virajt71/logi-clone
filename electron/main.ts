@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -10,10 +10,12 @@ import { RING_CHANNELS } from '../shared/ring/bridge';
 import { DesktopShortcut } from './ring/desktop';
 import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
+import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type SavedSettings } from '../shared/devices';
 import { helperConfig, settingsFor } from './devices/config';
 import { FocusWatcher } from './devices/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
+import { readSaved, writeSaved } from './devices/saved';
 import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
 import { APPS_CHANNELS } from '../shared/apps';
 import { appFromFile, listApps, windowNames } from './apps';
@@ -81,7 +83,7 @@ function setUpRing(): () => void {
 }
 
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
-function setUpDevices(openRing: () => void): () => Promise<void> {
+function setUpDevices(openRing: () => void): DeviceHelper {
   const helper = new DeviceHelper(helperPath(app.getAppPath()), openRing);
   let saved: SavedSettings = {};
   let front: string | null = null;
@@ -97,18 +99,42 @@ function setUpDevices(openRing: () => void): () => Promise<void> {
     front = next;
     apply();
   });
-  ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
-    if (!settings || typeof settings !== 'object') return;
-    saved = settings as SavedSettings;
+  const use = (settings: SavedSettings) => {
+    saved = settings;
     // Windows are only watched while there is an application profile to switch to.
     if (Object.keys(saved.apps ?? {}).length) focus.start();
     else { focus.stop(); front = null; }
     apply();
+  };
+  ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
+    if (!settings || typeof settings !== 'object') return;
+    writeSaved(app.getPath('userData'), settings as SavedSettings);
+    use(settings as SavedSettings);
   });
+  // Last run's settings, so that the mouse does not wait for the page to load.
+  use(readSaved(app.getPath('userData')));
   app.on('will-quit', () => focus.stop());
   ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
   helper.start();
-  return () => helper.dispose();
+  return helper;
+}
+
+/** Runs the item picked in the ring, once the ring is out of the way and the previous window has focus again. */
+function setUpRingActions(helper: DeviceHelper): void {
+  const desktop: Desktop = {
+    open: (target) => void shell.openPath(target).then((error) => { if (error) console.warn(`[ring] ${error}`); }),
+    showApp: showWindow,
+    home: app.getPath('home'),
+    documents: app.getPath('documents')
+  };
+  ipcMain.handle(RING_CHANNELS.run, (_e, name: unknown) => {
+    const step = typeof name === 'string' ? stepFor(name) : null;
+    if (!step || ('keys' in step && !helper.running)) return false;
+    closePopup();
+    // Time for the desktop to hand focus back to the window underneath.
+    setTimeout(() => ('keys' in step ? void helper.run(step.keys) : step.own(desktop)), 250);
+    return true;
+  });
 }
 
 let mainWindow: BrowserWindow | null = null;
@@ -126,6 +152,9 @@ function showWindow(): void {
 }
 
 async function start(): Promise<void> {
+  // First, so that the devices are being set up while the rest of the app loads.
+  const helper = setUpDevices(setUpRing());
+  setUpRingActions(helper);
   const engine = await createEngine();
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());
   ipcMain.handle(FLOW_CHANNELS.start, () => engine.startDiscovery());
@@ -138,7 +167,6 @@ async function start(): Promise<void> {
   ipcMain.handle(FLOW_CHANNELS.forget, (_e, peerId: unknown) => {
     if (typeof peerId === 'string') engine.forget(peerId);
   });
-  const stopDevices = setUpDevices(setUpRing());
   const win = createWindow(engine);
   mainWindow = win;
   // Closing only hides the window. The app carries on until Exit in the tray, or the session ends.
@@ -155,7 +183,7 @@ async function start(): Promise<void> {
     e.preventDefault();
     engine.dispose();
     unloadRaise();
-    void Promise.allSettled([removeTray(), stopDevices()]).then(() => app.exit());
+    void Promise.allSettled([removeTray(), helper.dispose()]).then(() => app.exit());
   });
   setUpProfileFiles(win);
   ipcMain.handle(APPS_CHANNELS.list, () => listApps());

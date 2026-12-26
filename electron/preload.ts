@@ -18,6 +18,7 @@ const CH = {
   ringShortcut: 'ring:set-shortcut',
   ringOpen: 'ring:open',
   ringClose: 'ring:close',
+  ringRun: 'ring:run',
   ringExport: 'ring:export-profile',
   ringImport: 'ring:open-profile',
   minimize: 'window:minimize',
@@ -48,6 +49,7 @@ const ring: RingBridge = {
   setShortcut: (shortcut, size) => ipcRenderer.invoke(CH.ringShortcut, shortcut, size),
   open: () => ipcRenderer.invoke(CH.ringOpen),
   close: () => ipcRenderer.invoke(CH.ringClose),
+  run: (action) => ipcRenderer.invoke(CH.ringRun, action),
   exportProfile: (bytes, fileName) => ipcRenderer.invoke(CH.ringExport, bytes, fileName),
   openProfile: () => ipcRenderer.invoke(CH.ringImport)
 };

@@ -19,10 +19,26 @@ pub fn hidpp_nodes(api: &HidApi) -> Vec<DeviceInfo> {
     nodes
 }
 
+/// The USB interface a node hangs off. A Unifying receiver and the node it adds for a paired device share
+/// one, so these lead to the same hardware and are not to be probed at once.
+pub fn interface_of(info: &DeviceInfo) -> String {
+    let path = info.path().to_string_lossy();
+    let node = path.rsplit('/').next().unwrap_or_default();
+    match std::fs::canonicalize(format!("/sys/class/hidraw/{node}/device")) {
+        Ok(real) => real.iter().map(|p| p.to_string_lossy()).take_while(|p| !is_hid_name(p)).collect::<Vec<_>>().join("/"),
+        Err(_) => path.into_owned(),
+    }
+}
+
+/// HID devices are named bus:vendor:product.n; the first of them in a path sits right under the interface.
+fn is_hid_name(part: &str) -> bool {
+    part.matches(':').count() == 2 && part.starts_with("000") && part.contains('.') && part.len() == 19
+}
+
 /// Every device answering behind one node: the node itself (direct or Bluetooth) or a receiver's paired slots.
-pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8]) -> Vec<HidppClient> {
+/// Each is handed over as soon as it is known, as a silent slot takes a while to give up on.
+pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8], mut found: impl FnMut(HidppClient)) {
     let path: &CStr = info.path();
-    let mut found = Vec::new();
     for dev_idx in [0xFF, 1, 2, 3, 4, 5, 6] {
         if skip.contains(&dev_idx) {
             if dev_idx == 0xFF {
@@ -38,13 +54,12 @@ pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8]) -> Vec<HidppClien
             false
         });
         if usable {
-            found.push(client);
+            found(client);
             if dev_idx == 0xFF {
                 break;
             }
         }
     }
-    found
 }
 
 impl HidppClient {

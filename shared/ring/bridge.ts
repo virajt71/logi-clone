@@ -2,6 +2,7 @@ export const RING_CHANNELS = {
   setShortcut: 'ring:set-shortcut',
   open: 'ring:open',
   close: 'ring:close',
+  run: 'ring:run',
   exportProfile: 'ring:export-profile',
   openProfile: 'ring:open-profile'
 } as const;
@@ -14,6 +15,8 @@ export interface RingBridge {
   setShortcut(shortcut: string, size: string): Promise<ShortcutStatus>;
   open(): Promise<void>;
   close(): Promise<void>;
+  /** Performs an item. True closes the ring by itself; false means the item cannot be run. */
+  run(action: string): Promise<boolean>;
   /** Asks where to save; does nothing when cancelled. */
   exportProfile(bytes: Uint8Array, fileName: string): Promise<void>;
   /** The chosen file's bytes, or null when cancelled. */

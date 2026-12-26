@@ -27,22 +27,36 @@ pub struct DeviceReport {
 /// The device slots already open, which a scan leaves alone.
 type Open = Vec<(String, u8)>;
 
-/// Probes every node for devices that are not open yet.
-fn find(api: &mut hidapi::HidApi, open: &Open) -> Vec<HidppClient> {
+/// Probes every node for devices that are not open yet, separate receivers at the same time, and
+/// hands each device over as it answers.
+fn find(api: &mut hidapi::HidApi, open: &Open, found: impl Fn(HidppClient) + Sync) {
     if let Err(e) = api.refresh_devices() {
         log::warn!("[engine] could not list devices: {e}");
-        return Vec::new();
+        return;
     }
-    let mut found = Vec::new();
+    let mut interfaces: HashMap<String, Vec<hidapi::DeviceInfo>> = HashMap::new();
     for info in device::hidpp_nodes(api) {
-        let path = info.path().to_string_lossy();
-        let skip: Vec<u8> = open.iter().filter(|(p, _)| *p == path).map(|(_, slot)| *slot).collect();
-        for mut client in device::open_node(api, &info, &skip) {
-            client.battery = client.read_battery();
-            found.push(client);
-        }
+        interfaces.entry(device::interface_of(&info)).or_default().push(info);
     }
-    found
+    let found = &found;
+    std::thread::scope(|scope| {
+        for nodes in interfaces.values() {
+            scope.spawn(move || {
+                let api = match hidapi::HidApi::new() {
+                    Ok(api) => api,
+                    Err(e) => return log::warn!("[engine] could not open hidapi: {e}"),
+                };
+                for info in nodes {
+                    let path = info.path().to_string_lossy();
+                    let skip: Vec<u8> = open.iter().filter(|(p, _)| *p == path).map(|(_, slot)| *slot).collect();
+                    device::open_node(&api, info, &skip, |mut client| {
+                        client.battery = client.read_battery();
+                        found(client);
+                    });
+                }
+            });
+        }
+    });
 }
 
 /// Scanning can wait seconds on a sleeping device, so it has a thread of its own.
@@ -51,7 +65,10 @@ fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
     let (ask, asked) = channel::<Open>();
     std::thread::Builder::new().name("scan".into()).spawn(move || {
         for open in asked {
-            if events.send(Message::Found(find(&mut api, &open))).is_err() {
+            find(&mut api, &open, |client| {
+                let _ = events.send(Message::Found(Box::new(client)));
+            });
+            if events.send(Message::Scanned).is_err() {
                 break;
             }
         }
@@ -228,25 +245,31 @@ impl Engine {
     }
 
     /// Takes in what a scan found. Devices are matched by unit id, as one can be reached through two nodes.
-    pub fn add(&mut self, found: Vec<HidppClient>) {
-        self.scanning = false;
-        for client in found {
-            let known = self.clients.iter().any(|c| !c.unit_id.is_empty() && c.unit_id == client.unit_id);
-            if known {
-                continue;
-            }
-            log::info!("[engine] found {} (slot {})", client.name, client.dev_idx);
-            self.clients.push(client);
-            let i = self.clients.len() - 1;
-            self.apply(i, None);
-            self.last_hooks = None;
+    pub fn add(&mut self, client: HidppClient) {
+        let known = self.clients.iter().any(|c| !c.unit_id.is_empty() && c.unit_id == client.unit_id);
+        if known {
+            return;
         }
+        log::info!("[engine] found {} (slot {})", client.name, client.dev_idx);
+        self.clients.push(client);
+        let i = self.clients.len() - 1;
+        self.apply(i, None);
+        self.last_hooks = None;
+    }
+
+    pub fn scan_finished(&mut self) {
+        self.scanning = false;
     }
 
     /// One scan, waited for. Used by `--probe`.
     pub fn scan_now(&mut self) -> anyhow::Result<()> {
-        let found = find(&mut hidapi::HidApi::new()?, &self.open_slots());
-        self.add(found);
+        let found = Mutex::new(Vec::new());
+        find(&mut hidapi::HidApi::new()?, &self.open_slots(), |client| {
+            found.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(client);
+        });
+        for client in found.into_inner().unwrap_or_else(std::sync::PoisonError::into_inner) {
+            self.add(client);
+        }
         Ok(())
     }
 
@@ -378,7 +401,7 @@ impl Engine {
     }
 
     /// Performs an action. `holder` is the button that keeps a mouse-button action pressed.
-    fn run(&mut self, id: &str, holder: Option<&'static str>) -> bool {
+    pub fn run(&mut self, id: &str, holder: Option<&'static str>) -> bool {
         let Some(action) = output(id) else {
             log::warn!("[engine] unknown action {id}");
             return false;

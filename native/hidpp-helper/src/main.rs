@@ -17,7 +17,11 @@ use std::time::Duration;
 pub enum Message {
     Configure(config::Config),
     Hook(hook::HookEvent),
-    Found(Vec<hidpp::HidppClient>),
+    /// Perform one action, as picked in the Actions Ring.
+    Run(String),
+    Found(Box<hidpp::HidppClient>),
+    /// A scan has looked everywhere.
+    Scanned,
     /// The app has gone.
     Quit,
 }
@@ -26,6 +30,7 @@ pub enum Message {
 #[serde(tag = "type", rename_all = "lowercase")]
 enum Request {
     Config { config: config::Config },
+    Run { action: String },
 }
 
 static STOP: AtomicBool = AtomicBool::new(false);
@@ -82,6 +87,9 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::Config { config }) => {
                     let _ = tx.send(Message::Configure(config));
                 }
+                Ok(Request::Run { action }) => {
+                    let _ = tx.send(Message::Run(action));
+                }
                 Err(e) => log::warn!("[main] ignored a message: {e}"),
             }
         }
@@ -101,7 +109,9 @@ fn main() -> anyhow::Result<()> {
             match message {
                 Message::Configure(config) => engine.configure(config),
                 Message::Hook(event) => ring |= engine.on_hook(event),
-                Message::Found(devices) => engine.add(devices),
+                Message::Run(action) => ring |= engine.run(&action, None),
+                Message::Found(device) => engine.add(*device),
+                Message::Scanned => engine.scan_finished(),
                 Message::Quit => return Ok(()),
             }
             next = rx.try_recv().ok();

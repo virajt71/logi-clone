@@ -68,6 +68,17 @@ export class DeviceHelper {
     this.send();
   }
 
+  get running(): boolean {
+    return this.child !== null;
+  }
+
+  /** Performs one action now. False when there is no helper to do it. */
+  run(action: string): boolean {
+    if (!this.child) return false;
+    this.child.stdin.write(`${JSON.stringify({ type: 'run', action })}\n`);
+    return true;
+  }
+
   /**
    * Closing its input lets the helper give the mouse back before it exits. Resolves once it is gone;
    * one that does not leave in time is killed.
