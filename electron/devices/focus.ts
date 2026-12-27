@@ -3,7 +3,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { isKde, qdbus } from '../ring/desktop';
+import { isKde, qdbus } from '../kde';
 
 const SCRIPT_NAME = 'logi-clone-focus';
 

@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { isKde, qdbus } from './ring/desktop';
+import { isKde, qdbus } from './kde';
 import { RING_TITLE } from './ring/kwin';
 
 const SCRIPT_NAME = 'logi-clone-raise';
