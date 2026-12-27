@@ -16,6 +16,9 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 const SCAN_EVERY: Duration = Duration::from_secs(10);
+/// Just after launch a device may still be asleep or coming up, so a scan is followed by another much sooner.
+const STARTING: Duration = Duration::from_secs(30);
+const STARTING_PAUSE: Duration = Duration::from_secs(1);
 const BATTERY_EVERY: Duration = Duration::from_secs(300);
 
 #[derive(Serialize, PartialEq, Clone)]
@@ -52,8 +55,10 @@ fn find(api: &mut hidapi::HidApi, open: &Open, found: impl Fn(HidppClient) + Syn
                     let path = info.path().to_string_lossy();
                     let skip: Vec<u8> = open.iter().filter(|(p, _)| *p == path).map(|(_, slot)| *slot).collect();
                     device::open_node(&api, info, &skip, |mut client| {
+                        crate::timing::mark(format_args!("features read: {}", client.name));
                         client.battery = client.read_battery();
                         client.refresh_keyboard();
+                        crate::timing::mark(format_args!("state read: {}", client.name));
                         found(client);
                     });
                 }
@@ -68,15 +73,26 @@ fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
     let (ask, asked) = channel::<Open>();
     std::thread::Builder::new().name("scan".into()).spawn(move || {
         for open in asked {
+            crate::timing::mark("scan started");
             find(&mut api, &open, |client| {
                 let _ = events.send(Message::Found(Box::new(client)));
             });
+            crate::timing::mark("scan finished");
             if events.send(Message::Scanned).is_err() {
                 break;
             }
         }
     })?;
     Ok(ask)
+}
+
+/// Whether to scan again, going by how long ago the last scan began and ended.
+fn scan_due(running: Duration, began: Option<Duration>, ended: Option<Duration>) -> bool {
+    match began {
+        None => true,
+        Some(_) if running < STARTING => ended.is_some_and(|t| t >= STARTING_PAUSE),
+        Some(began) => began >= SCAN_EVERY,
+    }
 }
 
 pub struct Engine {
@@ -98,6 +114,8 @@ pub struct Engine {
     pressed: HashMap<&'static str, Key>,
     last_thumb: Option<Instant>,
     last_scan: Option<Instant>,
+    scan_ended: Option<Instant>,
+    started: Instant,
     last_hooks: Option<Instant>,
     last_battery: Instant,
     last_retry: Instant,
@@ -172,6 +190,8 @@ impl Engine {
             pressed: HashMap::new(),
             last_thumb: None,
             last_scan: None,
+            scan_ended: None,
+            started: Instant::now(),
             last_hooks: None,
             last_battery: Instant::now(),
             last_retry: Instant::now(),
@@ -256,7 +276,8 @@ impl Engine {
 
     /// One turn of the loop. Returns true when Actions Ring should open.
     pub fn tick(&mut self) -> bool {
-        if !self.scanning && self.last_scan.is_none_or(|t| t.elapsed() >= SCAN_EVERY) {
+        let since = |t: Option<Instant>| t.map(|t| t.elapsed());
+        if !self.scanning && scan_due(self.started.elapsed(), since(self.last_scan), since(self.scan_ended)) {
             self.last_scan = Some(Instant::now());
             self.scanning = self.scanner.send(self.open_slots()).is_ok();
         }
@@ -301,11 +322,13 @@ impl Engine {
         self.clients.push(client);
         let i = self.clients.len() - 1;
         self.apply(i, None);
+        crate::timing::mark(format_args!("ready: {}", self.clients[i].name));
         self.last_hooks = None;
     }
 
     pub fn scan_finished(&mut self) {
         self.scanning = false;
+        self.scan_ended = Some(Instant::now());
     }
 
     /// One scan, waited for. Used by `--probe`.

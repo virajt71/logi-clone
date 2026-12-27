@@ -7,6 +7,7 @@ mod gesture;
 mod hidpp;
 mod hook;
 mod inject;
+mod timing;
 mod tray;
 
 use std::io::{BufRead, Write};
@@ -101,6 +102,7 @@ fn say(value: serde_json::Value) -> bool {
 }
 
 fn main() -> anyhow::Result<()> {
+    timing::start();
     let _ = log::set_logger(&Stderr);
     // The tray is a process of its own, so that it stays while the device side restarts.
     let mut args = std::env::args().skip(1);

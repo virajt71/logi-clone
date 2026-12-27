@@ -6,30 +6,85 @@ use std::ffi::CStr;
 
 const RECEIVERS: [u16; 2] = [0xC548, 0xC52B];
 
-/// The hidraw nodes that can carry HID++: Logitech vendor pages and receivers.
+/// The hidraw nodes worth asking: Logitech vendor pages and receivers, without the ones known never to answer.
 pub fn hidpp_nodes(api: &HidApi) -> Vec<DeviceInfo> {
     let mut nodes: Vec<DeviceInfo> = api
         .device_list()
-        .filter(|d| d.vendor_id() == LOGI_VID && (d.usage_page() >= 0xFF00 || RECEIVERS.contains(&d.product_id())))
+        .filter(|d| d.vendor_id() == LOGI_VID && (d.usage_page() >= 0xFF00 || is_receiver(d)))
         .cloned()
         .collect();
     // hidapi lists a node once per usage.
     nodes.sort_by(|a, b| a.path().cmp(b.path()));
+    let facts: Vec<Node> = nodes
+        .chunk_by(|a, b| a.path() == b.path())
+        .map(|usages| Node {
+            receiver: is_receiver(&usages[0]),
+            vendor: usages.iter().any(|u| u.usage_page() >= 0xFF00),
+            sysfs: sysfs_of(&usages[0]),
+        })
+        .collect();
     nodes.dedup_by(|a, b| a.path() == b.path());
+    let mut keep = worth_asking(&facts).into_iter();
+    nodes.retain(|_| keep.next() == Some(true));
     nodes
+}
+
+fn is_receiver(info: &DeviceInfo) -> bool {
+    RECEIVERS.contains(&info.product_id())
+}
+
+struct Node {
+    receiver: bool,
+    vendor: bool,
+    /// Where the node's HID device sits in sysfs.
+    sysfs: String,
+}
+
+/// Which nodes to probe. A receiver answers on one of its USB interfaces only, the one with a vendor page,
+/// and the node the kernel adds under it for a paired device stays silent: that device is reached through
+/// the receiver. Each silent slot costs a timeout, so these are left out.
+fn worth_asking(nodes: &[Node]) -> Vec<bool> {
+    nodes
+        .iter()
+        .map(|node| {
+            let behind_receiver = hid_names(&node.sysfs) > 1
+                && nodes.iter().any(|r| r.receiver && interface(&r.sysfs) == interface(&node.sysfs));
+            // An interface of the receiver that has no vendor page, where another one has.
+            let other_interface = node.receiver
+                && !node.vendor
+                && nodes.iter().any(|r| r.receiver && r.vendor && usb_device(&r.sysfs) == usb_device(&node.sysfs));
+            !behind_receiver && !other_interface
+        })
+        .collect()
+}
+
+fn sysfs_of(info: &DeviceInfo) -> String {
+    let path = info.path().to_string_lossy();
+    let node = path.rsplit('/').next().unwrap_or_default();
+    match std::fs::canonicalize(format!("/sys/class/hidraw/{node}/device")) {
+        Ok(real) => real.to_string_lossy().into_owned(),
+        Err(_) => path.into_owned(),
+    }
+}
+
+/// The part of a sysfs path above its HID devices.
+fn interface(sysfs: &str) -> String {
+    sysfs.split('/').take_while(|p| !is_hid_name(p)).collect::<Vec<_>>().join("/")
+}
+
+fn usb_device(sysfs: &str) -> String {
+    let interface = interface(sysfs);
+    interface.rsplit_once('/').map(|(device, _)| device.to_string()).unwrap_or(interface)
+}
+
+fn hid_names(sysfs: &str) -> usize {
+    sysfs.split('/').filter(|p| is_hid_name(p)).count()
 }
 
 /// The USB interface a node hangs off. A Unifying receiver and the node it adds for a paired device share
 /// one, so these lead to the same hardware and are not to be probed at once.
 pub fn interface_of(info: &DeviceInfo) -> String {
-    let path = info.path().to_string_lossy();
-    let node = path.rsplit('/').next().unwrap_or_default();
-    match std::fs::canonicalize(format!("/sys/class/hidraw/{node}/device")) {
-        Ok(real) => {
-            real.iter().map(|p| p.to_string_lossy()).take_while(|p| !is_hid_name(p)).collect::<Vec<_>>().join("/")
-        }
-        Err(_) => path.into_owned(),
-    }
+    interface(&sysfs_of(info))
 }
 
 /// HID devices are named bus:vendor:product.n; the first of them in a path sits right under the interface.
@@ -41,7 +96,9 @@ fn is_hid_name(part: &str) -> bool {
 /// Each is handed over as soon as it is known, as a silent slot takes a while to give up on.
 pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8], mut found: impl FnMut(HidppClient)) {
     let path: &CStr = info.path();
-    for dev_idx in [0xFF, 1, 2, 3, 4, 5, 6] {
+    // Slot 0xFF of a receiver is the receiver itself, which has nothing to offer and may not even say so.
+    let own: &[u8] = if is_receiver(info) { &[] } else { &[0xFF] };
+    for &dev_idx in own.iter().chain(&[1, 2, 3, 4, 5, 6]) {
         if skip.contains(&dev_idx) {
             if dev_idx == 0xFF {
                 break;
@@ -67,7 +124,7 @@ pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8], mut found: impl F
 impl HidppClient {
     /// Reads which features this slot has. False when nothing usable answers. Writes nothing.
     fn probe(&mut self) -> Result<bool> {
-        self.reprog_idx = self.find_feature(FEAT_REPROG_V4)?;
+        self.reprog_idx = self.find_feature_waking(FEAT_REPROG_V4)?;
         if self.reprog_idx.is_none() {
             return Ok(false);
         }
@@ -129,5 +186,39 @@ impl HidppClient {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const UNIFYING: &str = "/sys/devices/usb1/1-1/1-1:1.2/0003:046D:C52B.0003";
+    const PAIRED: &str = "/sys/devices/usb1/1-1/1-1:1.2/0003:046D:C52B.0003/0003:046D:4082.0007";
+
+    fn node(receiver: bool, vendor: bool, sysfs: &str) -> Node {
+        Node { receiver, vendor, sysfs: sysfs.to_string() }
+    }
+
+    #[test]
+    fn a_paired_devices_node_is_reached_through_its_receiver() {
+        assert_eq!(worth_asking(&[node(true, true, UNIFYING), node(false, true, PAIRED)]), [true, false]);
+        // Without the receiver's own node, it is the only way in.
+        assert_eq!(worth_asking(&[node(false, true, PAIRED)]), [true]);
+    }
+
+    #[test]
+    fn only_the_receivers_vendor_interface_is_asked() {
+        let bolt = |n: u8| format!("/sys/devices/usb1/1-2/1-2:1.{n}/0003:046D:C548.000{n}");
+        let nodes = [node(true, false, &bolt(0)), node(true, false, &bolt(1)), node(true, true, &bolt(2))];
+        assert_eq!(worth_asking(&nodes), [false, false, true]);
+        // Where no interface shows a vendor page, all are asked.
+        assert_eq!(worth_asking(&nodes[..2]), [true, true]);
+    }
+
+    #[test]
+    fn devices_without_a_receiver_are_all_asked() {
+        let bluetooth = "/sys/devices/virtual/misc/uhid/0005:046D:B023.0008";
+        assert_eq!(worth_asking(&[node(true, true, UNIFYING), node(false, true, bluetooth)]), [true, true]);
     }
 }

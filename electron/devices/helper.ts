@@ -13,6 +13,11 @@ const HEALTHY = 60_000;
 /** How long a change may take before it counts as failed. */
 const ANSWER = 10_000;
 
+/** With `HIDPP_DEBUG` set, says how long after the app was launched something happened. */
+function timing(what: string): void {
+  if (process.env.HIDPP_DEBUG) console.log(`[timing] ${Math.round(process.uptime() * 1000)}ms app: ${what}`);
+}
+
 /** The installed binary, else the one built in this checkout. LOGI_CLONE_HIDPP_HELPER overrides; "off" disables. */
 export function helperPath(appPath: string, env = process.env.LOGI_CLONE_HIDPP_HELPER): string | null {
   if (env === 'off') return null;
@@ -51,6 +56,7 @@ export class DeviceHelper {
     const started = Date.now();
     const child = spawn(this.command, this.args, { stdio: 'pipe' });
     this.child = child;
+    timing('helper spawned');
     createInterface({ input: child.stdout }).on('line', (line) => this.receive(line));
     child.stderr.on('data', (data) => process.stderr.write(`[devices] ${data}`));
     // Writing to a helper that has just died must not take the app with it.
@@ -129,7 +135,9 @@ export class DeviceHelper {
   }
 
   private send(): void {
-    if (this.config) this.child?.stdin.write(`${JSON.stringify({ type: 'config', config: this.config })}\n`);
+    if (!this.config || !this.child) return;
+    this.child.stdin.write(`${JSON.stringify({ type: 'config', config: this.config })}\n`);
+    timing('config sent');
   }
 
   private receive(line: string): void {
@@ -145,6 +153,7 @@ export class DeviceHelper {
     }
     else if (message?.type === 'devices' && Array.isArray(message.devices)) {
       this.devices = message.devices as ConnectedDevice[];
+      timing(`devices: ${this.devices.map((d) => d.name).join(', ') || 'none'}`);
       this.onDevices(this.devices);
     }
   }

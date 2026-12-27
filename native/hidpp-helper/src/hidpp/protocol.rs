@@ -91,7 +91,10 @@ impl HidppClient {
             let timeout = deadline.saturating_duration_since(Instant::now()).as_millis() as i32;
             if let Some(raw) = self.rx(timeout.min(100))? {
                 match classify_reply(&raw, self.dev_idx, feat, fsw) {
-                    Reply::Data(data) => return Ok(Some(data)),
+                    Reply::Data(data) => {
+                        crate::timing::first_reply();
+                        return Ok(Some(data));
+                    }
                     Reply::Error(code) => {
                         log::debug!("[HID++] error 0x{code:02X} from slot {}", self.dev_idx);
                         return Ok(None);
@@ -105,8 +108,18 @@ impl HidppClient {
 
     /// The index of a feature, or None if this device does not have it.
     pub fn find_feature(&self, feature_id: u16) -> Result<Option<u8>> {
+        self.lookup(feature_id, 1500)
+    }
+
+    /// `find_feature` for the first question to a slot: a device just waking drops it, so it is asked again.
+    /// A slot with nothing in it says so at once.
+    pub fn find_feature_waking(&self, feature_id: u16) -> Result<Option<u8>> {
+        self.lookup(feature_id, 250)
+    }
+
+    fn lookup(&self, feature_id: u16, resend_ms: u64) -> Result<Option<u8>> {
         let [hi, lo] = feature_id.to_be_bytes();
-        let reply = self.request(FEAT_IROOT as u8, 0, &[hi, lo, 0x00], 1500)?;
+        let reply = self.exchange(FEAT_IROOT as u8, 0, &[hi, lo, 0x00], 1500, resend_ms)?;
         Ok(reply.and_then(|r| r.first().copied()).filter(|&index| index != 0))
     }
 }

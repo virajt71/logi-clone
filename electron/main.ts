@@ -168,9 +168,7 @@ function showWindow(): void {
   if (onDesktop) raiseWindows(app.getPath('userData'));
 }
 
-async function start(): Promise<void> {
-  // First, so that the devices are being set up while the rest of the app loads.
-  const helper = setUpDevices(setUpRing());
+async function start(helper: DeviceHelper): Promise<void> {
   setUpRingActions(helper);
   const engine = await createEngine();
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());
@@ -224,5 +222,7 @@ if (!app.requestSingleInstanceLock()) {
   app.on('web-contents-created', (_e, contents) => lockNavigation(contents));
   app.on('second-instance', showWindow);
   app.on('before-quit', () => { quitting = true; });
-  void app.whenReady().then(start);
+  // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
+  const helper = setUpDevices(setUpRing());
+  void app.whenReady().then(() => start(helper));
 }
