@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Toggle } from '../../components/controls';
 import { Block } from '../../components/settings';
 import { DEVICES, type DeviceId } from '../../devices';
-import { DEFAULTS as BACKLIGHT } from '../../store/backlight';
 import { DISABLEABLE_KEYS } from '../../../shared/catalog/keyboard';
 import { resetDevice, update, useDeviceSettings } from '../../store/deviceSettings';
-import { changeBacklight, changeDisabledKeys, refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
+import { changeDisabledKeys, refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
+import { RemoveKeyboard } from './RemoveKeyboard';
 
 /** A placeholder: the mouse's is not read. */
 const MOUSE_FIRMWARE = '19.1.15';
@@ -104,37 +104,43 @@ export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
 
       <section aria-labelledby="other">
         <h2 id="other">OTHER</h2>
-        <Toggle label="Automatically backup all devices" checked={s.autoBackup[id]}
-          onChange={(v) => update({ autoBackup: { ...s.autoBackup, [id]: v } })} />
-        <p>Automatically backup all your device settings to the cloud<br />Last backup: none yet</p>
-        <Block title="Restore backup" text="Restore settings from a backup for your device">
-          <button className="link" onClick={() => restore.current?.showModal()}>RESTORE SETTINGS FROM BACKUP</button>
-        </Block>
-        <Block title="Restore to Default" text="Restore user device settings to their Default.">
-          <button className="link" onClick={() => reset.current?.showModal()}>RESET TO DEFAULT SETTINGS</button>
-        </Block>
-        <Block title="Remove device" text="The device will not be reconnected automatically. You will have to pair the device again to use it.">
-          <button className="link" disabled title="Pairing is not part of this recreation">REMOVE DEVICE</button>
-        </Block>
+        {id === 'mouse' && (
+          <>
+            <Toggle label="Automatically backup all devices" checked={s.autoBackup.mouse}
+              onChange={(v) => update({ autoBackup: { ...s.autoBackup, mouse: v } })} />
+            <p>Automatically backup all your device settings to the cloud<br />Last backup: none yet</p>
+            <Block title="Restore backup" text="Restore settings from a backup for your device">
+              <button className="link" onClick={() => restore.current?.showModal()}>RESTORE SETTINGS FROM BACKUP</button>
+            </Block>
+            <Block title="Restore to Default" text="Restore user device settings to their Default.">
+              <button className="link" onClick={() => reset.current?.showModal()}>RESET TO DEFAULT SETTINGS</button>
+            </Block>
+          </>
+        )}
+        {id === 'keyboard' ? <RemoveKeyboard /> : (
+          <Block title="Remove device" text="The device will not be reconnected automatically. You will have to pair the device again to use it.">
+            <button className="link" disabled title="Pairing is not part of this recreation">REMOVE DEVICE</button>
+          </Block>
+        )}
       </section>
 
-      <dialog ref={restore} aria-labelledby="restore-title">
-        <h2 id="restore-title">Choose the backup to restore</h2>
-        <p>There are no backups. Cloud backup is not part of this recreation.</p>
-        <form method="dialog"><button>CLOSE</button></form>
-      </dialog>
-      <dialog ref={reset} aria-labelledby="reset-title">
-        <h2 id="reset-title">Restore to Default?</h2>
-        <p>This resets every saved setting for {name}, including its application profiles.</p>
-        <form method="dialog">
-          <button className="primary" onClick={() => {
-            resetDevice(id);
-            // The keyboard keeps its own backlight setting, so the defaults have to be sent.
-            if (id === 'keyboard') changeBacklight(BACKLIGHT);
-          }}>RESET</button>{' '}
-          <button>CANCEL</button>
-        </form>
-      </dialog>
+      {id === 'mouse' && (
+        <>
+          <dialog ref={restore} aria-labelledby="restore-title">
+            <h2 id="restore-title">Choose the backup to restore</h2>
+            <p>There are no backups. Cloud backup is not part of this recreation.</p>
+            <form method="dialog"><button>CLOSE</button></form>
+          </dialog>
+          <dialog ref={reset} aria-labelledby="reset-title">
+            <h2 id="reset-title">Restore to Default?</h2>
+            <p>This resets every saved setting for {name}, including its application profiles.</p>
+            <form method="dialog">
+              <button className="primary" onClick={() => resetDevice('mouse')}>RESET</button>{' '}
+              <button>CANCEL</button>
+            </form>
+          </dialog>
+        </>
+      )}
     </div>
   );
 }

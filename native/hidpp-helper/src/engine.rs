@@ -23,6 +23,8 @@ const BATTERY_EVERY: Duration = Duration::from_secs(300);
 
 #[derive(Serialize, PartialEq, Clone)]
 pub struct DeviceReport {
+    pub id: String,
+    pub connection: Option<&'static str>,
     pub name: String,
     pub kind: &'static str,
     pub battery: Option<BatteryReading>,
@@ -326,6 +328,18 @@ impl Engine {
         self.last_hooks = None;
     }
 
+    /// Unpairs one device from its receiver. It is forgotten here only once the receiver has let it go.
+    pub fn remove(&mut self, unit: &str) -> Result<(), String> {
+        let i = self.clients.iter().position(|c| c.unit_id == unit).ok_or("That device is no longer connected")?;
+        self.clients[i].unpair().map_err(|e| e.to_string())?;
+        let mut client = self.clients.remove(i);
+        log::info!("[engine] unpaired {}", client.name);
+        // There is nothing left to give the buttons back to.
+        client.forget_diversions();
+        self.last_hooks = None;
+        Ok(())
+    }
+
     pub fn scan_finished(&mut self) {
         self.scanning = false;
         self.scan_ended = Some(Instant::now());
@@ -620,6 +634,8 @@ impl Engine {
             .clients
             .iter()
             .map(|c| DeviceReport {
+                id: c.unit_id.clone(),
+                connection: c.connection,
                 name: c.name.clone(),
                 kind: if c.is_mouse() { "mouse" } else { "keyboard" },
                 battery: c.battery.clone(),

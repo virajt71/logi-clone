@@ -129,6 +129,8 @@ function setUpDevices(openRing: (link?: string) => void): DeviceHelper {
   ipcMain.handle(DEVICE_CHANNELS.refresh, (_e, hosts: unknown) => helper.refresh(hosts === true));
   ipcMain.handle(DEVICE_CHANNELS.disabledKeys, (_e, names: unknown) =>
     Array.isArray(names) ? helper.setDisabledKeys(disabledIds(names)) : null);
+  ipcMain.handle(DEVICE_CHANNELS.remove, (_e, id: unknown) =>
+    typeof id === 'string' && id ? helper.removeDevice(id) : 'No device was named');
   helper.onDevices = (devices) => {
     for (const win of BrowserWindow.getAllWindows()) win.webContents.send(DEVICE_CHANNELS.changed, devices);
   };

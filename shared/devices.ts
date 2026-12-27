@@ -4,6 +4,7 @@ export const DEVICE_CHANNELS = {
   backlight: 'device:backlight',
   refresh: 'device:refresh',
   disabledKeys: 'device:disabled-keys',
+  remove: 'device:remove',
   changed: 'device:changed'
 } as const;
 
@@ -78,7 +79,13 @@ export interface KeyboardState {
   disabled: string[] | null;
 }
 
+export type DeviceConnection = 'bolt' | 'unifying' | 'bluetooth' | 'usb';
+
 export interface ConnectedDevice {
+  /** The device's own unit id, the same however it is reached. */
+  id: string;
+  /** null when it cannot be told. */
+  connection: DeviceConnection | null;
   name: string;
   kind: 'mouse' | 'keyboard';
   battery: { percentage: number; status: string } | null;
@@ -95,5 +102,7 @@ export interface DeviceBridge {
   setDisabledKeys(names: string[]): Promise<string | null>;
   /** Asks the keyboard again, its channels only if wanted; the answer arrives through `onChange`. */
   refresh(hosts?: boolean): Promise<void>;
+  /** Unpairs a device from its receiver. Resolves to why it failed, or null once the receiver no longer lists it. */
+  remove(id: string): Promise<string | null>;
   onChange(listener: (devices: ConnectedDevice[]) => void): () => void;
 }

@@ -2,7 +2,7 @@
 import { create } from 'zustand';
 import type { BacklightPatch, ConnectedDevice, KeyboardBacklight, KeyboardState } from '../../shared/devices';
 import { DURATIONS, update, useBacklight, type Backlight, type Pattern } from './backlight';
-import { update as updateSettings } from './deviceSettings';
+import { setRemoved, update as updateSettings } from './deviceSettings';
 
 /** The protocol's ids for the effects. 1 is one the keyboard has but that is not offered here. */
 export const EFFECT_IDS: Record<Exclude<Pattern, 'None'>, number> = {
@@ -10,8 +10,8 @@ export const EFFECT_IDS: Record<Exclude<Pattern, 'None'>, number> = {
 };
 
 /** `error` and `keysError` are why the last change failed; `wantedKeys` is a disabled-keys change on its way. */
-export const useKeyboardDevice = create<{ keyboard: KeyboardState | null; error: string | null; wantedKeys: string[] | null; keysError: string | null }>()(
-  () => ({ keyboard: null, error: null, wantedKeys: null, keysError: null }));
+export const useKeyboardDevice = create<{ device: ConnectedDevice | null; keyboard: KeyboardState | null; error: string | null; wantedKeys: string[] | null; keysError: string | null }>()(
+  () => ({ device: null, keyboard: null, error: null, wantedKeys: null, keysError: null }));
 
 /** The device's values in the screen's terms. */
 export function fromDevice(b: KeyboardBacklight): Backlight {
@@ -78,9 +78,20 @@ export async function changeDisabledKeys(names: string[]): Promise<void> {
   useKeyboardDevice.setState({ wantedKeys: null, keysError: error });
 }
 
+/** Unpairs the keyboard. Only once the receiver no longer has it is it taken off the home screen. */
+export async function removeKeyboard(id: string): Promise<string | null> {
+  if (!window.deviceBridge) return 'The device helper is not running';
+  const error = await window.deviceBridge.remove(id).catch(() => 'The request could not be sent');
+  if (!error) setRemoved('keyboard', true);
+  return error;
+}
+
 export function receive(devices: ConnectedDevice[]): void {
-  const keyboard = devices.find((d) => d.kind === 'keyboard')?.keyboard ?? null;
-  useKeyboardDevice.setState({ keyboard });
+  const device = devices.find((d) => d.kind === 'keyboard') ?? null;
+  const keyboard = device?.keyboard ?? null;
+  useKeyboardDevice.setState({ device, keyboard });
+  // A device removed earlier is listed again once it has been paired and is found.
+  for (const found of devices) setRemoved(found.kind, false);
   // A new installation starts on Static; after that the effect is whatever was last chosen.
   if (fresh && keyboard?.backlight) {
     fresh = false;

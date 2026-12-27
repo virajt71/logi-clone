@@ -2,11 +2,13 @@ import { useRef } from 'react';
 import { DeviceArt, Icons } from '../../components/art';
 import { Badge } from '../../components/Badge';
 import { DEVICES, type PageId } from '../../devices';
+import { useDeviceSettings } from '../../store/deviceSettings';
 import { useNav } from '../../store/nav';
 import { greeting } from './greeting';
 
 export function HomeScreen() {
   const open = useNav((s) => s.open);
+  const removed = useDeviceSettings((s) => s.removed);
   const account = useRef<HTMLDialogElement>(null);
   const page = (id: PageId) => () => open({ screen: 'page', id });
 
@@ -25,7 +27,7 @@ export function HomeScreen() {
         </nav>
       </header>
       <ul className="devices">
-        {Object.values(DEVICES).map((d) => (
+        {Object.values(DEVICES).filter((d) => !removed.includes(d.id)).map((d) => (
           <li key={d.id} className={d.id}>
             <button className="bare tile" aria-label={d.name} onClick={() => open({ screen: 'device', id: d.id })}>
               <DeviceArt id={d.id} />

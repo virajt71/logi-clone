@@ -30,6 +30,7 @@ const CH = {
   deviceBacklight: 'device:backlight',
   deviceRefresh: 'device:refresh',
   deviceDisabledKeys: 'device:disabled-keys',
+  deviceRemove: 'device:remove',
   deviceChanged: 'device:changed'
 } as const;
 
@@ -80,6 +81,7 @@ const device: DeviceBridge = {
   setBacklight: (patch) => ipcRenderer.invoke(CH.deviceBacklight, patch),
   setDisabledKeys: (names) => ipcRenderer.invoke(CH.deviceDisabledKeys, names),
   refresh: (hosts) => ipcRenderer.invoke(CH.deviceRefresh, hosts),
+  remove: (id) => ipcRenderer.invoke(CH.deviceRemove, id),
   onChange: (listener) => {
     const handler = (_e: unknown, devices: Parameters<typeof listener>[0]) => listener(devices);
     ipcRenderer.on(CH.deviceChanged, handler);

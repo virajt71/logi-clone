@@ -101,15 +101,20 @@ export class DeviceHelper {
     return this.ask({ type: 'disabled-keys', keys });
   }
 
+  /** Unpairs a device from its receiver. Resolves like `setBacklight`. */
+  removeDevice(unit: string): Promise<string | null> {
+    return this.ask({ type: 'remove', unit }, 'The receiver did not answer');
+  }
+
   refresh(hosts = false): void {
     this.request({ type: 'refresh', hosts });
   }
 
-  private ask(message: object): Promise<string | null> {
+  private ask(message: object, silent = 'The keyboard did not answer'): Promise<string | null> {
     const id = ++this.asked;
     if (!this.request({ ...message, id })) return Promise.resolve('The device helper is not running');
     return new Promise((resolve) => {
-      const late = setTimeout(() => this.waiting.get(id)?.('The keyboard did not answer'), ANSWER);
+      const late = setTimeout(() => this.waiting.get(id)?.(silent), ANSWER);
       this.waiting.set(id, (error) => {
         clearTimeout(late);
         this.waiting.delete(id);
@@ -148,7 +153,7 @@ export class DeviceHelper {
       return;
     }
     if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
-    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys') && typeof message.id === 'number') {
+    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove') && typeof message.id === 'number') {
       this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
     }
     else if (message?.type === 'devices' && Array.isArray(message.devices)) {

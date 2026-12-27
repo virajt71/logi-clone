@@ -232,6 +232,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 /* Device Settings (spec 3.7) */
 .device-settings { max-width: 520px; margin-left: auto; padding: 24px 40px 48px 24px; font-size: 14px; }
 .device-settings h2 { font-size: 14px; color: var(--text-secondary); margin: 24px 0 16px; }
+.device-settings dialog.remove h2 { font-size: 20px; color: var(--text-primary); margin-top: 0; }
 .device-settings h3 { font-size: 16px; margin: 0 0 6px; }
 .device-settings .toggle-row { gap: 16px; margin: 16px 0 6px; }
 .device-settings p { margin: 4px 0 8px; line-height: 1.5; }

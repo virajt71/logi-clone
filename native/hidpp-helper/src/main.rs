@@ -24,6 +24,8 @@ pub enum Message {
     Backlight(u32, hidpp::keyboard::BacklightPatch),
     /// The keys to switch off, and the number the answer is to carry.
     DisabledKeys(u32, Vec<String>),
+    /// The unit id of a device to unpair, and the number the answer is to carry.
+    Remove(u32, String),
     /// Whether the Easy-Switch channels are wanted too.
     Refresh(bool),
     Found(Box<hidpp::HidppClient>),
@@ -51,6 +53,10 @@ enum Request {
         id: u32,
         keys: Vec<String>,
     },
+    Remove {
+        id: u32,
+        unit: String,
+    },
     Refresh {
         #[serde(default)]
         hosts: bool,
@@ -64,6 +70,7 @@ struct Pending {
     keys: Option<Vec<String>>,
     key_ids: Vec<u32>,
     refresh: Option<bool>,
+    remove: Vec<(u32, String)>,
 }
 
 impl Pending {
@@ -146,6 +153,9 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::DisabledKeys { id, keys }) => {
                     let _ = tx.send(Message::DisabledKeys(id, keys));
                 }
+                Ok(Request::Remove { id, unit }) => {
+                    let _ = tx.send(Message::Remove(id, unit));
+                }
                 Ok(Request::Refresh { hosts }) => {
                     let _ = tx.send(Message::Refresh(hosts));
                 }
@@ -178,6 +188,7 @@ fn main() -> anyhow::Result<()> {
                 }
                 Message::Backlight(id, patch) => pending.backlight(id, patch),
                 Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
+                Message::Remove(id, unit) => pending.remove.push((id, unit)),
                 Message::Refresh(hosts) => pending.refresh = Some(hosts || pending.refresh == Some(true)),
                 Message::Found(device) => engine.add(*device),
                 Message::Scanned => engine.scan_finished(),
@@ -195,6 +206,9 @@ fn main() -> anyhow::Result<()> {
         }
         if !pending.ids.is_empty() {
             answer("backlight", pending.ids, engine.set_backlight(&pending.patch));
+        }
+        for (id, unit) in pending.remove {
+            answer("remove", vec![id], engine.remove(&unit));
         }
         // Reading comes after writing, so that it never holds a change up.
         if let Some(hosts) = pending.refresh {

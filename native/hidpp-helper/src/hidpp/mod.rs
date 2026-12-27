@@ -2,6 +2,7 @@ pub mod device;
 pub mod diversion;
 pub mod keyboard;
 pub mod protocol;
+pub mod receiver;
 
 use anyhow::{anyhow, Result};
 use hidapi::{DeviceInfo, HidDevice};
@@ -60,6 +61,10 @@ pub struct HidppClient {
     pub(crate) held: Vec<u16>,
     /// Set for keyboards, once read.
     pub keyboard: Option<keyboard::KeyboardState>,
+    /// The receiver this device is paired to, by product id.
+    pub receiver: Option<u16>,
+    /// How it is connected: "bolt", "unifying", "bluetooth" or "usb".
+    pub connection: Option<&'static str>,
     pub name: String,
     pub path: String,
     pub unit_id: String,
@@ -94,6 +99,14 @@ impl HidppClient {
             diverted: Vec::new(),
             held: Vec::new(),
             keyboard: None,
+            receiver: Some(info.product_id()).filter(|pid| [receiver::BOLT, receiver::UNIFYING].contains(pid)),
+            connection: match (info.product_id(), info.bus_type()) {
+                (receiver::BOLT, _) => Some("bolt"),
+                (receiver::UNIFYING, _) => Some("unifying"),
+                (_, hidapi::BusType::Bluetooth) => Some("bluetooth"),
+                (_, hidapi::BusType::Usb) => Some("usb"),
+                _ => None,
+            },
             name: info.product_string().unwrap_or("Unknown").to_string(),
             path: info.path().to_string_lossy().to_string(),
             unit_id: String::new(),

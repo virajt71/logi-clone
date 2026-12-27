@@ -15,6 +15,8 @@ export interface DeviceSettings {
   standardFKeys: boolean;
   disabledKeys: string[];
   autoBackup: Record<DeviceId, boolean>;
+  /** Devices unpaired from here and not seen since; the home screen leaves them out. */
+  removed: DeviceId[];
 }
 
 export const DEFAULTS: DeviceSettings = {
@@ -22,7 +24,8 @@ export const DEFAULTS: DeviceSettings = {
   windowsLayout: true,
   standardFKeys: false,
   disabledKeys: [],
-  autoBackup: { mouse: true, keyboard: true }
+  autoBackup: { mouse: true, keyboard: true },
+  removed: []
 };
 
 export const useDeviceSettings = create<DeviceSettings>()(
@@ -30,6 +33,12 @@ export const useDeviceSettings = create<DeviceSettings>()(
 );
 
 export const update = (patch: Partial<DeviceSettings>) => useDeviceSettings.setState(patch);
+
+export function setRemoved(id: DeviceId, removed: boolean): void {
+  const now = useDeviceSettings.getState().removed;
+  if (now.includes(id) === removed) return;
+  update({ removed: removed ? [...now, id] : now.filter((other) => other !== id) });
+}
 
 /** Puts one device back to its defaults, including its application profiles. The other device is untouched. */
 export function resetDevice(id: DeviceId): void {

@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { useBacklight } from './backlight';
 import { useDeviceSettings } from './deviceSettings';
-import { changeBacklight, changeDisabledKeys, fromDevice, receive, toDevice, useKeyboardDevice } from './keyboardDevice';
+import { changeBacklight, changeDisabledKeys, fromDevice, receive, removeKeyboard, toDevice, useKeyboardDevice } from './keyboardDevice';
 
 const backlight = {
   on: true, auto: true, level: 2, levels: 8, duration: 30, batterySaving: true, effect: 1, effects: [0, 1, 2, 3, 4, 5, 6],
@@ -17,7 +17,7 @@ it('translates between the keyboard and the screen', () => {
 
 it('follows what the keyboard reports, and forgets it when the keyboard goes', () => {
   const keyboard = { serial: null, hosts: null, remappable: ['f1'], disableable: [], disabled: null, backlight: { ...backlight, effect: 4 } };
-  receive([{ name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
+  receive([{ id: 'kb', connection: 'bolt', name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
   expect(useKeyboardDevice.getState().keyboard).toEqual(keyboard);
   expect(useBacklight.getState().pattern).toBe('Reaction');
   receive([]);
@@ -27,7 +27,7 @@ it('follows what the keyboard reports, and forgets it when the keyboard goes', (
 it('shows what the keyboard has, and why, when a change does not take', async () => {
   vi.useFakeTimers();
   const keyboard = { serial: null, hosts: null, remappable: [], disableable: [], disabled: null, backlight: { ...backlight, effect: 5 } };
-  receive([{ name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
+  receive([{ id: 'kb', connection: 'bolt', name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
   vi.stubGlobal('window', { deviceBridge: { setBacklight: async () => 'The keyboard did not change its backlight effect' } });
   changeBacklight({ pattern: 'Static' });
   expect(useBacklight.getState().pattern).toBe('Static');
@@ -52,5 +52,20 @@ it('saves disabled keys only once the keyboard has them, and lets the last reque
   await second;
   expect(useKeyboardDevice.getState()).toMatchObject({ wantedKeys: null, keysError: 'The keyboard did not answer' });
   expect(useDeviceSettings.getState().disabledKeys).toEqual([]);
+  vi.unstubAllGlobals();
+});
+
+it('takes a keyboard off the home screen only once it is removed, until it is found again', async () => {
+  let answer: string | null = 'The receiver refused to unpair it';
+  vi.stubGlobal('window', { deviceBridge: { remove: async () => answer } });
+  expect(await removeKeyboard('kb')).toBe(answer);
+  expect(useDeviceSettings.getState().removed).toEqual([]);
+  answer = null;
+  expect(await removeKeyboard('kb')).toBeNull();
+  expect(useDeviceSettings.getState().removed).toEqual(['keyboard']);
+  receive([{ id: 'm', connection: 'unifying', name: 'MX Master 3', kind: 'mouse', battery: null }]);
+  expect(useDeviceSettings.getState().removed).toEqual(['keyboard']);
+  receive([{ id: 'kb', connection: 'bolt', name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard: null }]);
+  expect(useDeviceSettings.getState().removed).toEqual([]);
   vi.unstubAllGlobals();
 });
