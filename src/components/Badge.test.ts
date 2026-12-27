@@ -18,8 +18,10 @@ it('shows a percentage only when the device reports one', () => {
 
 it('shows nothing read earlier for a device that cannot be reached', () => {
   expect(badgeText(mouse)).toEqual({ battery: '80%', connection: 'Unifying' });
-  expect(badgeText({ ...mouse, online: false })).toEqual({ battery: null, connection: null });
-  expect(badgeText(null)).toEqual({ battery: null, connection: null });
+  // Offline as a whole; "Unavailable" is only for a value that cannot be read from a connected device.
+  expect(badgeText({ ...mouse, online: false })).toBeNull();
+  expect(badgeText(null)).toBeNull();
+  expect(badgeText({ ...mouse, battery: null })).toEqual({ battery: null, connection: 'Unifying' });
 });
 
 it('keeps each kind of device to itself, preferring one in reach', () => {

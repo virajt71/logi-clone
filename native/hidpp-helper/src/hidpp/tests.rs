@@ -84,3 +84,13 @@ mod voltage_tests {
         assert!(parse_voltage_battery(&[0x0F]).is_none());
     }
 }
+
+#[test]
+fn error_replies_and_link_notices_are_told_apart() {
+    use super::{is_error_report, slot_come_back};
+    // A receiver refusing a question about an absent device, seen on the real Bolt receiver.
+    assert!(is_error_report(&[0x10, 0x01, 0x8F, 0x00, 0x0A, 0x04, 0x00]));
+    assert!(!is_error_report(&[0x11, 0x01, 0x04, 0x00, 0x01, 0x01, 0x00]));
+    assert_eq!(slot_come_back(&[0x10, 0x01, 0x41, 0x10, 0x01, 0x66, 0xB3]), Some(1));
+    assert_eq!(slot_come_back(&[0x10, 0x01, 0x41, 0x10, 0x41, 0x66, 0xB3]), None);
+}

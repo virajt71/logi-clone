@@ -21,6 +21,10 @@ pub(super) const PAIRING_INFORMATION: u8 = 0xB5;
 pub(super) const UNIFYING_PAIRING: u8 = 0xB2;
 pub(super) const BOLT_PAIRING: u8 = 0xC1;
 const UNPAIR: u8 = 0x03;
+const GET_SHORT_REGISTER: u8 = 0x81;
+const NOTIFICATIONS: u8 = 0x00;
+/// Bit of the second flag byte: say when a device's radio link comes and goes.
+const WIRELESS: u8 = 0x01;
 
 /// What the receiver answered: the register's bytes, or the error code it refused with.
 pub(super) type Answer = std::result::Result<Vec<u8>, u8>;
@@ -111,6 +115,65 @@ fn unpair_slot(link: &impl Link, receiver: u16, slot: u8, models: &[u16]) -> Res
         bail!("The receiver still lists the device");
     }
     Ok(())
+}
+
+/// Has the receiver say when a device leaves or comes back, as when Easy-Switch moves it to another
+/// computer. The receiver forgets this when unplugged.
+fn enable_link_notices(link: &impl Link) -> Result<()> {
+    let flags = link
+        .exchange(&message(GET_SHORT_REGISTER, NOTIFICATIONS, &[]))?
+        .map_err(|code| anyhow!("The receiver refused (error 0x{code:02X})"))?;
+    let [a, b, c] = [0, 1, 2].map(|i| flags.get(i).copied().unwrap_or(0));
+    if b & WIRELESS == 0 {
+        link.exchange(&message(SET_REGISTER, NOTIFICATIONS, &[a, b | WIRELESS, c]))?
+            .map_err(|code| anyhow!("The receiver refused (error 0x{code:02X})"))?;
+    }
+    Ok(())
+}
+
+/// A receiver's own node, held open to hear which devices come and go, including ones not yet known.
+pub struct Listener {
+    device: hidapi::HidDevice,
+    pub path: String,
+}
+
+impl Link for hidapi::HidDevice {
+    fn exchange(&self, message: &[u8]) -> Result<Answer> {
+        self.write(message)?;
+        let deadline = Instant::now() + Duration::from_secs(1);
+        let mut buf = [0u8; 64];
+        while Instant::now() < deadline {
+            let n = self.read_timeout(&mut buf, 100)?;
+            if let Some(answer) = read_answer(message, &buf[..n]) {
+                return Ok(answer);
+            }
+        }
+        bail!("The receiver did not answer")
+    }
+}
+
+impl Listener {
+    pub fn open(api: &hidapi::HidApi, path: &str) -> Result<Listener> {
+        let device = api.open_path(&std::ffi::CString::new(path)?)?;
+        if let Err(e) = enable_link_notices(&device) {
+            log::warn!("[HID++] {path} may not say when a device leaves: {e}");
+        }
+        Ok(Listener { device, path: path.to_string() })
+    }
+
+    /// The slots that have come into reach since last asked. Never waits.
+    pub fn come_back(&self) -> Vec<u8> {
+        let mut slots = Vec::new();
+        let mut buf = [0u8; 64];
+        // A receiver also carries the devices' other reports; a bounded number is read each time.
+        for _ in 0..64 {
+            match self.device.read_timeout(&mut buf, 0) {
+                Ok(n) if n > 0 => slots.extend(super::slot_come_back(&buf[..n])),
+                _ => break,
+            }
+        }
+        slots
+    }
 }
 
 impl HidppClient {
@@ -213,6 +276,23 @@ mod tests {
         let empty = Fake { model: RefCell::new(None), ..Fake::new(0) };
         assert_eq!(paired_model(&empty, BOLT, 1).unwrap(), None);
         assert_eq!(paired_model(&empty, UNIFYING, 1).unwrap(), None);
+    }
+
+    #[test]
+    fn link_notices_are_turned_on_only_where_they_are_off() {
+        struct Flags(u8, RefCell<Vec<Vec<u8>>>);
+        impl Link for Flags {
+            fn exchange(&self, message: &[u8]) -> Result<Answer> {
+                self.1.borrow_mut().push(message.to_vec());
+                Ok(Ok(vec![0, self.0, 0]))
+            }
+        }
+        let off = Flags(0x08, RefCell::default());
+        enable_link_notices(&off).unwrap();
+        assert_eq!(off.1.borrow()[1][2..7], [SET_REGISTER, NOTIFICATIONS, 0, 0x09, 0]);
+        let on = Flags(0x01, RefCell::default());
+        enable_link_notices(&on).unwrap();
+        assert_eq!(on.1.borrow().len(), 1);
     }
 
     #[test]

@@ -225,11 +225,17 @@ impl HidppClient {
         // Receiver notification 0x41: a device connected. Bit 6 of the flags means the link is down.
         if raw[0] == SHORT_ID && raw[2] == 0x41 {
             if raw[4] & 0x40 == 0 {
+                log::info!("[HID++] {} is back", self.name);
                 self.heard();
                 events.push(HidppEvent::Reconnected);
             } else {
+                log::info!("[HID++] {} went offline", self.name);
                 self.lost();
             }
+            return events;
+        }
+        // An error answers a question. It is no sign of life, even where its bytes look like an event's.
+        if is_error_report(raw) {
             return events;
         }
         let (feat, func, sw) = (raw[2], raw[3] >> 4, raw[3] & 0x0F);
@@ -282,6 +288,16 @@ impl HidppClient {
         }
         events
     }
+}
+
+/// HID++ 2.0 marks an error with feature 0xFF, a receiver (HID++ 1.0) with 0x8F.
+pub(crate) fn is_error_report(raw: &[u8]) -> bool {
+    matches!(raw.get(2), Some(0x8F | 0xFF))
+}
+
+/// The slot a receiver says has just come into reach, from its connection notice.
+pub(crate) fn slot_come_back(raw: &[u8]) -> Option<u8> {
+    (raw.len() >= 7 && raw[0] == SHORT_ID && raw[2] == 0x41 && raw[4] & 0x40 == 0).then(|| raw[1])
 }
 
 impl Drop for HidppClient {

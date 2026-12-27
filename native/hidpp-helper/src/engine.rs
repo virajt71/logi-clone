@@ -5,6 +5,7 @@ use crate::config::{Binding, Config};
 use crate::gesture::{Direction, Gesture};
 use crate::hidpp::keyboard::{BacklightPatch, KeyboardState, HIDPP_KEYS, SOFTWARE_KEYS};
 use crate::hidpp::pairing::{self, Receiver};
+use crate::hidpp::receiver::Listener;
 use crate::hidpp::{device, BatteryReading, HidppClient, HidppEvent};
 use crate::hook::{self, Hook, HookEvent, Rules};
 use crate::inject;
@@ -133,6 +134,9 @@ pub struct Engine {
     reported: Option<Vec<DeviceReport>>,
     receivers: Option<Vec<Receiver>>,
     last_receivers: Option<Instant>,
+    listeners: Vec<Listener>,
+    /// A device has come into reach that no scan has seen yet.
+    scan_wanted: bool,
     /// The button or key that last asked for the Actions Ring.
     pub ring_from: Option<&'static str>,
 }
@@ -212,6 +216,8 @@ impl Engine {
             reported: None,
             receivers: None,
             last_receivers: None,
+            listeners: Vec::new(),
+            scan_wanted: false,
             ring_from: None,
         })
     }
@@ -353,6 +359,18 @@ impl Engine {
 
     /// One turn of the loop. Returns true when Actions Ring should open.
     pub fn tick(&mut self) -> bool {
+        // A known device sees to itself; one that was away when last scanned is looked for at once.
+        for listener in &self.listeners {
+            for slot in listener.come_back() {
+                if !self.clients.iter().any(|c| c.path == listener.path && c.dev_idx == slot) {
+                    self.scan_wanted = true;
+                }
+            }
+        }
+        if self.scan_wanted && !self.scanning {
+            self.scan_wanted = false;
+            self.last_scan = None;
+        }
         let since = |t: Option<Instant>| t.map(|t| t.elapsed());
         if !self.scanning && scan_due(self.started.elapsed(), since(self.last_scan), since(self.scan_ended)) {
             self.last_scan = Some(Instant::now());
@@ -754,8 +772,20 @@ impl Engine {
             return None;
         }
         self.receivers = Some(now.clone());
+        self.listen(&now);
         self.rescan_soon();
         Some(now)
+    }
+
+    fn listen(&mut self, receivers: &[Receiver]) {
+        self.listeners.clear();
+        let Ok(api) = hidapi::HidApi::new() else { return };
+        for receiver in receivers.iter().filter(|r| r.accessible) {
+            match Listener::open(&api, &receiver.id) {
+                Ok(listener) => self.listeners.push(listener),
+                Err(e) => log::warn!("[engine] cannot listen to {}: {e}", receiver.id),
+            }
+        }
     }
 
     /// The device list, when it differs from the last one returned.

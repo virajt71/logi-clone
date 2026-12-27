@@ -19,8 +19,9 @@ export function batteryText(battery: DeviceBattery | null): string | null {
   return charge ?? (status === 'full' ? 'Full' : null);
 }
 
-export function badgeText(device: ConnectedDevice | null): { battery: string | null; connection: string | null } {
-  if (!device?.online) return { battery: null, connection: null };
+/** null for a device that is not connected here: powered off, out of range or switched to another computer. */
+export function badgeText(device: ConnectedDevice | null): { battery: string | null; connection: string | null } | null {
+  if (!device?.online) return null;
   return { battery: batteryText(device.battery), connection: device.connection && CONNECTIONS[device.connection] };
 }
 
@@ -30,10 +31,9 @@ const ICONS: Record<DeviceConnection, ReactNode> = {
 
 export function Badge({ device }: { device: Device }) {
   const found = useConnected((s) => deviceOf(s.devices, device.id));
-  const { battery, connection } = badgeText(found);
-  if (!battery && !connection) {
-    return <span className="device-badge" title="Battery and connection">Unavailable</span>;
-  }
+  const text = badgeText(found);
+  if (!text) return <span className="device-badge" title="Not connected to this computer">Offline</span>;
+  const { battery, connection } = text;
   return (
     <span className="device-badge">
       <span className="charge" title="Battery">{Icons.battery}{battery ?? 'Unavailable'}</span>
