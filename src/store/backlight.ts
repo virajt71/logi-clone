@@ -15,6 +15,9 @@ export const durationLabel = (i: number) => {
   return s < 60 ? `${s} sec` : s === 60 ? '1 min' : `${s / 60} mins`;
 };
 
+/** 'None' is what the keyboard reports when it is set to an effect not offered here. */
+export type Pattern = (typeof PATTERNS)[number] | 'None';
+
 export interface Backlight {
   on: boolean;
   /** Index into DURATIONS. */
@@ -23,7 +26,7 @@ export interface Backlight {
   /** Manual brightness, 0 to 7. */
   level: number;
   batterySaving: boolean;
-  pattern: (typeof PATTERNS)[number];
+  pattern: Pattern;
 }
 
 export const DEFAULTS: Backlight = { on: true, duration: 5, auto: true, level: 4, batterySaving: true, pattern: 'Static' };

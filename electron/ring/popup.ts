@@ -4,15 +4,23 @@ import { RING_SCALE, RING_WINDOW } from '../../shared/ring/bridge';
 import { RING_TITLE } from './kwin';
 
 let popup: BrowserWindow | null = null;
+let showing = '';
 
 export function closePopup(): void {
   if (popup && !popup.isDestroyed()) popup.destroy();
   popup = null;
 }
 
-/** A second trigger closes the ring (popup-ring.spec.json "retrigger"). */
-export function togglePopup(size: string): void {
-  if (popup) return closePopup();
+/**
+ * A second trigger closes the ring (popup-ring.spec.json "retrigger"); another control's opens its own instead.
+ * Without a link it is the general ring.
+ */
+export function togglePopup(size: string, link = ''): void {
+  if (popup) {
+    closePopup();
+    if (link === showing) return;
+  }
+  showing = link;
   const side = Math.round(RING_WINDOW * (RING_SCALE[size] ?? 1));
   const win = new BrowserWindow({
     width: side, height: side, title: RING_TITLE, show: false,
@@ -27,6 +35,6 @@ export function togglePopup(size: string): void {
   win.on('closed', () => { if (popup === win) popup = null; });
 
   const devUrl = process.env.VITE_DEV_SERVER_URL;
-  if (devUrl) void win.loadURL(`${devUrl}#ring`);
-  else void win.loadFile(path.join(__dirname, '../../../dist/index.html'), { hash: 'ring' });
+  if (devUrl) void win.loadURL(`${devUrl}?link=${encodeURIComponent(link)}#ring`);
+  else void win.loadFile(path.join(__dirname, '../../../dist/index.html'), { hash: 'ring', query: { link } });
 }

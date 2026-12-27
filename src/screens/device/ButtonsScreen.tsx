@@ -3,6 +3,7 @@ import { calloutStyle, dotStyle } from '../../components/hotspots';
 import { MouseAngled, type Hotspot } from '../../components/MouseArt';
 import { CONTROLS } from '../../buttonsData';
 import { calloutLines, GLOBAL, mouseButtons } from '../../store/buttons';
+import { useReturnedPlace } from '../../store/ringReturn';
 import { ActionsPanel } from './ActionsPanel';
 import { AppTabs, SelectApplications } from './AppProfiles';
 
@@ -16,8 +17,9 @@ const PLACES: Record<string, [Hotspot, 'left' | 'right' | 'below']> = {
 
 export function ButtonsScreen() {
   const state = mouseButtons.use();
-  const [profile, setProfile] = useState(GLOBAL);
-  const [panel, setPanel] = useState<Panel>(null);
+  const returned = useReturnedPlace('mouse');
+  const [profile, setProfile] = useState(returned?.profile ?? GLOBAL);
+  const [panel, setPanel] = useState<Panel>(returned?.control ?? null);
   const [ticked, setTicked] = useState<string[]>([]);
   const done = useRef<HTMLDialogElement>(null);
   const control = CONTROLS.find((c) => c.id === panel);

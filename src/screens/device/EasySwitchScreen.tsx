@@ -1,15 +1,23 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Icons } from '../../components/art';
 import { Keyboard } from '../../components/Keyboard';
 import { useEscape } from '../../components/useEscape';
+import type { KeyboardHost } from '../../../shared/devices';
+import { refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
 
-/** Mocked hosts: nothing is switched, and the names of the other computers cannot be read. */
-const COMPUTERS = ['This computer', 'Computer 2', 'Computer 3'];
+/** A name is only ever one the keyboard gave; being paired says nothing about being switched on. */
+export function hostLabel(host: KeyboardHost): string {
+  if (!host.paired) return 'Not paired';
+  return host.name ?? 'Paired, name unavailable';
+}
 
 export function EasySwitchScreen() {
   const [configuring, setConfiguring] = useState(false);
   const close = useCallback(() => setConfiguring(false), []);
   useEscape(configuring, close);
+  const hosts = useKeyboardDevice((s) => s.keyboard?.hosts);
+  useEffect(() => refreshKeyboard(true), []);
+  const unread = <p>Pairing information is unavailable. Check that the keyboard is connected.</p>;
 
   if (!configuring) {
     return (
@@ -19,9 +27,11 @@ export function EasySwitchScreen() {
             <Keyboard outlined={['switch1']}>
               <section className="switch-card" aria-labelledby="switch-title">
                 <h2 id="switch-title">Easy-Switch</h2>
-                <ol>
-                  {COMPUTERS.map((c, i) => <li key={c} aria-current={i === 0}><span>{i + 1}</span> {c}</li>)}
-                </ol>
+                {hosts ? (
+                  <ol>
+                    {hosts.map((h, i) => <li key={i} aria-current={h.active}><span>{i + 1}</span> {hostLabel(h)}</li>)}
+                  </ol>
+                ) : unread}
                 <button className="link" onClick={() => setConfiguring(true)}>CONFIGURE</button>
               </section>
             </Keyboard>
@@ -40,14 +50,19 @@ export function EasySwitchScreen() {
       <section className="panel" aria-labelledby="panel-title">
         <header><h2 id="panel-title">Easy-Switch</h2></header>
         <div className="panel-body">
-          <ol className="tiles">
-            {COMPUTERS.map((c, i) => (
-              <li key={c} aria-current={i === 0}>
-                <span className="number">{i + 1}</span>
-                <span><strong>{c}</strong><small>{i === 0 ? 'Linux | Bluetooth' : 'Bluetooth'}</small></span>
-              </li>
-            ))}
-          </ol>
+          {hosts ? (
+            <ol className="tiles">
+              {hosts.map((h, i) => (
+                <li key={i} aria-current={h.active}>
+                  <span className="number">{i + 1}</span>
+                  <span>
+                    <strong>{hostLabel(h)}</strong>
+                    <small>{[h.connection, h.active && 'Active channel'].filter(Boolean).join(' | ')}</small>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          ) : unread}
           <h3>Link compatible devices</h3>
           <p>Link your mouse and other devices so they switch together when you use your keyboard's Easy-Switch keys. <strong className="accent">Learn more</strong></p>
           <h3>COMPATIBLE DEVICES</h3>

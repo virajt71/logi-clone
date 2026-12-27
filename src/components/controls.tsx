@@ -16,7 +16,9 @@ export function Radios<T extends string>({ name, legend, options, value, onChang
       <legend>{legend}</legend>
       {options.map((o) => (
         <label key={o}>
-          <input type="radio" name={name} checked={value === o} onChange={() => onChange(o)} /> {o}
+          <input type="radio" name={name} checked={value === o} onChange={() => onChange(o)}
+            // The device may be doing something else than what is marked, so choosing it again sends it again.
+            onClick={() => { if (value === o) onChange(o); }} /> {o}
         </label>
       ))}
     </fieldset>

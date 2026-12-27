@@ -1,25 +1,26 @@
 /** Passes saved settings to the device backend, at start and whenever they change. Draws nothing. */
 import type { SavedSettings } from '../../shared/devices';
-import { useBacklight } from '../store/backlight';
-import { GLOBAL, mouseButtons } from '../store/buttons';
+import { GLOBAL, keyboardKeys, mouseButtons } from '../store/buttons';
+import { useDeviceSettings } from '../store/deviceSettings';
 import { usePointScroll } from '../store/pointScroll';
 
 function appProfiles(): SavedSettings['apps'] {
   const buttons = mouseButtons.use.getState();
   const pointScroll = usePointScroll.getState();
+  const keys = keyboardKeys.use.getState();
   return Object.fromEntries(
-    [...new Set([...buttons.apps, ...pointScroll.apps])].map((app) => [app, { buttons: buttons.profiles[app], pointScroll: pointScroll.profiles[app] }])
+    [...new Set([...buttons.apps, ...pointScroll.apps, ...keys.apps])].map((app) =>
+      [app, { buttons: buttons.profiles[app], pointScroll: pointScroll.profiles[app], keys: keys.profiles[app] }])
   );
 }
 
 function saved(): SavedSettings {
-  const { on, pattern } = useBacklight.getState();
   return {
     pointScroll: usePointScroll.getState().profiles[GLOBAL],
     buttons: mouseButtons.use.getState().profiles[GLOBAL],
-    apps: appProfiles(),
-    // Nothing is stored until a backlight setting is changed; until then the keyboard is left alone.
-    backlight: window.localStorage.getItem('backlight') === null ? undefined : { on, pattern }
+    keys: keyboardKeys.use.getState().profiles[GLOBAL],
+    disabledKeys: useDeviceSettings.getState().disabledKeys,
+    apps: appProfiles()
   };
 }
 
@@ -41,7 +42,8 @@ if (bridge && window.location.hash !== '#ring') {
     timer = window.setTimeout(send, 200);
   };
   usePointScroll.subscribe(later);
-  useBacklight.subscribe(later);
+  useDeviceSettings.subscribe(later);
+  keyboardKeys.use.subscribe(later);
   mouseButtons.use.subscribe(later);
   send();
 }

@@ -26,7 +26,11 @@ const CH = {
   appsList: 'apps:list',
   appsPick: 'apps:pick',
   deviceApply: 'device:apply',
-  deviceList: 'device:list'
+  deviceList: 'device:list',
+  deviceBacklight: 'device:backlight',
+  deviceRefresh: 'device:refresh',
+  deviceDisabledKeys: 'device:disabled-keys',
+  deviceChanged: 'device:changed'
 } as const;
 
 const bridge: FlowBridge = {
@@ -72,7 +76,15 @@ contextBridge.exposeInMainWorld('appsBridge', apps);
 
 const device: DeviceBridge = {
   apply: (settings) => ipcRenderer.invoke(CH.deviceApply, settings),
-  list: () => ipcRenderer.invoke(CH.deviceList)
+  list: () => ipcRenderer.invoke(CH.deviceList),
+  setBacklight: (patch) => ipcRenderer.invoke(CH.deviceBacklight, patch),
+  setDisabledKeys: (names) => ipcRenderer.invoke(CH.deviceDisabledKeys, names),
+  refresh: (hosts) => ipcRenderer.invoke(CH.deviceRefresh, hosts),
+  onChange: (listener) => {
+    const handler = (_e: unknown, devices: Parameters<typeof listener>[0]) => listener(devices);
+    ipcRenderer.on(CH.deviceChanged, handler);
+    return () => ipcRenderer.removeListener(CH.deviceChanged, handler);
+  }
 };
 
 contextBridge.exposeInMainWorld('deviceBridge', device);

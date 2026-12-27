@@ -54,11 +54,8 @@ pub struct Thumbwheel {
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
 #[serde(default)]
 pub struct Keyboard {
-    pub backlight: Option<Backlight>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
-pub struct Backlight {
-    pub on: bool,
-    pub effect: u8,
+    /// Remapped keys by the app's ids ("f1", "insert"), each with its action.
+    pub keys: HashMap<String, String>,
+    /// Keys to switch off in the keyboard itself ("caps-lock", "insert"). Absent leaves them as they are.
+    pub disabled: Option<Vec<String>>,
 }

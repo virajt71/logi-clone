@@ -19,6 +19,12 @@ pub enum Message {
     Hook(hook::HookEvent),
     /// Perform one action, as picked in the Actions Ring.
     Run(String),
+    /// A backlight change, and the number its answer is to carry.
+    Backlight(u32, hidpp::keyboard::BacklightPatch),
+    /// The keys to switch off, and the number the answer is to carry.
+    DisabledKeys(u32, Vec<String>),
+    /// Whether the Easy-Switch channels are wanted too.
+    Refresh(bool),
     Found(Box<hidpp::HidppClient>),
     /// A scan has looked everywhere.
     Scanned,
@@ -31,6 +37,31 @@ pub enum Message {
 enum Request {
     Config { config: config::Config },
     Run { action: String },
+    Backlight { id: u32, patch: hidpp::keyboard::BacklightPatch },
+    #[serde(rename = "disabled-keys")]
+    DisabledKeys { id: u32, keys: Vec<String> },
+    Refresh { #[serde(default)] hosts: bool },
+}
+
+#[derive(Default)]
+struct Pending {
+    patch: hidpp::keyboard::BacklightPatch,
+    ids: Vec<u32>,
+    keys: Option<Vec<String>>,
+    key_ids: Vec<u32>,
+    refresh: Option<bool>,
+}
+
+impl Pending {
+    fn backlight(&mut self, id: u32, patch: hidpp::keyboard::BacklightPatch) {
+        self.patch.merge(patch);
+        self.ids.push(id);
+    }
+
+    fn disabled(&mut self, id: u32, keys: Vec<String>) {
+        self.keys = Some(keys);
+        self.key_ids.push(id);
+    }
 }
 
 static STOP: AtomicBool = AtomicBool::new(false);
@@ -90,6 +121,15 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::Run { action }) => {
                     let _ = tx.send(Message::Run(action));
                 }
+                Ok(Request::Backlight { id, patch }) => {
+                    let _ = tx.send(Message::Backlight(id, patch));
+                }
+                Ok(Request::DisabledKeys { id, keys }) => {
+                    let _ = tx.send(Message::DisabledKeys(id, keys));
+                }
+                Ok(Request::Refresh { hosts }) => {
+                    let _ = tx.send(Message::Refresh(hosts));
+                }
                 Err(e) => log::warn!("[main] ignored a message: {e}"),
             }
         }
@@ -105,25 +145,54 @@ fn main() -> anyhow::Result<()> {
             Err(RecvTimeoutError::Disconnected) => break,
         };
         let mut ring = false;
+        // Several waiting changes are written once, as the last of them leaves things.
+        let mut pending = Pending::default();
         while let Some(message) = next {
             match message {
                 Message::Configure(config) => engine.configure(config),
                 Message::Hook(event) => ring |= engine.on_hook(event),
-                Message::Run(action) => ring |= engine.run(&action, None),
+                Message::Run(action) => {
+                    if engine.run(&action, None) {
+                        ring = true;
+                        engine.ring_from = None;
+                    }
+                }
+                Message::Backlight(id, patch) => pending.backlight(id, patch),
+                Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
+                Message::Refresh(hosts) => pending.refresh = Some(hosts || pending.refresh == Some(true)),
                 Message::Found(device) => engine.add(*device),
                 Message::Scanned => engine.scan_finished(),
                 Message::Quit => return Ok(()),
             }
             next = rx.try_recv().ok();
         }
+        let mut answers = Vec::new();
+        let mut answer = |kind: &str, ids: Vec<u32>, result: Result<(), String>| {
+            let error = result.err();
+            answers.extend(ids.into_iter().map(|id| serde_json::json!({ "type": kind, "id": id, "error": error })));
+        };
+        if let Some(keys) = pending.keys {
+            answer("disabled-keys", pending.key_ids, engine.set_disabled(keys));
+        }
+        if !pending.ids.is_empty() {
+            answer("backlight", pending.ids, engine.set_backlight(&pending.patch));
+        }
+        // Reading comes after writing, so that it never holds a change up.
+        if let Some(hosts) = pending.refresh {
+            engine.refresh(hosts);
+        }
         ring |= engine.tick();
-        if ring && !say(serde_json::json!({ "type": "ring" })) {
+        if ring && !say(serde_json::json!({ "type": "ring", "source": engine.ring_from.take() })) {
             break;
         }
         if let Some(devices) = engine.changed_report() {
             if !say(serde_json::json!({ "type": "devices", "devices": devices })) {
                 break;
             }
+        }
+        // After the state, so that whoever asked sees what the keyboard now has.
+        if !answers.into_iter().all(&say) {
+            break;
         }
     }
     Ok(())

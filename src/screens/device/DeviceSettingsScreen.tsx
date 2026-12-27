@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Toggle } from '../../components/controls';
 import { Block } from '../../components/settings';
 import { DEVICES, type DeviceId } from '../../devices';
-import { DISABLEABLE_KEYS, resetDevice, update, useDeviceSettings } from '../../store/deviceSettings';
+import { DEFAULTS as BACKLIGHT } from '../../store/backlight';
+import { DISABLEABLE_KEYS } from '../../keyboardData';
+import { resetDevice, update, useDeviceSettings } from '../../store/deviceSettings';
+import { changeBacklight, changeDisabledKeys, refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
 
-/** Placeholder values: there is no device to read them from. */
-const FIRMWARE: Record<DeviceId, string> = { mouse: '19.1.15', keyboard: '71.3.21' };
-const SERIAL = 'SN-0000-DEMO';
+/** A placeholder: the mouse's is not read. */
+const MOUSE_FIRMWARE = '19.1.15';
 
 /** One scrolling page per device: ABOUT, GENERAL, OTHER (spec 3.7, Update 27). */
 export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
@@ -16,6 +18,22 @@ export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
   const restore = useRef<HTMLDialogElement>(null);
   const reset = useRef<HTMLDialogElement>(null);
   const name = DEVICES[id].name;
+  const serial = useKeyboardDevice((k) => k.keyboard?.serial);
+  const keyboard = useKeyboardDevice((k) => k.keyboard);
+  // What the keyboard says is off (null until read), and a change still on its way to it.
+  const off = keyboard?.disabled ?? null;
+  const can = keyboard?.disableable ?? [];
+  const wanted = useKeyboardDevice((k) => k.wantedKeys);
+  const keysError = useKeyboardDevice((k) => k.keysError);
+  const isOff = (key: string, label: string) => off !== null && can.includes(key) ? off.includes(key) : s.disabledKeys.includes(label);
+
+  // Asked again while open: a keyboard that was asleep is shown, and given its setting, once it answers.
+  useEffect(() => {
+    if (id !== 'keyboard') return;
+    refreshKeyboard();
+    const timer = setInterval(() => refreshKeyboard(), 4000);
+    return () => clearInterval(timer);
+  }, [id]);
 
   useEffect(() => {
     if (!checking) return;
@@ -27,21 +45,25 @@ export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
     <div className="device-settings">
       <section aria-labelledby="about">
         <h2 id="about">ABOUT</h2>
-        <Block title={`Firmware version ${FIRMWARE[id]}`}>
-          <p role="status">{checking ? 'Checking for updates…' : 'You have the latest version!'}</p>
-          <button className="link" disabled={checking} onClick={() => setChecking(true)}>CHECK FOR UPDATE</button>
-        </Block>
-        {id === 'keyboard' && (
-          <Block title={`Serial number: ${SERIAL}`}>
-            <button className="link" onClick={() => { void navigator.clipboard.writeText(SERIAL).then(() => setCopied(true)); }}>
+        {id === 'keyboard' ? (
+          <Block title={`Serial number: ${serial ?? 'Unavailable'}`}>
+            <button className="link" disabled={!serial}
+              onClick={() => { void navigator.clipboard.writeText(serial!).then(() => setCopied(true)); }}>
               {copied ? 'COPIED' : 'COPY'}
             </button>
           </Block>
+        ) : (
+          <>
+            <Block title={`Firmware version ${MOUSE_FIRMWARE}`}>
+              <p role="status">{checking ? 'Checking for updates…' : 'You have the latest version!'}</p>
+              <button className="link" disabled={checking} onClick={() => setChecking(true)}>CHECK FOR UPDATE</button>
+            </Block>
+            <Block title="Support" text={`Visit the ${name} support page for more information.`} />
+            <Block title="Feature tour" text="Get a quick overview of your device feature">
+              <button className="link" disabled title="Not part of this recreation">LAUNCH FEATURE TOUR</button>
+            </Block>
+          </>
         )}
-        <Block title="Support" text={`Visit the ${name} support page for more information.`} />
-        <Block title="Feature tour" text="Get a quick overview of your device feature">
-          <button className="link" disabled title="Not part of this recreation">LAUNCH FEATURE TOUR</button>
-        </Block>
       </section>
 
       <section aria-labelledby="general">
@@ -56,13 +78,25 @@ export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
               onChange={(standardFKeys) => update({ standardFKeys })} />
             <p>Press Fn + Esc to toggle this setting anytime.</p>
             <Block title="Disabled keys" text="Check the keys you want to disable.">
-              {DISABLEABLE_KEYS.map((key) => (
-                <label key={key} className="check">
-                  <input type="checkbox" checked={s.disabledKeys.includes(key)}
-                    onChange={(e) => update({ disabledKeys: e.target.checked ? [...s.disabledKeys, key] : s.disabledKeys.filter((k) => k !== key) })} />
-                  {key}
-                </label>
-              ))}
+              {Object.entries(DISABLEABLE_KEYS).map(([key, label]) => {
+                const supported = can.includes(key);
+                const shown = isOff(key, label);
+                const checked = wanted && supported ? wanted.includes(label) : shown;
+                return (
+                  <label key={key} className="check">
+                    <input type="checkbox" disabled={off === null || !supported} checked={checked}
+                      onChange={(e) => {
+                        const now = wanted ?? Object.entries(DISABLEABLE_KEYS).filter(([k, l]) => isOff(k, l)).map(([, l]) => l);
+                        void changeDisabledKeys(e.target.checked ? [...now, label] : now.filter((l) => l !== label));
+                      }} />
+                    {label}
+                    {off !== null && !supported && ' (this keyboard cannot disable it)'}
+                    {supported && checked !== shown && <span role="status" className="applying"> Applying…</span>}
+                  </label>
+                );
+              })}
+              {off === null && <p>Connect the keyboard to change these.</p>}
+              {keysError && <p className="notice" role="alert">{keysError}. The boxes show what the keyboard last reported.</p>}
             </Block>
           </>
         )}
@@ -93,7 +127,11 @@ export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
         <h2 id="reset-title">Restore to Default?</h2>
         <p>This resets every saved setting for {name}, including its application profiles.</p>
         <form method="dialog">
-          <button className="primary" onClick={() => resetDevice(id)}>RESET</button>{' '}
+          <button className="primary" onClick={() => {
+            resetDevice(id);
+            // The keyboard keeps its own backlight setting, so the defaults have to be sent.
+            if (id === 'keyboard') changeBacklight(BACKLIGHT);
+          }}>RESET</button>{' '}
           <button>CANCEL</button>
         </form>
       </dialog>

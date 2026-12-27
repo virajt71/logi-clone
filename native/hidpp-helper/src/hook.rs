@@ -3,7 +3,7 @@
 
 use crate::inject::{self, Output};
 use anyhow::{Context, Result};
-use evdev::{Device, EventType, InputEvent, Key, PropType, RelativeAxisType};
+use evdev::{Device, EventType, InputEvent, Key, LedType, PropType, RelativeAxisType};
 use nix::fcntl::{fcntl, FcntlArg, OFlag};
 use nix::poll::{poll, PollFd, PollFlags, PollTimeout};
 use std::collections::HashSet;
@@ -100,6 +100,21 @@ pub struct Hook {
     thread: Option<JoinHandle<()>>,
 }
 
+/// Event nodes of Logitech keyboards whose product id is one of `products`.
+pub fn keyboards(products: &HashSet<u16>) -> Vec<String> {
+    evdev::enumerate()
+        .filter(|(_, d)| d.input_id().vendor() == crate::hidpp::protocol::LOGI_VID)
+        .filter(|(_, d)| products.contains(&d.input_id().product()) && is_keyboard(d))
+        .map(|(path, _)| path.to_string_lossy().into_owned())
+        .collect()
+}
+
+/// The typing part only: a receiver's mouse, media and power nodes are left alone.
+fn is_keyboard(dev: &Device) -> bool {
+    let types = dev.supported_keys().is_some_and(|k| k.contains(Key::KEY_A) && k.contains(Key::KEY_INSERT));
+    types && dev.supported_relative_axes().is_none() && dev.name() != Some(inject::NAME)
+}
+
 /// Event nodes of Logitech mice whose product id is one of `products`.
 pub fn mice(products: &HashSet<u16>) -> Vec<String> {
     evdev::enumerate()
@@ -128,6 +143,10 @@ impl Hook {
         let mut dev = Device::open(&path).with_context(|| format!("open {path}"))?;
         let flags = OFlag::from_bits_truncate(fcntl(dev.as_raw_fd(), FcntlArg::F_GETFL)?);
         fcntl(dev.as_raw_fd(), FcntlArg::F_SETFL(flags | OFlag::O_NONBLOCK))?;
+        // A key held across the grab would never be seen to come up, and would stick.
+        if is_keyboard(&dev) && dev.get_key_state().context("read key state")?.iter().next().is_some() {
+            anyhow::bail!("a key is being held");
+        }
         dev.grab().with_context(|| format!("grab {path}"))?;
         let running = Arc::new(AtomicBool::new(true));
         let flag = running.clone();
@@ -159,6 +178,9 @@ impl Drop for Hook {
 fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<crate::Message>, running: &AtomicBool) {
     let mut filter = Filter::default();
     let mut frame = Vec::new();
+    // The desktop cannot light a grabbed keyboard's lock lights, so they are kept here.
+    let mut lit: Option<HashSet<u16>> =
+        is_keyboard(dev).then(|| dev.get_led_state().map(|leds| leds.iter().map(|l| l.0).collect()).unwrap_or_default());
     let raw = dev.as_raw_fd();
     while running.load(Ordering::Acquire) {
         // SAFETY: `dev` owns the descriptor and outlives this borrow.
@@ -188,6 +210,17 @@ fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<
                 }
                 continue;
             }
+            if let Some(lit) = lit.as_mut() {
+                if let Some(led) = lock_light(&event) {
+                    let on = lit.insert(led.0);
+                    if !on {
+                        lit.remove(&led.0);
+                    }
+                    if let Err(e) = dev.send_events(&[InputEvent::new(EventType::LED, led.0, on.into())]) {
+                        log::debug!("[keyboard] lock light: {e}");
+                    }
+                }
+            }
             let mut send = |e| {
                 let _ = events.send(crate::Message::Hook(e));
             };
@@ -199,6 +232,19 @@ fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<
     let releases = filter.releases();
     if !releases.is_empty() {
         inject::emit(output, &releases);
+    }
+}
+
+/// The light a key press toggles.
+fn lock_light(event: &InputEvent) -> Option<LedType> {
+    if event.event_type() != EventType::KEY || event.value() != 1 {
+        return None;
+    }
+    match Key(event.code()) {
+        Key::KEY_CAPSLOCK => Some(LedType::LED_CAPSL),
+        Key::KEY_NUMLOCK => Some(LedType::LED_NUML),
+        Key::KEY_SCROLLLOCK => Some(LedType::LED_SCROLLL),
+        _ => None,
     }
 }
 

@@ -9,6 +9,8 @@ pub enum Output {
     Mouse(Key),
     Ring,
     ToggleSmartShift,
+    /// One step brighter or dimmer on the keyboard.
+    Backlight(i8),
     Nothing,
 }
 
@@ -26,6 +28,8 @@ pub fn output(id: &str) -> Option<Output> {
         "none" => Output::Nothing,
         "actions_ring_open" => Output::Ring,
         "toggle_smart_shift" => Output::ToggleSmartShift,
+        "backlight_up" => Output::Backlight(1),
+        "backlight_down" => Output::Backlight(-1),
         "mouse_left_click" => Output::Mouse(K::BTN_LEFT),
         "mouse_middle_click" => Output::Mouse(K::BTN_MIDDLE),
         "mouse_right_click" => Output::Mouse(K::BTN_RIGHT),
@@ -76,6 +80,13 @@ pub fn output(id: &str) -> Option<Output> {
             "pan_up" => vec![K::KEY_UP],
             "pan_down" => vec![K::KEY_DOWN],
             "right_ctrl" => vec![K::KEY_RIGHTCTRL],
+            "mic_mute" => vec![K::KEY_MICMUTE],
+            "context_menu" => vec![K::KEY_COMPOSE],
+            "insert" => vec![K::KEY_INSERT],
+            "home" => vec![K::KEY_HOME],
+            "end" => vec![K::KEY_END],
+            "page_up" => vec![K::KEY_PAGEUP],
+            "page_down" => vec![K::KEY_PAGEDOWN],
             _ => return None,
         }),
     })

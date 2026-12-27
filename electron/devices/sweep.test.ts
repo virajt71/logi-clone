@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CONTROLS, PRESETS } from '../../src/buttonsData';
 import { GESTURE_ACTIONS } from '../../src/gestureActions';
+import { KEYS } from '../../src/keyboardData';
 import { shortcutFrom } from '../../src/store/buttons';
 import { helperConfig } from './config';
 
@@ -41,6 +42,16 @@ describe('everything the app can save', () => {
       const { thumbwheel } = helperConfig({ buttons: { thumbwheel: { action, shortcut: 'Ctrl + Z' } } }).mouse;
       if (action !== 'Horizontal scroll') expect(thumbwheel, action).toBeDefined();
       ids(thumbwheel).forEach((id) => expect(known(id), id).toBe(true));
+    }
+  });
+
+  it('offers no keyboard action that would do nothing', () => {
+    for (const { id, defaultAction, recommended, other } of KEYS) {
+      for (const action of [...recommended, ...other].filter((a) => a !== defaultAction)) {
+        const { keys } = helperConfig({ keys: { [id]: { action, shortcut: 'Ctrl + Z' } } }).keyboard;
+        expect(keys?.[id], `${id}: ${action}`).toBeDefined();
+        expect(known(keys![id]!), keys![id]).toBe(true);
+      }
     }
   });
 

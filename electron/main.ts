@@ -6,13 +6,15 @@ import { MockFlowEngine } from '../shared/flow/mock';
 import type { FlowEngine } from '../shared/flow/types';
 import { NetworkFlowEngine } from './flow-engine/network';
 import { FileStore } from './flow-engine/store';
-import { RING_CHANNELS } from '../shared/ring/bridge';
+import { RING_CHANNELS, ringLink } from '../shared/ring/bridge';
+import { CONTROLS } from '../src/buttonsData';
+import { GLOBAL } from '../src/store/profiles';
 import { DesktopShortcut } from './ring/desktop';
 import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
 import { stepFor, type Desktop } from './ring/run';
-import { DEVICE_CHANNELS, type SavedSettings } from '../shared/devices';
-import { helperConfig, settingsFor } from './devices/config';
+import { DEVICE_CHANNELS, type BacklightPatch, type SavedSettings } from '../shared/devices';
+import { disabledIds, helperConfig, settingsFor } from './devices/config';
 import { FocusWatcher } from './devices/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
 import { readSaved, writeSaved } from './devices/saved';
@@ -69,7 +71,7 @@ function createWindow(engine: FlowEngine): BrowserWindow {
 }
 
 /** The ring shortcut and pop-up. The renderer owns the settings and passes them along. Returns how to open it. */
-function setUpRing(): () => void {
+function setUpRing(): (link?: string) => void {
   let size = 'Medium (Default)';
   const shortcut = new DesktopShortcut(app.getPath('userData'), () => togglePopup(size));
   ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
@@ -79,12 +81,16 @@ function setUpRing(): () => void {
   ipcMain.handle(RING_CHANNELS.open, () => togglePopup(size));
   ipcMain.handle(RING_CHANNELS.close, () => closePopup());
   app.on('will-quit', () => shortcut.dispose());
-  return () => togglePopup(size);
+  return (link) => togglePopup(size, link);
 }
 
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
-function setUpDevices(openRing: () => void): DeviceHelper {
-  const helper = new DeviceHelper(helperPath(app.getAppPath()), openRing);
+function setUpDevices(openRing: (link?: string) => void): DeviceHelper {
+  // Each button or key has a ring of its own; which one depends on the application profile in force.
+  const helper = new DeviceHelper(helperPath(app.getAppPath()), (source) => {
+    const device = CONTROLS.some((c) => c.id === source) ? 'mouse' : 'keyboard';
+    openRing(source ? ringLink(device, source, front && saved.apps?.[front] ? front : GLOBAL) : undefined);
+  });
   let saved: SavedSettings = {};
   let front: string | null = null;
   let names: Map<string, string> | null = null;
@@ -115,6 +121,16 @@ function setUpDevices(openRing: () => void): DeviceHelper {
   use(readSaved(app.getPath('userData')));
   app.on('will-quit', () => focus.stop());
   ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
+  ipcMain.handle(DEVICE_CHANNELS.backlight, (_e, patch: unknown) => {
+    // The helper reads each field by its type and ignores a message that does not fit.
+    return patch && typeof patch === 'object' ? helper.setBacklight(patch as BacklightPatch) : null;
+  });
+  ipcMain.handle(DEVICE_CHANNELS.refresh, (_e, hosts: unknown) => helper.refresh(hosts === true));
+  ipcMain.handle(DEVICE_CHANNELS.disabledKeys, (_e, names: unknown) =>
+    Array.isArray(names) ? helper.setDisabledKeys(disabledIds(names)) : null);
+  helper.onDevices = (devices) => {
+    for (const win of BrowserWindow.getAllWindows()) win.webContents.send(DEVICE_CHANNELS.changed, devices);
+  };
   helper.start();
   return helper;
 }

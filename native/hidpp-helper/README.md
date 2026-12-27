@@ -17,3 +17,9 @@ Changes from the original:
 `hidpp-helper --probe` prints the connected devices and their current settings without writing anything.
 
 `hidpp-helper --tray <name>` is separate from the above: it shows the app's tray icon (with `ksni`), prints `{"type":"open"}` or `{"type":"exit"}` for a menu choice, and leaves when its input closes.
+
+Keyboards (`src/hidpp/keyboard.rs`): backlight, Easy-Switch channel names and serial number are reported with the device; keys with a HID++ control are diverted only while remapped, and Insert, Home, End and Page up/down are remapped by taking over the keyboard's input node while one of them is.
+
+A backlight change is stored, the effect is also started outright, and the result is read back: the request fails if the keyboard does not report it. Keys listed in `keyboard.disabled` are switched off in the keyboard itself (0x4521) and written again when it reconnects.
+
+Changes asked for while the helper is busy are merged and written once, the latest winning. A change's first request is sent again every 250 ms: an MX Mechanical left alone for a few seconds takes up to a second to wake and drops what arrives meanwhile. A `ring` message names the button or key that asked for it.

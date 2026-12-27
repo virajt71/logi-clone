@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Block, Unavailable } from '../../components/settings';
+import { Block } from '../../components/settings';
 import { shortcutFrom } from '../../store/buttons';
-import { profileOf, useRing } from '../../store/ring';
+import { profileOf, useRing, useRingView } from '../../store/ring';
 import { STATUS_TEXT, useShortcutStatus } from '../../store/ringShortcut';
 import { ActionIcon } from './ActionIcon';
 import { RingEditor } from './RingEditor';
 
 function Layout() {
-  const [editing, setEditing] = useState(false);
+  const editing = useRingView((v) => v.editing);
+  const setEditing = (on: boolean) => useRingView.setState({ editing: on });
   const slots = useRing((s) => profileOf(s, '')!.slots);
   if (editing) return <RingEditor onClose={() => setEditing(false)} />;
   return (
@@ -19,7 +20,7 @@ function Layout() {
             style={{ left: Math.sin((i * Math.PI) / 4) * 120, top: -Math.cos((i * Math.PI) / 4) * 120 }}>{a && <ActionIcon name={a} />}</span>
         ))}
       </div>
-      <button className="primary pill" onClick={() => setEditing(true)}>CUSTOMIZE RING →</button>
+      <button className="primary pill" onClick={() => { useRingView.setState({ from: null }); setEditing(true); }}>CUSTOMIZE RING →</button>
     </div>
   );
 }
@@ -30,14 +31,6 @@ function Settings() {
   const status = useShortcutStatus((s) => s.status);
   return (
     <div className="device-settings">
-      <h2>GENERAL</h2>
-      <Block title="Support" text="Visit the Actions Ring support page for more information.">
-        <Unavailable>OPEN SUPPORT PAGE</Unavailable>
-      </Block>
-      <Block title="Feature tour" text="Get a quick overview of the Actions Ring">
-        <Unavailable>LAUNCH FEATURE TOUR</Unavailable>
-      </Block>
-
       <h2>APPEARANCE</h2>
       <Block title="Size" text="How large the ring opens.">
         {(['Small', 'Medium (Default)', 'Large'] as const).map((o) => (

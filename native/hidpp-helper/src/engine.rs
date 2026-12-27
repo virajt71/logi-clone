@@ -3,6 +3,7 @@
 use crate::actions::{output, Output as Action};
 use crate::config::{Binding, Config};
 use crate::gesture::{Direction, Gesture};
+use crate::hidpp::keyboard::{BacklightPatch, KeyboardState, HIDPP_KEYS, SOFTWARE_KEYS};
 use crate::hidpp::{device, BatteryReading, HidppClient, HidppEvent};
 use crate::hook::{self, Hook, HookEvent, Rules};
 use crate::inject;
@@ -22,6 +23,7 @@ pub struct DeviceReport {
     pub name: String,
     pub kind: &'static str,
     pub battery: Option<BatteryReading>,
+    pub keyboard: Option<KeyboardState>,
 }
 
 /// The device slots already open, which a scan leaves alone.
@@ -51,6 +53,7 @@ fn find(api: &mut hidapi::HidApi, open: &Open, found: impl Fn(HidppClient) + Syn
                     let skip: Vec<u8> = open.iter().filter(|(p, _)| *p == path).map(|(_, slot)| *slot).collect();
                     device::open_node(&api, info, &skip, |mut client| {
                         client.battery = client.read_battery();
+                        client.refresh_keyboard();
                         found(client);
                     });
                 }
@@ -85,6 +88,8 @@ pub struct Engine {
     /// Nodes that could not be taken, so each is reported once rather than on every retry.
     refused: HashSet<String>,
     rules: Arc<Mutex<Rules>>,
+    /// The same for the keyboard, whose navigation keys can only be remapped this way.
+    key_rules: Arc<Mutex<Rules>>,
     output: Option<inject::Output>,
     events: Sender<Message>,
     /// Gesture in progress per physical button.
@@ -97,6 +102,8 @@ pub struct Engine {
     last_battery: Instant,
     last_retry: Instant,
     reported: Option<Vec<DeviceReport>>,
+    /// The button or key that last asked for the Actions Ring.
+    pub ring_from: Option<&'static str>,
 }
 
 /// The evdev code of a button the mouse reports itself; the other two are read over HID++.
@@ -105,12 +112,27 @@ fn evdev_code(button: &str) -> Option<u16> {
         "middle" => Some(Key::BTN_MIDDLE.0),
         "back" => Some(Key::BTN_SIDE.0),
         "forward" => Some(Key::BTN_EXTRA.0),
+        "insert" => Some(Key::KEY_INSERT.0),
+        "home" => Some(Key::KEY_HOME.0),
+        "page-up" => Some(Key::KEY_PAGEUP.0),
+        "end" => Some(Key::KEY_END.0),
+        "page-down" => Some(Key::KEY_PAGEDOWN.0),
         _ => None,
     }
 }
 
 fn button_of(code: u16) -> Option<&'static str> {
-    ["middle", "back", "forward"].into_iter().find(|b| evdev_code(b) == Some(code))
+    ["middle", "back", "forward"].into_iter().chain(SOFTWARE_KEYS).find(|b| evdev_code(b) == Some(code))
+}
+
+/// The id the engine knows a configured keyboard key by.
+fn key_id(name: &str) -> Option<&'static str> {
+    HIDPP_KEYS.iter().map(|(id, _)| *id).chain(SOFTWARE_KEYS).find(|id| *id == name)
+}
+
+pub fn key_rules_for(config: &Config) -> Rules {
+    let taken = SOFTWARE_KEYS.iter().filter(|k| config.keyboard.keys.contains_key(**k)).filter_map(|k| evdev_code(k)).collect();
+    Rules { taken, ..Rules::default() }
 }
 
 pub fn rules_for(config: &Config) -> Rules {
@@ -142,6 +164,7 @@ impl Engine {
             hooks: Vec::new(),
             refused: HashSet::new(),
             rules: Arc::default(),
+            key_rules: Arc::default(),
             output: None,
             events,
             gestures: HashMap::new(),
@@ -152,12 +175,25 @@ impl Engine {
             last_battery: Instant::now(),
             last_retry: Instant::now(),
             reported: None,
+            ring_from: None,
         })
     }
 
     pub fn configure(&mut self, config: Config) {
         let old = std::mem::replace(&mut self.config, config);
         *self.rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = rules_for(&self.config);
+        *self.key_rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = key_rules_for(&self.config);
+        // A key that changes while held must not leave a mouse button down behind it.
+        let config = &self.config;
+        let changed: Vec<&'static str> = self
+            .pressed
+            .keys()
+            .copied()
+            .filter(|id| key_id(id).is_some() && old.keyboard.keys.get(*id) != config.keyboard.keys.get(*id))
+            .collect();
+        for id in changed {
+            self.press(id, false);
+        }
         for i in 0..self.clients.len() {
             self.clients[i].retries = 0;
             self.apply(i, Some(&old));
@@ -189,10 +225,19 @@ impl Engine {
             let (gesture, mode_shift) = (m.buttons.contains_key("gesture"), m.buttons.contains_key("shift"));
             report("buttons", client.set_diversion(gesture, mode_shift));
         }
-        let k = &self.config.keyboard;
-        if let Some(bl) = k.backlight.filter(|_| old.is_none_or(|o| o.keyboard.backlight != k.backlight)) {
-            if client.has_backlight() {
-                report("backlight", client.set_backlight(bl.on, bl.effect));
+        if !client.is_mouse() {
+            let keys = &self.config.keyboard.keys;
+            let wanted: Vec<u16> = HIDPP_KEYS.iter().filter(|(id, _)| keys.contains_key(*id)).map(|(_, cid)| *cid).collect();
+            report("keys", client.set_key_diversion(&wanted));
+            let disabled = self.config.keyboard.disabled.as_ref();
+            if let Some(disabled) = disabled.filter(|_| old.is_none_or(|o| o.keyboard.disabled.as_ref() != disabled)) {
+                if client.disable_idx.is_some() {
+                    report("disabled keys", client.set_disabled_keys(disabled).map(drop));
+                    // Shown from what the keyboard says now, not from what was asked.
+                    if old.is_some() {
+                        client.refresh_keyboard();
+                    }
+                }
             }
         }
         // A device that was waking up may miss a write; try again shortly, a few times.
@@ -275,25 +320,31 @@ impl Engine {
 
     fn manage_hooks(&mut self) {
         self.last_hooks = Some(Instant::now());
-        let needed = self.rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner).needs_grab();
-        let products: HashSet<u16> =
-            self.clients.iter().filter(|c| c.is_mouse()).flat_map(|c| c.product_ids.iter().copied()).collect();
-        let paths = if needed && !products.is_empty() { hook::mice(&products) } else { Vec::new() };
-        self.hooks.retain(|h| h.is_running() && paths.contains(&h.path));
-        for path in paths {
+        let mut wanted = Vec::new();
+        for (rules, mouse) in [(&self.rules, true), (&self.key_rules, false)] {
+            let needed = rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner).needs_grab();
+            let products: HashSet<u16> =
+                self.clients.iter().filter(|c| c.is_mouse() == mouse).flat_map(|c| c.product_ids.iter().copied()).collect();
+            if needed && !products.is_empty() {
+                let paths = if mouse { hook::mice(&products) } else { hook::keyboards(&products) };
+                wanted.extend(paths.into_iter().map(|path| (path, rules.clone())));
+            }
+        }
+        self.hooks.retain(|h| h.is_running() && wanted.iter().any(|(path, _)| *path == h.path));
+        for (path, rules) in wanted {
             if self.hooks.iter().any(|h| h.path == path) {
                 continue;
             }
             let Some(out) = self.output() else { return };
-            match Hook::start(path.clone(), self.rules.clone(), out, self.events.clone()) {
+            match Hook::start(path.clone(), rules, out, self.events.clone()) {
                 Ok(h) => {
                     log::info!("[engine] remapping {}", h.path);
                     self.refused.remove(&path);
                     self.hooks.push(h);
                 }
                 Err(e) => {
-                    if self.refused.insert(path) {
-                        log::warn!("[engine] mouse not remapped, will keep trying: {e:#}");
+                    if self.refused.insert(path.clone()) {
+                        log::warn!("[engine] {path} not remapped, will keep trying: {e:#}");
                     }
                 }
             }
@@ -326,9 +377,14 @@ impl Engine {
             HidppEvent::Reconnected => {
                 let client = &mut self.clients[i];
                 // The device has forgotten them, so they must be written again.
-                client.gesture_diverted = false;
-                client.mode_shift_diverted = false;
+                client.forget_diversions();
                 self.apply(i, None);
+                self.clients[i].refresh_keyboard();
+                false
+            }
+            HidppEvent::Key { id, down } => self.press(id, down),
+            HidppEvent::BacklightChanged => {
+                self.clients[i].refresh_keyboard();
                 false
             }
             HidppEvent::Battery(b) => {
@@ -354,8 +410,12 @@ impl Engine {
                 }
             }
         }
-        match self.config.mouse.buttons.get(button).cloned() {
-            Some(Binding::Action { action }) if down => self.run(&action, Some(button)),
+        let key = || self.config.keyboard.keys.get(button).map(|action| Binding::Action { action: action.clone() });
+        match self.config.mouse.buttons.get(button).cloned().or_else(key) {
+            Some(Binding::Action { action }) if down => {
+                let ring = self.run(&action, Some(button));
+                self.ring_from_control(ring, button)
+            }
             Some(Binding::Gestures { gestures }) if down => {
                 log::debug!("[engine] gesture on {button}: {gestures:?}");
                 self.gestures.insert(button, Gesture::default());
@@ -363,10 +423,18 @@ impl Engine {
             }
             Some(Binding::Gestures { gestures }) => {
                 let click = self.gestures.remove(button).is_some_and(|g| g.is_click());
-                click && self.run(&gestures.click, None)
+                let ring = click && self.run(&gestures.click, None);
+                self.ring_from_control(ring, button)
             }
             _ => false,
         }
+    }
+
+    fn ring_from_control(&mut self, ring: bool, control: &'static str) -> bool {
+        if ring {
+            self.ring_from = Some(control);
+        }
+        ring
     }
 
     /// Movement for one button's gesture, or for whichever mouse button is gesturing.
@@ -385,7 +453,8 @@ impl Engine {
             Direction::Down => &gestures.down,
         }
         .clone();
-        self.run(&action, None)
+        let ring = self.run(&action, None);
+        self.ring_from_control(ring, button)
     }
 
     fn thumb(&mut self, ticks: i32) -> bool {
@@ -409,6 +478,7 @@ impl Engine {
         match action {
             Action::Ring => return true,
             Action::Nothing => {}
+            Action::Backlight(step) => self.step_backlight(step),
             Action::ToggleSmartShift => {
                 for client in self.clients.iter().filter(|c| c.has_smart_shift()) {
                     if let Some([mode, threshold]) = client.read_smart_shift() {
@@ -439,6 +509,85 @@ impl Engine {
         false
     }
 
+    fn step_backlight(&mut self, step: i8) {
+        let now = self.clients.iter().filter_map(|c| c.keyboard.as_ref()?.backlight.as_ref()).next();
+        let Some(now) = now else { return };
+        let level = now.level.saturating_add_signed(step).min(now.levels.saturating_sub(1));
+        let _ = self.set_backlight(&BacklightPatch { level: Some(level), ..Default::default() });
+    }
+
+    /// A change asked for on screen. It succeeds only if the keyboard reports it afterwards.
+    pub fn set_backlight(&mut self, patch: &BacklightPatch) -> Result<(), String> {
+        let mut result = Err("Keyboard not connected".to_string());
+        for client in self.clients.iter_mut().filter(|c| c.has_backlight()) {
+            result = match client.write_backlight(patch) {
+                Ok(now) => {
+                    if let Some(state) = &mut client.keyboard {
+                        state.backlight = Some(now);
+                    }
+                    Ok(())
+                }
+                Err(e) => {
+                    log::warn!("[engine] backlight: {e}");
+                    Err(e.to_string())
+                }
+            };
+        }
+        // Told even when nothing changed, so that a refused setting does not stay on screen.
+        self.reported = None;
+        result
+    }
+
+    /// The keys to switch off, asked for on screen. Kept for reconnects only once the keyboard has them.
+    pub fn set_disabled(&mut self, keys: Vec<String>) -> Result<(), String> {
+        let mut result = Err("Keyboard not connected".to_string());
+        for client in self.clients.iter_mut().filter(|c| c.disable_idx.is_some()) {
+            result = match client.set_disabled_keys(&keys) {
+                Ok(off) => {
+                    if let Some(state) = &mut client.keyboard {
+                        state.disabled = Some(off);
+                    }
+                    Ok(())
+                }
+                Err(e) => {
+                    log::warn!("[engine] disabled keys: {e}");
+                    Err(e.to_string())
+                }
+            };
+        }
+        if result.is_ok() {
+            self.config.keyboard.disabled = Some(keys);
+        }
+        self.reported = None;
+        result
+    }
+
+    /// Reads the keyboards again, for what can change without telling: backlight and Easy-Switch.
+    pub fn refresh(&mut self, hosts: bool) {
+        for client in &mut self.clients {
+            client.refresh_keyboard_parts(hosts);
+        }
+        // A keyboard that lost power has its keys back on; give it the setting again.
+        if let Some(disabled) = &self.config.keyboard.disabled {
+            for client in &mut self.clients {
+                let Some(state) = &client.keyboard else { continue };
+                let Some(off) = &state.disabled else { continue };
+                let wanted = |id: &&str| disabled.iter().any(|d| d == id);
+                if state.disableable.iter().any(|id| wanted(id) != off.contains(id)) {
+                    match client.set_disabled_keys(disabled) {
+                        Ok(off) => {
+                            if let Some(state) = &mut client.keyboard {
+                                state.disabled = Some(off);
+                            }
+                        }
+                        Err(e) => log::warn!("[engine] disabled keys: {e}"),
+                    }
+                }
+            }
+        }
+        self.reported = None;
+    }
+
     /// The device list, when it differs from the last one returned.
     pub fn changed_report(&mut self) -> Option<Vec<DeviceReport>> {
         let now: Vec<DeviceReport> = self
@@ -448,6 +597,7 @@ impl Engine {
                 name: c.name.clone(),
                 kind: if c.is_mouse() { "mouse" } else { "keyboard" },
                 battery: c.battery.clone(),
+                keyboard: c.keyboard.clone(),
             })
             .collect();
         (self.reported.as_ref() != Some(&now)).then(|| {
@@ -470,7 +620,7 @@ impl Engine {
                     "battery": c.battery,
                     "dpi": c.read_dpi(),
                     "smartShift": c.read_smart_shift(),
-                    "backlight": c.read_backlight(),
+                    "keyboard": c.keyboard,
                 })
             })
             .collect()
@@ -651,6 +801,24 @@ mod live {
 
     #[test]
     #[ignore]
+    fn each_button_asks_for_its_own_ring() {
+        let ring = r#"{"action":"actions_ring_open"}"#;
+        let mut rig = Rig::new(&format!(r#"{{"mouse":{{"buttons":{{"forward":{ring},"back":{ring},"middle":{ring}}}}}}}"#));
+        for (button, name) in [(Key::BTN_EXTRA, "forward"), (Key::BTN_SIDE, "back"), (Key::BTN_MIDDLE, "middle"), (Key::BTN_EXTRA, "forward")] {
+            assert_eq!(rig.click(button), []);
+            assert_eq!(rig.engine.ring_from.take(), Some(name));
+        }
+        // Keys that reach us over HID++ say who they are the same way.
+        rig.engine.configure(serde_json::from_str(r#"{"keyboard":{"keys":{"f9":"actions_ring_open","top1":"actions_ring_open"}}}"#).unwrap());
+        for key in ["f9", "top1"] {
+            assert!(rig.engine.press(key, true));
+            rig.engine.press(key, false);
+            assert_eq!(rig.engine.ring_from.take(), Some(key));
+        }
+    }
+
+    #[test]
+    #[ignore]
     fn switching_profile_while_a_button_is_down_leaves_nothing_stuck() {
         let mut rig = Rig::new(r#"{"mouse":{"buttons":{"middle":{"action":"mouse_back_click"}}}}"#);
         assert_eq!(rig.button(Key::BTN_MIDDLE, true), [(Key::BTN_SIDE.0, 1)]);
@@ -661,5 +829,42 @@ mod live {
         rig.engine.hooks.clear();
         let released: Vec<_> = rig.seen.fetch_events().unwrap().map(|e| (e.code(), e.value())).collect();
         assert!(released.contains(&(Key::BTN_LEFT.0, 0)), "{released:?}");
+    }
+
+    #[test]
+    #[ignore]
+    fn navigation_keys_are_remapped_and_typing_passes() {
+        let keys: AttributeSet<Key> = [Key::KEY_A, Key::KEY_INSERT, Key::KEY_HOME, Key::KEY_CAPSLOCK].into_iter().collect();
+        let builder = VirtualDeviceBuilder::new().unwrap().name("logi-clone test keyboard");
+        let mut keyboard = builder.with_keys(&keys).unwrap().build().unwrap();
+        let (tx, rx) = channel();
+        let mut engine = Engine::new(tx.clone()).unwrap();
+        let out = inject::create().unwrap();
+        let mut seen = Device::open(node(&mut out.lock().unwrap())).unwrap();
+        seen.grab().unwrap();
+        nix::fcntl::fcntl(seen.as_raw_fd(), nix::fcntl::FcntlArg::F_SETFL(nix::fcntl::OFlag::O_NONBLOCK)).unwrap();
+        engine.output = Some(out.clone());
+        engine.configure(serde_json::from_str(r#"{"keyboard":{"keys":{"insert":"copy","home":"home"}}}"#).unwrap());
+        let path = node(&mut keyboard).to_string_lossy().into_owned();
+        engine.hooks.push(Hook::start(path, engine.key_rules.clone(), out, tx).unwrap());
+        let mut press = |engine: &mut Engine, key: Key| {
+            for value in [1, 0] {
+                keyboard.emit(&[InputEvent::new(EventType::KEY, key.0, value)]).unwrap();
+                sleep(Duration::from_millis(60));
+                while let Ok(Message::Hook(event)) = rx.try_recv() {
+                    engine.on_hook(event);
+                }
+            }
+            sleep(Duration::from_millis(60));
+            let mut got = Vec::new();
+            while let Ok(batch) = seen.fetch_events() {
+                got.extend(batch.filter(|e| e.event_type() == EventType::KEY).map(|e| (e.code(), e.value())));
+            }
+            got
+        };
+        assert_eq!(press(&mut engine, Key::KEY_A), [(Key::KEY_A.0, 1), (Key::KEY_A.0, 0)]);
+        assert_eq!(press(&mut engine, Key::KEY_INSERT), tap(&[Key::KEY_LEFTCTRL, Key::KEY_C]));
+        assert_eq!(press(&mut engine, Key::KEY_HOME), tap(&[Key::KEY_HOME]));
+        assert_eq!(press(&mut engine, Key::KEY_CAPSLOCK), tap(&[Key::KEY_CAPSLOCK]));
     }
 }

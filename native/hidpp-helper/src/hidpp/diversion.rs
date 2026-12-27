@@ -35,4 +35,28 @@ impl HidppClient {
         }
         Ok(())
     }
+
+    /// Diverts exactly these keyboard controls, releasing any others diverted before.
+    pub fn set_key_diversion(&mut self, wanted: &[u16]) -> Result<()> {
+        let gone: Vec<u16> = self.diverted.iter().copied().filter(|c| !wanted.contains(c)).collect();
+        for cid in gone {
+            self.set_control_reporting(cid, 0x02)?;
+            self.diverted.retain(|&c| c != cid);
+        }
+        for &cid in wanted {
+            if self.divertible.contains(&cid) && !self.diverted.contains(&cid) {
+                self.set_control_reporting(cid, 0x03)?;
+                self.diverted.push(cid);
+            }
+        }
+        Ok(())
+    }
+
+    /// The device has forgotten what was diverted.
+    pub fn forget_diversions(&mut self) {
+        self.gesture_diverted = false;
+        self.mode_shift_diverted = false;
+        self.diverted.clear();
+        self.held.clear();
+    }
 }

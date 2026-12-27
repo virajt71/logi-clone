@@ -7,6 +7,10 @@ export const RING_CHANNELS = {
   openProfile: 'ring:open-profile'
 } as const;
 
+/** Names the ring belonging to one button or key, in one application profile ('global' for none). */
+export const ringLink = (device: 'mouse' | 'keyboard', input: string, profile: string) =>
+  `${device}:${input}${profile === 'global' ? '' : `@${profile}`}`;
+
 /** What became of the requested shortcut. */
 export type ShortcutStatus = 'active' | 'none' | 'taken' | 'invalid' | 'unsupported';
 

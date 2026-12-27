@@ -39,7 +39,16 @@ impl HidppClient {
             }
         }
 
-        dev.write(&buf[1..])?;
+        // A receiver now and then stalls a write that goes through a moment later.
+        let mut sent = dev.write(&buf[1..]);
+        for _ in 0..3 {
+            if sent.is_ok() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+            sent = dev.write(&buf[1..]);
+        }
+        sent?;
         Ok(())
     }
 
@@ -66,6 +75,17 @@ impl HidppClient {
         params: &[u8],
         timeout_ms: u64,
     ) -> Result<Option<Vec<u8>>> {
+        self.exchange(feat, func, params, timeout_ms, timeout_ms)
+    }
+
+    /// For the first request of a change. A keyboard left alone for a few seconds drops what reaches it
+    /// while its radio wakes, so the request is sent again until it answers. Only for requests that do no
+    /// harm when they arrive twice.
+    pub fn request_waking(&self, feat: u8, func: u8, params: &[u8]) -> Result<Option<Vec<u8>>> {
+        self.exchange(feat, func, params, 2500, 250)
+    }
+
+    fn exchange(&self, feat: u8, func: u8, params: &[u8], timeout_ms: u64, resend_ms: u64) -> Result<Option<Vec<u8>>> {
         // A new software id each time, shared by every handle, so a late reply or one meant for another
         // thread is never taken for this request's. Events use id 0.
         static NEXT_SW: AtomicU8 = AtomicU8::new(0);
@@ -73,8 +93,13 @@ impl HidppClient {
         self.tx(feat, func, sw, params)?;
         let deadline = Instant::now() + Duration::from_millis(timeout_ms);
         let fsw = ((func & 0x0F) << 4) | sw;
+        let mut resend = Instant::now() + Duration::from_millis(resend_ms);
 
         while Instant::now() < deadline {
+            if Instant::now() >= resend {
+                self.tx(feat, func, sw, params)?;
+                resend += Duration::from_millis(resend_ms);
+            }
             let timeout = deadline
                 .saturating_duration_since(Instant::now())
                 .as_millis() as i32;

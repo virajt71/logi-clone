@@ -3,18 +3,22 @@ import { Keyboard } from '../../components/Keyboard';
 import { useEscape } from '../../components/useEscape';
 import { KEYS } from '../../keyboardData';
 import { calloutLines, GLOBAL, keyboardKeys } from '../../store/buttons';
+import { useKeyboardDevice } from '../../store/keyboardDevice';
+import { useReturnedPlace } from '../../store/ringReturn';
 import { ActionsPanel } from './ActionsPanel';
 import { AppTabs, SelectApplications } from './AppProfiles';
 
 export function KeysScreen() {
   const state = keyboardKeys.use();
-  const [profile, setProfile] = useState(GLOBAL);
-  const [panel, setPanel] = useState<string | null>(null);
+  const returned = useReturnedPlace('keyboard');
+  const [profile, setProfile] = useState(returned?.profile ?? GLOBAL);
+  const [panel, setPanel] = useState<string | null>(returned?.control ?? null);
   const [ticked, setTicked] = useState<string[]>([]);
   const done = useRef<HTMLDialogElement>(null);
   const control = KEYS.find((k) => k.id === panel);
   const close = useCallback(() => { setPanel(null); setTicked([]); }, []);
   useEscape(panel !== null, close);
+  const remappable = useKeyboardDevice((s) => s.keyboard?.remappable);
 
   return (
     <div className="point-scroll">
@@ -29,8 +33,11 @@ export function KeysScreen() {
             const k = KEYS.find((c) => c.id === id);
             if (!k) return null;
             const label = `${k.name}: ${calloutLines(keyboardKeys.assignmentOf(state, profile, id)).join(' · ')}`;
+            // Without a keyboard, assignments can still be prepared.
+            const fixed = remappable !== undefined && !remappable.includes(id);
             return (
-              <button key={id} className={`${shade} key`} style={style} aria-label={label} title={label} aria-pressed={panel === id}
+              <button key={id} className={`${shade} key`} style={style} aria-label={label} aria-pressed={panel === id}
+                title={fixed ? `${k.name} cannot be remapped on this keyboard` : label} disabled={fixed}
                 onClick={() => { setTicked([]); setPanel(id); }}>{legend}</button>
             );
           }} />

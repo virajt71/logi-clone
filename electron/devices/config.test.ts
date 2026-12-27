@@ -42,8 +42,14 @@ describe('helperConfig', () => {
     expect([dpiFor(0), dpiFor(100), dpiFor(-5)]).toEqual([200, 4000, 200]);
   });
 
-  it('sends the backlight pattern by number', () => {
-    expect(helperConfig({ backlight: { on: true, pattern: 'Waves' } }).keyboard).toEqual({ backlight: { on: true, effect: 4 } });
+  it('remaps only the keys that differ from what is printed on them', () => {
+    const keys = {
+      f1: { action: 'Brightness down' }, f2: { action: 'Copy' }, f3: { action: 'Backlight up' }, insert: { action: 'Play/Pause' },
+      home: { action: 'Home' }, top1: { action: 'Keyboard shortcut', shortcut: 'Super + E' }, top2: { action: 'Open file' }
+    };
+    expect(helperConfig({ keys }).keyboard).toEqual({
+      keys: { f2: 'copy', f3: 'backlight_up', insert: 'play_pause', top1: 'custom:super+e' }
+    });
   });
 });
 
@@ -62,4 +68,16 @@ describe('settingsFor', () => {
       expect(helperConfig(settingsFor(saved, app)).mouse).toEqual({ dpi: 1000, buttons: { back: { action: 'volume_down' } } });
     }
   });
+
+  it('uses an application\'s keys in front, and the global ones elsewhere', () => {
+    const keyboard = { keys: { f9: { action: 'Copy' } }, apps: { Brave: { keys: { f10: { action: 'Paste' } } } } };
+    expect(helperConfig(settingsFor(keyboard, 'Brave')).keyboard).toEqual({ keys: { f10: 'paste' } });
+    expect(helperConfig(settingsFor(keyboard, null)).keyboard).toEqual({ keys: { f9: 'copy' } });
+  });
+});
+
+it('sends the keys to switch off, whichever application is in front', () => {
+  const saved = { disabledKeys: ['Insert', 'Super (Meta) key'], apps: { Brave: {} } };
+  expect(helperConfig(settingsFor(saved, 'Brave')).keyboard).toEqual({ disabled: ['insert', 'super'] });
+  expect(helperConfig({ disabledKeys: [] }).keyboard).toEqual({ disabled: [] });
 });

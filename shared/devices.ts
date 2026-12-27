@@ -1,4 +1,11 @@
-export const DEVICE_CHANNELS = { apply: 'device:apply', list: 'device:list' } as const;
+export const DEVICE_CHANNELS = {
+  apply: 'device:apply',
+  list: 'device:list',
+  backlight: 'device:backlight',
+  refresh: 'device:refresh',
+  disabledKeys: 'device:disabled-keys',
+  changed: 'device:changed'
+} as const;
 
 /** One assignment as the app saves it. */
 export interface SavedAssignment {
@@ -9,7 +16,7 @@ export interface SavedAssignment {
 }
 
 /** The saved settings the device backend acts on. A missing part was never changed by the user. */
-export type SavedProfile = Pick<SavedSettings, 'pointScroll' | 'buttons'>;
+export type SavedProfile = Pick<SavedSettings, 'pointScroll' | 'buttons' | 'keys'>;
 
 export interface SavedSettings {
   /** The global Point and Scroll profile, holding only the values that were set. */
@@ -23,19 +30,70 @@ export interface SavedSettings {
   };
   /** The global button profile, by control id. */
   buttons?: Partial<Record<string, SavedAssignment>>;
-  backlight?: { on: boolean; pattern: string };
+  /** The global keyboard profile, by key id. */
+  keys?: Partial<Record<string, SavedAssignment>>;
+  /** Keys switched off in the keyboard, by the names the Settings page lists. */
+  disabledKeys?: string[];
   /** Application profiles, by the name the application is listed by. */
   apps?: Record<string, SavedProfile>;
+}
+
+/** The backlight as the keyboard reports it. */
+export interface KeyboardBacklight {
+  on: boolean;
+  /** Brightness follows the light sensor. */
+  auto: boolean;
+  level: number;
+  /** How many levels there are, counting from 0. */
+  levels: number;
+  /** Seconds. */
+  duration: number;
+  batterySaving: boolean;
+  effect: number;
+  effects: number[];
+  autoSupported: boolean;
+  manualSupported: boolean;
+  batterySavingSupported: boolean;
+}
+
+/** A change to the backlight; what is absent stays as it is. */
+export type BacklightPatch = Partial<Pick<KeyboardBacklight, 'on' | 'auto' | 'level' | 'duration' | 'batterySaving' | 'effect'>>;
+
+export interface KeyboardHost {
+  paired: boolean;
+  /** null when the channel is free, or when the keyboard does not give the name. */
+  name: string | null;
+  connection: string | null;
+  active: boolean;
+}
+
+/** What could not be read is null. */
+export interface KeyboardState {
+  serial: string | null;
+  backlight: KeyboardBacklight | null;
+  hosts: KeyboardHost[] | null;
+  remappable: string[];
+  /** Ids of the keys this keyboard can switch off, and of those it has off; null when not read. */
+  disableable: string[];
+  disabled: string[] | null;
 }
 
 export interface ConnectedDevice {
   name: string;
   kind: 'mouse' | 'keyboard';
   battery: { percentage: number; status: string } | null;
+  keyboard?: KeyboardState | null;
 }
 
 export interface DeviceBridge {
   apply(settings: SavedSettings): Promise<void>;
   /** Logitech devices the helper currently sees. */
   list(): Promise<ConnectedDevice[]>;
+  /** Resolves to why it failed, or null once the keyboard reports the change. */
+  setBacklight(patch: BacklightPatch): Promise<string | null>;
+  /** Switches off these keys, by the names the Settings page lists. Resolves like `setBacklight`. */
+  setDisabledKeys(names: string[]): Promise<string | null>;
+  /** Asks the keyboard again, its channels only if wanted; the answer arrives through `onChange`. */
+  refresh(hosts?: boolean): Promise<void>;
+  onChange(listener: (devices: ConnectedDevice[]) => void): () => void;
 }

@@ -5,11 +5,10 @@ import { DEFAULTS as BACKLIGHT, useBacklight } from './backlight';
 import { INITIAL as NO_ASSIGNMENTS, keyboardKeys, mouseButtons } from './buttons';
 import { linuxNames } from './linuxNames';
 import { INITIAL as POINT_SCROLL, usePointScroll } from './pointScroll';
+import { useRing } from './ring';
 import { localSettings } from './storage';
 
-export const DISABLEABLE_KEYS = ['Num lock', 'Caps lock', 'Scroll lock', 'Insert', 'Super (Meta) key'] as const;
-
-/** General and backup settings (spec 3.7, Update 27). Saved only; nothing is applied to a device. */
+/** General and backup settings (spec 3.7, Update 27). Only the disabled keys are applied to a device. */
 export interface DeviceSettings {
   swapButtons: boolean;
   windowsLayout: boolean;
@@ -34,6 +33,7 @@ export const update = (patch: Partial<DeviceSettings>) => useDeviceSettings.setS
 
 /** Puts one device back to its defaults, including its application profiles. The other device is untouched. */
 export function resetDevice(id: DeviceId): void {
+  useRing.setState((s) => ({ profiles: s.profiles.filter((p) => !p.link?.startsWith(`${id}:`)) }));
   useDeviceSettings.setState((s) => ({
     ...(id === 'mouse'
       ? { swapButtons: DEFAULTS.swapButtons }

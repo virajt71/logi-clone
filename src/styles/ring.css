@@ -57,3 +57,11 @@ dialog .warning { margin: 0 0 16px; padding: 10px 12px; }
 .cards span { display: grid; place-items: center; width: 40px; height: 40px; background: var(--accent); color: var(--bg-surface); border-radius: 4px; }
 .app-grid { display: grid; grid-template-columns: repeat(4, 150px); gap: 12px; }
 .app-grid button { font-weight: 400; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; background: var(--bg-surface); }
+
+/* A ring belonging to a button or key is told apart by its name. */
+.ring-tabs .tab.linked { width: auto; padding: 0 12px; white-space: nowrap; }
+
+/* Many linked rings wrap onto a second row. */
+.ring-tabs { flex-wrap: wrap; row-gap: 4px; padding-inline: 96px; }
+
+.ring-done { position: absolute; right: 16px; top: 24px; }

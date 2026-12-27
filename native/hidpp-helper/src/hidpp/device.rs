@@ -84,6 +84,12 @@ impl HidppClient {
             }
         }
         self.wireless_idx = self.find_feature(FEAT_WIRELESS_STATUS)?;
+        // Mice have DPI; what is left is asked what a keyboard can do.
+        if self.dpi_idx.is_none() {
+            self.hosts_idx = self.find_feature(super::keyboard::FEAT_HOSTS)?;
+            self.disable_idx = self.find_feature(super::keyboard::FEAT_DISABLE_KEYS)?;
+            self.divertible = self.read_divertible()?;
+        }
         if let Some(name) = self.read_name()? {
             self.name = name;
         }

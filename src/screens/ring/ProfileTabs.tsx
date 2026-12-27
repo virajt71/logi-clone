@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icons } from '../../components/art';
 import { useEscape } from '../../components/useEscape';
-import { activate, canRemove, duplicateProfile, profileOf, renameProfile, useRing, type RingProfile } from '../../store/ring';
+import { keyboardKeys, mouseButtons } from '../../store/buttons';
+import { activate, canRemove, duplicateProfile, profileOf, renameProfile, tabOf, useRing, type RingProfile } from '../../store/ring';
+import { describeLink, ringLinks } from '../../store/ringLinks';
 import { exportFileName, writePackage } from '../../profilePackage';
 import { AppTile } from '../device/AppProfiles';
 import { DeleteProfile } from './DeleteProfile';
@@ -9,7 +11,11 @@ import { DeleteProfile } from './DeleteProfile';
 /** Tabs per application with a profile dropdown. It stays open until Escape or an outside click (spec 7.2 row 6). */
 export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: string): void; onAdd(): void }) {
   const state = useRing();
-  const apps = [...new Set(state.profiles.map((p) => p.app ?? ''))];
+  // A linked ring has a tab while its button or key still opens it.
+  mouseButtons.use();
+  keyboardKeys.use();
+  const links = new Map(ringLinks().map((l) => [`link:${l}`, describeLink(l).details]));
+  const apps = [...new Set(state.profiles.map(tabOf))].filter((t) => !t.startsWith('link:') || links.has(t));
   if (!apps.includes('')) apps.unshift('');
   const [open, setOpen] = useState<string | null>(null);
   const [menu, setMenu] = useState<string | null>(null);
@@ -44,8 +50,8 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
   const deleted = (gone: RingProfile) => {
     setDeleting(null);
     const { profiles } = useRing.getState();
-    const tab = gone.app ?? '';
-    const left = profiles.some((p) => (p.app ?? '') === tab);
+    const tab = tabOf(gone);
+    const left = profiles.some((p) => tabOf(p) === tab);
     onApp(left ? tab : '');
     setMenu(null);
     setOpen(left ? tab : null);
@@ -53,19 +59,22 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
 
   return (
     <div className="app-tabs ring-tabs" ref={root}>
-      {apps.map((a) => (
+      {apps.map((a) => {
+        const linked = links.get(a);
+        const label = linked ? profileOf(state, a)!.name : a || 'Global';
+        return (
         <span key={a} className="ring-tab tab-wrap">
-          <button className="tab" aria-label={a || 'Global'} title={a || 'Global'} aria-current={app === a} onClick={() => { onApp(a); close(); }}>
-            {a ? <AppTile name={a} /> : Icons.grid}
+          <button className={linked ? 'tab linked' : 'tab'} aria-label={label} title={linked ? `${label}: ${linked}` : label} aria-current={app === a} onClick={() => { onApp(a); close(); }}>
+            {linked ? label : a ? <AppTile name={a} /> : Icons.grid}
           </button>
           {/* The same hover cross as the mouse and keyboard tabs; it deletes the profile in use. */}
           {a && <button className="remove" aria-label={`Delete ${profileOf(state, a)?.name}`} title="Delete profile"
             onClick={() => { close(); setDeleting(profileOf(state, a)!); }}>×</button>}
-          <button className="chevron" aria-label={`${a || 'Global'} profiles`} aria-expanded={open === a}
+          <button className="chevron" aria-label={`${label} profiles`} aria-expanded={open === a}
             onClick={() => { onApp(a); setMenu(null); setOpen(open === a ? null : a); }}>▾</button>
           {open === a && (
             <div className="dropdown">
-              {state.profiles.filter((p) => (p.app ?? '') === a).map((p) => (
+              {state.profiles.filter((p) => tabOf(p) === a).map((p) => (
                 <div key={p.id} className="profile-row">
                   <button className={profileOf(state, a)?.id === p.id ? 'bare active' : 'bare'} onClick={() => { activate(p); close(); }}>
                     {profileOf(state, a)?.id === p.id ? '✓ ' : ''}{p.name}
@@ -74,18 +83,19 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
                   {menu === p.id && (
                     <div className="submenu">
                       <button className="bare" onClick={() => rename(p)}>Rename</button>
-                      <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>Duplicate</button>
+                      {!linked && <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>Duplicate</button>}
                       <button className="bare" onClick={() => exportProfile(p)}>Export</button>
-                      <button className="bare" disabled={!canRemove(state, p)} onClick={() => { close(); setDeleting(p); }}>Delete</button>
+                      <button className="bare" disabled={!linked && !canRemove(state, p)} onClick={() => { close(); setDeleting(p); }}>Delete</button>
                     </div>
                   )}
                 </div>
               ))}
-              <button className="bare" onClick={() => { close(); onAdd(); }}>+ ADD PROFILE</button>
+              {!linked && <button className="bare" onClick={() => { close(); onAdd(); }}>+ ADD PROFILE</button>}
             </div>
           )}
         </span>
-      ))}
+        );
+      })}
       <button className="tab" aria-label="Add Profile" title="Add Profile" onClick={onAdd}>{Icons.plus}</button>
 
       {failed && <p role="alert" className="warning">The profile could not be saved there.</p>}

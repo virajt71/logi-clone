@@ -3,13 +3,15 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
-import type { ConnectedDevice } from '../../shared/devices';
+import type { BacklightPatch, ConnectedDevice } from '../../shared/devices';
 import type { HelperConfig } from './config';
 
 const FIRST_DELAY = 1000;
 const MAX_DELAY = 30_000;
 /** A run this long counts as healthy, so the next failure is retried quickly again. */
 const HEALTHY = 60_000;
+/** How long a change may take before it counts as failed. */
+const ANSWER = 10_000;
 
 /** The installed binary, else the one built in this checkout. LOGI_CLONE_HIDPP_HELPER overrides; "off" disables. */
 export function helperPath(appPath: string, env = process.env.LOGI_CLONE_HIDPP_HELPER): string | null {
@@ -32,13 +34,17 @@ export function stopChild(child: ChildProcessWithoutNullStreams | null, patience
 
 export class DeviceHelper {
   devices: ConnectedDevice[] = [];
+  /** Told whenever the helper reports the devices anew. */
+  onDevices: (devices: ConnectedDevice[]) => void = () => {};
   private child: ChildProcessWithoutNullStreams | null = null;
+  private asked = 0;
+  private readonly waiting = new Map<number, (error: string | null) => void>();
   private config: HelperConfig | null = null;
   private delay = FIRST_DELAY;
   private timer: NodeJS.Timeout | undefined;
   private disposed = false;
 
-  constructor(private readonly command: string | null, private readonly onRing: () => void, private readonly args: string[] = []) {}
+  constructor(private readonly command: string | null, private readonly onRing: (source: string | null) => void, private readonly args: string[] = []) {}
 
   start(): void {
     if (!this.command || this.disposed) return;
@@ -53,7 +59,9 @@ export class DeviceHelper {
       if (this.child !== child) return;
       this.child = null;
       this.devices = [];
+      for (const answer of [...this.waiting.values()]) answer('The device helper stopped');
       if (this.disposed) return;
+      this.onDevices(this.devices);
       if (Date.now() - started >= HEALTHY) this.delay = FIRST_DELAY;
       this.timer = setTimeout(() => this.start(), this.delay);
       this.delay = Math.min(this.delay * 2, MAX_DELAY);
@@ -74,8 +82,39 @@ export class DeviceHelper {
 
   /** Performs one action now. False when there is no helper to do it. */
   run(action: string): boolean {
+    return this.request({ type: 'run', action });
+  }
+
+  /** Resolves to why it failed, or null once the keyboard reports the change. */
+  setBacklight(patch: BacklightPatch): Promise<string | null> {
+    return this.ask({ type: 'backlight', patch });
+  }
+
+  /** `keys` by the helper's ids. Resolves like `setBacklight`. */
+  setDisabledKeys(keys: string[]): Promise<string | null> {
+    return this.ask({ type: 'disabled-keys', keys });
+  }
+
+  refresh(hosts = false): void {
+    this.request({ type: 'refresh', hosts });
+  }
+
+  private ask(message: object): Promise<string | null> {
+    const id = ++this.asked;
+    if (!this.request({ ...message, id })) return Promise.resolve('The device helper is not running');
+    return new Promise((resolve) => {
+      const late = setTimeout(() => this.waiting.get(id)?.('The keyboard did not answer'), ANSWER);
+      this.waiting.set(id, (error) => {
+        clearTimeout(late);
+        this.waiting.delete(id);
+        resolve(error);
+      });
+    });
+  }
+
+  private request(message: object): boolean {
     if (!this.child) return false;
-    this.child.stdin.write(`${JSON.stringify({ type: 'run', action })}\n`);
+    this.child.stdin.write(`${JSON.stringify(message)}\n`);
     return true;
   }
 
@@ -94,13 +133,19 @@ export class DeviceHelper {
   }
 
   private receive(line: string): void {
-    let message: { type?: unknown; devices?: unknown };
+    let message: { type?: unknown; devices?: unknown; id?: unknown; error?: unknown; source?: unknown };
     try {
       message = JSON.parse(line);
     } catch {
       return;
     }
-    if (message?.type === 'ring') this.onRing();
-    else if (message?.type === 'devices' && Array.isArray(message.devices)) this.devices = message.devices as ConnectedDevice[];
+    if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
+    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys') && typeof message.id === 'number') {
+      this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
+    }
+    else if (message?.type === 'devices' && Array.isArray(message.devices)) {
+      this.devices = message.devices as ConnectedDevice[];
+      this.onDevices(this.devices);
+    }
   }
 }

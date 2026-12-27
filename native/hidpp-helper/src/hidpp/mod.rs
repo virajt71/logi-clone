@@ -1,5 +1,6 @@
 pub mod device;
 pub mod diversion;
+pub mod keyboard;
 pub mod protocol;
 
 use anyhow::{anyhow, Result};
@@ -14,6 +15,10 @@ pub enum HidppEvent {
     GestureUp,
     GestureMove { dx: i16, dy: i16 },
     ModeShiftDown,
+    /// A diverted keyboard key, by the app's id for it.
+    Key { id: &'static str, down: bool },
+    /// The backlight was changed on the keyboard itself.
+    BacklightChanged,
     /// The device woke or reconnected and has forgotten its diversions and settings.
     Reconnected,
     Battery(BatteryReading),
@@ -41,6 +46,14 @@ pub struct HidppClient {
     pub(crate) mode_shift_diverted: bool,
     pub(crate) gesture_held: bool,
     pub(crate) mode_shift_held: bool,
+    pub(crate) hosts_idx: Option<u8>,
+    pub(crate) disable_idx: Option<u8>,
+    /// Keyboard controls that can be diverted, those that are, and those held down.
+    pub(crate) divertible: Vec<u16>,
+    pub(crate) diverted: Vec<u16>,
+    pub(crate) held: Vec<u16>,
+    /// Set for keyboards, once read.
+    pub keyboard: Option<keyboard::KeyboardState>,
     pub name: String,
     pub path: String,
     pub unit_id: String,
@@ -69,6 +82,12 @@ impl HidppClient {
             mode_shift_diverted: false,
             gesture_held: false,
             mode_shift_held: false,
+            hosts_idx: None,
+            disable_idx: None,
+            divertible: Vec::new(),
+            diverted: Vec::new(),
+            held: Vec::new(),
+            keyboard: None,
             name: info.product_string().unwrap_or("Unknown").to_string(),
             path: info.path().to_string_lossy().to_string(),
             unit_id: String::new(),
@@ -97,7 +116,7 @@ impl HidppClient {
     /// Gives the buttons back and closes the node.
     pub fn close(&mut self) {
         if self.device.is_some() {
-            if let Err(e) = self.set_diversion(false, false) {
+            if let Err(e) = self.set_diversion(false, false).and_then(|()| self.set_key_diversion(&[])) {
                 log::warn!("[HID++] could not release buttons on {}: {e}", self.name);
             }
         }
@@ -128,20 +147,6 @@ impl HidppClient {
         self.request(idx, write_fn, &[mode, threshold, 0x00], 1000)?
             .map(|_| ())
             .ok_or_else(|| anyhow!("Failed to set SmartShift"))
-    }
-
-    /// [enabled, options, supported, effects lo, effects hi, level, dho.., dhi.., dpow..].
-    pub fn read_backlight(&self) -> Option<Vec<u8>> {
-        let resp = self.request(self.backlight_idx?, 0, &[], 1000).ok()??;
-        (resp.len() >= 12).then_some(resp)
-    }
-
-    /// Turns the backlight on or off and, when on, picks an effect. Brightness and timers are kept.
-    pub fn set_backlight(&self, on: bool, effect: u8) -> Result<()> {
-        let idx = self.backlight_idx.ok_or_else(|| anyhow!("Backlight not supported"))?;
-        let state = self.read_backlight().ok_or_else(|| anyhow!("Failed to read backlight"))?;
-        let params = backlight_params(&state, on, effect);
-        self.request(idx, 1, &params, 1000)?.map(|_| ()).ok_or_else(|| anyhow!("Failed to set backlight"))
     }
 
     /// Tries the unified (0x1004), legacy (0x1000) then voltage (0x1001) battery features.
@@ -201,6 +206,9 @@ impl HidppClient {
                 events.push(HidppEvent::Battery(BatteryReading { percentage, status }));
             }
         }
+        if Some(feat) == self.backlight_idx {
+            events.push(HidppEvent::BacklightChanged);
+        }
         if Some(feat) != self.reprog_idx {
             return events;
         }
@@ -220,6 +228,13 @@ impl HidppClient {
                 events.push(HidppEvent::ModeShiftDown);
             }
             self.mode_shift_held = mode_shift;
+            for &cid in &self.diverted {
+                let (now, before) = (held.contains(&cid), self.held.contains(&cid));
+                if let (true, Some(id)) = (now != before, keyboard::key_of(cid)) {
+                    events.push(HidppEvent::Key { id, down: now });
+                }
+            }
+            self.held = held;
         }
         events
     }
@@ -229,17 +244,6 @@ impl Drop for HidppClient {
     fn drop(&mut self) {
         self.close();
     }
-}
-
-/// The set-backlight parameters that keep everything in `state` except on/off and, when on, the effect.
-pub fn backlight_params(state: &[u8], on: bool, effect: u8) -> [u8; 10] {
-    let mut p = [0u8; 10];
-    p[0] = on as u8;
-    p[1] = state[1];
-    p[2] = if on { effect } else { 0xFF };
-    p[3] = state[5];
-    p[4..10].copy_from_slice(&state[6..12]);
-    p
 }
 
 pub mod tests;

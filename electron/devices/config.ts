@@ -1,6 +1,7 @@
 /** Turns saved settings into the helper's configuration. Anything left out is not touched on the device. */
 import type { SavedAssignment, SavedProfile, SavedSettings } from '../../shared/devices';
 import { PRESETS } from '../../src/buttonsData';
+import { DISABLEABLE_KEYS, KEYS } from '../../src/keyboardData';
 
 type Binding = { action: string } | { gestures: { left: string; right: string; up: string; down: string; click: string } };
 
@@ -13,7 +14,7 @@ export interface HelperConfig {
     buttons?: Record<string, Binding>;
     thumbwheel?: { right: string; left: string };
   };
-  keyboard: { backlight?: { on: boolean; effect: number } };
+  keyboard: { keys?: Record<string, string>; disabled?: string[] };
 }
 
 /** App action names to helper action ids. Names missing here have no Linux equivalent yet. */
@@ -62,7 +63,16 @@ const ACTIONS: Record<string, string> = {
   'Volume up': 'volume_up',
   'Zoom in': 'zoom_in',
   'Zoom out': 'zoom_out',
-  'Zoom reset': 'zoom_reset'
+  'Zoom reset': 'zoom_reset',
+  'Backlight down': 'backlight_down',
+  'Backlight up': 'backlight_up',
+  'Context menu': 'context_menu',
+  End: 'end',
+  Home: 'home',
+  Insert: 'insert',
+  'Mute/Unmute microphone': 'mic_mute',
+  'Page down': 'page_down',
+  'Page up': 'page_up'
 };
 
 /** Gesture presets reuse a name for both directions; the direction decides. */
@@ -86,8 +96,6 @@ const THUMBWHEEL: Record<string, { right: string; left: string }> = {
   'Brightness up/down': { right: 'brightness_up', left: 'brightness_down' },
   'Do nothing': { right: 'none', left: 'none' }
 };
-
-const EFFECTS = ['Static', 'Contrast', 'Breathing', 'Waves', 'Reaction', 'Random'];
 
 /** A shortcut records the symbol that was typed; the helper wants the key it is on (US layout). */
 const UNSHIFTED: Record<string, string> = Object.fromEntries([...'!@#$%^&*()_+{}:"~|<>?'].map((c, i) => [c, "1234567890-=[];'`\\,./"[i]!]));
@@ -147,11 +155,16 @@ export function settingsFor(saved: SavedSettings, app: string | null): SavedSett
   return {
     pointScroll: { ...global, ...profile?.pointScroll },
     buttons: profile ? (profile.buttons ?? {}) : saved.buttons,
-    backlight: saved.backlight
+    keys: profile ? (profile.keys ?? {}) : saved.keys,
+    disabledKeys: saved.disabledKeys
   };
 }
 
-export function helperConfig({ pointScroll = {}, buttons = {}, backlight }: SavedSettings): HelperConfig {
+/** The helper's ids for the keys named on the Settings page. */
+export const disabledIds = (names: readonly unknown[]) =>
+  Object.entries(DISABLEABLE_KEYS).filter(([, name]) => names.includes(name)).map(([id]) => id);
+
+export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabledKeys }: SavedSettings): HelperConfig {
   const mouse: HelperConfig['mouse'] = {};
   const { pointerSpeed, smartShift, sensitivity, scrollMode } = pointScroll;
   if (typeof pointerSpeed === 'number') mouse.dpi = dpiFor(pointerSpeed);
@@ -178,7 +191,18 @@ export function helperConfig({ pointScroll = {}, buttons = {}, backlight }: Save
     if (turns) mouse.thumbwheel = turns;
   }
 
+  const mapped: Record<string, string> = {};
+  for (const { id, defaultAction } of KEYS) {
+    const saved = keys[id];
+    // A key doing what is printed on it is left to the keyboard.
+    if (!saved || saved.action === defaultAction) continue;
+    const action = actionId(saved.action, saved.shortcut);
+    if (action) mapped[id] = action;
+  }
   const keyboard: HelperConfig['keyboard'] = {};
-  if (backlight) keyboard.backlight = { on: backlight.on, effect: Math.max(0, EFFECTS.indexOf(backlight.pattern)) + 1 };
+  if (Object.keys(mapped).length) keyboard.keys = mapped;
+  if (Array.isArray(disabledKeys)) {
+    keyboard.disabled = disabledIds(disabledKeys);
+  }
   return { mouse, keyboard };
 }

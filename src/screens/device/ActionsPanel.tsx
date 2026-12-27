@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { DIRECTIONS, GESTURE_ACTIONS, PRESETS, type Control } from '../../buttonsData';
-import { gestureActions, presetOf, shortcutFrom, type Assignment, type Assignments } from '../../store/buttons';
+import { gestureActions, keyboardKeys, presetOf, shortcutFrom, type Assignment, type Assignments } from '../../store/buttons';
 import { useNav } from '../../store/nav';
+import { openRingFrom } from '../../store/ringReturn';
+import { ringLink } from '../../../shared/ring/bridge';
 
 function ActionList({ actions, selected, onPick, detail }:
   { actions: readonly string[]; selected: string; onPick(a: string): void; detail?: ReactNode }) {
@@ -108,7 +110,11 @@ export function ActionsPanel({ store, control, profile }: { store: Assignments; 
       {current.action === 'Show Actions Ring' && (
         <div className="detail">
           <p>Actions Ring is a customizable digital extension of your device that gives you access to tools, profiles and more in one press.</p>
-          <button className="link" onClick={() => open({ screen: 'page', id: 'actions-ring' })}>CONFIGURE ACTIONS RING</button>
+          <button className="link" onClick={() => {
+            // Straight to the ring belonging to this button or key.
+            const device = store === keyboardKeys ? 'keyboard' : 'mouse';
+            openRingFrom(device, profile, control.id, `link:${ringLink(device, control.id, profile)}`);
+          }}>CONFIGURE ACTIONS RING</button>
         </div>
       )}
     </>

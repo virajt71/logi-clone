@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DEFAULT_SLOTS, SLOT_COUNT } from '../ringData';
 import { linuxNames } from './linuxNames';
+import type { Place } from './ringReturn';
 import { localSettings } from './storage';
 
 export type Slots = (string | null)[];
@@ -11,6 +12,10 @@ export interface RingProfile {
   name: string;
   /** null for general profiles. */
   app: string | null;
+  /** Set on the ring belonging to one button or key (see ringLinks.ts). */
+  link?: string;
+  /** The user chose the name, so it is never rewritten. */
+  renamed?: boolean;
   slots: Slots;
 }
 
@@ -33,12 +38,20 @@ export const INITIAL: RingState = {
 
 export const useRing = create<RingState>()(persist(() => INITIAL, { name: 'actions-ring', ...linuxNames<RingState>(), storage: localSettings<RingState>() }));
 
+/** Which ring is being looked at, for this session. */
+/** `from` is where the editor was opened from, and `back` that place while it is being returned to. */
+export const useRingView = create<{ tab: string; editing: boolean; from: Place | null; back: Place | null }>()(
+  () => ({ tab: '', editing: false, from: null, back: null }));
+
 /** Slot edits only; kept for this session. */
 interface Edit { id: string; before: Slots; after: Slots }
 export const useHistory = create<{ past: Edit[]; future: Edit[] }>()(() => ({ past: [], future: [] }));
 
-export const profileOf = (s: RingState, app: string) =>
-  s.profiles.find((p) => p.id === s.active[app]) ?? s.profiles.find((p) => (p.app ?? '') === app);
+/** The editor tab a profile is listed under: '' for general, an application's name, or its own for a linked ring. */
+export const tabOf = (p: RingProfile) => (p.link ? `link:${p.link}` : p.app ?? '');
+
+export const profileOf = (s: RingState, tab: string) =>
+  s.profiles.find((p) => p.id === s.active[tab] && tabOf(p) === tab) ?? s.profiles.find((p) => tabOf(p) === tab);
 
 const writeSlots = (id: string, slots: Slots) =>
   useRing.setState((s) => ({ profiles: s.profiles.map((p) => (p.id === id ? { ...p, slots } : p)) }));
@@ -94,14 +107,29 @@ export function addProfile(app: string | null, name: string, slots: Slots = Arra
   return id;
 }
 
-export const activate = (p: RingProfile) => useRing.setState((s) => ({ active: { ...s.active, [p.app ?? '']: p.id } }));
+export const activate = (p: RingProfile) => useRing.setState((s) => ({ active: { ...s.active, [tabOf(p)]: p.id } }));
+
+/** A ring for one button or key, starting as the general one is now. It takes over no tab. */
+export function addLinkedProfile(link: string, name: string): void {
+  useRing.setState((s) => ({
+    profiles: [...s.profiles, {
+      id: crypto.randomUUID(), name: uniqueName(name, s.profiles), app: null, link,
+      slots: [...(profileOf(s, '')?.slots ?? DEFAULT_SLOTS)]
+    }]
+  }));
+}
 
 /** False when the name is empty or another profile has it (spec 7.2 row 8). */
 export function renameProfile(id: string, name: string): boolean {
   const next = name.trim();
   if (!next || useRing.getState().profiles.some((p) => p.id !== id && p.name === next)) return false;
-  useRing.setState((s) => ({ profiles: s.profiles.map((p) => (p.id === id ? { ...p, name: next } : p)) }));
+  useRing.setState((s) => ({ profiles: s.profiles.map((p) => (p.id === id ? { ...p, name: next, renamed: true } : p)) }));
   return true;
+}
+
+/** Renames a ring the app named itself. */
+export function renameGenerated(id: string, name: string): void {
+  useRing.setState((s) => ({ profiles: s.profiles.map((p) => (p.id === id ? { ...p, name: uniqueName(name, s.profiles) } : p)) }));
 }
 
 export function duplicateProfile(id: string): void {
@@ -110,7 +138,8 @@ export function duplicateProfile(id: string): void {
 }
 
 /** The last general profile cannot be removed. */
-export const canRemove = (s: RingState, p: RingProfile) => p.app !== null || s.profiles.filter((o) => o.app === null).length > 1;
+export const canRemove = (s: RingState, p: RingProfile) =>
+  !p.link && (p.app !== null || s.profiles.filter((o) => o.app === null && !o.link).length > 1);
 
 export function removeProfile(id: string): void {
   useRing.setState((s) => {
