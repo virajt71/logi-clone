@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { DEFAULT_SLOTS, PLUGINS } from '../../src/ringData';
+import { DEFAULT_SLOTS, PLUGINS } from '../../shared/catalog/ring';
 import { stepFor, type Desktop } from './run';
 
 const all = PLUGINS.flatMap((p) => p.categories.flatMap((c) => c.actions));

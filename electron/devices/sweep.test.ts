@@ -1,9 +1,9 @@
 /** Every action and shortcut the app can save must become something the helper understands. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CONTROLS, PRESETS } from '../../src/buttonsData';
-import { GESTURE_ACTIONS } from '../../src/gestureActions';
-import { KEYS } from '../../src/keyboardData';
+import { CONTROLS, PRESETS } from '../../shared/catalog/buttons';
+import { GESTURE_ACTIONS } from '../../shared/catalog/gestures';
+import { KEYS } from '../../shared/catalog/keyboard';
 import { shortcutFrom } from '../../src/store/buttons';
 import { helperConfig } from './config';
 

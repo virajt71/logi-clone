@@ -1,7 +1,7 @@
 /** Turns saved settings into the helper's configuration. Anything left out is not touched on the device. */
 import type { SavedAssignment, SavedProfile, SavedSettings } from '../../shared/devices';
-import { PRESETS } from '../../src/buttonsData';
-import { DISABLEABLE_KEYS, KEYS } from '../../src/keyboardData';
+import { PRESETS } from '../../shared/catalog/buttons';
+import { DISABLEABLE_KEYS, KEYS } from '../../shared/catalog/keyboard';
 
 type Binding = { action: string } | { gestures: { left: string; right: string; up: string; down: string; click: string } };
 

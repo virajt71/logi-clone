@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { DIRECTIONS, GESTURE_ACTIONS, PRESETS, type Control } from '../../buttonsData';
+import { DIRECTIONS, GESTURE_ACTIONS, PRESETS, type Control } from '../../../shared/catalog/buttons';
 import { gestureActions, keyboardKeys, presetOf, shortcutFrom, type Assignment, type Assignments } from '../../store/buttons';
 import { useNav } from '../../store/nav';
 import { openRingFrom } from '../../store/ringReturn';

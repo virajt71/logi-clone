@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { DEFAULT_SLOTS, SLOT_COUNT } from '../ringData';
+import { DEFAULT_SLOTS, SLOT_COUNT } from '../../shared/catalog/ring';
 import { linuxNames } from './linuxNames';
 import type { Place } from './ringReturn';
 import { localSettings } from './storage';

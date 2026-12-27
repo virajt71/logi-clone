@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { PLUGINS, type Plugin } from '../../ringData';
+import { PLUGINS, type Plugin } from '../../../shared/catalog/ring';
 import { ActionIcon } from './ActionIcon';
 import { startDrag } from './drag';
 

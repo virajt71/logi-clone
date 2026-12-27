@@ -1,5 +1,5 @@
-import type { Control } from './buttonsData';
-import { GESTURE_ACTIONS } from './gestureActions';
+import type { Control } from './buttons';
+import { GESTURE_ACTIONS } from './gestures';
 
 /**
  * Programmable MX Mechanical keys (spec 3.5): F1-F12, volume down and up, four top-right keys and the

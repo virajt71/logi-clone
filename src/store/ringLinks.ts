@@ -4,9 +4,9 @@
  * before this keep the actions they had.
  */
 import { ringLink } from '../../shared/ring/bridge';
-import { CONTROLS, type Control } from '../buttonsData';
+import { CONTROLS, type Control } from '../../shared/catalog/buttons';
 import { DEVICES } from '../devices';
-import { KEYS } from '../keyboardData';
+import { KEYS } from '../../shared/catalog/keyboard';
 import { GLOBAL, keyboardKeys, mouseButtons, type Assignment, type AssignmentState } from './buttons';
 import { addLinkedProfile, renameGenerated, useHistory, useRing } from './ring';
 

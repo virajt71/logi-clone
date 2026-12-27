@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { calloutStyle, dotStyle } from '../../components/hotspots';
 import { MouseAngled, type Hotspot } from '../../components/MouseArt';
-import { CONTROLS } from '../../buttonsData';
+import { CONTROLS } from '../../../shared/catalog/buttons';
 import { calloutLines, GLOBAL, mouseButtons } from '../../store/buttons';
 import { useReturnedPlace } from '../../store/ringReturn';
 import { ActionsPanel } from './ActionsPanel';

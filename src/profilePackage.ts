@@ -1,5 +1,5 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
-import { SLOT_COUNT } from './ringData';
+import { SLOT_COUNT } from '../shared/catalog/ring';
 
 /**
  * `.lp5` profile packages (spec 3.9.1, Step 9). The entry names, device type and top-level keys match a real

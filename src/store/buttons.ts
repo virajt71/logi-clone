@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CONTROLS, DIRECTIONS, PRESETS, type Control } from '../buttonsData';
-import { KEYS } from '../keyboardData';
+import { CONTROLS, DIRECTIONS, PRESETS, type Control } from '../../shared/catalog/buttons';
+import { KEYS } from '../../shared/catalog/keyboard';
 import { linuxNames } from './linuxNames';
 import { GLOBAL } from './profiles';
 import { localSettings } from './storage';

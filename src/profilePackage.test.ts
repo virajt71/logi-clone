@@ -1,7 +1,7 @@
 import { strToU8, unzipSync, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { exportFileName, readPackage, writePackage } from './profilePackage';
-import { DEFAULT_SLOTS } from './ringData';
+import { DEFAULT_SLOTS } from '../shared/catalog/ring';
 
 const profile = { name: 'Zoom Profile', app: 'Zoom', slots: [...DEFAULT_SLOTS.slice(0, 7), null] };
 const entries = () => unzipSync(writePackage(profile));

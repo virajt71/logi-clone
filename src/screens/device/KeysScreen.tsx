@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Keyboard } from '../../components/Keyboard';
 import { useEscape } from '../../components/useEscape';
-import { KEYS } from '../../keyboardData';
+import { KEYS } from '../../../shared/catalog/keyboard';
 import { calloutLines, GLOBAL, keyboardKeys } from '../../store/buttons';
 import { useKeyboardDevice } from '../../store/keyboardDevice';
 import { useReturnedPlace } from '../../store/ringReturn';

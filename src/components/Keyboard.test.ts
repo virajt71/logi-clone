@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { KEYS } from '../keyboardData';
+import { KEYS } from '../../shared/catalog/keyboard';
 import { LAYOUT } from './Keyboard';
 
 it('draws every programmable key exactly once', () => {

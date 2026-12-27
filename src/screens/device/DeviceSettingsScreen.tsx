@@ -3,7 +3,7 @@ import { Toggle } from '../../components/controls';
 import { Block } from '../../components/settings';
 import { DEVICES, type DeviceId } from '../../devices';
 import { DEFAULTS as BACKLIGHT } from '../../store/backlight';
-import { DISABLEABLE_KEYS } from '../../keyboardData';
+import { DISABLEABLE_KEYS } from '../../../shared/catalog/keyboard';
 import { resetDevice, update, useDeviceSettings } from '../../store/deviceSettings';
 import { changeBacklight, changeDisabledKeys, refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
 

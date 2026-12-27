@@ -1,7 +1,7 @@
 /** Mouse button data as observed in the original (spec 3.5 and Update 20). */
-import { OTHER } from './gestureActions';
+import { OTHER } from './gestures';
 
-export { GESTURE_ACTIONS } from './gestureActions';
+export { GESTURE_ACTIONS } from './gestures';
 export interface Control {
   id: string;
   /** Physical name shown under the action on the device image. */
