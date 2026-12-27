@@ -253,4 +253,5 @@ impl Drop for HidppClient {
     }
 }
 
-pub mod tests;
+#[cfg(test)]
+mod tests;

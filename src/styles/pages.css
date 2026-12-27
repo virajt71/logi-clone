@@ -1,5 +1,4 @@
 /* Add Device, Smart Actions, Application Settings (spec 3.3, 3.10, 3.12). Colours come from tokens.css. */
-.spaced { margin-top: 24px !important; }
 /* Long page titles stay on one line beside the back arrow, so they are set smaller than device names. */
 .section-screen aside header:has(h1.wraps) { gap: 6px; }
 .section-screen aside h1.wraps { white-space: nowrap; font-size: 18px; }

@@ -1,4 +1,4 @@
-/** Mock devices (spec 3.2, 3.4-3.7). No device communication. */
+/** The two devices the screens are drawn for (spec 3.2, 3.4-3.7). What is connected comes from the helper. */
 export type DeviceId = 'mouse' | 'keyboard';
 
 export interface Device {

@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { GLOBAL, type AppStore } from './profiles';
 import { localSettings } from './storage';
 
-/** Mouse settings (spec 3.6). Stored locally only; nothing is sent to a device. Percentages are 0-100. */
+/** Mouse settings (spec 3.6), stored here and passed to the mouse by device/sync.ts. Percentages are 0-100. */
 export interface PointScrollSettings {
   scrollDirection: 'Inverted' | 'Standard';
   smoothScrolling: boolean;

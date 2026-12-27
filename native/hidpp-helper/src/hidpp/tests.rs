@@ -1,5 +1,5 @@
 #[cfg(test)]
-mod tests {
+mod parsing {
     use crate::hidpp::protocol::*;
 
     #[test]
@@ -124,6 +124,6 @@ mod voltage_tests {
     #[test]
     fn test_voltage_to_battery_percent_midrange() {
         let pct = voltage_to_battery_percent(3850);
-        assert!(pct >= 60 && pct <= 70, "unexpected pct {pct} for 3850mV");
+        assert!((60..=70).contains(&pct), "unexpected pct {pct} for 3850mV");
     }
 }

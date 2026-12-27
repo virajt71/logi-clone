@@ -135,10 +135,8 @@ pub fn classify_reply(raw: &[u8], dev_idx: u8, feat: u8, fsw: u8) -> Reply {
     }
 }
 
-/// Approximate level label for the unified battery feature's level byte
-/// (0x1004 `getBatteryInfo` payload[1]). Matches the vendored `hidpp`
-/// crate's [`BatteryLevel`] discriminant values:
-/// Critical = 1, Low = 2, Good = 4, Full = 8.
+/// Approximate level label for the unified battery feature's level byte (0x1004 `getBatteryInfo` payload[1]):
+/// critical = 1, low = 2, good = 4, full = 8.
 pub fn unified_battery_level_label(level: u8) -> String {
     match level {
         1 => "critical".into(),
@@ -229,10 +227,10 @@ pub fn voltage_to_battery_percent(mv: u16) -> u8 {
         if mv >= CURVE[i].0 {
             let (mv_high, pct_high) = CURVE[i - 1];
             let (mv_low, pct_low) = CURVE[i];
-            let span_mv = (mv_high - mv_low) as u16;
+            let span_mv = mv_high - mv_low;
             let span_pct = (pct_high - pct_low) as u16;
             // integer-only interpolation, rounding to nearest
-            let frac = ((mv - mv_low) as u16 * 100 + span_mv / 2) / span_mv;
+            let frac = ((mv - mv_low) * 100 + span_mv / 2) / span_mv;
             return (pct_low as u16 + (span_pct * frac / 100)) as u8;
         }
     }
