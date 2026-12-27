@@ -89,7 +89,8 @@ button.tile:hover, button.tile:focus-visible { border-color: transparent; outlin
 .devices .art.keyboard { display: block; }
 .device-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-surface); border-radius: 4px; padding: 8px 12px; font-size: 14px; font-weight: 700; }
 .device-badge svg { width: 16px; height: 16px; }
-.device-badge span:not(.battery), .device-badge .battery { color: var(--battery); }
+.device-badge span { display: inline-flex; align-items: center; gap: 4px; }
+.device-badge .charge { color: var(--battery); margin-right: 4px; }
 dialog { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--hairline); border-radius: 4px; padding: 24px; max-width: 360px; }
 dialog::backdrop { background: var(--backdrop); }
 .section-screen { height: 100vh; display: grid; grid-template-columns: 240px 1fr; }

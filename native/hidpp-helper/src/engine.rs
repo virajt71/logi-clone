@@ -19,12 +19,14 @@ const SCAN_EVERY: Duration = Duration::from_secs(10);
 /// Just after launch a device may still be asleep or coming up, so a scan is followed by another much sooner.
 const STARTING: Duration = Duration::from_secs(30);
 const STARTING_PAUSE: Duration = Duration::from_secs(1);
-const BATTERY_EVERY: Duration = Duration::from_secs(300);
+/// How often each device is asked for its battery, which also tells whether it is still there.
+const STATUS_EVERY: Duration = Duration::from_secs(10);
 
 #[derive(Serialize, PartialEq, Clone)]
 pub struct DeviceReport {
     pub id: String,
     pub connection: Option<&'static str>,
+    pub online: bool,
     pub name: String,
     pub kind: &'static str,
     pub battery: Option<BatteryReading>,
@@ -119,7 +121,7 @@ pub struct Engine {
     scan_ended: Option<Instant>,
     started: Instant,
     last_hooks: Option<Instant>,
-    last_battery: Instant,
+    last_status: Instant,
     last_retry: Instant,
     reported: Option<Vec<DeviceReport>>,
     /// The button or key that last asked for the Actions Ring.
@@ -195,7 +197,7 @@ impl Engine {
             scan_ended: None,
             started: Instant::now(),
             last_hooks: None,
-            last_battery: Instant::now(),
+            last_status: Instant::now(),
             last_retry: Instant::now(),
             reported: None,
             ring_from: None,
@@ -301,10 +303,10 @@ impl Engine {
         if self.last_hooks.is_none_or(|t| t.elapsed() >= Duration::from_secs(2)) {
             self.manage_hooks();
         }
-        if self.last_battery.elapsed() >= BATTERY_EVERY {
-            self.last_battery = Instant::now();
+        if self.last_status.elapsed() >= STATUS_EVERY {
+            self.last_status = Instant::now();
             for client in &mut self.clients {
-                client.battery = client.read_battery().or(client.battery.take());
+                client.ask_status();
             }
         }
         ring
@@ -316,9 +318,15 @@ impl Engine {
 
     /// Takes in what a scan found. Devices are matched by unit id, as one can be reached through two nodes.
     pub fn add(&mut self, client: HidppClient) {
-        let known = self.clients.iter().any(|c| !c.unit_id.is_empty() && c.unit_id == client.unit_id);
-        if known {
-            return;
+        let known = self.clients.iter().position(|c| !c.unit_id.is_empty() && c.unit_id == client.unit_id);
+        if let Some(i) = known {
+            if self.clients[i].online {
+                return;
+            }
+            // It has come back another way, by Bluetooth, say, while its receiver still lists it.
+            let mut old = self.clients.remove(i);
+            old.forget_diversions();
+            old.device = None;
         }
         log::info!("[engine] found {} (slot {})", client.name, client.dev_idx);
         self.clients.push(client);
@@ -423,6 +431,8 @@ impl Engine {
                 client.forget_diversions();
                 self.apply(i, None);
                 self.clients[i].refresh_keyboard();
+                // Its battery was dropped when it went.
+                self.clients[i].ask_status();
                 false
             }
             HidppEvent::Key { id, down } => self.press(id, down),
@@ -636,6 +646,7 @@ impl Engine {
             .map(|c| DeviceReport {
                 id: c.unit_id.clone(),
                 connection: c.connection,
+                online: c.online,
                 name: c.name.clone(),
                 kind: if c.is_mouse() { "mouse" } else { "keyboard" },
                 battery: c.battery.clone(),
@@ -675,6 +686,16 @@ mod tests {
 
     fn config(json: &str) -> Config {
         serde_json::from_str(json).unwrap()
+    }
+
+    #[test]
+    fn scans_follow_closely_only_just_after_launch() {
+        let secs = |s| Some(Duration::from_secs(s));
+        assert!(scan_due(Duration::ZERO, None, None));
+        assert!(!scan_due(Duration::from_secs(5), secs(1), Some(Duration::from_millis(500))));
+        assert!(scan_due(Duration::from_secs(5), secs(2), secs(1)));
+        assert!(!scan_due(Duration::from_secs(60), secs(2), secs(2)));
+        assert!(scan_due(Duration::from_secs(60), secs(10), secs(9)));
     }
 
     #[test]

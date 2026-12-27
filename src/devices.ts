@@ -4,14 +4,12 @@ export type DeviceId = 'mouse' | 'keyboard';
 export interface Device {
   id: DeviceId;
   name: string;
-  /** null: the original showed only the connection icon. */
-  battery: number | null;
   sections: readonly string[];
 }
 
 export const DEVICES: Record<DeviceId, Device> = {
-  mouse: { id: 'mouse', name: 'MX Master 3', battery: null, sections: ['BUTTONS', 'POINT AND SCROLL', 'FLOW', 'SETTINGS'] },
-  keyboard: { id: 'keyboard', name: 'MX Mechanical', battery: 80, sections: ['KEYS', 'BACKLIGHTING', 'EASY-SWITCH', 'SETTINGS'] }
+  mouse: { id: 'mouse', name: 'MX Master 3', sections: ['BUTTONS', 'POINT AND SCROLL', 'FLOW', 'SETTINGS'] },
+  keyboard: { id: 'keyboard', name: 'MX Mechanical', sections: ['KEYS', 'BACKLIGHTING', 'EASY-SWITCH', 'SETTINGS'] }
 };
 
 /** Screens reached from the top bar, with their menus or tabs (spec section 1). */

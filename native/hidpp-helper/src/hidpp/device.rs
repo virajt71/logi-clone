@@ -6,6 +6,11 @@ use std::ffi::CStr;
 
 const RECEIVERS: [u16; 2] = [0xC548, 0xC52B];
 
+/// Whether this node is one the kernel added under a receiver for a paired device.
+pub fn behind_a_receiver(info: &DeviceInfo) -> bool {
+    hid_names(&sysfs_of(info)) > 1
+}
+
 /// The hidraw nodes worth asking: Logitech vendor pages and receivers, without the ones known never to answer.
 pub fn hidpp_nodes(api: &HidApi) -> Vec<DeviceInfo> {
     let mut nodes: Vec<DeviceInfo> = api

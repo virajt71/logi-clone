@@ -17,7 +17,7 @@ it('translates between the keyboard and the screen', () => {
 
 it('follows what the keyboard reports, and forgets it when the keyboard goes', () => {
   const keyboard = { serial: null, hosts: null, remappable: ['f1'], disableable: [], disabled: null, backlight: { ...backlight, effect: 4 } };
-  receive([{ id: 'kb', connection: 'bolt', name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
+  receive([{ id: 'kb', connection: 'bolt', online: true, name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
   expect(useKeyboardDevice.getState().keyboard).toEqual(keyboard);
   expect(useBacklight.getState().pattern).toBe('Reaction');
   receive([]);
@@ -27,7 +27,7 @@ it('follows what the keyboard reports, and forgets it when the keyboard goes', (
 it('shows what the keyboard has, and why, when a change does not take', async () => {
   vi.useFakeTimers();
   const keyboard = { serial: null, hosts: null, remappable: [], disableable: [], disabled: null, backlight: { ...backlight, effect: 5 } };
-  receive([{ id: 'kb', connection: 'bolt', name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
+  receive([{ id: 'kb', connection: 'bolt', online: true, name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard }]);
   vi.stubGlobal('window', { deviceBridge: { setBacklight: async () => 'The keyboard did not change its backlight effect' } });
   changeBacklight({ pattern: 'Static' });
   expect(useBacklight.getState().pattern).toBe('Static');
@@ -63,9 +63,9 @@ it('takes a keyboard off the home screen only once it is removed, until it is fo
   answer = null;
   expect(await removeKeyboard('kb')).toBeNull();
   expect(useDeviceSettings.getState().removed).toEqual(['keyboard']);
-  receive([{ id: 'm', connection: 'unifying', name: 'MX Master 3', kind: 'mouse', battery: null }]);
+  receive([{ id: 'm', connection: 'unifying', online: true, name: 'MX Master 3', kind: 'mouse', battery: null }]);
   expect(useDeviceSettings.getState().removed).toEqual(['keyboard']);
-  receive([{ id: 'kb', connection: 'bolt', name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard: null }]);
+  receive([{ id: 'kb', connection: 'bolt', online: true, name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard: null }]);
   expect(useDeviceSettings.getState().removed).toEqual([]);
   vi.unstubAllGlobals();
 });

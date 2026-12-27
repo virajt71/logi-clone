@@ -3,6 +3,7 @@ pub mod diversion;
 pub mod keyboard;
 pub mod protocol;
 pub mod receiver;
+pub mod status;
 
 use anyhow::{anyhow, Result};
 use hidapi::{DeviceInfo, HidDevice};
@@ -33,7 +34,10 @@ pub enum HidppEvent {
 
 #[derive(Debug, Clone, Default, PartialEq, serde::Serialize)]
 pub struct BatteryReading {
-    pub percentage: u8,
+    /// None when the device gives only a level, or nothing.
+    pub percentage: Option<u8>,
+    /// "critical", "low", "good" or "full", where the device reports one.
+    pub level: Option<&'static str>,
     pub status: String,
 }
 
@@ -71,6 +75,10 @@ pub struct HidppClient {
     /// Product ids this device can appear under as an input device.
     pub product_ids: Vec<u16>,
     pub battery: Option<BatteryReading>,
+    /// Whether the device can be reached now. A receiver keeps a paired device's place while it is away.
+    pub online: bool,
+    /// Status questions sent since the last answer.
+    pub(crate) unanswered: u8,
     /// How many more times to try writing the settings, after a write that failed.
     pub retries: u8,
 }
@@ -100,18 +108,14 @@ impl HidppClient {
             held: Vec::new(),
             keyboard: None,
             receiver: Some(info.product_id()).filter(|pid| [receiver::BOLT, receiver::UNIFYING].contains(pid)),
-            connection: match (info.product_id(), info.bus_type()) {
-                (receiver::BOLT, _) => Some("bolt"),
-                (receiver::UNIFYING, _) => Some("unifying"),
-                (_, hidapi::BusType::Bluetooth) => Some("bluetooth"),
-                (_, hidapi::BusType::Usb) => Some("usb"),
-                _ => None,
-            },
+            connection: status::connection(info.product_id(), info.bus_type(), device::behind_a_receiver(info)),
             name: info.product_string().unwrap_or("Unknown").to_string(),
             path: info.path().to_string_lossy().to_string(),
             unit_id: String::new(),
             product_ids: vec![info.product_id()],
             battery: None,
+            online: true,
+            unanswered: 0,
             retries: 0,
         }
     }
@@ -168,23 +172,6 @@ impl HidppClient {
             .ok_or_else(|| anyhow!("Failed to set SmartShift"))
     }
 
-    /// Tries the unified (0x1004), legacy (0x1000) then voltage (0x1001) battery features.
-    pub fn read_battery(&self) -> Option<BatteryReading> {
-        if let Some(idx) = self.battery_idx {
-            let resp = self.request(idx, 1, &[0; 3], 1000).ok()??;
-            let (percentage, _, status) = parse_unified_battery_full(&resp)?;
-            return Some(BatteryReading { percentage, status });
-        }
-        if let Some(idx) = self.battery_legacy_idx {
-            let resp = self.request(idx, 0, &[0; 3], 1000).ok()??;
-            let status = resp.get(2).map(|&s| legacy_status_label(s)).unwrap_or_default();
-            return Some(BatteryReading { percentage: *resp.first()?, status });
-        }
-        let resp = self.request(self.battery_voltage_idx?, 1, &[0; 3], 1000).ok()??;
-        let (mv, status) = parse_voltage_battery(&resp)?;
-        Some(BatteryReading { percentage: voltage_to_battery_percent(mv), status: status.to_string() })
-    }
-
     pub fn poll_events(&mut self, timeout_ms: i32) -> Vec<HidppEvent> {
         match self.rx(timeout_ms) {
             Ok(Some(raw)) => self.decode(&raw),
@@ -203,10 +190,16 @@ impl HidppClient {
         if raw.len() < 5 || (raw[0] != SHORT_ID && raw[0] != LONG_ID) || raw[1] != self.dev_idx {
             return events;
         }
+        if let Some(reply) = self.status_reply(raw) {
+            return reply;
+        }
         // Receiver notification 0x41: a device connected. Bit 6 of the flags means the link is down.
         if raw[0] == SHORT_ID && raw[2] == 0x41 {
             if raw[4] & 0x40 == 0 {
+                self.heard();
                 events.push(HidppEvent::Reconnected);
+            } else {
+                self.lost();
             }
             return events;
         }
@@ -216,13 +209,15 @@ impl HidppClient {
         if sw != 0 {
             return events;
         }
+        let back = self.heard();
         // The device's own notice that it has reconnected; it arrives whichever node we opened.
-        if Some(feat) == self.wireless_idx && func == 0 {
+        if back || (Some(feat) == self.wireless_idx && func == 0) {
             events.push(HidppEvent::Reconnected);
         }
-        if Some(feat) == self.battery_idx && func == 0 {
-            if let Some((percentage, _, status)) = parse_unified_battery_full(params) {
-                events.push(HidppEvent::Battery(BatteryReading { percentage, status }));
+        let battery_event = Some(feat) == self.battery_idx || Some(feat) == self.battery_legacy_idx;
+        if battery_event && func == 0 {
+            if let Some(reading) = self.parse_battery(params) {
+                events.push(HidppEvent::Battery(reading));
             }
         }
         if Some(feat) == self.backlight_idx {

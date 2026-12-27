@@ -33,34 +33,6 @@ mod parsing {
     }
 
     // ---- level byte was previously ignored; now decoded ----
-    #[test]
-    fn test_parse_unified_battery_full_population() {
-        // payload: [percentage=80, level=Good(4), status=Charging(1)]
-        let (pct, level, status) = parse_unified_battery_full(&[80, 4, 1]).unwrap();
-        assert_eq!(pct, 80);
-        assert_eq!(level, "good");
-        assert_eq!(status, "charging");
-    }
-
-    #[test]
-    fn test_unified_battery_level_labels() {
-        assert_eq!(unified_battery_level_label(1), "critical");
-        assert_eq!(unified_battery_level_label(2), "low");
-        assert_eq!(unified_battery_level_label(4), "good");
-        assert_eq!(unified_battery_level_label(8), "full");
-        // unknown level values (vendor extensions, stale data) land as unknown
-        assert_eq!(unified_battery_level_label(0), "unknown_level");
-        assert_eq!(unified_battery_level_label(3), "unknown_level");
-        assert_eq!(unified_battery_level_label(99), "unknown_level");
-    }
-
-    #[test]
-    fn test_parse_unified_battery_full_short_payload() {
-        // Too-short payloads surface as None rather than panicking.
-        assert!(parse_unified_battery_full(&[]).is_none());
-        assert!(parse_unified_battery_full(&[80]).is_none());
-        assert!(parse_unified_battery_full(&[80, 4]).is_none());
-    }
 }
 
 #[cfg(test)]
@@ -110,20 +82,5 @@ mod voltage_tests {
     fn test_parse_voltage_battery_short_payload() {
         assert!(parse_voltage_battery(&[]).is_none());
         assert!(parse_voltage_battery(&[0x0F]).is_none());
-    }
-
-    #[test]
-    fn test_voltage_to_battery_percent_boundaries() {
-        assert_eq!(voltage_to_battery_percent(4200), 100);
-        assert_eq!(voltage_to_battery_percent(4100), 90);
-        assert_eq!(voltage_to_battery_percent(4000), 80);
-        assert_eq!(voltage_to_battery_percent(3000), 0);
-        assert_eq!(voltage_to_battery_percent(2900), 0);
-    }
-
-    #[test]
-    fn test_voltage_to_battery_percent_midrange() {
-        let pct = voltage_to_battery_percent(3850);
-        assert!((60..=70).contains(&pct), "unexpected pct {pct} for 3850mV");
     }
 }

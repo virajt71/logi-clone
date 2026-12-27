@@ -79,16 +79,25 @@ export interface KeyboardState {
   disabled: string[] | null;
 }
 
-export type DeviceConnection = 'bolt' | 'unifying' | 'bluetooth' | 'usb';
+export type DeviceConnection = 'bolt' | 'unifying' | 'receiver' | 'bluetooth' | 'usb';
+
+export interface DeviceBattery {
+  /** null when the device reports no percentage. */
+  percentage: number | null;
+  level: 'critical' | 'low' | 'good' | 'full' | null;
+  status: string;
+}
 
 export interface ConnectedDevice {
   /** The device's own unit id, the same however it is reached. */
   id: string;
-  /** null when it cannot be told. */
+  /** The way it is paired or plugged in, null when it cannot be told. In use only while `online`. */
   connection: DeviceConnection | null;
+  /** False while a receiver lists the device but cannot reach it. */
+  online: boolean;
   name: string;
   kind: 'mouse' | 'keyboard';
-  battery: { percentage: number; status: string } | null;
+  battery: DeviceBattery | null;
   keyboard?: KeyboardState | null;
 }
 

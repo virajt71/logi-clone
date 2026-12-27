@@ -22,7 +22,7 @@ pub const FEAT_BATTERY_STATUS: u16 = 0x1000;
 pub const FEAT_BATTERY_VOLTAGE: u16 = 0x1001;
 
 impl HidppClient {
-    fn tx(&self, feat: u8, func: u8, sw: u8, params: &[u8]) -> Result<()> {
+    pub(crate) fn tx(&self, feat: u8, func: u8, sw: u8, params: &[u8]) -> Result<()> {
         let dev = self.device.as_ref().ok_or_else(|| anyhow!("Device closed"))?;
         let mut buf = [0u8; LONG_LEN + 1];
         buf[1] = LONG_ID;
@@ -148,31 +148,6 @@ pub fn classify_reply(raw: &[u8], dev_idx: u8, feat: u8, fsw: u8) -> Reply {
     }
 }
 
-/// Approximate level label for the unified battery feature's level byte (0x1004 `getBatteryInfo` payload[1]):
-/// critical = 1, low = 2, good = 4, full = 8.
-pub fn unified_battery_level_label(level: u8) -> String {
-    match level {
-        1 => "critical".into(),
-        2 => "low".into(),
-        4 => "good".into(),
-        8 => "full".into(),
-        _ => "unknown_level".into(),
-    }
-}
-
-/// Full unified-battery decode: percentage, level label, status label.
-/// Mirrors OpenLogi's decode (0x1004 `getBatteryInfo` → payload[percentage,
-/// level, status]) plus the level label the existing
-/// `parse_unified_battery` ignored.
-pub fn parse_unified_battery_full(payload: &[u8]) -> Option<(u8, String, String)> {
-    if payload.len() < 3 {
-        return None;
-    }
-    let percentage = payload[0].min(100);
-    let level = unified_battery_level_label(payload[1]);
-    let status = unified_battery_status_label(payload[2]);
-    Some((percentage, level, status))
-}
 /// Charge-status label for the unified battery feature's status byte.
 pub fn unified_battery_status_label(status: u8) -> String {
     match status {
@@ -204,50 +179,6 @@ pub fn voltage_battery_status_label(status: u8) -> &'static str {
         7 => "charging_error",
         _ => "unknown",
     }
-}
-
-/// Estimate a charge percentage from a 0x1001 voltage reading (millivolts).
-///
-/// The 0x1001 feature reports battery voltage, not percent, so we model the
-/// discharge curve ourselves. This table is a conservative Solaar-style
-/// mapping for single-cell Li-Po packs; when in doubt we round down rather
-/// than over-promise charge. Calibrate against a real device before trusting
-/// the exact numbers.
-pub fn voltage_to_battery_percent(mv: u16) -> u8 {
-    const CURVE: &[(u16, u8)] = &[
-        (4200, 100),
-        (4100, 90),
-        (4000, 80),
-        (3900, 70),
-        (3800, 60),
-        (3700, 50),
-        (3600, 40),
-        (3500, 30),
-        (3400, 20),
-        (3300, 10),
-        (3200, 5),
-        (3100, 2),
-        (3000, 0),
-    ];
-
-    if mv >= CURVE[0].0 {
-        return CURVE[0].1;
-    }
-    if mv <= CURVE[CURVE.len() - 1].0 {
-        return CURVE[CURVE.len() - 1].1;
-    }
-    for i in 1..CURVE.len() {
-        if mv >= CURVE[i].0 {
-            let (mv_high, pct_high) = CURVE[i - 1];
-            let (mv_low, pct_low) = CURVE[i];
-            let span_mv = mv_high - mv_low;
-            let span_pct = (pct_high - pct_low) as u16;
-            // integer-only interpolation, rounding to nearest
-            let frac = ((mv - mv_low) * 100 + span_mv / 2) / span_mv;
-            return (pct_low as u16 + (span_pct * frac / 100)) as u8;
-        }
-    }
-    0
 }
 
 /// Decode a 0x1001 `getBatteryInfo` response into (millivolts, status_label).
