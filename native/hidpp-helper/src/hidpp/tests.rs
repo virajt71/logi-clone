@@ -32,8 +32,6 @@ mod tests {
         assert_eq!(legacy_status_label(55), "unknown");
     }
 
-
-
     // ---- level byte was previously ignored; now decoded ----
     #[test]
     fn test_parse_unified_battery_full_population() {
@@ -64,7 +62,6 @@ mod tests {
         assert!(parse_unified_battery_full(&[80, 4]).is_none());
     }
 }
-
 
 #[cfg(test)]
 mod reply_tests {

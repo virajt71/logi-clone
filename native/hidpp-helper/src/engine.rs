@@ -131,7 +131,8 @@ fn key_id(name: &str) -> Option<&'static str> {
 }
 
 pub fn key_rules_for(config: &Config) -> Rules {
-    let taken = SOFTWARE_KEYS.iter().filter(|k| config.keyboard.keys.contains_key(**k)).filter_map(|k| evdev_code(k)).collect();
+    let taken =
+        SOFTWARE_KEYS.iter().filter(|k| config.keyboard.keys.contains_key(**k)).filter_map(|k| evdev_code(k)).collect();
     Rules { taken, ..Rules::default() }
 }
 
@@ -227,7 +228,8 @@ impl Engine {
         }
         if !client.is_mouse() {
             let keys = &self.config.keyboard.keys;
-            let wanted: Vec<u16> = HIDPP_KEYS.iter().filter(|(id, _)| keys.contains_key(*id)).map(|(_, cid)| *cid).collect();
+            let wanted: Vec<u16> =
+                HIDPP_KEYS.iter().filter(|(id, _)| keys.contains_key(*id)).map(|(_, cid)| *cid).collect();
             report("keys", client.set_key_diversion(&wanted));
             let disabled = self.config.keyboard.disabled.as_ref();
             if let Some(disabled) = disabled.filter(|_| old.is_none_or(|o| o.keyboard.disabled.as_ref() != disabled)) {
@@ -323,8 +325,12 @@ impl Engine {
         let mut wanted = Vec::new();
         for (rules, mouse) in [(&self.rules, true), (&self.key_rules, false)] {
             let needed = rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner).needs_grab();
-            let products: HashSet<u16> =
-                self.clients.iter().filter(|c| c.is_mouse() == mouse).flat_map(|c| c.product_ids.iter().copied()).collect();
+            let products: HashSet<u16> = self
+                .clients
+                .iter()
+                .filter(|c| c.is_mouse() == mouse)
+                .flat_map(|c| c.product_ids.iter().copied())
+                .collect();
             if needed && !products.is_empty() {
                 let paths = if mouse { hook::mice(&products) } else { hook::keyboards(&products) };
                 wanted.extend(paths.into_iter().map(|path| (path, rules.clone())));
@@ -439,10 +445,7 @@ impl Engine {
 
     /// Movement for one button's gesture, or for whichever mouse button is gesturing.
     fn motion(&mut self, button: Option<&'static str>, dx: i32, dy: i32) -> bool {
-        let found = self
-            .gestures
-            .iter_mut()
-            .find(|(b, _)| button.map_or(**b != "gesture", |wanted| wanted == **b));
+        let found = self.gestures.iter_mut().find(|(b, _)| button.map_or(**b != "gesture", |wanted| wanted == **b));
         let Some((&button, gesture)) = found else { return false };
         let Some(direction) = gesture.motion(dx, dy) else { return false };
         let Some(Binding::Gestures { gestures }) = self.config.mouse.buttons.get(button) else { return false };
@@ -648,7 +651,9 @@ mod tests {
 
     #[test]
     fn a_remapped_side_button_is_taken() {
-        let c = config(r#"{"mouse":{"buttons":{"back":{"gestures":{"left":"copy","right":"paste","up":"none","down":"none","click":"undo"}}}}}"#);
+        let c = config(
+            r#"{"mouse":{"buttons":{"back":{"gestures":{"left":"copy","right":"paste","up":"none","down":"none","click":"undo"}}}}}"#,
+        );
         let rules = rules_for(&c);
         assert!(rules.needs_grab());
         assert!(rules.taken.contains(&Key::BTN_SIDE.0) && rules.gestures.contains(&Key::BTN_SIDE.0));
@@ -683,10 +688,16 @@ mod live {
     impl Rig {
         fn new(json: &str) -> Rig {
             let keys: AttributeSet<Key> = (Key::BTN_LEFT.0..=Key::BTN_TASK.0).map(Key).collect();
-            let axes: AttributeSet<Rel> =
-                [Rel::REL_X, Rel::REL_Y, Rel::REL_WHEEL, Rel::REL_HWHEEL, Rel::REL_WHEEL_HI_RES, Rel::REL_HWHEEL_HI_RES]
-                    .into_iter()
-                    .collect();
+            let axes: AttributeSet<Rel> = [
+                Rel::REL_X,
+                Rel::REL_Y,
+                Rel::REL_WHEEL,
+                Rel::REL_HWHEEL,
+                Rel::REL_WHEEL_HI_RES,
+                Rel::REL_HWHEEL_HI_RES,
+            ]
+            .into_iter()
+            .collect();
             let builder = VirtualDeviceBuilder::new().unwrap().name("logi-clone test mouse");
             let mut mouse = builder.with_keys(&keys).unwrap().with_relative_axes(&axes).unwrap().build().unwrap();
             let (tx, rx) = channel();
@@ -713,7 +724,9 @@ mod live {
             sleep(Duration::from_millis(60));
             let mut out = Vec::new();
             while let Ok(batch) = self.seen.fetch_events() {
-                out.extend(batch.filter(|e| e.event_type() != EventType::SYNCHRONIZATION).map(|e| (e.code(), e.value())));
+                out.extend(
+                    batch.filter(|e| e.event_type() != EventType::SYNCHRONIZATION).map(|e| (e.code(), e.value())),
+                );
             }
             out
         }
@@ -737,7 +750,8 @@ mod live {
         keys.iter().map(|k| (k.0, 1)).chain(keys.iter().rev().map(|k| (k.0, 0))).collect()
     }
 
-    const GESTURES: &str = r#"{"gestures":{"left":"copy","right":"paste","up":"volume_up","down":"volume_down","click":"undo"}}"#;
+    const GESTURES: &str =
+        r#"{"gestures":{"left":"copy","right":"paste","up":"volume_up","down":"volume_down","click":"undo"}}"#;
 
     #[test]
     #[ignore]
@@ -768,8 +782,12 @@ mod live {
     #[ignore]
     fn gestures_hold_the_cursor_and_pick_a_direction() {
         let mut rig = Rig::new(&format!(r#"{{"mouse":{{"buttons":{{"back":{GESTURES}}}}}}}"#));
-        let cases: [(Rel, i32, Key); 4] =
-            [(Rel::REL_X, -80, Key::KEY_C), (Rel::REL_X, 80, Key::KEY_V), (Rel::REL_Y, -80, Key::KEY_VOLUMEUP), (Rel::REL_Y, 80, Key::KEY_VOLUMEDOWN)];
+        let cases: [(Rel, i32, Key); 4] = [
+            (Rel::REL_X, -80, Key::KEY_C),
+            (Rel::REL_X, 80, Key::KEY_V),
+            (Rel::REL_Y, -80, Key::KEY_VOLUMEUP),
+            (Rel::REL_Y, 80, Key::KEY_VOLUMEDOWN),
+        ];
         for (axis, value, key) in cases {
             assert_eq!(rig.button(Key::BTN_SIDE, true), []);
             let moved = rig.rel(axis, value);
@@ -784,7 +802,8 @@ mod live {
     #[test]
     #[ignore]
     fn the_thumb_wheel_and_scroll_direction() {
-        let mut rig = Rig::new(r#"{"mouse":{"invertScroll":true,"thumbwheel":{"right":"volume_up","left":"volume_down"}}}"#);
+        let mut rig =
+            Rig::new(r#"{"mouse":{"invertScroll":true,"thumbwheel":{"right":"volume_up","left":"volume_down"}}}"#);
         assert_eq!(rig.rel(Rel::REL_WHEEL, 1), [(Rel::REL_WHEEL.0, -1)]);
         assert_eq!(rig.rel(Rel::REL_WHEEL_HI_RES, 120), [(Rel::REL_WHEEL_HI_RES.0, -120)]);
         assert_eq!(rig.rel(Rel::REL_HWHEEL, 1), tap(&[Key::KEY_VOLUMEUP]));
@@ -803,13 +822,22 @@ mod live {
     #[ignore]
     fn each_button_asks_for_its_own_ring() {
         let ring = r#"{"action":"actions_ring_open"}"#;
-        let mut rig = Rig::new(&format!(r#"{{"mouse":{{"buttons":{{"forward":{ring},"back":{ring},"middle":{ring}}}}}}}"#));
-        for (button, name) in [(Key::BTN_EXTRA, "forward"), (Key::BTN_SIDE, "back"), (Key::BTN_MIDDLE, "middle"), (Key::BTN_EXTRA, "forward")] {
+        let mut rig =
+            Rig::new(&format!(r#"{{"mouse":{{"buttons":{{"forward":{ring},"back":{ring},"middle":{ring}}}}}}}"#));
+        for (button, name) in [
+            (Key::BTN_EXTRA, "forward"),
+            (Key::BTN_SIDE, "back"),
+            (Key::BTN_MIDDLE, "middle"),
+            (Key::BTN_EXTRA, "forward"),
+        ] {
             assert_eq!(rig.click(button), []);
             assert_eq!(rig.engine.ring_from.take(), Some(name));
         }
         // Keys that reach us over HID++ say who they are the same way.
-        rig.engine.configure(serde_json::from_str(r#"{"keyboard":{"keys":{"f9":"actions_ring_open","top1":"actions_ring_open"}}}"#).unwrap());
+        rig.engine.configure(
+            serde_json::from_str(r#"{"keyboard":{"keys":{"f9":"actions_ring_open","top1":"actions_ring_open"}}}"#)
+                .unwrap(),
+        );
         for key in ["f9", "top1"] {
             assert!(rig.engine.press(key, true));
             rig.engine.press(key, false);
@@ -834,7 +862,8 @@ mod live {
     #[test]
     #[ignore]
     fn navigation_keys_are_remapped_and_typing_passes() {
-        let keys: AttributeSet<Key> = [Key::KEY_A, Key::KEY_INSERT, Key::KEY_HOME, Key::KEY_CAPSLOCK].into_iter().collect();
+        let keys: AttributeSet<Key> =
+            [Key::KEY_A, Key::KEY_INSERT, Key::KEY_HOME, Key::KEY_CAPSLOCK].into_iter().collect();
         let builder = VirtualDeviceBuilder::new().unwrap().name("logi-clone test keyboard");
         let mut keyboard = builder.with_keys(&keys).unwrap().build().unwrap();
         let (tx, rx) = channel();

@@ -13,10 +13,16 @@ use self::protocol::*;
 pub enum HidppEvent {
     GestureDown,
     GestureUp,
-    GestureMove { dx: i16, dy: i16 },
+    GestureMove {
+        dx: i16,
+        dy: i16,
+    },
     ModeShiftDown,
     /// A diverted keyboard key, by the app's id for it.
-    Key { id: &'static str, down: bool },
+    Key {
+        id: &'static str,
+        down: bool,
+    },
     /// The backlight was changed on the keyboard itself.
     BacklightChanged,
     /// The device woke or reconnected and has forgotten its diversions and settings.
@@ -217,7 +223,8 @@ impl HidppClient {
             let dy = i16::from_be_bytes([params[2], params[3]]);
             events.push(HidppEvent::GestureMove { dx, dy });
         } else if func == 0 {
-            let held: Vec<u16> = params.chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).take_while(|&c| c != 0).collect();
+            let held: Vec<u16> =
+                params.chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).take_while(|&c| c != 0).collect();
             let gesture = held.contains(&CID_GESTURE);
             if gesture != self.gesture_held {
                 self.gesture_held = gesture;

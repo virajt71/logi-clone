@@ -35,12 +35,25 @@ pub enum Message {
 #[derive(serde::Deserialize)]
 #[serde(tag = "type", rename_all = "lowercase")]
 enum Request {
-    Config { config: config::Config },
-    Run { action: String },
-    Backlight { id: u32, patch: hidpp::keyboard::BacklightPatch },
+    Config {
+        config: config::Config,
+    },
+    Run {
+        action: String,
+    },
+    Backlight {
+        id: u32,
+        patch: hidpp::keyboard::BacklightPatch,
+    },
     #[serde(rename = "disabled-keys")]
-    DisabledKeys { id: u32, keys: Vec<String> },
-    Refresh { #[serde(default)] hosts: bool },
+    DisabledKeys {
+        id: u32,
+        keys: Vec<String>,
+    },
+    Refresh {
+        #[serde(default)]
+        hosts: bool,
+    },
 }
 
 #[derive(Default)]
@@ -94,7 +107,11 @@ fn main() -> anyhow::Result<()> {
     if args.next().as_deref() == Some("--tray") {
         return tray::run(args.next().unwrap_or_default());
     }
-    log::set_max_level(if std::env::var_os("HIDPP_DEBUG").is_some() { log::LevelFilter::Debug } else { log::LevelFilter::Info });
+    log::set_max_level(if std::env::var_os("HIDPP_DEBUG").is_some() {
+        log::LevelFilter::Debug
+    } else {
+        log::LevelFilter::Info
+    });
     let (tx, rx) = channel();
     let mut engine = engine::Engine::new(tx.clone())?;
 

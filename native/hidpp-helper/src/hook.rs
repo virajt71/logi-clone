@@ -32,10 +32,16 @@ impl Rules {
 }
 
 pub enum HookEvent {
-    Button { key: u16, down: bool },
+    Button {
+        key: u16,
+        down: bool,
+    },
     /// Whole thumb wheel notches, positive to the right.
     Thumb(i32),
-    Motion { dx: i32, dy: i32 },
+    Motion {
+        dx: i32,
+        dy: i32,
+    },
 }
 
 /// The filtering itself, kept apart from the device so it can be tested.
@@ -54,12 +60,20 @@ impl Filter {
             let taken = self.held_taken.contains(&code) || (value == 1 && rules.taken.contains(&code));
             if taken {
                 if value != 2 {
-                    if value == 1 { self.held_taken.insert(code) } else { self.held_taken.remove(&code) };
+                    if value == 1 {
+                        self.held_taken.insert(code)
+                    } else {
+                        self.held_taken.remove(&code)
+                    };
                     send(HookEvent::Button { key: code, down: value == 1 });
                 }
                 return None;
             }
-            if value == 0 { self.held_passed.remove(&code) } else { self.held_passed.insert(code) };
+            if value == 0 {
+                self.held_passed.remove(&code)
+            } else {
+                self.held_passed.insert(code)
+            };
             return Some(event);
         }
         if kind != EventType::RELATIVE {
@@ -151,13 +165,11 @@ impl Hook {
         let running = Arc::new(AtomicBool::new(true));
         let flag = running.clone();
         // If spawning fails the device is dropped with the closure, which releases the grab.
-        let thread = thread::Builder::new()
-            .name("mouse".into())
-            .spawn(move || {
-                run(&mut dev, &rules, &output, &events, &flag);
-                flag.store(false, Ordering::Release);
-                let _ = dev.ungrab();
-            })?;
+        let thread = thread::Builder::new().name("mouse".into()).spawn(move || {
+            run(&mut dev, &rules, &output, &events, &flag);
+            flag.store(false, Ordering::Release);
+            let _ = dev.ungrab();
+        })?;
         Ok(Hook { path, running, thread: Some(thread) })
     }
 
@@ -179,8 +191,8 @@ fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<
     let mut filter = Filter::default();
     let mut frame = Vec::new();
     // The desktop cannot light a grabbed keyboard's lock lights, so they are kept here.
-    let mut lit: Option<HashSet<u16>> =
-        is_keyboard(dev).then(|| dev.get_led_state().map(|leds| leds.iter().map(|l| l.0).collect()).unwrap_or_default());
+    let mut lit: Option<HashSet<u16>> = is_keyboard(dev)
+        .then(|| dev.get_led_state().map(|leds| leds.iter().map(|l| l.0).collect()).unwrap_or_default());
     let raw = dev.as_raw_fd();
     while running.load(Ordering::Acquire) {
         // SAFETY: `dev` owns the descriptor and outlives this borrow.
@@ -269,7 +281,8 @@ mod tests {
 
     #[test]
     fn a_taken_button_is_reported_not_passed_and_its_release_follows() {
-        let mut rules = Rules { taken: [Key::BTN_SIDE.0].into(), gestures: [Key::BTN_SIDE.0].into(), ..Rules::default() };
+        let mut rules =
+            Rules { taken: [Key::BTN_SIDE.0].into(), gestures: [Key::BTN_SIDE.0].into(), ..Rules::default() };
         let mut f = Filter::default();
         let mut seen = 0;
         assert!(f.apply(&rules, key(Key::BTN_SIDE, 1), &mut |_| seen += 1).is_none());
@@ -284,10 +297,17 @@ mod tests {
     fn inverts_the_wheel_and_takes_the_thumb_wheel() {
         let rules = Rules { invert_wheel: true, take_thumb: true, ..Rules::default() };
         let mut f = Filter::default();
-        assert_eq!(f.apply(&rules, rel(RelativeAxisType::REL_WHEEL_HI_RES, 120), &mut |_| panic!()).unwrap().value(), -120);
+        assert_eq!(
+            f.apply(&rules, rel(RelativeAxisType::REL_WHEEL_HI_RES, 120), &mut |_| panic!()).unwrap().value(),
+            -120
+        );
         let mut ticks = 0;
         for e in [rel(RelativeAxisType::REL_HWHEEL_HI_RES, 120), rel(RelativeAxisType::REL_HWHEEL, 1)] {
-            assert!(f.apply(&rules, e, &mut |m| if let HookEvent::Thumb(n) = m { ticks += n }).is_none());
+            assert!(f
+                .apply(&rules, e, &mut |m| if let HookEvent::Thumb(n) = m {
+                    ticks += n
+                })
+                .is_none());
         }
         assert_eq!(ticks, 1);
     }

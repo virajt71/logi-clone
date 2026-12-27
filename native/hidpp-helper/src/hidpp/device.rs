@@ -25,7 +25,9 @@ pub fn interface_of(info: &DeviceInfo) -> String {
     let path = info.path().to_string_lossy();
     let node = path.rsplit('/').next().unwrap_or_default();
     match std::fs::canonicalize(format!("/sys/class/hidraw/{node}/device")) {
-        Ok(real) => real.iter().map(|p| p.to_string_lossy()).take_while(|p| !is_hid_name(p)).collect::<Vec<_>>().join("/"),
+        Ok(real) => {
+            real.iter().map(|p| p.to_string_lossy()).take_while(|p| !is_hid_name(p)).collect::<Vec<_>>().join("/")
+        }
         Err(_) => path.into_owned(),
     }
 }

@@ -98,11 +98,54 @@ fn key_named(name: &str) -> Option<Key> {
                          f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12";
     use Key as K;
     const CODES: [Key; 48] = [
-        K::KEY_A, K::KEY_B, K::KEY_C, K::KEY_D, K::KEY_E, K::KEY_F, K::KEY_G, K::KEY_H, K::KEY_I, K::KEY_J,
-        K::KEY_K, K::KEY_L, K::KEY_M, K::KEY_N, K::KEY_O, K::KEY_P, K::KEY_Q, K::KEY_R, K::KEY_S, K::KEY_T,
-        K::KEY_U, K::KEY_V, K::KEY_W, K::KEY_X, K::KEY_Y, K::KEY_Z, K::KEY_0, K::KEY_1, K::KEY_2, K::KEY_3,
-        K::KEY_4, K::KEY_5, K::KEY_6, K::KEY_7, K::KEY_8, K::KEY_9, K::KEY_F1, K::KEY_F2, K::KEY_F3, K::KEY_F4,
-        K::KEY_F5, K::KEY_F6, K::KEY_F7, K::KEY_F8, K::KEY_F9, K::KEY_F10, K::KEY_F11, K::KEY_F12,
+        K::KEY_A,
+        K::KEY_B,
+        K::KEY_C,
+        K::KEY_D,
+        K::KEY_E,
+        K::KEY_F,
+        K::KEY_G,
+        K::KEY_H,
+        K::KEY_I,
+        K::KEY_J,
+        K::KEY_K,
+        K::KEY_L,
+        K::KEY_M,
+        K::KEY_N,
+        K::KEY_O,
+        K::KEY_P,
+        K::KEY_Q,
+        K::KEY_R,
+        K::KEY_S,
+        K::KEY_T,
+        K::KEY_U,
+        K::KEY_V,
+        K::KEY_W,
+        K::KEY_X,
+        K::KEY_Y,
+        K::KEY_Z,
+        K::KEY_0,
+        K::KEY_1,
+        K::KEY_2,
+        K::KEY_3,
+        K::KEY_4,
+        K::KEY_5,
+        K::KEY_6,
+        K::KEY_7,
+        K::KEY_8,
+        K::KEY_9,
+        K::KEY_F1,
+        K::KEY_F2,
+        K::KEY_F3,
+        K::KEY_F4,
+        K::KEY_F5,
+        K::KEY_F6,
+        K::KEY_F7,
+        K::KEY_F8,
+        K::KEY_F9,
+        K::KEY_F10,
+        K::KEY_F11,
+        K::KEY_F12,
     ];
     if let Some(i) = NAMES.split_whitespace().position(|n| n == name) {
         return Some(CODES[i]);
@@ -149,7 +192,10 @@ mod tests {
 
     #[test]
     fn reads_a_recorded_shortcut() {
-        assert_eq!(output("custom:ctrl+shift+a"), Some(Output::Keys(vec![Key::KEY_LEFTCTRL, Key::KEY_LEFTSHIFT, Key::KEY_A])));
+        assert_eq!(
+            output("custom:ctrl+shift+a"),
+            Some(Output::Keys(vec![Key::KEY_LEFTCTRL, Key::KEY_LEFTSHIFT, Key::KEY_A]))
+        );
         assert_eq!(output("custom:ctrl+nope"), None);
     }
 

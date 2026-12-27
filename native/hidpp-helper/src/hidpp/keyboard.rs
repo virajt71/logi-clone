@@ -23,10 +23,24 @@ fn disable_ids(mask: u8) -> Vec<&'static str> {
 
 /// Keys the MX Mechanical reports over HID++ once diverted, by the app's ids.
 pub const HIDPP_KEYS: [(&str, u16); 18] = [
-    ("f1", 0x00C7), ("f2", 0x00C8), ("f3", 0x00E2), ("f4", 0x00E3), ("f5", 0x0103), ("f6", 0x0108),
-    ("f7", 0x010A), ("f8", 0x011C), ("f9", 0x00E4), ("f10", 0x00E5), ("f11", 0x00E6), ("f12", 0x00E7),
-    ("light", 0x00E8), ("volume-up", 0x00E9),
-    ("top1", 0x000A), ("top2", 0x006E), ("top3", 0x00D4), ("top4", 0x006F),
+    ("f1", 0x00C7),
+    ("f2", 0x00C8),
+    ("f3", 0x00E2),
+    ("f4", 0x00E3),
+    ("f5", 0x0103),
+    ("f6", 0x0108),
+    ("f7", 0x010A),
+    ("f8", 0x011C),
+    ("f9", 0x00E4),
+    ("f10", 0x00E5),
+    ("f11", 0x00E6),
+    ("f12", 0x00E7),
+    ("light", 0x00E8),
+    ("volume-up", 0x00E9),
+    ("top1", 0x000A),
+    ("top2", 0x006E),
+    ("top3", 0x00D4),
+    ("top4", 0x006F),
 ];
 
 pub fn key_of(cid: u16) -> Option<&'static str> {
@@ -214,9 +228,11 @@ impl HidppClient {
         let asleep = || anyhow!("The keyboard did not answer. It may be asleep: press a key on it and try again");
         let mut wrong = "setting";
         for _ in 0..2 {
-            let config = self.request_waking(idx, 0, &[]).ok().flatten().filter(|c| c.len() >= 12).ok_or_else(asleep)?;
+            let config =
+                self.request_waking(idx, 0, &[]).ok().flatten().filter(|c| c.len() >= 12).ok_or_else(asleep)?;
             let params = backlight_params(&config, patch);
-            self.request(idx, 1, &params, 1000).map_err(|_| asleep())?
+            self.request(idx, 1, &params, 1000)
+                .map_err(|_| asleep())?
                 .ok_or_else(|| anyhow!("The keyboard refused that backlight setting"))?;
             // The stored setting is not always what is running: choosing the effect already stored can
             // leave another one lit, so the effect is also started outright.
@@ -255,7 +271,8 @@ impl HidppClient {
             None => self.request_waking(idx, 0, &[]).ok().flatten().and_then(byte).ok_or_else(asleep)?,
         };
         let mask = disable_mask(ids) & can;
-        self.request_waking(idx, 2, &[mask]).map_err(|_| asleep())?
+        self.request_waking(idx, 2, &[mask])
+            .map_err(|_| asleep())?
             .ok_or_else(|| anyhow!("The keyboard refused to disable those keys"))?;
         let off = self.request(idx, 1, &[], 1000).ok().flatten().and_then(byte).ok_or_else(asleep)?;
         if off != mask {
@@ -350,7 +367,9 @@ impl HidppClient {
     pub fn read_divertible(&self) -> Result<Vec<u16>> {
         const DIVERTABLE: u8 = 0x20;
         let Some(idx) = self.reprog_idx else { return Ok(Vec::new()) };
-        let Some(count) = self.request(idx, 0, &[], 1000)?.and_then(|r| r.first().copied()) else { return Ok(Vec::new()) };
+        let Some(count) = self.request(idx, 0, &[], 1000)?.and_then(|r| r.first().copied()) else {
+            return Ok(Vec::new());
+        };
         let mut cids = Vec::new();
         for n in 0..count {
             if let Some(info) = self.request(idx, 1, &[n], 1000)? {
@@ -382,7 +401,8 @@ mod tests {
     #[test]
     fn changes_only_what_is_asked() {
         assert_eq!(backlight_params(&CONFIG, &BacklightPatch::default()), [1, 0x0D, 0xFF, 0, 6, 0, 6, 0, 6, 0]);
-        let patch = BacklightPatch { effect: Some(6), battery_saving: Some(false), duration: Some(1800), ..Default::default() };
+        let patch =
+            BacklightPatch { effect: Some(6), battery_saving: Some(false), duration: Some(1800), ..Default::default() };
         assert_eq!(backlight_params(&CONFIG, &patch), [1, 0x09, 6, 0, 0x68, 1, 0x68, 1, 0x68, 1]);
         let manual = BacklightPatch { level: Some(5), ..Default::default() };
         assert_eq!(backlight_params(&CONFIG, &manual)[..4], [1, 0x1D, 0xFF, 5]);

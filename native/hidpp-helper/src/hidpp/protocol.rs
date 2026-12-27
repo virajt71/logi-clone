@@ -23,10 +23,7 @@ pub const FEAT_BATTERY_VOLTAGE: u16 = 0x1001;
 
 impl HidppClient {
     fn tx(&self, feat: u8, func: u8, sw: u8, params: &[u8]) -> Result<()> {
-        let dev = self
-            .device
-            .as_ref()
-            .ok_or_else(|| anyhow!("Device closed"))?;
+        let dev = self.device.as_ref().ok_or_else(|| anyhow!("Device closed"))?;
         let mut buf = [0u8; LONG_LEN + 1];
         buf[1] = LONG_ID;
         buf[2] = self.dev_idx;
@@ -53,10 +50,7 @@ impl HidppClient {
     }
 
     pub fn rx(&self, timeout_ms: i32) -> Result<Option<Vec<u8>>> {
-        let dev = self
-            .device
-            .as_ref()
-            .ok_or_else(|| anyhow!("Device closed"))?;
+        let dev = self.device.as_ref().ok_or_else(|| anyhow!("Device closed"))?;
         let mut buf = [0u8; 64];
         let bytes_read = dev.read_timeout(&mut buf, timeout_ms)?;
         if bytes_read > 0 {
@@ -68,13 +62,7 @@ impl HidppClient {
 
     /// Sends a request and waits for the reply from the same device slot: its data, None if the device
     /// answered with an error, or Err if it did not answer in time.
-    pub fn request(
-        &self,
-        feat: u8,
-        func: u8,
-        params: &[u8],
-        timeout_ms: u64,
-    ) -> Result<Option<Vec<u8>>> {
+    pub fn request(&self, feat: u8, func: u8, params: &[u8], timeout_ms: u64) -> Result<Option<Vec<u8>>> {
         self.exchange(feat, func, params, timeout_ms, timeout_ms)
     }
 
@@ -100,9 +88,7 @@ impl HidppClient {
                 self.tx(feat, func, sw, params)?;
                 resend += Duration::from_millis(resend_ms);
             }
-            let timeout = deadline
-                .saturating_duration_since(Instant::now())
-                .as_millis() as i32;
+            let timeout = deadline.saturating_duration_since(Instant::now()).as_millis() as i32;
             if let Some(raw) = self.rx(timeout.min(100))? {
                 match classify_reply(&raw, self.dev_idx, feat, fsw) {
                     Reply::Data(data) => return Ok(Some(data)),
@@ -140,11 +126,7 @@ pub fn classify_reply(raw: &[u8], dev_idx: u8, feat: u8, fsw: u8) -> Reply {
         return Reply::Other;
     }
     if raw[2] == 0xFF || raw[2] == 0x8F {
-        return if raw.len() > 5 && raw[3] == feat && raw[4] == fsw {
-            Reply::Error(raw[5])
-        } else {
-            Reply::Other
-        };
+        return if raw.len() > 5 && raw[3] == feat && raw[4] == fsw { Reply::Error(raw[5]) } else { Reply::Other };
     }
     if raw[2] == feat && raw[3] == fsw {
         Reply::Data(raw[4..].to_vec())
@@ -194,7 +176,6 @@ pub fn unified_battery_status_label(status: u8) -> String {
         _ => "unknown".into(),
     }
 }
-
 
 /// Status label for the 0x1001 voltage-battery status byte.
 /// Values mirror the HID++ 2.0 `batteryVoltageStatus` usage (OpenLogi's
@@ -269,11 +250,7 @@ pub fn parse_voltage_battery(payload: &[u8]) -> Option<(u16, &'static str)> {
         return None;
     }
     let mv = ((payload[0] as u16) << 8) | payload[1] as u16;
-    let status = if payload.len() >= 3 {
-        voltage_battery_status_label(payload[2])
-    } else {
-        "unknown"
-    };
+    let status = if payload.len() >= 3 { voltage_battery_status_label(payload[2]) } else { "unknown" };
     Some((mv, status))
 }
 
