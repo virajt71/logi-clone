@@ -1,6 +1,7 @@
 import { BrowserWindow } from 'electron';
 import path from 'node:path';
 import { RING_SCALE, RING_WINDOW } from '../../shared/ring/bridge';
+import { devServerUrl } from '../navigation';
 import { RING_TITLE } from './kwin';
 
 let popup: BrowserWindow | null = null;
@@ -34,7 +35,7 @@ export function togglePopup(size: string, link = ''): void {
   win.on('blur', closePopup); // outside click
   win.on('closed', () => { if (popup === win) popup = null; });
 
-  const devUrl = process.env.VITE_DEV_SERVER_URL;
+  const devUrl = devServerUrl();
   if (devUrl) void win.loadURL(`${devUrl}?link=${encodeURIComponent(link)}#ring`);
   else void win.loadFile(path.join(__dirname, '../../../dist/index.html'), { hash: 'ring', query: { link } });
 }

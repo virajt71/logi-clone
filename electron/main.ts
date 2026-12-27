@@ -23,6 +23,7 @@ import { APPS_CHANNELS } from '../shared/apps';
 import { appFromFile, listApps, windowNames } from './apps';
 import { APP_NAME, createTray } from './tray';
 import { raiseWindows, unloadRaise } from './raise';
+import { devServerUrl, lockNavigation } from './navigation';
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
 async function createEngine(): Promise<FlowEngine> {
@@ -64,7 +65,7 @@ function createWindow(engine: FlowEngine): BrowserWindow {
     if (!win.isDestroyed()) win.webContents.send(FLOW_CHANNELS.snapshot, s);
   });
 
-  const devUrl = process.env.VITE_DEV_SERVER_URL;
+  const devUrl = devServerUrl();
   if (devUrl) void win.loadURL(devUrl);
   else void win.loadFile(path.join(__dirname, '../../dist/index.html'));
   return win;
@@ -220,6 +221,7 @@ async function start(): Promise<void> {
 if (!app.requestSingleInstanceLock()) {
   app.exit();
 } else {
+  app.on('web-contents-created', (_e, contents) => lockNavigation(contents));
   app.on('second-instance', showWindow);
   app.on('before-quit', () => { quitting = true; });
   void app.whenReady().then(start);
