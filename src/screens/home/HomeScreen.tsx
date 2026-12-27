@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { DeviceArt, Icons } from '../../components/art';
 import { Badge } from '../../components/Badge';
 import { DEVICES, type PageId } from '../../devices';
@@ -9,7 +8,6 @@ import { greeting } from './greeting';
 export function HomeScreen() {
   const open = useNav((s) => s.open);
   const removed = useDeviceSettings((s) => s.removed);
-  const account = useRef<HTMLDialogElement>(null);
   const page = (id: PageId) => () => open({ screen: 'page', id });
 
   return (
@@ -22,7 +20,6 @@ export function HomeScreen() {
           <button className="bare" aria-label="Smart Actions" title="Smart Actions" onClick={page('smart-actions')}>{Icons.smartActions}</button>
           <button className="bare" aria-label="Actions Ring" title="Actions Ring" onClick={page('actions-ring')}>{Icons.actionsRing}</button>
           <span className="divider" />
-          <button className="bare" aria-label="Account" title="Account" onClick={() => account.current?.showModal()}>{Icons.account}</button>
           <button className="bare" aria-label="Application Settings" title="Application Settings" onClick={page('settings')}>{Icons.gear}</button>
         </nav>
       </header>
@@ -36,11 +33,6 @@ export function HomeScreen() {
           </li>
         ))}
       </ul>
-      <dialog ref={account} aria-labelledby="account-title">
-        <h2 id="account-title">Account</h2>
-        <p>Sign-in and cloud backup are not part of this recreation.</p>
-        <form method="dialog"><button>CLOSE</button></form>
-      </dialog>
     </main>
   );
 }
