@@ -124,9 +124,13 @@ export class DeviceHelper {
   }
 
   private request(message: object): boolean {
-    if (!this.child) return false;
-    this.child.stdin.write(`${JSON.stringify(message)}\n`);
-    return true;
+    if (!this.child || !this.child.stdin.writable || this.child.stdin.destroyed) return false;
+    try {
+      this.child.stdin.write(`${JSON.stringify(message)}\n`);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   /**
@@ -140,9 +144,11 @@ export class DeviceHelper {
   }
 
   private send(): void {
-    if (!this.config || !this.child) return;
-    this.child.stdin.write(`${JSON.stringify({ type: 'config', config: this.config })}\n`);
-    timing('config sent');
+    if (!this.config || !this.child || !this.child.stdin.writable || this.child.stdin.destroyed) return;
+    try {
+      this.child.stdin.write(`${JSON.stringify({ type: 'config', config: this.config })}\n`);
+      timing('config sent');
+    } catch { /* exit handler restarts */ }
   }
 
   private receive(line: string): void {

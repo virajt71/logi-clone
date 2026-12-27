@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { FileStore } from './store';
+
+describe('FileStore', () => {
+  it('rejects corrupt or mismatched identity files and filters bad pinned peers', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logi-flow-store-'));
+    try {
+      const store = new FileStore(dir);
+      fs.writeFileSync(path.join(dir, 'identity.json'), '{not json');
+      expect(store.loadIdentity()).toBeNull();
+
+      fs.writeFileSync(path.join(dir, 'identity.json'), JSON.stringify({
+        id: '1', name: 'host', cert: 'not-a-cert', key: 'k', fp: 'wrong'
+      }));
+      expect(store.loadIdentity()).toBeNull();
+
+      fs.writeFileSync(path.join(dir, 'pinned.json'), JSON.stringify([
+        { id: 'peer-1', name: 'Desk', fp: 'abc' },
+        { id: '', name: 'Bad', fp: 'def' },
+        { id: 'peer-2', name: 123, fp: 'ghi' },
+        null
+      ]));
+      expect(store.loadPinned()).toEqual([{ id: 'peer-1', name: 'Desk', fp: 'abc' }]);
+
+      store.savePinned([{ id: 'peer-3', name: 'Laptop', fp: 'xyz' }]);
+      expect(store.loadPinned()).toEqual([{ id: 'peer-3', name: 'Laptop', fp: 'xyz' }]);
+      expect(fs.readdirSync(dir).some((f) => f.endsWith('.tmp'))).toBe(false);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

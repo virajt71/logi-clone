@@ -89,7 +89,10 @@ export async function removeKeyboard(id: string): Promise<string | null> {
 export function receive(devices: ConnectedDevice[]): void {
   const device = devices.find((d) => d.kind === 'keyboard') ?? null;
   const keyboard = device?.keyboard ?? null;
-  useKeyboardDevice.setState({ device, keyboard });
+  const prevOnline = useKeyboardDevice.getState().device?.online ?? false;
+  // Clear a stale write error once the keyboard comes back online.
+  const clearError = !prevOnline && Boolean(device?.online);
+  useKeyboardDevice.setState({ device, keyboard, ...(clearError ? { error: null, keysError: null } : {}) });
   // A device removed earlier is listed again once it has been paired and is found.
   for (const found of devices) setRemoved(found.kind, false);
   // A new installation starts on Static; after that the effect is whatever was last chosen.

@@ -102,9 +102,12 @@ impl Filter {
         Some(event)
     }
 
-    /// Releases for buttons still down on the virtual device.
-    fn releases(&self) -> Vec<InputEvent> {
-        self.held_passed.iter().map(|&code| InputEvent::new(EventType::KEY, code, 0)).collect()
+    /// Releases for buttons still down on the virtual device, and taken buttons that need synthetic up events.
+    fn releases(&self) -> (Vec<InputEvent>, Vec<u16>) {
+        (
+            self.held_passed.iter().map(|&code| InputEvent::new(EventType::KEY, code, 0)).collect(),
+            self.held_taken.iter().copied().collect(),
+        )
     }
 }
 
@@ -157,9 +160,11 @@ impl Hook {
         let mut dev = Device::open(&path).with_context(|| format!("open {path}"))?;
         let flags = OFlag::from_bits_truncate(fcntl(dev.as_raw_fd(), FcntlArg::F_GETFL)?);
         fcntl(dev.as_raw_fd(), FcntlArg::F_SETFL(flags | OFlag::O_NONBLOCK))?;
-        // A key held across the grab would never be seen to come up, and would stick.
-        if is_keyboard(&dev) && dev.get_key_state().context("read key state")?.iter().next().is_some() {
-            anyhow::bail!("a key is being held");
+        // A button or key held across the grab would never be seen to come up, and would stick.
+        if (is_keyboard(&dev) || is_mouse(&dev))
+            && dev.get_key_state().context("read key state")?.iter().next().is_some()
+        {
+            anyhow::bail!("a key or button is being held");
         }
         dev.grab().with_context(|| format!("grab {path}"))?;
         let running = Arc::new(AtomicBool::new(true));
@@ -241,9 +246,12 @@ fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<
             }
         }
     }
-    let releases = filter.releases();
+    let (releases, taken_releases) = filter.releases();
     if !releases.is_empty() {
         inject::emit(output, &releases);
+    }
+    for key in taken_releases {
+        let _ = events.send(crate::Message::Hook(HookEvent::Button { key, down: false }));
     }
 }
 

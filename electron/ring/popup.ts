@@ -31,8 +31,18 @@ export function togglePopup(size: string, link = ''): void {
   popup = win;
   // KWin finds the window by this title, so the page must not replace it.
   win.on('page-title-updated', (e) => e.preventDefault());
-  win.once('ready-to-show', () => win.show());
-  win.on('blur', closePopup); // outside click
+  let readyAt = 0;
+  win.once('ready-to-show', () => {
+    readyAt = Date.now();
+    win.show();
+  });
+  // Brief grace window prevents Wayland focus flicker during placement from dismissing the ring immediately.
+  win.on('blur', () => {
+    if (readyAt && Date.now() - readyAt < 150) return;
+    closePopup();
+  });
+  win.webContents.on('render-process-gone', closePopup);
+  win.webContents.on('did-fail-load', closePopup);
   win.on('closed', () => { if (popup === win) popup = null; });
 
   const devUrl = devServerUrl();

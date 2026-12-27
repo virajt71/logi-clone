@@ -99,7 +99,7 @@ impl HidppClient {
                         log::debug!("[HID++] error 0x{code:02X} from slot {}", self.dev_idx);
                         return Ok(None);
                     }
-                    Reply::Other => {}
+                    Reply::Other => self.buffer_report(raw),
                 }
             }
         }

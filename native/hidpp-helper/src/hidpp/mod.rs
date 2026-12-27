@@ -7,6 +7,8 @@ pub mod status;
 
 use anyhow::{anyhow, Result};
 use hidapi::{DeviceInfo, HidDevice};
+use std::collections::VecDeque;
+use std::sync::Mutex;
 
 use self::diversion::{CID_GESTURE, CID_MODE_SHIFT};
 use self::protocol::*;
@@ -81,6 +83,8 @@ pub struct HidppClient {
     pub(crate) unanswered: u8,
     /// How many more times to try writing the settings, after a write that failed.
     pub retries: u8,
+    /// Reports received while waiting for a synchronous reply, replayed by `poll_events`.
+    pub(crate) pending_reports: Mutex<VecDeque<Vec<u8>>>,
 }
 
 impl HidppClient {
@@ -107,7 +111,7 @@ impl HidppClient {
             diverted: Vec::new(),
             held: Vec::new(),
             keyboard: None,
-            receiver: Some(info.product_id()).filter(|pid| [receiver::BOLT, receiver::UNIFYING].contains(pid)),
+            receiver: Some(info.product_id()).filter(|pid| receiver::RECEIVERS.contains(pid)),
             connection: status::connection(info.product_id(), info.bus_type(), device::behind_a_receiver(info)),
             name: info.product_string().unwrap_or("Unknown").to_string(),
             path: info.path().to_string_lossy().to_string(),
@@ -117,6 +121,7 @@ impl HidppClient {
             online: true,
             unanswered: 0,
             retries: 0,
+            pending_reports: Mutex::new(VecDeque::new()),
         }
     }
 
@@ -136,11 +141,23 @@ impl HidppClient {
         self.smart_shift_idx.is_some()
     }
 
-    /// Gives the buttons back and closes the node.
+    /// Saves an unsolicited or unrelated report seen during a synchronous request so it is not lost.
+    pub(crate) fn buffer_report(&self, raw: Vec<u8>) {
+        const MAX_PENDING_REPORTS: usize = 64;
+        let mut queue = self.pending_reports.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        if queue.len() >= MAX_PENDING_REPORTS {
+            queue.pop_front();
+        }
+        queue.push_back(raw);
+    }
+
+    /// Gives the buttons back and closes the node. Offline devices are skipped so shutdown does not stall.
     pub fn close(&mut self) {
-        if self.device.is_some() {
-            if let Err(e) = self.set_diversion(false, false).and_then(|()| self.set_key_diversion(&[])) {
+        if self.device.is_some() && self.online {
+            if let Err(e) = self.set_diversion(false, false) {
                 log::warn!("[HID++] could not release buttons on {}: {e}", self.name);
+            } else if let Err(e) = self.set_key_diversion(&[]) {
+                log::warn!("[HID++] could not release keys on {}: {e}", self.name);
             }
         }
         self.device = None;
@@ -173,6 +190,17 @@ impl HidppClient {
     }
 
     pub fn poll_events(&mut self, timeout_ms: i32) -> Vec<HidppEvent> {
+        let pending: Vec<Vec<u8>> = {
+            let mut queue = self.pending_reports.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            queue.drain(..).collect()
+        };
+        if !pending.is_empty() {
+            let mut events = Vec::new();
+            for raw in pending {
+                events.extend(self.decode(&raw));
+            }
+            return events;
+        }
         match self.rx(timeout_ms) {
             Ok(Some(raw)) => self.decode(&raw),
             Ok(None) => Vec::new(),

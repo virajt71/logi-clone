@@ -10,7 +10,7 @@ const CLOSE_MS = 90;
 /** The ring that opens at the cursor: the one linked to what was pressed, else the general one. */
 export function RingPopup() {
   const link = new URLSearchParams(window.location.search).get('link');
-  const slots = useRing((s) => ((link && s.profiles.find((p) => p.link === link)) || profileOf(s, '')!).slots);
+  const slots = useRing((s) => ((link && s.profiles.find((p) => p.link === link)) || profileOf(s, ''))?.slots ?? []);
   const [current, setCurrent] = useState<number | null>(null);
   const [picked, setPicked] = useState(false);
   const [closing, setClosing] = useState(false);

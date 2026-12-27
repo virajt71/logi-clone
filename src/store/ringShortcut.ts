@@ -18,6 +18,8 @@ export function useRingShortcut(): void {
   const shortcut = useRing((s) => s.shortcut);
   const size = useRing((s) => s.size);
   useEffect(() => {
-    void window.ringBridge?.setShortcut(shortcut, size).then((status) => useShortcutStatus.setState({ status }));
+    void window.ringBridge?.setShortcut(shortcut, size)
+      .then((status) => useShortcutStatus.setState({ status }))
+      .catch(() => useShortcutStatus.setState({ status: 'unsupported' }));
   }, [shortcut, size]);
 }

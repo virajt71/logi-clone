@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, powerMonitor, shell } from 'electron';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -58,6 +58,8 @@ function createWindow(engine: FlowEngine): BrowserWindow {
   win.removeMenu();
   // KDE ignores `maximizable`; should the window manager maximize anyway, undo it.
   win.on('maximize', () => win.unmaximize());
+  win.webContents.on('unresponsive', () => console.warn('[window] renderer became unresponsive'));
+  win.webContents.on('render-process-gone', (_e, details) => console.error(`[window] renderer gone: ${details.reason}`));
   ipcMain.handle(WINDOW_CHANNELS.minimize, () => win.minimize());
   ipcMain.handle(WINDOW_CHANNELS.close, () => win.close());
 
@@ -72,7 +74,7 @@ function createWindow(engine: FlowEngine): BrowserWindow {
 }
 
 /** The ring shortcut and pop-up. The renderer owns the settings and passes them along. Returns how to open it. */
-function setUpRing(): (link?: string) => void {
+function setUpRing(): { open: (link?: string) => void; reload: () => void } {
   let size = 'Medium (Default)';
   const shortcut = new DesktopShortcut(app.getPath('userData'), () => togglePopup(size));
   ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
@@ -82,11 +84,14 @@ function setUpRing(): (link?: string) => void {
   ipcMain.handle(RING_CHANNELS.open, () => togglePopup(size));
   ipcMain.handle(RING_CHANNELS.close, () => closePopup());
   app.on('will-quit', () => shortcut.dispose());
-  return (link) => togglePopup(size, link);
+  return {
+    open: (link) => togglePopup(size, link),
+    reload: () => shortcut.reload()
+  };
 }
 
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
-function setUpDevices(openRing: (link?: string) => void): DeviceHelper {
+function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper; reloadFocus: () => void } {
   // Each button or key has a ring of its own; which one depends on the application profile in force.
   const helper = new DeviceHelper(helperPath(app.getAppPath()), (source) => {
     const device = CONTROLS.some((c) => c.id === source) ? 'mouse' : 'keyboard';
@@ -132,10 +137,12 @@ function setUpDevices(openRing: (link?: string) => void): DeviceHelper {
   ipcMain.handle(DEVICE_CHANNELS.remove, (_e, id: unknown) =>
     typeof id === 'string' && id ? helper.removeDevice(id) : 'No device was named');
   helper.onDevices = (devices) => {
-    for (const win of BrowserWindow.getAllWindows()) win.webContents.send(DEVICE_CHANNELS.changed, devices);
+    for (const win of BrowserWindow.getAllWindows()) {
+      if (!win.isDestroyed() && !win.webContents.isDestroyed()) win.webContents.send(DEVICE_CHANNELS.changed, devices);
+    }
   };
   helper.start();
-  return helper;
+  return { helper, reloadFocus: () => focus.reload() };
 }
 
 /** Runs the item picked in the ring, once the ring is out of the way and the previous window has focus again. */
@@ -146,12 +153,25 @@ function setUpRingActions(helper: DeviceHelper): void {
     home: app.getPath('home'),
     documents: app.getPath('documents')
   };
+  const pendingTimers = new Set<ReturnType<typeof setTimeout>>();
+  app.on('will-quit', () => {
+    for (const t of pendingTimers) clearTimeout(t);
+    pendingTimers.clear();
+  });
   ipcMain.handle(RING_CHANNELS.run, (_e, name: unknown) => {
     const step = typeof name === 'string' ? stepFor(name) : null;
     if (!step || ('keys' in step && !helper.running)) return false;
     closePopup();
     // Time for the desktop to hand focus back to the window underneath.
-    setTimeout(() => ('keys' in step ? void helper.run(step.keys) : step.own(desktop)), 250);
+    const t = setTimeout(() => {
+      pendingTimers.delete(t);
+      if ('keys' in step) {
+        if (helper.running) void helper.run(step.keys);
+      } else {
+        step.own(desktop);
+      }
+    }, 250);
+    pendingTimers.add(t);
     return true;
   });
 }
@@ -170,7 +190,7 @@ function showWindow(): void {
   if (onDesktop) raiseWindows(app.getPath('userData'));
 }
 
-async function start(helper: DeviceHelper): Promise<void> {
+async function start(helper: DeviceHelper, onResume: () => void): Promise<void> {
   setUpRingActions(helper);
   const engine = await createEngine();
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());
@@ -195,6 +215,12 @@ async function start(helper: DeviceHelper): Promise<void> {
   });
   const removeTray = createTray(helperPath(app.getAppPath()), showWindow, () => app.quit());
 
+  // Re-sync devices, KWin scripts, and journal watchers after suspend/resume.
+  powerMonitor.on('resume', () => {
+    onResume();
+    if (helper.running) helper.refresh(false);
+  });
+
   // Every way of quitting ends here. Wait for the device helper to give the mouse back before leaving.
   app.once('will-quit', (e) => {
     e.preventDefault();
@@ -211,7 +237,13 @@ async function start(helper: DeviceHelper): Promise<void> {
       defaultPath: '/usr/share/applications',
       filters: [{ name: 'All files', extensions: ['*'] }]
     });
-    return filePaths[0] ? appFromFile(filePaths[0]) : null;
+    if (!filePaths[0]) return null;
+    try {
+      return appFromFile(filePaths[0]);
+    } catch (e) {
+      console.warn(`[apps] could not read selected application: ${(e as Error).message}`);
+      return null;
+    }
   });
   win.on('closed', closePopup);
 }
@@ -222,9 +254,20 @@ if (!app.requestSingleInstanceLock()) {
   app.exit();
 } else {
   app.on('web-contents-created', (_e, contents) => lockNavigation(contents));
+  app.on('child-process-gone', (_e, details) => console.error(`[app] child process gone (${details.type}): ${details.reason}`));
+  process.on('uncaughtException', (err) => console.error('[app] uncaught exception:', err));
+  process.on('unhandledRejection', (reason) => console.error('[app] unhandled rejection:', reason));
   app.on('second-instance', showWindow);
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
-  const helper = setUpDevices(setUpRing());
-  void app.whenReady().then(() => start(helper));
+  const ring = setUpRing();
+  const { helper, reloadFocus } = setUpDevices(ring.open);
+  const onResume = () => {
+    ring.reload();
+    reloadFocus();
+  };
+  void app.whenReady().then(() => start(helper, onResume)).catch((err) => {
+    console.error('[app] failed to start:', err);
+    void helper.dispose().finally(() => app.exit(1));
+  });
 }

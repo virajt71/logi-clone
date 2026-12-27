@@ -1,6 +1,6 @@
 import type os from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { broadcastAddresses } from './discovery';
+import { broadcastAddresses, parseBeacon } from './discovery';
 
 const v4 = (address: string, netmask: string, bits: number, internal = false): os.NetworkInterfaceInfo => ({
   family: 'IPv4', address, netmask, internal, mac: '00:00:00:00:00:00', cidr: `${address}/${bits}`
@@ -18,5 +18,23 @@ describe('broadcastAddresses', () => {
 
   it('falls back to the limited broadcast address', () => {
     expect(broadcastAddresses({})).toEqual(['255.255.255.255']);
+  });
+});
+
+describe('parseBeacon', () => {
+  const validFp = 'a'.repeat(64);
+  const encode = (v: unknown) => Buffer.from(JSON.stringify(v), 'utf8');
+
+  it('accepts a valid beacon and lower-cases its fingerprint', () => {
+    const parsed = parseBeacon(encode({ t: 'beacon', v: 1, id: 'p1', name: 'PC', port: 47800, fp: validFp.toUpperCase() }));
+    expect(parsed).toEqual({ t: 'beacon', v: 1, id: 'p1', name: 'PC', port: 47800, fp: validFp });
+  });
+
+  it('rejects malformed fingerprints, ids, names, and ports', () => {
+    expect(parseBeacon(encode({ t: 'beacon', v: 1, id: 'p1', name: 'PC', port: 47800, fp: 'short' }))).toBeNull();
+    expect(parseBeacon(encode({ t: 'beacon', v: 1, id: '', name: 'PC', port: 47800, fp: validFp }))).toBeNull();
+    expect(parseBeacon(encode({ t: 'beacon', v: 1, id: 'p'.repeat(65), name: 'PC', port: 47800, fp: validFp }))).toBeNull();
+    expect(parseBeacon(encode({ t: 'beacon', v: 1, id: 'p1', name: '', port: 47800, fp: validFp }))).toBeNull();
+    expect(parseBeacon(encode({ t: 'beacon', v: 1, id: 'p1', name: 'PC', port: 0, fp: validFp }))).toBeNull();
   });
 });

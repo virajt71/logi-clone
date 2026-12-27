@@ -13,7 +13,6 @@ mod tray;
 use std::io::{BufRead, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, RecvTimeoutError};
-use std::time::Duration;
 
 pub enum Message {
     Configure(config::Config),
@@ -167,7 +166,7 @@ fn main() -> anyhow::Result<()> {
 
     // Leaving the loop drops the engine, which releases the grab and the diverted buttons.
     while !STOP.load(Ordering::Relaxed) {
-        let wait = Duration::from_millis(if engine.has_devices() { 8 } else { 250 });
+        let wait = engine.next_wait();
         let mut next = match rx.recv_timeout(wait) {
             Ok(message) => Some(message),
             Err(RecvTimeoutError::Timeout) => None,

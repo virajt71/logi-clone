@@ -14,10 +14,13 @@ const RING = 'Show Actions Ring';
 
 const opensRing = (a: Assignment) => a.action === RING || (a.action === 'Gestures' && a.preset === 'Custom' && !!a.custom?.includes(RING));
 
-/** What a link stands for. */
+/** What a link stands for. Throws only if called directly with a non-matching link; callers validating untrusted strings use `tryDescribeLink`. */
 export function describeLink(link: string) {
-  const [, device, input, app] = /^(mouse|keyboard):([^@]+)(?:@(.*))?$/.exec(link) as unknown as [string, 'mouse' | 'keyboard', string, string?];
-  const control = (device === 'mouse' ? CONTROLS : KEYS).find((c) => c.id === input)!;
+  const match = /^(mouse|keyboard):([^@]+)(?:@(.*))?$/.exec(link);
+  if (!match) throw new Error(`Invalid ring link: ${link}`);
+  const [, device, input, app] = match as unknown as [string, 'mouse' | 'keyboard', string, string?];
+  const control = (device === 'mouse' ? CONTROLS : KEYS).find((c) => c.id === input);
+  if (!control) throw new Error(`Unknown ring control: ${device}:${input}`);
   const suffix = app ? ` (${app})` : '';
   const opener = device === 'keyboard' ? `${control.name} key` : control.name;
   return {
@@ -30,6 +33,14 @@ export function describeLink(link: string) {
     /** What these were called before the names were shortened. */
     formerName: `${opener}${suffix}`
   };
+}
+
+export function tryDescribeLink(link: string) {
+  try {
+    return describeLink(link);
+  } catch {
+    return null;
+  }
 }
 
 function linksOf(device: 'mouse' | 'keyboard', controls: readonly Control[], state: AssignmentState): string[] {
@@ -49,7 +60,9 @@ export const ringLinks = (): string[] => [
 function shortenNames(): void {
   for (const p of useRing.getState().profiles) {
     if (!p.link || p.renamed) continue;
-    const { name, formerName } = describeLink(p.link);
+    const desc = tryDescribeLink(p.link);
+    if (!desc) continue;
+    const { name, formerName } = desc;
     if (name !== formerName && p.name.replace(/ \(\d+\)$/, '') === formerName) renameGenerated(p.id, name);
   }
 }
@@ -89,7 +102,8 @@ export async function deleteLinkedRing(link: string): Promise<void> {
 export function ensureRings(): void {
   shortenNames();
   for (const link of ringLinks()) {
-    if (!useRing.getState().profiles.some((p) => p.link === link)) addLinkedProfile(link, describeLink(link).name);
+    const desc = tryDescribeLink(link);
+    if (desc && !useRing.getState().profiles.some((p) => p.link === link)) addLinkedProfile(link, desc.name);
   }
 }
 

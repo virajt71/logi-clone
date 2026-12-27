@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 pub const BOLT: u16 = 0xC548;
 pub const UNIFYING: u16 = 0xC52B;
+pub const RECEIVERS: [u16; 2] = [BOLT, UNIFYING];
 
 const RECEIVER: u8 = 0xFF;
 const SHORT_LEN: usize = 7;
@@ -37,6 +38,7 @@ impl Link for HidppClient {
                 if let Some(answer) = read_answer(message, &raw) {
                     return Ok(answer);
                 }
+                self.buffer_report(raw);
             }
         }
         bail!("The receiver did not answer")
@@ -65,16 +67,27 @@ fn message(sub: u8, register: u8, params: &[u8]) -> Vec<u8> {
     out
 }
 
+/// The error a receiver answers when asked about an empty slot, as read from both: a Unifying receiver says
+/// "invalid value", a Bolt receiver "unknown device".
+fn empty_slot_error(receiver: u16) -> u8 {
+    if receiver == BOLT {
+        0x08
+    } else {
+        0x03
+    }
+}
+
 /// The model id paired in a slot, or None when the receiver has nothing there.
 fn paired_model(link: &impl Link, receiver: u16, slot: u8) -> Result<Option<u16>> {
     let entry = if receiver == BOLT { 0x50 + slot } else { 0x20 + slot - 1 };
-    Ok(match link.exchange(&message(GET_LONG_REGISTER, PAIRING_INFORMATION, &[entry]))? {
+    match link.exchange(&message(GET_LONG_REGISTER, PAIRING_INFORMATION, &[entry]))? {
         Ok(info) => {
             let (hi, lo) = if receiver == BOLT { (info.get(3), info.get(2)) } else { (info.get(3), info.get(4)) };
-            hi.zip(lo).map(|(&hi, &lo)| u16::from_be_bytes([hi, lo]))
+            Ok(hi.zip(lo).map(|(&hi, &lo)| u16::from_be_bytes([hi, lo])))
         }
-        Err(_) => None,
-    })
+        Err(code) if code == empty_slot_error(receiver) => Ok(None),
+        Err(code) => bail!("The receiver returned error 0x{code:02X} while checking slot {slot}"),
+    }
 }
 
 /// Unpairs a slot, but only if the model in it is one of `models`, and succeeds only once the receiver says
@@ -128,7 +141,9 @@ mod tests {
     impl Link for Fake {
         fn exchange(&self, message: &[u8]) -> Result<Answer> {
             if message[2] == GET_LONG_REGISTER {
-                let Some(model) = *self.model.borrow() else { return Ok(Err(0x03)) };
+                // Bolt, unless the Unifying entry was asked for.
+                let empty = if message[4] >= 0x50 { 0x08 } else { 0x03 };
+                let Some(model) = *self.model.borrow() else { return Ok(Err(empty)) };
                 let [hi, lo] = model.to_be_bytes();
                 // Bolt's layout, low byte first.
                 return Ok(Ok(vec![message[4], 0x01, lo, hi, 0, 0, 0, 0]));
@@ -162,11 +177,40 @@ mod tests {
     }
 
     #[test]
+    fn unexpected_receiver_error_while_verifying_is_not_treated_as_empty() {
+        struct BusyAfterUnpair(RefCell<u8>);
+        impl Link for BusyAfterUnpair {
+            fn exchange(&self, message: &[u8]) -> Result<Answer> {
+                if message[2] == GET_LONG_REGISTER {
+                    let mut calls = self.0.borrow_mut();
+                    *calls += 1;
+                    if *calls == 1 {
+                        let [hi, lo] = 0xB366u16.to_be_bytes();
+                        return Ok(Ok(vec![message[4], 0x01, lo, hi, 0, 0, 0, 0]));
+                    }
+                    return Ok(Err(0x0B));
+                }
+                Ok(Ok(vec![0; 3]))
+            }
+        }
+        let link = BusyAfterUnpair(RefCell::new(0));
+        let err = unpair_slot(&link, BOLT, 1, &[0xB366]).unwrap_err().to_string();
+        assert!(err.contains("0x0B"), "unexpected error: {err}");
+    }
+
+    #[test]
     fn a_refusal_or_a_pairing_that_stays_is_a_failure() {
         let refused = Fake { refuses: true, ..Fake::new(0xB366) };
         assert!(unpair_slot(&refused, BOLT, 1, &[0xB366]).unwrap_err().to_string().contains("refused"));
         let ignored = Fake { ignores: true, ..Fake::new(0xB366) };
         assert!(unpair_slot(&ignored, BOLT, 1, &[0xB366]).unwrap_err().to_string().contains("still lists"));
+    }
+
+    #[test]
+    fn each_receiver_says_in_its_own_way_that_a_slot_is_empty() {
+        let empty = Fake { model: RefCell::new(None), ..Fake::new(0) };
+        assert_eq!(paired_model(&empty, BOLT, 1).unwrap(), None);
+        assert_eq!(paired_model(&empty, UNIFYING, 1).unwrap(), None);
     }
 
     #[test]

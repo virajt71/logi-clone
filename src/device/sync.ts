@@ -41,6 +41,11 @@ if (bridge && window.location.hash !== '#ring') {
     window.clearTimeout(timer);
     timer = window.setTimeout(send, 200);
   };
+  // Flush any pending debounced change before the window unloads.
+  window.addEventListener('beforeunload', () => {
+    window.clearTimeout(timer);
+    send();
+  });
   usePointScroll.subscribe(later);
   useDeviceSettings.subscribe(later);
   keyboardKeys.use.subscribe(later);

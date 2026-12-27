@@ -1,10 +1,32 @@
 import fs from 'node:fs';
-import type { Identity } from './identity';
+import { writeFileAtomic } from '../atomic';
+import { fingerprintOfPem, type Identity } from './identity';
 
 export interface PinnedPeer {
   id: string;
   name: string;
   fp: string;
+}
+
+function isValidIdentity(value: unknown): value is Identity {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as Record<string, unknown>;
+  if (typeof v.id !== 'string' || !v.id || typeof v.name !== 'string' ||
+      typeof v.cert !== 'string' || !v.cert || typeof v.key !== 'string' || !v.key ||
+      typeof v.fp !== 'string' || !v.fp) {
+    return false;
+  }
+  try {
+    return fingerprintOfPem(v.cert) === v.fp;
+  } catch {
+    return false;
+  }
+}
+
+function isValidPinned(value: unknown): value is PinnedPeer {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as Record<string, unknown>;
+  return typeof v.id === 'string' && v.id.length > 0 && typeof v.name === 'string' && typeof v.fp === 'string' && v.fp.length > 0;
 }
 
 /** Persistence for our identity and pinned peers. Tests use MemoryStore. */
@@ -32,8 +54,14 @@ export class FileStore implements FlowStore {
   private read<T>(file: string, fallback: T): T {
     try { return JSON.parse(fs.readFileSync(`${this.dir}/${file}`, 'utf8')) as T; } catch { return fallback; }
   }
-  loadIdentity() { return this.read<Identity | null>('identity.json', null); }
-  saveIdentity(i: Identity) { fs.writeFileSync(`${this.dir}/identity.json`, JSON.stringify(i), { mode: 0o600 }); }
-  loadPinned() { return this.read<PinnedPeer[]>('pinned.json', []); }
-  savePinned(p: PinnedPeer[]) { fs.writeFileSync(`${this.dir}/pinned.json`, JSON.stringify(p)); }
+  loadIdentity() {
+    const loaded = this.read<unknown>('identity.json', null);
+    return isValidIdentity(loaded) ? loaded : null;
+  }
+  saveIdentity(i: Identity) { writeFileAtomic(`${this.dir}/identity.json`, JSON.stringify(i), 0o600); }
+  loadPinned() {
+    const loaded = this.read<unknown>('pinned.json', []);
+    return Array.isArray(loaded) ? loaded.filter(isValidPinned) : [];
+  }
+  savePinned(p: PinnedPeer[]) { writeFileAtomic(`${this.dir}/pinned.json`, JSON.stringify(p)); }
 }

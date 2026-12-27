@@ -1,9 +1,9 @@
 /** Tells which application is in front, on KDE, so that its profile can be applied. */
 import { spawn, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import fs from 'node:fs';
 import path from 'node:path';
-import { isKde, qdbus } from '../kde';
+import { writeFileAtomic } from '../atomic';
+import { isKde, qdbus, qdbusAsync } from '../kde';
 
 const SCRIPT_NAME = 'logi-clone-focus';
 
@@ -31,13 +31,34 @@ export function parseFocus(line: string, tag: string): string[] | null {
 
 export class FocusWatcher {
   private journal: ChildProcess | null = null;
+  private loadTimer: ReturnType<typeof setTimeout> | undefined;
+  private restartTimer: ReturnType<typeof setTimeout> | undefined;
+  private active = false;
   private readonly tag = `LOGIFOCUS-${randomUUID()} `;
 
   constructor(private readonly dir: string, private readonly onFocus: (ids: string[]) => void) {}
 
   /** Does nothing when already watching, or away from KDE. */
   start(): void {
-    if (this.journal || !isKde()) return;
+    if (this.active || !isKde()) return;
+    this.active = true;
+    this.spawnJournal();
+    // Give journalctl a moment to start following, or the first report is missed.
+    clearTimeout(this.loadTimer);
+    this.loadTimer = setTimeout(() => void this.load(), 500);
+  }
+
+  /** Re-registers the KWin script and restarts journal watching (e.g. after suspend/resume). */
+  reload(): void {
+    if (!this.active || !isKde()) return;
+    this.stopJournal();
+    this.spawnJournal();
+    clearTimeout(this.loadTimer);
+    this.loadTimer = setTimeout(() => void this.load(), 500);
+  }
+
+  private spawnJournal(): void {
+    if (this.journal || !this.active) return;
     const child = spawn('journalctl', ['--user', '--follow', '--lines=0', '--output=cat', '_COMM=kwin_wayland', '+', '_COMM=kwin_x11'], {
       stdio: ['ignore', 'pipe', 'ignore']
     });
@@ -50,20 +71,37 @@ export class FocusWatcher {
         if (ids) this.onFocus(ids);
       }
     });
-    child.on('error', () => { this.journal = null; });
+    const ended = () => {
+      if (this.journal !== child) return;
+      this.journal = null;
+      if (this.active) {
+        clearTimeout(this.restartTimer);
+        this.restartTimer = setTimeout(() => this.spawnJournal(), 2000);
+      }
+    };
+    child.on('error', ended);
+    child.on('exit', ended);
     this.journal = child;
-    // Give journalctl a moment to start following, or the first report is missed.
-    setTimeout(() => this.load(), 500);
   }
 
-  private load(): void {
-    if (!this.journal) return;
-    this.unload();
+  private stopJournal(): void {
+    clearTimeout(this.restartTimer);
+    this.restartTimer = undefined;
+    this.journal?.kill();
+    this.journal = null;
+  }
+
+  private async load(): Promise<void> {
+    if (!this.active) return;
+    try {
+      await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.unloadScript', SCRIPT_NAME);
+    } catch { /* KWin or qdbus6 not available */ }
+    if (!this.active) return;
     try {
       const file = path.join(this.dir, 'focus-kwin.js');
-      fs.writeFileSync(file, focusScript(this.tag));
-      qdbus('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.loadScript', file, SCRIPT_NAME);
-      qdbus('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.start');
+      writeFileAtomic(file, focusScript(this.tag));
+      await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.loadScript', file, SCRIPT_NAME);
+      await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.start');
     } catch {
       console.warn('[devices] KWin is not reachable; only the global profile applies');
     }
@@ -76,9 +114,11 @@ export class FocusWatcher {
   }
 
   stop(): void {
-    if (!this.journal) return;
-    this.journal.kill();
-    this.journal = null;
+    if (!this.active) return;
+    this.active = false;
+    clearTimeout(this.loadTimer);
+    this.loadTimer = undefined;
+    this.stopJournal();
     this.unload();
   }
 }

@@ -82,13 +82,18 @@ export class Discovery {
   }
 }
 
+const SHA256_HEX = /^[0-9a-f]{64}$/i;
+
 export function parseBeacon(msg: Buffer): Beacon | null {
   if (msg.length > 1024) return null;
   try {
     const b = JSON.parse(msg.toString('utf8'));
-    if (b?.t === 'beacon' && b.v === 1 && typeof b.id === 'string' && typeof b.name === 'string' &&
-        Number.isInteger(b.port) && b.port > 0 && b.port < 65536 && typeof b.fp === 'string') {
-      return { t: 'beacon', v: 1, id: b.id, name: b.name.slice(0, 64), port: b.port, fp: b.fp };
+    if (b?.t === 'beacon' && b.v === 1 &&
+        typeof b.id === 'string' && b.id.length > 0 && b.id.length <= 64 &&
+        typeof b.name === 'string' && b.name.length > 0 &&
+        Number.isInteger(b.port) && b.port > 0 && b.port < 65536 &&
+        typeof b.fp === 'string' && SHA256_HEX.test(b.fp)) {
+      return { t: 'beacon', v: 1, id: b.id, name: b.name.slice(0, 64), port: b.port, fp: b.fp.toLowerCase() };
     }
   } catch { /* garbage */ }
   return null;

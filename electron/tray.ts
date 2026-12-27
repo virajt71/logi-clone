@@ -49,8 +49,11 @@ export function createTray(helper: string | null, onOpen: () => void, onExit: ()
   if (helper && process.platform === 'linux') {
     child = spawn(helper, ['--tray', APP_NAME], { stdio: 'pipe' });
     createInterface({ input: child.stdout }).on('line', (line) => {
-      if (line.includes('"open"')) onOpen();
-      else if (line.includes('"exit"')) onExit();
+      try {
+        const msg = JSON.parse(line) as { type?: unknown };
+        if (msg?.type === 'open') onOpen();
+        else if (msg?.type === 'exit') onExit();
+      } catch { /* ignore malformed tray line */ }
     });
     child.stderr.on('data', (data) => process.stderr.write(`[tray] ${data}`));
     child.stdin.on('error', () => {});

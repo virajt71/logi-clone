@@ -15,8 +15,8 @@ const PATIENCE: u8 = 3;
 /// "bolt", "unifying", "receiver" (another kind of receiver), "bluetooth" or "usb"; None when it cannot be told.
 pub fn connection(product: u16, bus: BusType, behind_receiver: bool) -> Option<&'static str> {
     match (product, bus) {
-        (0xC548, _) => Some("bolt"),
-        (0xC52B | 0xC532, _) => Some("unifying"),
+        (super::receiver::BOLT, _) => Some("bolt"),
+        (super::receiver::UNIFYING | 0xC532, _) => Some("unifying"),
         (_, BusType::Bluetooth) => Some("bluetooth"),
         (0xC500..=0xC5FF, BusType::Usb) => Some("receiver"),
         // The node a receiver's driver adds for a device looks like USB, and is not a cable.

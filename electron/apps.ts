@@ -7,6 +7,7 @@ import type { AppInfo } from '../shared/apps';
 type Env = Record<string, string | undefined>;
 
 const MAX_ICON_BYTES = 512 * 1024;
+const MAX_DESKTOP_BYTES = 128 * 1024;
 
 export function dataDirs(env: Env = process.env, home = os.homedir()): string[] {
   const dataHome = env.XDG_DATA_HOME || path.join(home, '.local/share');
@@ -161,6 +162,10 @@ export function listApps(env: Env = process.env, home = os.homedir(), dirs = dat
 /** A chosen file: a desktop entry, or a program such as an AppImage. */
 export function appFromFile(file: string, env: Env = process.env, home = os.homedir()): AppInfo {
   if (file.endsWith('.desktop')) {
+    const stats = fs.statSync(file);
+    if (!stats.isFile() || stats.size > MAX_DESKTOP_BYTES) {
+      throw new Error('Selected desktop entry is not a readable small file');
+    }
     const app = parseDesktop(fs.readFileSync(file, 'utf8'), (env.XDG_CURRENT_DESKTOP ?? '').split(':'));
     if (app) return { name: app.name, icon: dataUrl(iconFinder(kdeIconTheme(env, home), dataDirs(env, home))(app.icon)) };
   }
@@ -176,8 +181,10 @@ export function windowNames(env: Env = process.env, home = os.homedir(), dirs = 
   for (const dir of dirs) {
     const root = path.join(dir, 'applications');
     for (const file of filesUnder(root)) {
-      if (!file.endsWith('.desktop') || seen.has(file)) continue;
-      seen.add(file);
+      if (!file.endsWith('.desktop')) continue;
+      const id = file.replaceAll('/', '-');
+      if (seen.has(id)) continue;
+      seen.add(id);
       try {
         const app = parseDesktop(fs.readFileSync(path.join(root, file), 'utf8'), desktops);
         if (!app) continue;

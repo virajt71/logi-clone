@@ -25,7 +25,9 @@ export function kwinScript(key: string | null, pid: number, tag: string): string
   return `${shortcut}workspace.windowAdded.connect((w) => {
   if (w.pid !== ${pid} || w.caption !== ${JSON.stringify(RING_TITLE)}) return;
   const c = workspace.cursorPos;
-  const screen = workspace.screenAt(c).geometry;
+  const screenObj = workspace.screenAt(c);
+  if (!screenObj) return;
+  const screen = screenObj.geometry;
   const width = w.frameGeometry.width, height = w.frameGeometry.height;
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
   w.frameGeometry = {

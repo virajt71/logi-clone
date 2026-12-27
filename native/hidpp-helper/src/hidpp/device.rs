@@ -1,10 +1,9 @@
 use super::protocol::*;
+use super::receiver::RECEIVERS;
 use super::HidppClient;
 use anyhow::Result;
 use hidapi::{DeviceInfo, HidApi};
 use std::ffi::CStr;
-
-const RECEIVERS: [u16; 2] = [0xC548, 0xC52B];
 
 /// Whether this node is one the kernel added under a receiver for a paired device.
 pub fn behind_a_receiver(info: &DeviceInfo) -> bool {
@@ -92,9 +91,16 @@ pub fn interface_of(info: &DeviceInfo) -> String {
     interface(&sysfs_of(info))
 }
 
-/// HID devices are named bus:vendor:product.n; the first of them in a path sits right under the interface.
+/// HID devices are named bus:vendor:product.n (hex fields); the first in a path sits right under the interface.
 fn is_hid_name(part: &str) -> bool {
-    part.matches(':').count() == 2 && part.starts_with("000") && part.contains('.') && part.len() == 19
+    let mut sections = part.split(':');
+    let (Some(bus), Some(vid), Some(rest), None) = (sections.next(), sections.next(), sections.next(), sections.next())
+    else {
+        return false;
+    };
+    let Some((pid, inst)) = rest.split_once('.') else { return false };
+    let is_hex = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_hexdigit());
+    bus.len() == 4 && is_hex(bus) && vid.len() == 4 && is_hex(vid) && pid.len() == 4 && is_hex(pid) && is_hex(inst)
 }
 
 /// Every device answering behind one node: the node itself (direct or Bluetooth) or a receiver's paired slots.
@@ -225,5 +231,13 @@ mod tests {
     fn devices_without_a_receiver_are_all_asked() {
         let bluetooth = "/sys/devices/virtual/misc/uhid/0005:046D:B023.0008";
         assert_eq!(worth_asking(&[node(true, true, UNIFYING), node(false, true, bluetooth)]), [true, true]);
+    }
+
+    #[test]
+    fn matches_standard_and_extended_hid_names() {
+        assert!(is_hid_name("0003:046D:C548.0002"));
+        assert!(is_hid_name("0018:046D:B023.00010"));
+        assert!(!is_hid_name("1-2:1.2"));
+        assert!(!is_hid_name("0003:046D:C548"));
     }
 }

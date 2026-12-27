@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { keyboardKeys, mouseButtons, GLOBAL, INITIAL as NOTHING } from './buttons';
 import { resetDevice } from './deviceSettings';
 import { INITIAL, profileOf, renameProfile, setSlot, useRing } from './ring';
-import { deleteLinkedRing, describeLink, ensureRings } from './ringLinks';
+import { deleteLinkedRing, describeLink, ensureRings, tryDescribeLink } from './ringLinks';
 
 const ringOf = (link: string) => useRing.getState().profiles.find((p) => p.link === link)!;
 const map = (store: typeof mouseButtons, id: string, profile = GLOBAL) => store.assign(profile, id, { action: 'Show Actions Ring' });
@@ -85,4 +85,11 @@ it('keeps the ring and the remap when saving fails', async () => {
   ensureRings();
   expect(useRing.getState().profiles).toEqual(before);
   expect(mouseButtons.use.getState().profiles[GLOBAL]!.back).toEqual({ action: 'Show Actions Ring' });
+});
+
+it('ignores malformed or unknown ring links safely', () => {
+  expect(tryDescribeLink('bad-link')).toBeNull();
+  expect(tryDescribeLink('mouse:nonexistent')).toBeNull();
+  useRing.setState((s) => ({ profiles: [...s.profiles, { id: 'bad', name: 'Bad', app: null, link: 'mouse:missing', slots: [] }] }));
+  expect(() => ensureRings()).not.toThrow();
 });

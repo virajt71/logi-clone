@@ -43,11 +43,23 @@ pub fn key(output: &Output, key: Key, down: bool) {
     emit(output, &[InputEvent::new(EventType::KEY, key.0, down as i32)]);
 }
 
-/// Presses a key combination and releases it in reverse order.
-pub fn tap(output: &Output, keys: &[Key]) {
+/// Presses a key combination and returns the keys in release order so callers can release without blocking.
+pub fn press_combo(output: &Output, keys: &[Key]) -> Vec<Key> {
     let press: Vec<_> = keys.iter().map(|k| InputEvent::new(EventType::KEY, k.0, 1)).collect();
     emit(output, &press);
-    thread::sleep(Duration::from_millis(30));
-    let release: Vec<_> = keys.iter().rev().map(|k| InputEvent::new(EventType::KEY, k.0, 0)).collect();
+    keys.iter().rev().copied().collect()
+}
+
+/// Releases keys previously pressed by `press_combo`.
+pub fn release_combo(output: &Output, keys: &[Key]) {
+    let release: Vec<_> = keys.iter().map(|k| InputEvent::new(EventType::KEY, k.0, 0)).collect();
     emit(output, &release);
+}
+
+/// Presses a key combination and releases it in reverse order.
+#[allow(dead_code)]
+pub fn tap(output: &Output, keys: &[Key]) {
+    let release = press_combo(output, keys);
+    thread::sleep(Duration::from_millis(30));
+    release_combo(output, &release);
 }

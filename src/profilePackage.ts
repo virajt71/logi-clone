@@ -64,6 +64,14 @@ export function readPackage(bytes: Uint8Array): PackagedProfile {
   } catch {
     throw new PackageError('This is not a valid profile package.');
   }
+  // Verify actual decompressed byte lengths too, since ZIP header originalSize can be forged.
+  let totalBytes = 0;
+  for (const data of Object.values(files)) {
+    totalBytes += data.byteLength;
+    if (data.byteLength > MAX_PACKAGE_BYTES || totalBytes > MAX_PACKAGE_BYTES * 2) {
+      throw new PackageError('This file is too large to be a profile package.');
+    }
+  }
   const info = parse(files, 'ProfileInfo.json');
   const application = parse(files, 'ApplicationInfo.json');
   for (const type of [info.deviceType, application.deviceType]) {

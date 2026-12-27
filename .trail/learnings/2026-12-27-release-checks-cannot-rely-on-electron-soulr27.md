@@ -3,7 +3,7 @@ title: "Release checks cannot rely on Electron knowing it is packaged, and the a
 author: Soulr27
 date: 2026-12-27
 branch: development
-cost: { minutes: 62, tokens: 435951 }
+cost: { minutes: 79, tokens: 551143 }
 id: l-81118fb2
 scope: repo
 status: active
@@ -45,3 +45,6 @@ In the code: `native/hidpp-helper/src/hidpp/receiver.rs`, `Engine::remove` in `n
 Do not run a test build with the user's settings while the installed app is running: quitting it releases the diverted buttons the installed app set, and that app does not know.
 
 In the code: `native/hidpp-helper/src/hidpp/status.rs`, `Engine::add` in `native/hidpp-helper/src/engine.rs`, `src/store/connected.ts`, `src/components/Badge.tsx`
+Read on the real receivers: an empty Unifying slot answers error 0x03, an empty Bolt slot answers 0x08. Treating only 0x03 as empty makes every Bolt removal report failure although the keyboard was unpaired. A stand-in receiver that answers 0x03 does not catch it.
+
+In the code: `paired_model` in `native/hidpp-helper/src/hidpp/receiver.rs`

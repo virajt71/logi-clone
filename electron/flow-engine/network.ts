@@ -27,6 +27,7 @@ export interface NetworkEngineOptions {
   searchTimeoutMs?: number;
   pingMs?: number;
   timeoutMs?: number;
+  connectTimeoutMs?: number;
   pairingTimeoutMs?: number;
 }
 
@@ -62,11 +63,14 @@ interface Link {
   connected?: boolean;
   lastRx: number;
   timers: ReturnType<typeof setInterval>[];
+  killTimer?: ReturnType<typeof setTimeout>;
   closeReason?: Reason;
   settle?: { resolve: () => void; reject: (e: Error) => void };
 }
 
 const HEX32 = /^[0-9a-f]{32}$/;
+const MAX_SIGHTINGS = 256;
+const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 
 export class NetworkFlowEngine implements FlowEngine {
   static async create(opts: NetworkEngineOptions): Promise<NetworkFlowEngine> {
@@ -141,6 +145,10 @@ export class NetworkFlowEngine implements FlowEngine {
 
   /** Open a session to host:port directly (also used by tests, bypassing discovery). */
   async connectTo(host: string, port: number, expectedPeerId?: string): Promise<void> {
+    if (expectedPeerId && [...this.links].some((l) => l.peerId === expectedPeerId)) {
+      throw new Error('Already connected to that computer.');
+    }
+    if (this.pairingLink) throw new Error(REASON_TEXT.busy);
     await this.startServer();
     this.error = null;
     const expected = expectedPeerId ? this.pinned.get(expectedPeerId) : undefined;
@@ -152,8 +160,12 @@ export class NetworkFlowEngine implements FlowEngine {
       maxPayload: 64 * 1024
     });
     await new Promise<void>((resolve, reject) => {
-      ws.once('open', () => resolve());
-      ws.once('error', reject);
+      const timeout = setTimeout(() => {
+        ws.terminate();
+        reject(new Error(REASON_TEXT.timeout));
+      }, this.opts.connectTimeoutMs ?? DEFAULT_CONNECT_TIMEOUT_MS);
+      ws.once('open', () => { clearTimeout(timeout); resolve(); });
+      ws.once('error', (err) => { clearTimeout(timeout); reject(err); });
     });
     const raw = (ws as unknown as { _socket: TLSSocket })._socket.getPeerCertificate().raw;
     const link = this.addLink(ws, 'guest', raw);
@@ -185,11 +197,18 @@ export class NetworkFlowEngine implements FlowEngine {
 
   dispose(): void {
     this.stopDiscovery();
-    for (const l of [...this.links]) l.ws.terminate();
+    if (this.pairingTimer) clearTimeout(this.pairingTimer);
+    this.pairingTimer = null;
+    this.pairingLink = null;
+    for (const l of [...this.links]) {
+      if (l.killTimer) clearTimeout(l.killTimer);
+      l.ws.terminate();
+    }
     this.wss?.close();
     this.server?.close();
     this.server = null;
     this.wss = null;
+    this.listenPromise = null;
     this.listeners.clear();
   }
 
@@ -236,6 +255,10 @@ export class NetworkFlowEngine implements FlowEngine {
       this.discovery = new Discovery(
         { id: this.identity.id, name: this.identity.name, port: this.port, fp: this.identity.fp },
         (s) => {
+          if (!this.sightings.has(s.id) && this.sightings.size >= MAX_SIGHTINGS) {
+            const oldest = this.sightings.keys().next().value;
+            if (oldest !== undefined) this.sightings.delete(oldest);
+          }
           this.sightings.set(s.id, { ...s, seenAt: Date.now() });
           this.publish();
         },
@@ -371,16 +394,19 @@ export class NetworkFlowEngine implements FlowEngine {
     link.closeReason ??= reason;
     try { link.ws.close(CLOSE_CODE[reason]); } catch { /* already closed */ }
     // A peer that never answers the close handshake must not linger.
-    setTimeout(() => link.ws.terminate(), 1000).unref();
+    if (!link.killTimer) link.killTimer = setTimeout(() => link.ws.terminate(), 1000).unref();
   }
 
   private onClosed(link: Link, code: number): void {
+    if (link.killTimer) clearTimeout(link.killTimer);
+    link.killTimer = undefined;
     // A close code sent by the peer tells us why it hung up.
     link.closeReason ??= (Object.keys(CLOSE_CODE) as Reason[]).find((r) => CLOSE_CODE[r] === code);
     link.timers.forEach(clearInterval);
     this.links.delete(link);
+    const relevant = Boolean(link.settle || link.connected || link.mode === 'pair' || link === this.pairingLink);
     this.clearPairingPrompt(link);
-    if (link.closeReason) this.error = REASON_TEXT[link.closeReason];
+    if (link.closeReason && relevant) this.error = REASON_TEXT[link.closeReason];
     link.settle?.reject(new Error(link.closeReason ? REASON_TEXT[link.closeReason] : 'The connection was closed.'));
     link.settle = undefined;
     this.publish();

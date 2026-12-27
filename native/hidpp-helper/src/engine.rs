@@ -21,6 +21,8 @@ const STARTING: Duration = Duration::from_secs(30);
 const STARTING_PAUSE: Duration = Duration::from_secs(1);
 /// How often each device is asked for its battery, which also tells whether it is still there.
 const STATUS_EVERY: Duration = Duration::from_secs(10);
+/// How long a tapped key combination stays pressed before its scheduled release.
+const TAP_HOLD: Duration = Duration::from_millis(30);
 
 #[derive(Serialize, PartialEq, Clone)]
 pub struct DeviceReport {
@@ -116,6 +118,8 @@ pub struct Engine {
     gestures: HashMap<&'static str, Gesture>,
     /// Mouse buttons being held down on the virtual device, per physical button.
     pressed: HashMap<&'static str, Key>,
+    /// Key combinations pressed by `Action::Keys` awaiting non-blocking release.
+    scheduled_releases: Vec<(Instant, Vec<Key>)>,
     last_thumb: Option<Instant>,
     last_scan: Option<Instant>,
     scan_ended: Option<Instant>,
@@ -192,6 +196,7 @@ impl Engine {
             events,
             gestures: HashMap::new(),
             pressed: HashMap::new(),
+            scheduled_releases: Vec::new(),
             last_thumb: None,
             last_scan: None,
             scan_ended: None,
@@ -208,13 +213,17 @@ impl Engine {
         let old = std::mem::replace(&mut self.config, config);
         *self.rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = rules_for(&self.config);
         *self.key_rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = key_rules_for(&self.config);
-        // A key that changes while held must not leave a mouse button down behind it.
+        // Any button or key whose binding changed while held must not leave a virtual button stuck down.
         let config = &self.config;
         let changed: Vec<&'static str> = self
             .pressed
             .keys()
             .copied()
-            .filter(|id| key_id(id).is_some() && old.keyboard.keys.get(*id) != config.keyboard.keys.get(*id))
+            .filter(|id| {
+                let key_changed = key_id(id).is_some() && old.keyboard.keys.get(*id) != config.keyboard.keys.get(*id);
+                let mouse_changed = old.mouse.buttons.get(*id) != config.mouse.buttons.get(*id);
+                key_changed || mouse_changed
+            })
             .collect();
         for id in changed {
             self.press(id, false);
@@ -224,6 +233,63 @@ impl Engine {
             self.apply(i, Some(&old));
         }
         self.last_hooks = None;
+    }
+
+    fn release_all_pressed(&mut self) {
+        let keys: Vec<Key> = self.pressed.drain().map(|(_, k)| k).collect();
+        let pending: Vec<Vec<Key>> = self.scheduled_releases.drain(..).map(|(_, k)| k).collect();
+        if (keys.is_empty() && pending.is_empty()) || self.output.is_none() {
+            return;
+        }
+        if let Some(out) = self.output.clone() {
+            for key in keys {
+                inject::key(&out, key, false);
+            }
+            for combo in pending {
+                inject::release_combo(&out, &combo);
+            }
+        }
+    }
+
+    /// Lets go of tapped keys at once. Called before anything else is pressed, so that a second tap is not
+    /// swallowed by the first and does not pick up its modifiers.
+    fn release_tapped(&mut self) {
+        let Some(out) = &self.output else { return };
+        for (_, combo) in self.scheduled_releases.drain(..) {
+            inject::release_combo(out, &combo);
+        }
+    }
+
+    fn flush_due_releases(&mut self) {
+        if self.scheduled_releases.is_empty() {
+            return;
+        }
+        let now = Instant::now();
+        let mut due = Vec::new();
+        let mut keep = Vec::new();
+        for item in self.scheduled_releases.drain(..) {
+            if item.0 <= now {
+                due.push(item.1);
+            } else {
+                keep.push(item);
+            }
+        }
+        self.scheduled_releases = keep;
+        if let Some(out) = self.output.clone() {
+            for combo in due {
+                inject::release_combo(&out, &combo);
+            }
+        }
+    }
+
+    /// How long the main loop should wait before its next tick.
+    pub fn next_wait(&self) -> Duration {
+        let base = Duration::from_millis(if self.has_devices() { 8 } else { 250 });
+        self.scheduled_releases
+            .iter()
+            .map(|(at, _)| at.saturating_duration_since(Instant::now()))
+            .min()
+            .map_or(base, |soon| base.min(soon))
     }
 
     /// Writes the configured settings to one device. With `old`, only what changed.
@@ -285,13 +351,36 @@ impl Engine {
             self.last_scan = Some(Instant::now());
             self.scanning = self.scanner.send(self.open_slots()).is_ok();
         }
+        self.flush_due_releases();
         let mut ring = false;
         for i in 0..self.clients.len() {
-            for event in self.clients[i].poll_events(1) {
+            for event in self.clients[i].poll_events(0) {
                 ring |= self.on_hidpp(i, event);
             }
         }
+        let had_mouse = self.clients.iter().any(HidppClient::is_mouse);
+        let had_keyboard = self.clients.iter().any(|c| !c.is_mouse());
         self.clients.retain(HidppClient::is_connected);
+        let has_mouse = self.clients.iter().any(HidppClient::is_mouse);
+        let has_keyboard = self.clients.iter().any(|c| !c.is_mouse());
+        if (had_mouse && !has_mouse) || (had_keyboard && !has_keyboard) {
+            let release_ids: Vec<&'static str> = self
+                .pressed
+                .keys()
+                .copied()
+                .filter(|id| {
+                    let is_key = key_id(id).is_some();
+                    (is_key && had_keyboard && !has_keyboard) || (!is_key && had_mouse && !has_mouse)
+                })
+                .collect();
+            for id in release_ids {
+                if let Some(key) = self.pressed.remove(id) {
+                    if let Some(out) = self.output.clone() {
+                        inject::key(&out, key, false);
+                    }
+                }
+            }
+        }
         if self.last_retry.elapsed() >= Duration::from_secs(3) {
             self.last_retry = Instant::now();
             for i in 0..self.clients.len() {
@@ -316,9 +405,9 @@ impl Engine {
         self.clients.iter().map(|c| (c.path.clone(), c.dev_idx)).collect()
     }
 
-    /// Takes in what a scan found. Devices are matched by unit id, as one can be reached through two nodes.
+    /// Takes in what a scan found. Devices are matched by unit id (or node+slot if unread), as one can be reached through two nodes.
     pub fn add(&mut self, client: HidppClient) {
-        let known = self.clients.iter().position(|c| !c.unit_id.is_empty() && c.unit_id == client.unit_id);
+        let known = self.clients.iter().position(|c| same_device(c, &client));
         if let Some(i) = known {
             if self.clients[i].online {
                 return;
@@ -540,11 +629,14 @@ impl Engine {
                 }
             }
             Action::Keys(keys) => {
+                self.release_tapped();
                 if let Some(out) = self.output() {
-                    inject::tap(&out, &keys);
+                    let release = inject::press_combo(&out, &keys);
+                    self.scheduled_releases.push((Instant::now() + TAP_HOLD, release));
                 }
             }
             Action::Mouse(key) => {
+                self.release_tapped();
                 if let Some(out) = self.output() {
                     inject::key(&out, key, true);
                     match holder {
@@ -680,6 +772,20 @@ impl Engine {
     }
 }
 
+impl Drop for Engine {
+    fn drop(&mut self) {
+        self.release_all_pressed();
+    }
+}
+
+fn same_device(a: &HidppClient, b: &HidppClient) -> bool {
+    if !a.unit_id.is_empty() && !b.unit_id.is_empty() {
+        a.unit_id == b.unit_id
+    } else {
+        a.path == b.path && a.dev_idx == b.dev_idx
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -717,6 +823,23 @@ mod tests {
         let rules = rules_for(&c);
         assert!(rules.needs_grab());
         assert!(rules.taken.contains(&Key::BTN_SIDE.0) && rules.gestures.contains(&Key::BTN_SIDE.0));
+    }
+    #[test]
+    fn configure_releases_held_mouse_button_on_change() {
+        let (tx, _rx) = channel();
+        let mut engine = Engine::new(tx).unwrap();
+        engine.configure(config(r#"{"mouse":{"buttons":{"middle":{"action":"mouse_back_click"}}}}"#));
+        engine.pressed.insert("middle", Key::BTN_SIDE);
+        engine.configure(Config::default());
+        assert!(!engine.pressed.contains_key("middle"));
+    }
+
+    #[test]
+    fn next_wait_shrinks_for_scheduled_release() {
+        let (tx, _rx) = channel();
+        let mut engine = Engine::new(tx).unwrap();
+        engine.scheduled_releases.push((Instant::now() + Duration::from_millis(2), vec![Key::KEY_C]));
+        assert!(engine.next_wait() <= Duration::from_millis(5));
     }
 }
 
@@ -782,6 +905,7 @@ mod live {
                 self.ring |= self.engine.on_hook(event);
             }
             sleep(Duration::from_millis(60));
+            self.engine.flush_due_releases();
             let mut out = Vec::new();
             while let Ok(batch) = self.seen.fetch_events() {
                 out.extend(
@@ -907,11 +1031,22 @@ mod live {
 
     #[test]
     #[ignore]
+    fn a_second_tap_is_not_swallowed_by_the_first() {
+        let mut rig = Rig::new("{}");
+        rig.engine.run("copy", None);
+        rig.engine.run("copy", None);
+        let copy = tap(&[Key::KEY_LEFTCTRL, Key::KEY_C]);
+        assert_eq!(rig.send(&[]), [copy.clone(), copy].concat());
+    }
+
+    #[test]
+    #[ignore]
     fn switching_profile_while_a_button_is_down_leaves_nothing_stuck() {
         let mut rig = Rig::new(r#"{"mouse":{"buttons":{"middle":{"action":"mouse_back_click"}}}}"#);
         assert_eq!(rig.button(Key::BTN_MIDDLE, true), [(Key::BTN_SIDE.0, 1)]);
         rig.engine.configure(Config::default());
-        assert_eq!(rig.button(Key::BTN_MIDDLE, false), [(Key::BTN_SIDE.0, 0)]);
+        assert_eq!(rig.send(&[]), [(Key::BTN_SIDE.0, 0)]);
+        assert_eq!(rig.button(Key::BTN_MIDDLE, false), []);
         // And a button held when the grab is given up is released on the way out.
         assert_eq!(rig.button(Key::BTN_LEFT, true), [(Key::BTN_LEFT.0, 1)]);
         rig.engine.hooks.clear();
@@ -945,6 +1080,7 @@ mod live {
                 }
             }
             sleep(Duration::from_millis(60));
+            engine.flush_due_releases();
             let mut got = Vec::new();
             while let Ok(batch) = seen.fetch_events() {
                 got.extend(batch.filter(|e| e.event_type() == EventType::KEY).map(|e| (e.code(), e.value())));
