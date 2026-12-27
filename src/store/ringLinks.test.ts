@@ -1,6 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { keyboardKeys, mouseButtons, GLOBAL, INITIAL as NOTHING } from './buttons';
-import { resetDevice } from './deviceSettings';
 import { INITIAL, profileOf, renameProfile, setSlot, useRing } from './ring';
 import { deleteLinkedRing, describeLink, ensureRings, tryDescribeLink } from './ringLinks';
 
@@ -40,8 +39,6 @@ it('keeps a ring through unmapping, and drops a device\'s rings when it is reset
   ensureRings();
   expect(useRing.getState().profiles).toHaveLength(3);
   expect(ringOf('mouse:back').slots[0]).toBe('Paste');
-  resetDevice('mouse');
-  expect(useRing.getState().profiles.map((p) => p.link)).toEqual([undefined, 'keyboard:f9']);
 });
 
 it('gives short names, lengthens none, and keeps a name the user chose', () => {

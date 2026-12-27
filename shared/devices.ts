@@ -5,6 +5,7 @@ export const DEVICE_CHANNELS = {
   refresh: 'device:refresh',
   disabledKeys: 'device:disabled-keys',
   remove: 'device:remove',
+  resetMouse: 'device:reset-mouse',
   receivers: 'device:receivers',
   receiversChanged: 'device:receivers-changed',
   pair: 'device:pair',
@@ -148,5 +149,7 @@ export interface DeviceBridge {
   refresh(hosts?: boolean): Promise<void>;
   /** Unpairs a device from its receiver. Resolves to why it failed, or null once the receiver no longer lists it. */
   remove(id: string): Promise<string | null>;
+  /** Writes the default pointer speed and wheel behaviour to a mouse and gives its buttons back. Resolves to what failed, or null. */
+  resetMouse(id: string): Promise<string | null>;
   onChange(listener: (devices: ConnectedDevice[]) => void): () => void;
 }

@@ -172,6 +172,18 @@ fn a_unifying_device_in_a_new_slot_is_paired() {
 }
 
 #[test]
+fn a_new_slot_counts_before_its_link_is_up() {
+    // As read from the real receiver: the lock closes after the new device's notices.
+    let notices = vec![
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x01, 0]),
+        report(&[0x10, 0x02, DEVICE_CONNECTION, 0x04, 0x62, 0x82, 0x40]),
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x00, 0]),
+    ];
+    let fake = Fake { script: vec![(UNIFYING_PAIRING, 0x01, notices)], ..Fake::default() };
+    assert!(matches!(run(&fake, Kind::Unifying, false).last(), Some(Progress::Success { .. })));
+}
+
+#[test]
 fn a_unifying_lock_that_closes_with_nothing_is_a_timeout() {
     let closed = report(&[0x10, 0xFF, UNIFYING_LOCK, 0x00, 0x01]);
     let fake = Fake { script: vec![(UNIFYING_PAIRING, 0x01, vec![closed])], ..Fake::default() };

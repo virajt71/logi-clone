@@ -1,7 +1,7 @@
 //! Owns the devices: finds them, applies the configuration and acts on their events.
 
 use crate::actions::{output, Output as Action};
-use crate::config::{Binding, Config};
+use crate::config::{Binding, Config, SmartShift};
 use crate::gesture::{Direction, Gesture};
 use crate::hidpp::keyboard::{BacklightPatch, KeyboardState, HIDPP_KEYS, SOFTWARE_KEYS};
 use crate::hidpp::pairing::{self, Receiver};
@@ -460,6 +460,41 @@ impl Engine {
         client.forget_diversions();
         self.last_hooks = None;
         Ok(())
+    }
+
+    /// Writes a mouse's default pointer speed and wheel behaviour, reads them back, and gives its buttons to it
+    /// again. The error names what did not take.
+    pub fn reset_mouse(&mut self, unit: &str, dpi: u16, smart_shift: SmartShift) -> Result<(), String> {
+        let client = self
+            .clients
+            .iter_mut()
+            .find(|c| c.unit_id == unit && c.is_mouse() && c.online)
+            .ok_or("The mouse is not connected")?;
+        let mut failed = Vec::new();
+        if let Err(e) = client.set_dpi(dpi) {
+            log::warn!("[engine] reset DPI: {e}");
+        }
+        if client.read_dpi() != Some(dpi) {
+            failed.push("pointer speed");
+        }
+        if client.has_smart_shift() {
+            let wanted = [smart_shift.mode, smart_shift.threshold];
+            if let Err(e) = client.set_smart_shift(smart_shift.mode, smart_shift.threshold) {
+                log::warn!("[engine] reset SmartShift: {e}");
+            }
+            if client.read_smart_shift() != Some(wanted) {
+                failed.push("scroll wheel");
+            }
+        }
+        if let Err(e) = client.set_diversion(false, false) {
+            log::warn!("[engine] reset buttons: {e}");
+            failed.push("buttons");
+        }
+        if failed.is_empty() {
+            Ok(())
+        } else {
+            Err(format!("The mouse did not take the default {}", failed.join(", ")))
+        }
     }
 
     pub fn scan_finished(&mut self) {

@@ -78,14 +78,6 @@ export async function changeDisabledKeys(names: string[]): Promise<void> {
   useKeyboardDevice.setState({ wantedKeys: null, keysError: error });
 }
 
-/** Unpairs the keyboard. Only once the receiver no longer has it is it taken off the home screen. */
-export async function removeKeyboard(id: string): Promise<string | null> {
-  if (!window.deviceBridge) return 'The device helper is not running';
-  const error = await window.deviceBridge.remove(id).catch(() => 'The request could not be sent');
-  if (!error) setRemoved('keyboard', true);
-  return error;
-}
-
 export function receive(devices: ConnectedDevice[]): void {
   const device = devices.find((d) => d.kind === 'keyboard') ?? null;
   const keyboard = device?.keyboard ?? null;

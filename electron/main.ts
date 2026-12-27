@@ -14,7 +14,7 @@ import { setUpProfileFiles } from './ring/files';
 import { closePopup, togglePopup } from './ring/popup';
 import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type BacklightPatch, type SavedSettings } from '../shared/devices';
-import { disabledIds, helperConfig, settingsFor } from './devices/config';
+import { disabledIds, helperConfig, mouseDefaults, settingsFor } from './devices/config';
 import { openBluetooth } from './bluetooth';
 import { FocusWatcher } from './devices/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
@@ -137,6 +137,8 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
     Array.isArray(names) ? helper.setDisabledKeys(disabledIds(names)) : null);
   ipcMain.handle(DEVICE_CHANNELS.remove, (_e, id: unknown) =>
     typeof id === 'string' && id ? helper.removeDevice(id) : 'No device was named');
+  ipcMain.handle(DEVICE_CHANNELS.resetMouse, (_e, id: unknown) =>
+    typeof id === 'string' && id ? helper.resetMouse(id, mouseDefaults()) : 'No mouse was named');
   ipcMain.handle(DEVICE_CHANNELS.receivers, () => helper.receivers);
   ipcMain.handle(DEVICE_CHANNELS.pair, (_e, receiver: unknown) => {
     if (typeof receiver !== 'string') return 'No receiver was named';

@@ -10,6 +10,21 @@ const RECEIVERS: Record<ReceiverKind, { name: string; icon: ReactNode }> = {
   unifying: { name: 'Logitech Unifying', icon: Icons.unifying }
 };
 
+/** What gets a device noticed. A Unifying receiver hears one as it is switched on; holding Easy-Switch until it
+ * blinks starts Bluetooth and Bolt pairing instead. */
+const STEPS: Record<ReceiverKind, string[]> = {
+  bolt: [
+    'Turn the mouse or keyboard on.',
+    'Hold an Easy-Switch button, or the pairing button, until its light blinks quickly.',
+    'Keep it close to the receiver.'
+  ],
+  unifying: [
+    'Switch the mouse or keyboard off.',
+    'Switch it on again, close to the receiver.',
+    'Do not hold Easy-Switch until it blinks: that is for Bluetooth and Bolt.'
+  ]
+};
+
 /** Add Device: pair through a receiver that is plugged in, or hand over to the system for Bluetooth. */
 export function AddDeviceScreen() {
   const receivers = usePairing((s) => s.receivers);
@@ -101,11 +116,7 @@ function ReceiverPairing({ receiver, onBack }: { receiver: Receiver; onBack(): v
     case 'searching':
       return (
         <Stage icon={icon} title={`Searching with ${name}…`} busy actions={cancel}>
-          <ol>
-            <li>Turn the mouse or keyboard on.</li>
-            <li>Hold an Easy-Switch button, or the pairing button, until its light blinks quickly.</li>
-            <li>Keep it close to the receiver.</li>
-          </ol>
+          <ol>{STEPS[receiver.kind].map((step) => <li key={step}>{step}</li>)}</ol>
         </Stage>
       );
     case 'found':
@@ -126,7 +137,9 @@ function ReceiverPairing({ receiver, onBack }: { receiver: Receiver; onBack(): v
     case 'timeout':
       return (
         <Stage icon="!" title="No device was paired" actions={retry}>
-          <p>The receiver stopped waiting. Put the device into pairing mode, then try again.</p>
+          <p>The receiver stopped waiting. {receiver.kind === 'unifying'
+            ? 'Try again, and switch the device off and on while it searches.'
+            : 'Put the device into pairing mode, then try again.'}</p>
           {receiver.kind === 'unifying' && <p>A device already paired to this receiver does not pair a second time.</p>}
         </Stage>
       );

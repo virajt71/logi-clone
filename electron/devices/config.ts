@@ -145,6 +145,12 @@ const DEFAULTS: Required<NonNullable<SavedProfile['pointScroll']>> = {
   pointerSpeed: 50
 };
 
+/** What a reset writes to the mouse itself. */
+export function mouseDefaults(): { dpi: number; smartShift: { mode: 1 | 2; threshold: number } } {
+  const { mouse } = helperConfig({ pointScroll: DEFAULTS });
+  return { dpi: mouse.dpi!, smartShift: mouse.smartShift! };
+}
+
 /** The settings in force while `app` is in front. Its buttons are its own; unset pointer values come from global. */
 export function settingsFor(saved: SavedSettings, app: string | null): SavedSettings {
   const profile = app ? saved.apps?.[app] : undefined;

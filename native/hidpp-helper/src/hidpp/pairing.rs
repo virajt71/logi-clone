@@ -230,8 +230,9 @@ impl<P: Port> Session<'_, P> {
                 Err(end) => break end,
             };
             match raw[2] {
-                // A link coming up in a slot that was empty when the lock opened.
-                DEVICE_CONNECTION if (1..=6).contains(&raw[1]) && !known.contains(&raw[1]) && raw[4] & 0x40 == 0 => {
+                // A notice from a slot that was empty when the lock opened. Its link may not be up yet: a real
+                // MX Master 3 said so first, and only then that it was.
+                DEVICE_CONNECTION if (1..=6).contains(&raw[1]) && !known.contains(&raw[1]) => {
                     added = Some(raw[1]);
                     if closed {
                         break End::Timeout;

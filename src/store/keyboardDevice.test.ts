@@ -1,7 +1,8 @@
 import { expect, it, vi } from 'vitest';
 import { useBacklight } from './backlight';
 import { useDeviceSettings } from './deviceSettings';
-import { changeBacklight, changeDisabledKeys, fromDevice, receive, removeKeyboard, toDevice, useKeyboardDevice } from './keyboardDevice';
+import { removeDevice } from './connected';
+import { changeBacklight, changeDisabledKeys, fromDevice, receive, toDevice, useKeyboardDevice } from './keyboardDevice';
 
 const backlight = {
   on: true, auto: true, level: 2, levels: 8, duration: 30, batterySaving: true, effect: 1, effects: [0, 1, 2, 3, 4, 5, 6],
@@ -58,14 +59,24 @@ it('saves disabled keys only once the keyboard has them, and lets the last reque
 it('takes a keyboard off the home screen only once it is removed, until it is found again', async () => {
   let answer: string | null = 'The receiver refused to unpair it';
   vi.stubGlobal('window', { deviceBridge: { remove: async () => answer } });
-  expect(await removeKeyboard('kb')).toBe(answer);
+  expect(await removeDevice('keyboard', 'kb')).toBe(answer);
   expect(useDeviceSettings.getState().removed).toEqual([]);
   answer = null;
-  expect(await removeKeyboard('kb')).toBeNull();
+  expect(await removeDevice('keyboard', 'kb')).toBeNull();
   expect(useDeviceSettings.getState().removed).toEqual(['keyboard']);
   receive([{ id: 'm', connection: 'unifying', online: true, name: 'MX Master 3', kind: 'mouse', battery: null }]);
   expect(useDeviceSettings.getState().removed).toEqual(['keyboard']);
   receive([{ id: 'kb', connection: 'bolt', online: true, name: 'MX Mechanical', kind: 'keyboard', battery: null, keyboard: null }]);
   expect(useDeviceSettings.getState().removed).toEqual([]);
+  vi.unstubAllGlobals();
+});
+
+it('takes only the removed mouse off the home screen', async () => {
+  const asked: string[] = [];
+  vi.stubGlobal('window', { deviceBridge: { remove: async (id: string) => { asked.push(id); return null; } } });
+  expect(await removeDevice('mouse', 'm')).toBeNull();
+  expect(asked).toEqual(['m']);
+  expect(useDeviceSettings.getState().removed).toEqual(['mouse']);
+  useDeviceSettings.setState({ removed: [] });
   vi.unstubAllGlobals();
 });

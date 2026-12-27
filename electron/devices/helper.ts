@@ -132,6 +132,11 @@ export class DeviceHelper {
     this.request({ type: 'rescan' });
   }
 
+  /** Writes these to a mouse and reads them back. Resolves like `setBacklight`. */
+  resetMouse(unit: string, defaults: { dpi: number; smartShift: { mode: number; threshold: number } }): Promise<string | null> {
+    return this.ask({ type: 'reset-mouse', unit, ...defaults }, 'The mouse did not answer');
+  }
+
   refresh(hosts = false): void {
     this.request({ type: 'refresh', hosts });
   }
@@ -185,7 +190,7 @@ export class DeviceHelper {
       return;
     }
     if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
-    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove') && typeof message.id === 'number') {
+    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse') && typeof message.id === 'number') {
       this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
     }
     else if (message?.type === 'receivers' && Array.isArray(message.receivers)) {

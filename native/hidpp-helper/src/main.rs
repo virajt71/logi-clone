@@ -26,6 +26,8 @@ pub enum Message {
     DisabledKeys(u32, Vec<String>),
     /// The unit id of a device to unpair, and the number the answer is to carry.
     Remove(u32, String),
+    /// Put a mouse's own settings back: the number to answer with, its unit id and the values.
+    ResetMouse(u32, String, u16, config::SmartShift),
     /// Open pairing on this receiver.
     Pair(String),
     CancelPairing,
@@ -66,6 +68,13 @@ enum Request {
     Pair {
         receiver: String,
     },
+    #[serde(rename = "reset-mouse", rename_all = "camelCase")]
+    ResetMouse {
+        id: u32,
+        unit: String,
+        dpi: u16,
+        smart_shift: config::SmartShift,
+    },
     #[serde(rename = "pair-cancel")]
     PairCancel,
     Rescan,
@@ -83,6 +92,7 @@ struct Pending {
     key_ids: Vec<u32>,
     refresh: Option<bool>,
     remove: Vec<(u32, String)>,
+    reset: Vec<(u32, String, u16, config::SmartShift)>,
 }
 
 impl Pending {
@@ -169,6 +179,9 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::Remove { id, unit }) => {
                     let _ = tx.send(Message::Remove(id, unit));
                 }
+                Ok(Request::ResetMouse { id, unit, dpi, smart_shift }) => {
+                    let _ = tx.send(Message::ResetMouse(id, unit, dpi, smart_shift));
+                }
                 Ok(Request::Pair { receiver }) => {
                     let _ = tx.send(Message::Pair(receiver));
                 }
@@ -212,6 +225,7 @@ fn main() -> anyhow::Result<()> {
                 Message::Backlight(id, patch) => pending.backlight(id, patch),
                 Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
                 Message::Remove(id, unit) => pending.remove.push((id, unit)),
+                Message::ResetMouse(id, unit, dpi, smart_shift) => pending.reset.push((id, unit, dpi, smart_shift)),
                 Message::Pair(receiver) => pairing.start(&receiver),
                 Message::CancelPairing => pairing.cancel(),
                 Message::Paired(progress) => {
@@ -240,6 +254,9 @@ fn main() -> anyhow::Result<()> {
         }
         if !pending.ids.is_empty() {
             answer("backlight", pending.ids, engine.set_backlight(&pending.patch));
+        }
+        for (id, unit, dpi, smart_shift) in pending.reset {
+            answer("reset-mouse", vec![id], engine.reset_mouse(&unit, dpi, smart_shift));
         }
         for (id, unit) in pending.remove {
             answer("remove", vec![id], engine.remove(&unit));
