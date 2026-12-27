@@ -1,6 +1,6 @@
 pkgname=logi-clone
 pkgver=0.1.0
-pkgrel=16
+pkgrel=17
 pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
 arch=('x86_64')
 url="file://$startdir"
@@ -28,13 +28,22 @@ build() {
   # The system Electron runs the app, so skip downloading a bundled one.
   ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --cache "$srcdir/npm-cache"
   npm run build
-  npm prune --omit=dev
-  find node_modules -type d -empty -delete
   cargo build --release --locked --manifest-path native/hidpp-helper/Cargo.toml --target-dir "$srcdir/cargo-target"
+}
+
+check() {
+  cd "$srcdir/app"
+  npm run typecheck
+  npm test
+  cargo test --release --locked --manifest-path native/hidpp-helper/Cargo.toml --target-dir "$srcdir/cargo-target"
 }
 
 package() {
   local appdir="$pkgdir/usr/lib/$pkgname"
+  # Only now, as the checks need the development packages.
+  cd "$srcdir/app"
+  npm prune --omit=dev --offline
+  find node_modules -type d -empty -delete
   install -d "$appdir"
   cp -r --no-preserve=ownership "$srcdir"/app/{package.json,dist,dist-electron,node_modules} "$appdir/"
   install -Dm755 "$srcdir/cargo-target/release/hidpp-helper" "$appdir/hidpp-helper"

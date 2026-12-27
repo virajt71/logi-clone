@@ -6,11 +6,13 @@
   "main": "dist-electron/electron/main.js",
   "scripts": {
     "dev": "npm run build:electron && concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
-    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:electron": "node -e \"fs.rmSync('dist-electron',{recursive:true,force:true})\" && tsc -p tsconfig.electron.json",
     "build": "npm run build:electron && vite build",
     "start": "npm run build && electron .",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run check:helper",
+    "check:helper": "cd native/hidpp-helper && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked"
   },
   "dependencies": {
     "@fontsource/outfit": "^5.3.1",
