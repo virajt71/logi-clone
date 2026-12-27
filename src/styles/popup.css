@@ -1,4 +1,4 @@
-/* Pop-up ring window (spec 4.9, popup-ring.spec.json). Colours come from tokens.css. */
+/* Pop-up ring window (spec 4.9, docs/reference/popup-ring.spec.json). Colours come from tokens.css. */
 html.popup, html.popup body { background: transparent; overflow: hidden; }
 .ring-popup { height: 100vh; display: grid; place-items: center; animation: ring-open 120ms ease-out; }
 .ring-popup.closing { opacity: 0; transform: scale(0.9); transition: opacity 90ms ease-out, transform 90ms ease-out; }

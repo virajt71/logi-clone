@@ -30,7 +30,7 @@ No other TwinDesk sockets (no 5353 mDNS, no SSDP).
 
 ## Open
 - What listens on TCP 58086 (Node utility, probably the fx2 file server or the web client). Read `shared/fx2.js` and `shared/web/*`.
-- Ubuntu side not run yet; `ubuntu-phase1.sh` must run on 192.168.50.19 (its DNS sample and `ss` output are needed).
+- Ubuntu side not run yet; `scripts/ubuntu-phase1.sh` must run on 192.168.50.19 (its DNS sample and `ss` output are needed).
 
 ## Commands for Phase 3 (do not start until you say go)
 Ubuntu (192.168.50.19):

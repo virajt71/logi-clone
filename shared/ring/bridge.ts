@@ -27,6 +27,6 @@ export interface RingBridge {
   openProfile(): Promise<Uint8Array | null>;
 }
 
-/** Window size in px for each "Size" setting; Medium follows popup-ring.spec.json (240 px ring). */
+/** Window size in px for each "Size" setting; Medium follows docs/reference/popup-ring.spec.json (240 px ring). */
 export const RING_SCALE: Record<string, number> = { Small: 0.85, 'Medium (Default)': 1, Large: 1.2 };
 export const RING_WINDOW = 280;

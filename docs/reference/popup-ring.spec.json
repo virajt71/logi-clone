@@ -1,5 +1,5 @@
 {
-  "$comment": "Pop-up ring (6B) spec. Every value is 'assumed' until replaced by a measurement from the device. Source of the defaults: the user's capture protocol; none of these were observed by the review. See logi-options-plus-ui-reference.md section 4.9.",
+  "$comment": "Pop-up ring (6B) spec. Every value is 'assumed' until replaced by a measurement from the device. Source of the defaults: the user's capture protocol; none of these were observed by the review. See ui-reference.md section 4.9.",
   "version": 1,
   "capture": {
     "triggers": ["mouse", "keyboard"],

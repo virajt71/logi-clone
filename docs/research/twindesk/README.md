@@ -5,7 +5,7 @@ Windows PC = Machine A. Ubuntu 192.168.50.16 = Machine B.
 
 Layout (filled as phases complete):
 - `phase1-static-recon.md`: install, stack, services, autostart, config (done for Windows).
-- `ubuntu-phase1.sh`: read-only recon commands for Machine B.
+- `scripts/ubuntu-phase1.sh`: read-only recon commands for Machine B.
 - `captures/`, `scripts/`, `dissector/`: later phases.
 
 Rule: nothing here modifies TwinDesk binaries, installs drivers, or intercepts TLS without asking first.

@@ -3,7 +3,7 @@ import { RING_WINDOW } from '../../../shared/ring/bridge';
 import { profileOf, useRing } from '../../store/ring';
 import { ActionIcon } from '../ring/ActionIcon';
 
-/** Sizes and timings from popup-ring.spec.json (all marked "assumed" there). */
+/** Sizes and timings from docs/reference/popup-ring.spec.json (all marked "assumed" there). */
 const RADIUS = 92;
 const CLOSE_MS = 90;
 

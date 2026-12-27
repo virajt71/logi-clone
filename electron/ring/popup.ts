@@ -12,7 +12,7 @@ export function closePopup(): void {
 }
 
 /**
- * A second trigger closes the ring (popup-ring.spec.json "retrigger"); another control's opens its own instead.
+ * A second trigger closes the ring (docs/reference/popup-ring.spec.json "retrigger"); another control's opens its own instead.
  * Without a link it is the general ring.
  */
 export function togglePopup(size: string, link = ''): void {
