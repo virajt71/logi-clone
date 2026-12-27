@@ -1,50 +1,188 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { Pairing, Receiver, ReceiverKind } from '../../../shared/devices';
+import { Icons } from '../../components/art';
+import { useConnected } from '../../store/connected';
 import { useNav } from '../../store/nav';
+import { endPairing, startPairing, usePairing } from '../../store/pairing';
 
-const TILES = [
-  { name: 'Logi Bolt USB-A receiver', detail: 'MX Mechanical' },
-  { name: 'Logi Unifying receiver', detail: 'MX Master 3' },
-  { name: 'Bluetooth', detail: '' }
-];
+const RECEIVERS: Record<ReceiverKind, { name: string; icon: ReactNode }> = {
+  bolt: { name: 'Logi Bolt', icon: Icons.bolt },
+  unifying: { name: 'Logitech Unifying', icon: Icons.unifying }
+};
 
-/** Pairing wizard (spec 3.3). Mocked: nothing is searched, so it ends in "No devices found". */
-export function AddDeviceScreen({ timeoutMs = 8000 }: { timeoutMs?: number }) {
-  const back = useNav((s) => s.back);
-  const [step, setStep] = useState<'choose' | 'searching' | 'none'>('choose');
+/** Add Device: pair through a receiver that is plugged in, or hand over to the system for Bluetooth. */
+export function AddDeviceScreen() {
+  const receivers = usePairing((s) => s.receivers);
+  const [chosen, setChosen] = useState<Receiver | 'bluetooth' | null>(null);
 
-  useEffect(() => {
-    if (step !== 'searching') return;
-    const timer = setTimeout(() => setStep('none'), timeoutMs);
-    return () => clearTimeout(timer);
-  }, [step, timeoutMs]);
+  // Leaving the screen closes the receiver's pairing window.
+  useEffect(() => endPairing, []);
 
-  if (step === 'choose') {
-    return (
-      <div className="wizard">
-        <h2>Select connection type</h2>
-        {TILES.map((t) => (
-          <button key={t.name} className="wizard-tile" onClick={() => setStep('searching')}>
-            <span><strong>{t.name}</strong>{t.detail && <small>{t.detail}</small>}</span> ›
+  const choose = () => { endPairing(); setChosen(null); };
+
+  if (chosen === 'bluetooth') return <Bluetooth onBack={choose} />;
+  if (chosen) return <ReceiverPairing receiver={chosen} onBack={choose} />;
+  return (
+    <div className="wizard">
+      <h2>Add a device</h2>
+      <p className="lead">Choose how the mouse or keyboard will connect.</p>
+
+      <section aria-labelledby="by-receiver">
+        <h3 id="by-receiver">Logi receiver</h3>
+        {receivers.map((r) => (
+          <button key={r.id} className="wizard-tile" disabled={!r.accessible}
+            onClick={() => { setChosen(r); void startPairing(r.id); }}>
+            <span className="tile-icon">{RECEIVERS[r.kind].icon}</span>
+            <span>
+              <strong>{RECEIVERS[r.kind].name}</strong>
+              <small>{r.accessible ? 'Receiver plugged in' : 'Receiver found, but it cannot be opened'}</small>
+            </span>
+            <span aria-hidden="true">›</span>
           </button>
         ))}
-        <p>To pair your device, plug in your Logi receiver or connect via Bluetooth.</p>
-      </div>
+        {receivers.some((r) => !r.accessible) && (
+          <p className="notice" role="alert">
+            You do not have permission to use this receiver. Install Logi Clone’s udev rule (the package does), then
+            unplug the receiver and plug it in again.
+          </p>
+        )}
+        {receivers.length === 0 && (
+          <p className="empty">No receiver detected. Plug in a Logi Bolt or Unifying receiver and it appears here.</p>
+        )}
+      </section>
+
+      <section aria-labelledby="by-bluetooth">
+        <h3 id="by-bluetooth">Bluetooth</h3>
+        <button className="wizard-tile" onClick={() => setChosen('bluetooth')}>
+          <span className="tile-icon">{Icons.bluetooth}</span>
+          <span>
+            <strong>Bluetooth</strong>
+            <small>Pair in your system’s Bluetooth settings</small>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </section>
+    </div>
+  );
+}
+
+function Stage({ icon, title, busy, children, actions }:
+  { icon: ReactNode; title: string; busy?: boolean; children?: ReactNode; actions: ReactNode }) {
+  return (
+    <div className="wizard pairing-stage" aria-busy={busy}>
+      <span className={busy ? 'stage-icon busy' : 'stage-icon'} aria-hidden="true">{icon}</span>
+      <h2 role="status">{title}</h2>
+      {children}
+      <div className="actions">{actions}</div>
+    </div>
+  );
+}
+
+function ReceiverPairing({ receiver, onBack }: { receiver: Receiver; onBack(): void }) {
+  const pairing = usePairing((s) => s.pairing);
+  const home = useNav((s) => s.back);
+  const { name, icon } = RECEIVERS[receiver.kind];
+  // A cancelled pairing clears itself; there is nothing left to show for it.
+  const shown = useRef(false);
+  useEffect(() => {
+    if (pairing) shown.current = true;
+    else if (shown.current) onBack();
+  }, [pairing, onBack]);
+  if (!pairing) return null;
+
+  const cancel = <button onClick={onBack}>CANCEL</button>;
+  const retry = (
+    <>
+      <button className="primary" onClick={() => void startPairing(receiver.id)}>TRY AGAIN</button>
+      <button onClick={onBack}>BACK</button>
+    </>
+  );
+  switch (pairing.state) {
+    case 'searching':
+      return (
+        <Stage icon={icon} title={`Searching with ${name}…`} busy actions={cancel}>
+          <ol>
+            <li>Turn the mouse or keyboard on.</li>
+            <li>Hold an Easy-Switch button, or the pairing button, until its light blinks quickly.</li>
+            <li>Keep it close to the receiver.</li>
+          </ol>
+        </Stage>
+      );
+    case 'found':
+      return <Stage icon={icon} title={`Pairing ${pairing.name}…`} busy actions={cancel}><p>Keep the device on and close by.</p></Stage>;
+    case 'passkey':
+      return (
+        <Stage icon={icon} title={`Confirm ${pairing.name}`} actions={cancel}>
+          <Passkey pairing={pairing} />
+        </Stage>
+      );
+    case 'success':
+      return (
+        <Stage icon={Icons.smartActions} title={`${pairing.name} is paired`}
+          actions={<><button className="primary" onClick={home}>DONE</button><button onClick={onBack}>ADD ANOTHER</button></>}>
+          <p>It is connected through your {name} receiver.</p>
+        </Stage>
+      );
+    case 'timeout':
+      return (
+        <Stage icon="!" title="No device was paired" actions={retry}>
+          <p>The receiver stopped waiting. Put the device into pairing mode, then try again.</p>
+          {receiver.kind === 'unifying' && <p>A device already paired to this receiver does not pair a second time.</p>}
+        </Stage>
+      );
+    case 'failed':
+      return <Stage icon="!" title="Pairing failed" actions={retry}><p role="alert">{pairing.error}</p></Stage>;
+    case 'cancelled':
+      return null;
+  }
+}
+
+function Passkey({ pairing }: { pairing: Extract<Pairing, { state: 'passkey' }> }) {
+  if (!pairing.clicks) {
+    return (
+      <>
+        <p>Type this on the keyboard you are pairing, then press Enter.</p>
+        <p className="passkey">{pairing.passkey}</p>
+      </>
     );
   }
   return (
-    <div className="wizard" aria-busy={step === 'searching'}>
-      <div className="wizard-bar">
-        <button className="bare" aria-label="Back to connection types" onClick={() => setStep('choose')}>←</button>
-        <button className="bare" aria-label="Close wizard" onClick={back}>✕</button>
-      </div>
-      {step === 'searching' ? <span className="spinner" aria-hidden="true" /> : <span className="wizard-warning" aria-hidden="true">⚠</span>}
-      <p role="status">{step === 'searching' ? 'Searching devices…' : 'No devices found'}</p>
-      <h2>Restart your device</h2>
-      <p>Turn off your device and turn it back on to connect it.</p>
-      {step === 'searching'
-        ? <button onClick={() => setStep('choose')}>STOP SEARCHING</button>
-        : <button className="primary" onClick={() => setStep('searching')}>SEARCH AGAIN</button>}
-      <small>This recreation does not search for real devices.</small>
-    </div>
+    <>
+      <p>Click these on the mouse you are pairing, in order, then both buttons together.</p>
+      <ol className="clicks">{pairing.clicks.map((c, i) => <li key={i} className={c}>{c === 'left' ? 'Left' : 'Right'}</li>)}</ol>
+    </>
+  );
+}
+
+function Bluetooth({ onBack }: { onBack(): void }) {
+  const home = useNav((s) => s.back);
+  const devices = useConnected((s) => s.devices);
+  const [error, setError] = useState<string | null>(null);
+  // What was already connected this way does not count as newly added.
+  const before = useRef(new Set(devices.filter((d) => d.online && d.connection === 'bluetooth').map((d) => d.id)));
+  const added = devices.find((d) => d.online && d.connection === 'bluetooth' && !before.current.has(d.id));
+
+  const open = () => {
+    setError(null);
+    const asked = window.deviceBridge?.openBluetooth() ?? Promise.resolve('Bluetooth settings cannot be opened from here');
+    void asked.then(setError, () => setError('Bluetooth settings could not be opened'));
+  };
+  useEffect(open, []);
+
+  if (added) {
+    return (
+      <Stage icon={Icons.smartActions} title={`${added.name} is connected`}
+        actions={<><button className="primary" onClick={home}>DONE</button><button onClick={onBack}>ADD ANOTHER</button></>}>
+        <p>It is connected over Bluetooth.</p>
+      </Stage>
+    );
+  }
+  return (
+    <Stage icon={Icons.bluetooth} title={error ? 'Open Bluetooth settings yourself' : 'Waiting for your device…'} busy={!error}
+      actions={<><button className="primary" onClick={open}>OPEN BLUETOOTH SETTINGS</button><button onClick={onBack}>BACK</button></>}>
+      {error
+        ? <p className="notice" role="alert">{error}. Pair the device in your system’s Bluetooth settings.</p>
+        : <p>Pair and connect the device in the Bluetooth window. It shows up here by itself.</p>}
+    </Stage>
   );
 }

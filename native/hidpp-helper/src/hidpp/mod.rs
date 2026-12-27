@@ -1,6 +1,7 @@
 pub mod device;
 pub mod diversion;
 pub mod keyboard;
+pub mod pairing;
 pub mod protocol;
 pub mod receiver;
 pub mod status;

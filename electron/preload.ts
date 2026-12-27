@@ -31,6 +31,12 @@ const CH = {
   deviceRefresh: 'device:refresh',
   deviceDisabledKeys: 'device:disabled-keys',
   deviceRemove: 'device:remove',
+  deviceReceivers: 'device:receivers',
+  deviceReceiversChanged: 'device:receivers-changed',
+  devicePair: 'device:pair',
+  deviceCancelPairing: 'device:pair-cancel',
+  devicePairing: 'device:pairing',
+  deviceBluetooth: 'device:bluetooth',
   deviceChanged: 'device:changed'
 } as const;
 
@@ -75,6 +81,12 @@ const apps: AppsBridge = {
 
 contextBridge.exposeInMainWorld('appsBridge', apps);
 
+function subscribe<T>(channel: string, listener: (value: T) => void): () => void {
+  const handler = (_e: unknown, value: T) => listener(value);
+  ipcRenderer.on(channel, handler);
+  return () => ipcRenderer.removeListener(channel, handler);
+}
+
 const device: DeviceBridge = {
   apply: (settings) => ipcRenderer.invoke(CH.deviceApply, settings),
   list: () => ipcRenderer.invoke(CH.deviceList),
@@ -82,6 +94,12 @@ const device: DeviceBridge = {
   setDisabledKeys: (names) => ipcRenderer.invoke(CH.deviceDisabledKeys, names),
   refresh: (hosts) => ipcRenderer.invoke(CH.deviceRefresh, hosts),
   remove: (id) => ipcRenderer.invoke(CH.deviceRemove, id),
+  receivers: () => ipcRenderer.invoke(CH.deviceReceivers),
+  onReceivers: (listener) => subscribe(CH.deviceReceiversChanged, listener),
+  pair: (receiver) => ipcRenderer.invoke(CH.devicePair, receiver),
+  cancelPairing: () => ipcRenderer.invoke(CH.deviceCancelPairing),
+  onPairing: (listener) => subscribe(CH.devicePairing, listener),
+  openBluetooth: () => ipcRenderer.invoke(CH.deviceBluetooth),
   onChange: (listener) => {
     const handler = (_e: unknown, devices: Parameters<typeof listener>[0]) => listener(devices);
     ipcRenderer.on(CH.deviceChanged, handler);

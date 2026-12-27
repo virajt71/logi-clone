@@ -3,7 +3,7 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
-import type { BacklightPatch, ConnectedDevice } from '../../shared/devices';
+import type { BacklightPatch, ConnectedDevice, Pairing, Receiver } from '../../shared/devices';
 import type { HelperConfig } from './config';
 
 const FIRST_DELAY = 1000;
@@ -41,6 +41,10 @@ export class DeviceHelper {
   devices: ConnectedDevice[] = [];
   /** Told whenever the helper reports the devices anew. */
   onDevices: (devices: ConnectedDevice[]) => void = () => {};
+  receivers: Receiver[] = [];
+  onReceivers: (receivers: Receiver[]) => void = () => {};
+  onPairing: (pairing: Pairing) => void = () => {};
+  private pairing = false;
   private child: ChildProcessWithoutNullStreams | null = null;
   private asked = 0;
   private readonly waiting = new Map<number, (error: string | null) => void>();
@@ -65,9 +69,15 @@ export class DeviceHelper {
       if (this.child !== child) return;
       this.child = null;
       this.devices = [];
+      this.receivers = [];
       for (const answer of [...this.waiting.values()]) answer('The device helper stopped');
       if (this.disposed) return;
       this.onDevices(this.devices);
+      this.onReceivers(this.receivers);
+      if (this.pairing) {
+        this.pairing = false;
+        this.onPairing({ state: 'failed', error: 'The device helper stopped' });
+      }
       if (Date.now() - started >= HEALTHY) this.delay = FIRST_DELAY;
       this.timer = setTimeout(() => this.start(), this.delay);
       this.delay = Math.min(this.delay * 2, MAX_DELAY);
@@ -104,6 +114,22 @@ export class DeviceHelper {
   /** Unpairs a device from its receiver. Resolves like `setBacklight`. */
   removeDevice(unit: string): Promise<string | null> {
     return this.ask({ type: 'remove', unit }, 'The receiver did not answer');
+  }
+
+  /** Opens pairing on a receiver; `onPairing` tells how it goes. False when there is no helper. */
+  pair(receiver: string): boolean {
+    this.pairing = this.request({ type: 'pair', receiver });
+    return this.pairing;
+  }
+
+  cancelPairing(): void {
+    this.pairing = false;
+    this.request({ type: 'pair-cancel' });
+  }
+
+  /** Looks for devices again soon, for one connected by other means. */
+  rescan(): void {
+    this.request({ type: 'rescan' });
   }
 
   refresh(hosts = false): void {
@@ -152,7 +178,7 @@ export class DeviceHelper {
   }
 
   private receive(line: string): void {
-    let message: { type?: unknown; devices?: unknown; id?: unknown; error?: unknown; source?: unknown };
+    let message: { type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown };
     try {
       message = JSON.parse(line);
     } catch {
@@ -161,6 +187,14 @@ export class DeviceHelper {
     if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
     else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove') && typeof message.id === 'number') {
       this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
+    }
+    else if (message?.type === 'receivers' && Array.isArray(message.receivers)) {
+      this.receivers = message.receivers as Receiver[];
+      this.onReceivers(this.receivers);
+    }
+    else if (message?.type === 'pairing' && message.pairing) {
+      this.pairing = ['searching', 'found', 'passkey'].includes(message.pairing.state);
+      this.onPairing(message.pairing);
     }
     else if (message?.type === 'devices' && Array.isArray(message.devices)) {
       this.devices = message.devices as ConnectedDevice[];

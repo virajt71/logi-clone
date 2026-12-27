@@ -5,6 +5,12 @@ export const DEVICE_CHANNELS = {
   refresh: 'device:refresh',
   disabledKeys: 'device:disabled-keys',
   remove: 'device:remove',
+  receivers: 'device:receivers',
+  receiversChanged: 'device:receivers-changed',
+  pair: 'device:pair',
+  cancelPairing: 'device:pair-cancel',
+  pairing: 'device:pairing',
+  bluetooth: 'device:bluetooth',
   changed: 'device:changed'
 } as const;
 
@@ -101,7 +107,36 @@ export interface ConnectedDevice {
   keyboard?: KeyboardState | null;
 }
 
+export type ReceiverKind = 'bolt' | 'unifying';
+
+/** A receiver plugged into this computer, whether or not anything is paired to it. */
+export interface Receiver {
+  id: string;
+  kind: ReceiverKind;
+  /** False when this user may not open it. */
+  accessible: boolean;
+}
+
+/** How far a pairing has got. The last four states end it. */
+export type Pairing =
+  | { state: 'searching' }
+  | { state: 'found'; name: string }
+  /** To be typed on a keyboard, or for a mouse clicked as `clicks` and then both buttons together. */
+  | { state: 'passkey'; name: string; passkey: string; clicks: ('left' | 'right')[] | null }
+  | { state: 'success'; name: string; kind: 'mouse' | 'keyboard' | null }
+  | { state: 'timeout' }
+  | { state: 'failed'; error: string }
+  | { state: 'cancelled' };
+
 export interface DeviceBridge {
+  receivers(): Promise<Receiver[]>;
+  onReceivers(listener: (receivers: Receiver[]) => void): () => void;
+  /** Opens pairing on a receiver. Resolves to why it could not start, else null; progress comes through `onPairing`. */
+  pair(receiver: string): Promise<string | null>;
+  cancelPairing(): Promise<void>;
+  onPairing(listener: (pairing: Pairing) => void): () => void;
+  /** Opens the system's own Bluetooth manager. Resolves to why it could not, else null. */
+  openBluetooth(): Promise<string | null>;
   apply(settings: SavedSettings): Promise<void>;
   /** Logitech devices the helper currently sees. */
   list(): Promise<ConnectedDevice[]>;

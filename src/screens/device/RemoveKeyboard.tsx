@@ -47,7 +47,7 @@ export function RemoveKeyboard() {
           <>
             <h2 id="remove-title">Remove {device?.name}?</h2>
             <p>{device?.name} stops working through its {receiver} receiver at once and will not reconnect automatically. It must be paired again before use.</p>
-            <p>Logi Clone cannot pair it. Use Solaar to pair it again, and have another way to type until you have.</p>
+            <p>You can pair it again from Add device on the home screen. Have another way to type until you have.</p>
             <button className="primary" disabled={busy} onClick={() => void remove()}>{busy ? 'REMOVING…' : 'REMOVE'}</button>{' '}
             <button ref={cancel} disabled={busy} onClick={() => dialog.current?.close()}>CANCEL</button>
           </>

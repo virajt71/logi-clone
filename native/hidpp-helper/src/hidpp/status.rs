@@ -16,7 +16,7 @@ const PATIENCE: u8 = 3;
 pub fn connection(product: u16, bus: BusType, behind_receiver: bool) -> Option<&'static str> {
     match (product, bus) {
         (super::receiver::BOLT, _) => Some("bolt"),
-        (super::receiver::UNIFYING | 0xC532, _) => Some("unifying"),
+        (super::receiver::UNIFYING | super::receiver::UNIFYING_OLD, _) => Some("unifying"),
         (_, BusType::Bluetooth) => Some("bluetooth"),
         (0xC500..=0xC5FF, BusType::Usb) => Some("receiver"),
         // The node a receiver's driver adds for a device looks like USB, and is not a cable.

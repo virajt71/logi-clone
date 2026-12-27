@@ -4,6 +4,7 @@ use crate::actions::{output, Output as Action};
 use crate::config::{Binding, Config};
 use crate::gesture::{Direction, Gesture};
 use crate::hidpp::keyboard::{BacklightPatch, KeyboardState, HIDPP_KEYS, SOFTWARE_KEYS};
+use crate::hidpp::pairing::{self, Receiver};
 use crate::hidpp::{device, BatteryReading, HidppClient, HidppEvent};
 use crate::hook::{self, Hook, HookEvent, Rules};
 use crate::inject;
@@ -20,6 +21,8 @@ const SCAN_EVERY: Duration = Duration::from_secs(10);
 const STARTING: Duration = Duration::from_secs(30);
 const STARTING_PAUSE: Duration = Duration::from_secs(1);
 /// How often each device is asked for its battery, which also tells whether it is still there.
+/// How often the receivers plugged in are counted, so one plugged in or pulled out shows at once.
+const RECEIVERS_EVERY: Duration = Duration::from_secs(2);
 const STATUS_EVERY: Duration = Duration::from_secs(10);
 /// How long a tapped key combination stays pressed before its scheduled release.
 const TAP_HOLD: Duration = Duration::from_millis(30);
@@ -128,6 +131,8 @@ pub struct Engine {
     last_status: Instant,
     last_retry: Instant,
     reported: Option<Vec<DeviceReport>>,
+    receivers: Option<Vec<Receiver>>,
+    last_receivers: Option<Instant>,
     /// The button or key that last asked for the Actions Ring.
     pub ring_from: Option<&'static str>,
 }
@@ -205,6 +210,8 @@ impl Engine {
             last_status: Instant::now(),
             last_retry: Instant::now(),
             reported: None,
+            receivers: None,
+            last_receivers: None,
             ring_from: None,
         })
     }
@@ -728,6 +735,27 @@ impl Engine {
             }
         }
         self.reported = None;
+    }
+
+    /// Looks closely for a while, as after launch: a device may just have been paired or connected.
+    pub fn rescan_soon(&mut self) {
+        self.started = Instant::now();
+        self.scan_ended = self.scan_ended.and_then(|t| t.checked_sub(STARTING_PAUSE));
+    }
+
+    /// The receivers plugged in, when they differ from the last ones returned.
+    pub fn changed_receivers(&mut self) -> Option<Vec<Receiver>> {
+        if self.last_receivers.is_some_and(|t| t.elapsed() < RECEIVERS_EVERY) {
+            return None;
+        }
+        self.last_receivers = Some(Instant::now());
+        let now = pairing::receivers();
+        if self.receivers.as_ref() == Some(&now) {
+            return None;
+        }
+        self.receivers = Some(now.clone());
+        self.rescan_soon();
+        Some(now)
     }
 
     /// The device list, when it differs from the last one returned.

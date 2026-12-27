@@ -7,6 +7,7 @@ mod gesture;
 mod hidpp;
 mod hook;
 mod inject;
+mod pairing_session;
 mod timing;
 mod tray;
 
@@ -25,6 +26,12 @@ pub enum Message {
     DisabledKeys(u32, Vec<String>),
     /// The unit id of a device to unpair, and the number the answer is to carry.
     Remove(u32, String),
+    /// Open pairing on this receiver.
+    Pair(String),
+    CancelPairing,
+    Paired(hidpp::pairing::Progress),
+    /// Something may have been paired or connected outside the app: look for devices again soon.
+    Rescan,
     /// Whether the Easy-Switch channels are wanted too.
     Refresh(bool),
     Found(Box<hidpp::HidppClient>),
@@ -56,6 +63,12 @@ enum Request {
         id: u32,
         unit: String,
     },
+    Pair {
+        receiver: String,
+    },
+    #[serde(rename = "pair-cancel")]
+    PairCancel,
+    Rescan,
     Refresh {
         #[serde(default)]
         hosts: bool,
@@ -136,6 +149,7 @@ fn main() -> anyhow::Result<()> {
         unsafe { sigaction(signal, &action)? };
     }
 
+    let pairing_events = tx.clone();
     std::thread::spawn(move || {
         for line in std::io::stdin().lock().lines() {
             let Ok(line) = line else { break };
@@ -155,6 +169,15 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::Remove { id, unit }) => {
                     let _ = tx.send(Message::Remove(id, unit));
                 }
+                Ok(Request::Pair { receiver }) => {
+                    let _ = tx.send(Message::Pair(receiver));
+                }
+                Ok(Request::PairCancel) => {
+                    let _ = tx.send(Message::CancelPairing);
+                }
+                Ok(Request::Rescan) => {
+                    let _ = tx.send(Message::Rescan);
+                }
                 Ok(Request::Refresh { hosts }) => {
                     let _ = tx.send(Message::Refresh(hosts));
                 }
@@ -164,6 +187,7 @@ fn main() -> anyhow::Result<()> {
         let _ = tx.send(Message::Quit);
     });
 
+    let mut pairing = pairing_session::Pairing::new(pairing_events);
     // Leaving the loop drops the engine, which releases the grab and the diverted buttons.
     while !STOP.load(Ordering::Relaxed) {
         let wait = engine.next_wait();
@@ -188,6 +212,17 @@ fn main() -> anyhow::Result<()> {
                 Message::Backlight(id, patch) => pending.backlight(id, patch),
                 Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
                 Message::Remove(id, unit) => pending.remove.push((id, unit)),
+                Message::Pair(receiver) => pairing.start(&receiver),
+                Message::CancelPairing => pairing.cancel(),
+                Message::Paired(progress) => {
+                    if matches!(progress, hidpp::pairing::Progress::Success { .. }) {
+                        engine.rescan_soon();
+                    }
+                    if !say(serde_json::json!({ "type": "pairing", "pairing": progress })) {
+                        return Ok(());
+                    }
+                }
+                Message::Rescan => engine.rescan_soon(),
                 Message::Refresh(hosts) => pending.refresh = Some(hosts || pending.refresh == Some(true)),
                 Message::Found(device) => engine.add(*device),
                 Message::Scanned => engine.scan_finished(),
@@ -216,6 +251,11 @@ fn main() -> anyhow::Result<()> {
         ring |= engine.tick();
         if ring && !say(serde_json::json!({ "type": "ring", "source": engine.ring_from.take() })) {
             break;
+        }
+        if let Some(receivers) = engine.changed_receivers() {
+            if !say(serde_json::json!({ "type": "receivers", "receivers": receivers })) {
+                break;
+            }
         }
         if let Some(devices) = engine.changed_report() {
             if !say(serde_json::json!({ "type": "devices", "devices": devices })) {

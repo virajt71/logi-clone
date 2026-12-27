@@ -8,20 +8,22 @@ use std::time::{Duration, Instant};
 
 pub const BOLT: u16 = 0xC548;
 pub const UNIFYING: u16 = 0xC52B;
-pub const RECEIVERS: [u16; 2] = [BOLT, UNIFYING];
+/// The other product id a Unifying receiver is sold under.
+pub const UNIFYING_OLD: u16 = 0xC532;
+pub const RECEIVERS: [u16; 3] = [BOLT, UNIFYING, UNIFYING_OLD];
 
-const RECEIVER: u8 = 0xFF;
+pub(super) const RECEIVER: u8 = 0xFF;
 const SHORT_LEN: usize = 7;
-const SET_REGISTER: u8 = 0x80;
-const SET_LONG_REGISTER: u8 = 0x82;
-const GET_LONG_REGISTER: u8 = 0x83;
-const PAIRING_INFORMATION: u8 = 0xB5;
-const UNIFYING_PAIRING: u8 = 0xB2;
-const BOLT_PAIRING: u8 = 0xC1;
+pub(super) const SET_REGISTER: u8 = 0x80;
+pub(super) const SET_LONG_REGISTER: u8 = 0x82;
+pub(super) const GET_LONG_REGISTER: u8 = 0x83;
+pub(super) const PAIRING_INFORMATION: u8 = 0xB5;
+pub(super) const UNIFYING_PAIRING: u8 = 0xB2;
+pub(super) const BOLT_PAIRING: u8 = 0xC1;
 const UNPAIR: u8 = 0x03;
 
 /// What the receiver answered: the register's bytes, or the error code it refused with.
-type Answer = std::result::Result<Vec<u8>, u8>;
+pub(super) type Answer = std::result::Result<Vec<u8>, u8>;
 
 /// The raw link to a receiver, apart from the device so that the steps can be tested.
 trait Link {
@@ -46,7 +48,7 @@ impl Link for HidppClient {
 }
 
 /// None for a report that answers something else.
-fn read_answer(message: &[u8], raw: &[u8]) -> Option<Answer> {
+pub(super) fn read_answer(message: &[u8], raw: &[u8]) -> Option<Answer> {
     if raw.len() < 7 || (raw[0] != SHORT_ID && raw[0] != LONG_ID) || raw[1] != RECEIVER {
         return None;
     }
@@ -59,7 +61,7 @@ fn read_answer(message: &[u8], raw: &[u8]) -> Option<Answer> {
     (raw[2] == sub && raw[3] == register && same_entry).then(|| Ok(raw[4..].to_vec()))
 }
 
-fn message(sub: u8, register: u8, params: &[u8]) -> Vec<u8> {
+pub(super) fn message(sub: u8, register: u8, params: &[u8]) -> Vec<u8> {
     let long = sub == SET_LONG_REGISTER;
     let mut out = vec![0; if long { LONG_LEN } else { SHORT_LEN }];
     out[..4].copy_from_slice(&[if long { LONG_ID } else { SHORT_ID }, RECEIVER, sub, register]);

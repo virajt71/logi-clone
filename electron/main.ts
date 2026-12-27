@@ -15,6 +15,7 @@ import { closePopup, togglePopup } from './ring/popup';
 import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type BacklightPatch, type SavedSettings } from '../shared/devices';
 import { disabledIds, helperConfig, settingsFor } from './devices/config';
+import { openBluetooth } from './bluetooth';
 import { FocusWatcher } from './devices/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
 import { readSaved, writeSaved } from './devices/saved';
@@ -136,11 +137,25 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
     Array.isArray(names) ? helper.setDisabledKeys(disabledIds(names)) : null);
   ipcMain.handle(DEVICE_CHANNELS.remove, (_e, id: unknown) =>
     typeof id === 'string' && id ? helper.removeDevice(id) : 'No device was named');
-  helper.onDevices = (devices) => {
+  ipcMain.handle(DEVICE_CHANNELS.receivers, () => helper.receivers);
+  ipcMain.handle(DEVICE_CHANNELS.pair, (_e, receiver: unknown) => {
+    if (typeof receiver !== 'string') return 'No receiver was named';
+    return helper.pair(receiver) ? null : 'The device helper is not running';
+  });
+  ipcMain.handle(DEVICE_CHANNELS.cancelPairing, () => helper.cancelPairing());
+  ipcMain.handle(DEVICE_CHANNELS.bluetooth, () => {
+    // Whatever gets connected there should show up promptly.
+    helper.rescan();
+    return openBluetooth();
+  });
+  const tell = (channel: string, value: unknown) => {
     for (const win of BrowserWindow.getAllWindows()) {
-      if (!win.isDestroyed() && !win.webContents.isDestroyed()) win.webContents.send(DEVICE_CHANNELS.changed, devices);
+      if (!win.isDestroyed() && !win.webContents.isDestroyed()) win.webContents.send(channel, value);
     }
   };
+  helper.onDevices = (devices) => tell(DEVICE_CHANNELS.changed, devices);
+  helper.onReceivers = (receivers) => tell(DEVICE_CHANNELS.receiversChanged, receivers);
+  helper.onPairing = (pairing) => tell(DEVICE_CHANNELS.pairing, pairing);
   helper.start();
   return { helper, reloadFocus: () => focus.reload() };
 }
