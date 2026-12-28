@@ -315,7 +315,7 @@ mod tests {
         let mut api = hidapi::HidApi::new().unwrap();
         api.refresh_devices().unwrap();
         for info in crate::hidpp::device::hidpp_nodes(&api) {
-            crate::hidpp::device::open_node(&api, &info, &[], |client| {
+            crate::hidpp::device::open_node(&api, &info, &[], None, |client| {
                 let Some(receiver) = client.receiver else { return };
                 let model = paired_model(&client, receiver, client.dev_idx).unwrap();
                 let entry = 0x50 + client.dev_idx;

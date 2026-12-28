@@ -137,9 +137,41 @@ fn is_receiver(info: &DeviceInfo) -> bool {
     RECEIVERS.contains(&info.product_id())
 }
 
+/// What was read from a device with a node of its own, to know it by when it comes back. Reading it all again
+/// takes dozens of requests, which over Bluetooth is seconds.
+#[derive(Clone)]
+pub struct Profile {
+    reprog_idx: Option<u8>,
+    dpi_idx: Option<u8>,
+    smart_shift_idx: Option<u8>,
+    smart_shift_enhanced: bool,
+    wheel_idx: Option<u8>,
+    thumb_idx: Option<u8>,
+    backlight_idx: Option<u8>,
+    battery_idx: Option<u8>,
+    battery_legacy_idx: Option<u8>,
+    battery_voltage_idx: Option<u8>,
+    wireless_idx: Option<u8>,
+    hosts_idx: Option<u8>,
+    change_host_idx: Option<u8>,
+    disable_idx: Option<u8>,
+    divertible: Vec<u16>,
+    name: String,
+    unit_id: String,
+    product_ids: Vec<u16>,
+    keyboard: Option<super::keyboard::KeyboardState>,
+}
+
 /// Every device answering behind one node: the node itself (direct or Bluetooth) or a receiver's paired slots.
 /// Each is handed over as soon as it is known, as a silent slot takes a while to give up on.
-pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8], mut found: impl FnMut(HidppClient)) {
+/// `known` is the device last found on this node, if it is one with a node of its own.
+pub fn open_node(
+    api: &HidApi,
+    info: &DeviceInfo,
+    skip: &[u8],
+    known: Option<&Profile>,
+    mut found: impl FnMut(HidppClient),
+) {
     let path: &CStr = info.path();
     // Slot 0xFF of a receiver is the receiver itself, which has nothing to offer and may not even say so.
     let own: &[u8] = if is_receiver(info) { &[] } else { &[0xFF] };
@@ -152,6 +184,20 @@ pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8], mut found: impl F
         }
         let Ok(dev) = crate::transport::open(api, path) else { break };
         let mut client = HidppClient::new(dev, dev_idx, info);
+        if let Some(known) = known.filter(|_| dev_idx == 0xFF) {
+            match client.restore(known) {
+                Ok(true) => {
+                    found(client);
+                    break;
+                }
+                // Something else is on the node now: read it from the start.
+                Ok(false) => {}
+                Err(e) => {
+                    log::debug!("[HID++] {path:?} not back yet: {e}");
+                    break;
+                }
+            }
+        }
         // A device that stops answering part way is left for the next scan rather than half known.
         let usable = client.probe().unwrap_or_else(|e| {
             log::debug!("[HID++] slot {dev_idx} on {path:?} skipped: {e}");
@@ -167,6 +213,61 @@ pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8], mut found: impl F
 }
 
 impl HidppClient {
+    /// What to remember of a device. None for one behind a receiver, which stays open.
+    pub fn profile(&self) -> Option<Profile> {
+        (self.dev_idx == 0xFF).then(|| Profile {
+            reprog_idx: self.reprog_idx,
+            dpi_idx: self.dpi_idx,
+            smart_shift_idx: self.smart_shift_idx,
+            smart_shift_enhanced: self.smart_shift_enhanced,
+            wheel_idx: self.wheel_idx,
+            thumb_idx: self.thumb_idx,
+            backlight_idx: self.backlight_idx,
+            battery_idx: self.battery_idx,
+            battery_legacy_idx: self.battery_legacy_idx,
+            battery_voltage_idx: self.battery_voltage_idx,
+            wireless_idx: self.wireless_idx,
+            hosts_idx: self.hosts_idx,
+            change_host_idx: self.change_host_idx,
+            disable_idx: self.disable_idx,
+            divertible: self.divertible.clone(),
+            name: self.name.clone(),
+            unit_id: self.unit_id.clone(),
+            product_ids: self.product_ids.clone(),
+            keyboard: self.keyboard.clone(),
+        })
+    }
+
+    /// Takes a device back from its profile once it answers as it did. False when it answers otherwise.
+    fn restore(&mut self, known: &Profile) -> Result<bool> {
+        if self.find_feature_waking(FEAT_REPROG_V4)? != known.reprog_idx {
+            return Ok(false);
+        }
+        let known = known.clone();
+        self.reprog_idx = known.reprog_idx;
+        self.dpi_idx = known.dpi_idx;
+        self.smart_shift_idx = known.smart_shift_idx;
+        self.smart_shift_enhanced = known.smart_shift_enhanced;
+        self.wheel_idx = known.wheel_idx;
+        self.thumb_idx = known.thumb_idx;
+        self.backlight_idx = known.backlight_idx;
+        self.battery_idx = known.battery_idx;
+        self.battery_legacy_idx = known.battery_legacy_idx;
+        self.battery_voltage_idx = known.battery_voltage_idx;
+        self.wireless_idx = known.wireless_idx;
+        self.hosts_idx = known.hosts_idx;
+        self.change_host_idx = known.change_host_idx;
+        self.disable_idx = known.disable_idx;
+        self.divertible = known.divertible;
+        self.name = known.name;
+        self.unit_id = known.unit_id;
+        self.product_ids = known.product_ids;
+        self.keyboard = known.keyboard;
+        self.restored = true;
+        self.host = self.read_host()?;
+        Ok(true)
+    }
+
     /// Reads which features this slot has. False when nothing usable answers. Writes nothing.
     fn probe(&mut self) -> Result<bool> {
         self.reprog_idx = self.find_feature_waking(FEAT_REPROG_V4)?;

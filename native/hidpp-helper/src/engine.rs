@@ -27,6 +27,9 @@ const STARTING_PAUSE: Duration = Duration::from_secs(1);
 /// How often the receivers plugged in are counted, so one plugged in or pulled out shows at once.
 const RECEIVERS_EVERY: Duration = Duration::from_secs(2);
 const STATUS_EVERY: Duration = Duration::from_secs(10);
+/// Windows says nothing when a Bluetooth device comes back from another computer, so one that is away is
+/// looked for this often.
+const AWAY_EVERY: Duration = Duration::from_secs(1);
 /// How long a tapped key combination stays pressed before its scheduled release.
 const TAP_HOLD: Duration = Duration::from_millis(30);
 
@@ -45,9 +48,12 @@ pub struct DeviceReport {
 /// The device slots already open, which a scan leaves alone.
 type Open = Vec<(String, u8)>;
 
+/// Bluetooth and cabled devices found before, by node. Only Windows drops such a node while the device is away.
+type Known = Mutex<HashMap<String, device::Profile>>;
+
 /// Probes every node for devices that are not open yet, separate receivers at the same time, and
 /// hands each device over as it answers.
-fn find(api: &mut hidapi::HidApi, open: &Open, found: impl Fn(HidppClient) + Sync) {
+fn find(api: &mut hidapi::HidApi, open: &Open, known: &Known, found: impl Fn(HidppClient) + Sync) {
     if let Err(e) = api.refresh_devices() {
         log::warn!("[engine] could not list devices: {e}");
         return;
@@ -67,11 +73,19 @@ fn find(api: &mut hidapi::HidApi, open: &Open, found: impl Fn(HidppClient) + Syn
                 for info in nodes {
                     let path = info.path().to_string_lossy();
                     let skip: Vec<u8> = open.iter().filter(|(p, _)| *p == path).map(|(_, slot)| *slot).collect();
-                    device::open_node(&api, info, &skip, |mut client| {
+                    let lock = || known.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                    let before = lock().get(path.as_ref()).cloned();
+                    device::open_node(&api, info, &skip, before.as_ref(), |mut client| {
                         crate::timing::mark(format_args!("features read: {}", client.name));
-                        client.battery = client.read_battery();
-                        client.refresh_keyboard();
+                        // A device known from before is shown first and asked the rest afterwards.
+                        if !client.restored {
+                            client.battery = client.read_battery();
+                            client.refresh_keyboard();
+                        }
                         crate::timing::mark(format_args!("state read: {}", client.name));
+                        if let Some(profile) = client.profile().filter(|_| cfg!(windows)) {
+                            lock().insert(path.to_string(), profile);
+                        }
                         found(client);
                     });
                 }
@@ -85,9 +99,10 @@ fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
     let mut api = hidapi::HidApi::new()?;
     let (ask, asked) = channel::<Open>();
     std::thread::Builder::new().name("scan".into()).spawn(move || {
+        let known = Known::default();
         for open in asked {
             crate::timing::mark("scan started");
-            find(&mut api, &open, |client| {
+            find(&mut api, &open, &known, |client| {
                 let _ = events.send(Message::Found(Box::new(client)));
             });
             crate::timing::mark("scan finished");
@@ -99,10 +114,11 @@ fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
     Ok(ask)
 }
 
-/// Whether to scan again, going by how long ago the last scan began and ended.
-fn scan_due(running: Duration, began: Option<Duration>, ended: Option<Duration>) -> bool {
+/// Whether to scan again, going by how long ago the last scan began and ended, and whether a device is away.
+fn scan_due(running: Duration, began: Option<Duration>, ended: Option<Duration>, away: bool) -> bool {
     match began {
         None => true,
+        Some(_) if away => ended.is_some_and(|t| t >= AWAY_EVERY),
         Some(_) if running < STARTING => ended.is_some_and(|t| t >= STARTING_PAUSE),
         Some(began) => began >= SCAN_EVERY,
     }
@@ -141,6 +157,9 @@ pub struct Engine {
     listeners: Vec<Listener>,
     /// A device has come into reach that no scan has seen yet.
     scan_wanted: bool,
+    /// The unit ids of the devices found so far, to tell when one of them is away.
+    seen: HashSet<String>,
+    last_away_ask: Instant,
     /// The button or key that last asked for the Actions Ring.
     pub ring_from: Option<&'static str>,
 }
@@ -223,6 +242,8 @@ impl Engine {
             last_receivers: None,
             listeners: Vec::new(),
             scan_wanted: false,
+            seen: HashSet::new(),
+            last_away_ask: Instant::now(),
             ring_from: None,
         })
     }
@@ -392,11 +413,14 @@ impl Engine {
             self.last_scan = None;
         }
         let since = |t: Option<Instant>| t.map(|t| t.elapsed());
-        if !self.scanning && scan_due(self.started.elapsed(), since(self.last_scan), since(self.scan_ended)) {
+        // Linux hears of a device's return from the receiver or the new node.
+        let away = cfg!(windows) && self.device_away();
+        if !self.scanning && scan_due(self.started.elapsed(), since(self.last_scan), since(self.scan_ended), away) {
             self.last_scan = Some(Instant::now());
             self.scanning = self.scanner.send(self.open_slots()).is_ok();
         }
         self.flush_due_releases();
+        self.read_restored();
         let mut ring = false;
         for i in 0..self.clients.len() {
             for event in self.clients[i].poll_events(0) {
@@ -444,7 +468,37 @@ impl Engine {
                 client.ask_status();
             }
         }
+        // One that is still listed while away answers as soon as it is back.
+        if cfg!(windows) && self.last_away_ask.elapsed() >= AWAY_EVERY {
+            self.last_away_ask = Instant::now();
+            self.clients.iter_mut().filter(|c| !c.online).for_each(HidppClient::ask_status);
+        }
         ring
+    }
+
+    /// Whether there is nothing at all, or a device found before cannot be reached now.
+    fn device_away(&self) -> bool {
+        self.clients.is_empty()
+            || self.seen.iter().any(|unit| !self.clients.iter().any(|c| c.online && &c.unit_id == unit))
+    }
+
+    /// A device taken back from its profile is shown first, and only then given its settings and asked how it
+    /// is now.
+    fn read_restored(&mut self) {
+        for i in 0..self.clients.len() {
+            let Some(shown) = &self.reported else { return };
+            if !self.clients[i].restored || !shown.iter().any(|d| d.id == self.clients[i].unit_id) {
+                continue;
+            }
+            self.clients[i].restored = false;
+            self.apply(i, None);
+            let client = &mut self.clients[i];
+            client.ask_status();
+            if !client.is_mouse() {
+                // The channels take a dozen requests and do not change by going away.
+                client.refresh_keyboard_parts(false);
+            }
+        }
     }
 
     fn open_slots(&self) -> Open {
@@ -470,9 +524,15 @@ impl Engine {
             client.thumb_idx,
             client.divertible
         );
+        if !client.unit_id.is_empty() {
+            self.seen.insert(client.unit_id.clone());
+        }
         self.clients.push(client);
         let i = self.clients.len() - 1;
-        self.apply(i, None);
+        // For one known from before, the writes wait until it has been shown.
+        if !self.clients[i].restored {
+            self.apply(i, None);
+        }
         crate::timing::mark(format_args!("ready: {}", self.clients[i].name));
         self.last_hooks = None;
     }
@@ -483,6 +543,7 @@ impl Engine {
         self.clients[i].unpair().map_err(|e| e.to_string())?;
         let mut client = self.clients.remove(i);
         log::info!("[engine] unpaired {}", client.name);
+        self.seen.remove(&client.unit_id);
         // There is nothing left to give the buttons back to.
         client.forget_diversions();
         self.last_hooks = None;
@@ -576,7 +637,7 @@ impl Engine {
     /// One scan, waited for. Used by `--probe`.
     pub fn scan_now(&mut self) -> anyhow::Result<()> {
         let found = Mutex::new(Vec::new());
-        find(&mut hidapi::HidApi::new()?, &self.open_slots(), |client| {
+        find(&mut hidapi::HidApi::new()?, &self.open_slots(), &Known::default(), |client| {
             found.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(client);
         });
         for client in found.into_inner().unwrap_or_else(std::sync::PoisonError::into_inner) {
@@ -968,11 +1029,14 @@ mod tests {
     #[test]
     fn scans_follow_closely_only_just_after_launch() {
         let secs = |s| Some(Duration::from_secs(s));
-        assert!(scan_due(Duration::ZERO, None, None));
-        assert!(!scan_due(Duration::from_secs(5), secs(1), Some(Duration::from_millis(500))));
-        assert!(scan_due(Duration::from_secs(5), secs(2), secs(1)));
-        assert!(!scan_due(Duration::from_secs(60), secs(2), secs(2)));
-        assert!(scan_due(Duration::from_secs(60), secs(10), secs(9)));
+        assert!(scan_due(Duration::ZERO, None, None, false));
+        assert!(!scan_due(Duration::from_secs(5), secs(1), Some(Duration::from_millis(500)), false));
+        assert!(scan_due(Duration::from_secs(5), secs(2), secs(1), false));
+        assert!(!scan_due(Duration::from_secs(60), secs(2), secs(2), false));
+        assert!(scan_due(Duration::from_secs(60), secs(10), secs(9), false));
+        // A device that is away is looked for much sooner.
+        assert!(scan_due(Duration::from_secs(60), secs(2), secs(1), true));
+        assert!(!scan_due(Duration::from_secs(60), secs(2), Some(Duration::from_millis(500)), true));
     }
 
     #[test]

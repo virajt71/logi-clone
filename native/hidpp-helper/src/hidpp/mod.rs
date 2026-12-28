@@ -86,6 +86,8 @@ pub struct HidppClient {
     pub(crate) held: Vec<u16>,
     /// Set for keyboards, once read.
     pub keyboard: Option<keyboard::KeyboardState>,
+    /// Taken from what was read last time, so its state is still to be read again.
+    pub restored: bool,
     /// The receiver this device is paired to, by product id.
     pub receiver: Option<u16>,
     /// How it is connected: "bolt", "unifying", "bluetooth" or "usb".
@@ -137,6 +139,7 @@ impl HidppClient {
             diverted: Vec::new(),
             held: Vec::new(),
             keyboard: None,
+            restored: false,
             receiver: Some(info.product_id()).filter(|pid| receiver::RECEIVERS.contains(pid)),
             connection: status::connection(info.product_id(), info.bus_type(), device::behind_a_receiver(info)),
             name: info.product_string().unwrap_or("Unknown").to_string(),
