@@ -8,7 +8,9 @@ import {
   EMPTY_SNAPSHOT,
   type FlowEngine,
   type FlowListener,
+  type FlowDevice,
   type FlowMouse,
+  type Switched,
   type FlowPeer,
   type FlowSnapshot
 } from '../../shared/flow/types';
@@ -31,8 +33,12 @@ export interface NetworkEngineOptions {
   timeoutMs?: number;
   connectTimeoutMs?: number;
   pairingTimeoutMs?: number;
-  /** Sends a mouse here to another of its hosts; resolves to why it could not, or null. */
-  switchHost?: (mouseId: string, host: number) => Promise<string | null>;
+  /** Sends devices here to other hosts of theirs, in the order given, stopping at the first that fails. */
+  switchHosts?: (moves: { unit: string; host: number }[]) => Promise<Switched>;
+  /** Told that devices are expected to arrive, so that they are looked for. */
+  onExpect?: () => void;
+  /** How long devices have to show up on the computer they were sent to. */
+  arrivalTimeoutMs?: number;
   /** Puts this computer's pointer somewhere; resolves to why it could not, or null. */
   placePointer?: (at: Point) => Promise<string | null>;
   /** Told when another computer has handed the pointer over to this one. */
@@ -75,6 +81,10 @@ interface Link {
   mice?: Map<string, number>;
   /** Waiting for it to say the pointer is in place. */
   entering?: { id: number; done: (error: string | null) => void };
+  /** Devices sent to it and not yet reported as there. */
+  awaiting?: { units: string[]; late: ReturnType<typeof setTimeout> };
+  /** What it last said it sent here: only those may it ask for back. */
+  received?: { units: string[]; at: number };
   lastRx: number;
   timers: ReturnType<typeof setInterval>[];
   killTimer?: ReturnType<typeof setTimeout>;
@@ -87,6 +97,9 @@ const MAX_SIGHTINGS = 256;
 const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 /** How long to wait before dialling a paired computer again. */
 const REDIAL_MS = 5000;
+const DEFAULT_ARRIVAL_MS = 6000;
+/** How long after handing the devices over the other computer may ask for the keyboard back. */
+const RETURN_MS = 10_000;
 
 export class NetworkFlowEngine implements FlowEngine {
   static async create(opts: NetworkEngineOptions): Promise<NetworkFlowEngine> {
@@ -113,7 +126,8 @@ export class NetworkFlowEngine implements FlowEngine {
   private discovering = false;
   private searchExpired = false;
   private error: string | null = null;
-  private mice: FlowMouse[] = [];
+  private devices: FlowDevice[] = [];
+  private readonly watchers = new Set<() => void>();
   private channels: Record<string, number>;
   private screens: Display[] = [];
   private handoffs = 0;
@@ -176,12 +190,12 @@ export class NetworkFlowEngine implements FlowEngine {
     });
   }
 
-  setMice(mice: FlowMouse[]): void {
-    this.mice = mice;
+  setDevices(devices: FlowDevice[]): void {
+    this.devices = devices;
     let changed = false;
-    for (const m of mice) {
-      if (this.channels[m.id] !== m.host) {
-        this.channels[m.id] = m.host;
+    for (const d of devices) {
+      if (this.channels[d.id] !== d.host) {
+        this.channels[d.id] = d.host;
         changed = true;
       }
     }
@@ -189,6 +203,7 @@ export class NetworkFlowEngine implements FlowEngine {
       this.opts.store.saveChannels(this.channels);
       for (const l of this.links) if (l.connected) this.sendMice(l);
     }
+    this.watchers.forEach((w) => w());
     this.publish();
   }
 
@@ -216,6 +231,7 @@ export class NetworkFlowEngine implements FlowEngine {
     if (layout?.offset) this.send(link, { t: 'layout', x: layout.offset.x, y: layout.offset.y, at: layout.at });
   }
 
+  /** Sends the mouse to another computer, and the keyboard with it where that computer can have it. */
   async sendMouse(peerId: string): Promise<string | null> {
     const link = [...this.links].find((l) => l.connected && l.peerId === peerId);
     if (!link) return 'That computer is not connected.';
@@ -224,7 +240,77 @@ export class NetworkFlowEngine implements FlowEngine {
     const host = link.mice?.get(mouse.id);
     if (host === undefined) return 'Switch the mouse to that computer once with its button, so its channel is known.';
     if (host === mouse.host) return 'Both computers report the same channel.';
-    return this.opts.switchHost ? this.opts.switchHost(mouse.id, host) : 'Switching is not available.';
+    if (!this.opts.switchHosts) return 'Switching is not available.';
+    const keyboard = this.keyboardFor(link);
+    const theirs = keyboard && link.mice?.get(keyboard.id);
+    // The keyboard first: if it refuses, the mouse has not moved and the two stay together.
+    const moves = [{ unit: mouse.id, host }];
+    if (keyboard && theirs !== undefined && theirs !== keyboard.host) moves.unshift({ unit: keyboard.id, host: theirs });
+    const { error, moved } = await this.opts.switchHosts(moves);
+    if (!moved.includes(mouse.id)) {
+      if (!keyboard || !moved.includes(keyboard.id)) return error ?? 'The mouse did not switch.';
+      this.send(link, { t: 'moved', units: [keyboard.id] });
+      this.send(link, { t: 'return', units: [keyboard.id] });
+      return `${error ?? 'The mouse did not switch'}. The keyboard is being sent back; if it does not come, press its Easy-Switch key.`;
+    }
+    this.expect(link, moved);
+    if (keyboard && moves.length === 2 && !moved.includes(keyboard.id)) return 'The keyboard could not be reached, so typing stays where it is.';
+    return error;
+  }
+
+  /** Waits to hear that what was sent has arrived, and says so if it has not. */
+  private expect(link: Link, units: string[]): void {
+    clearTimeout(link.awaiting?.late);
+    const late = setTimeout(() => this.arrived(link, []), (this.opts.arrivalTimeoutMs ?? DEFAULT_ARRIVAL_MS) + 2000);
+    link.awaiting = { units, late };
+    this.send(link, { t: 'moved', units });
+  }
+
+  private arrived(link: Link, units: string[]): void {
+    const awaiting = link.awaiting;
+    if (!awaiting) return;
+    clearTimeout(awaiting.late);
+    link.awaiting = undefined;
+    const missing = this.devices.filter((d) => awaiting.units.includes(d.id) && !units.includes(d.id)).map((d) => d.kind);
+    if (missing.length) {
+      this.report(`The ${missing.join(' and ')} did not arrive on ${link.peerName}. Press its Easy-Switch button.`);
+    }
+  }
+
+  /** Resolves to those of `units` that are here, as soon as all are or when time is up. */
+  private present(units: string[]): Promise<string[]> {
+    const here = () => units.filter((u) => this.devices.some((d) => d.id === u && d.online));
+    return new Promise((resolve) => {
+      const done = () => {
+        clearTimeout(late);
+        this.watchers.delete(check);
+        resolve(here());
+      };
+      const check = () => { if (here().length === units.length) done(); };
+      const late = setTimeout(done, this.opts.arrivalTimeoutMs ?? DEFAULT_ARRIVAL_MS);
+      this.watchers.add(check);
+      check();
+    });
+  }
+
+  private async onMoved(link: Link, units: string[]): Promise<void> {
+    link.received = { units, at: Date.now() };
+    this.opts.onExpect?.();
+    this.send(link, { t: 'arrived', units: await this.present(units) });
+  }
+
+  /** The other computer could not send its mouse after its keyboard: give the keyboard back. */
+  private async onReturn(link: Link, units: string[]): Promise<void> {
+    const sent = link.received;
+    // Only what it just sent, so that a device switched by hand is never pulled away.
+    if (!sent || Date.now() - sent.at > RETURN_MS) return;
+    const wanted = units.filter((u) => sent.units.includes(u));
+    link.received = undefined;
+    const moves = (await this.present(wanted)).flatMap((unit) => {
+      const host = link.mice?.get(unit);
+      return host === undefined ? [] : [{ unit, host }];
+    });
+    if (moves.length) await this.opts.switchHosts?.(moves);
   }
 
   /**
@@ -238,6 +324,7 @@ export class NetworkFlowEngine implements FlowEngine {
     // Without a way to move the mouse, the other pointer is left alone.
     if (!link || !mouse || host === undefined || host === mouse.host) return this.report(await this.sendMouse(peerId));
     if (link.entering) return 'A handoff is already under way.';
+    this.error = null;
     const id = ++this.handoffs;
     const ready = await new Promise<string | null>((resolve) => {
       const late = setTimeout(() => link.entering?.done('The other computer did not answer.'), this.opts.enterTimeoutMs ?? 1500);
@@ -267,7 +354,15 @@ export class NetworkFlowEngine implements FlowEngine {
 
   /** The mouse here that the other computer knows, else the first one here. */
   private mouseFor(link?: Link): FlowMouse | undefined {
-    return this.mice.find((m) => link?.mice?.has(m.id)) ?? this.mice[0];
+    const here = this.devices.filter((d) => d.kind === 'mouse' && d.online);
+    const found = here.find((m) => link?.mice?.has(m.id)) ?? here[0];
+    return found && { id: found.id, name: found.name, host: found.host };
+  }
+
+  /** The keyboard the other computer knows, else the first. It may be asleep, so it need not be online. */
+  private keyboardFor(link: Link): FlowDevice | undefined {
+    const all = this.devices.filter((d) => d.kind === 'keyboard');
+    return all.find((k) => link.mice?.has(k.id)) ?? all[0];
   }
 
   async connect(peerId: string): Promise<void> {
@@ -489,6 +584,16 @@ export class NetworkFlowEngine implements FlowEngine {
         link.theirDecision = msg.ok === true;
         this.evaluate(link);
         break;
+      case 'moved':
+      case 'return':
+      case 'arrived': {
+        if (!link.connected || !Array.isArray(msg.units)) break;
+        const units = msg.units.slice(0, 4).filter((u): u is string => typeof u === 'string' && u.length <= 64);
+        if (msg.t === 'moved') void this.onMoved(link, units);
+        else if (msg.t === 'return') void this.onReturn(link, units);
+        else this.arrived(link, units);
+        break;
+      }
       case 'mice':
         if (link.connected && Array.isArray(msg.mice)) {
           link.mice = new Map(msg.mice.slice(0, 8).flatMap((m: { id?: unknown; host?: unknown }) =>
@@ -613,6 +718,7 @@ export class NetworkFlowEngine implements FlowEngine {
     }
     if (link.closeReason && relevant) this.error = REASON_TEXT[link.closeReason];
     link.entering?.done('The connection was closed.');
+    clearTimeout(link.awaiting?.late);
     link.settle?.reject(new Error(link.closeReason ? REASON_TEXT[link.closeReason] : 'The connection was closed.'));
     link.settle = undefined;
     this.publish();
@@ -626,15 +732,18 @@ export class NetworkFlowEngine implements FlowEngine {
 
   private publish(): void {
     const peers = new Map<string, FlowPeer>();
-    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false, host: null, screens: null, offset: null });
+    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false, host: null, screens: null, offset: null, keyboard: null });
     for (const s of this.sightings.values()) {
-      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false, host: null, screens: null, offset: null });
+      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false, host: null, screens: null, offset: null, keyboard: null });
     }
     for (const l of this.links) {
       if (!l.connected || !l.peerId) continue;
       const mouse = this.mouseFor(l);
       const host = (mouse && l.mice?.get(mouse.id)) ?? null;
-      peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host, screens: null, offset: null });
+      const keys = this.keyboardFor(l);
+      const theirs = keys && l.mice?.get(keys.id);
+      const keyboard = !keys ? null : theirs !== undefined && theirs !== keys.host ? 'follows' : 'stays';
+      peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host, screens: null, offset: null, keyboard });
     }
     const list = [...peers.values()].map((p) => {
       const layout = p.paired ? this.layouts[p.id] : undefined;

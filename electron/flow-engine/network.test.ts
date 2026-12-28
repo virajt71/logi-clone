@@ -5,6 +5,10 @@ import { computeSas } from './identity';
 import type { FlowSnapshot } from '../../shared/flow/types';
 
 const live: NetworkFlowEngine[] = [];
+type Moves = { unit: string; host: number }[];
+const all = (moves: Moves) => ({ error: null, moved: moves.map((m) => m.unit) });
+const mouseAt = (host: number) => ({ id: 'm1', name: 'Mouse', host, kind: 'mouse' as const, online: true });
+const keysAt = (host: number, online = true) => ({ id: 'k1', name: 'Keys', host, kind: 'keyboard' as const, online });
 async function make(name: string, store = new MemoryStore(), extra = {}) {
   const e = await NetworkFlowEngine.create({ name, store, port: 0, enableDiscovery: false, ...extra });
   live.push(e);
@@ -113,11 +117,11 @@ describe('computeSas', () => {
 
 describe('NetworkFlowEngine mouse', () => {
   async function paired(switched: [string, number][]) {
-    const a = await make('A', new MemoryStore(), { switchHost: async (id: string, host: number) => { switched.push([id, host]); return null; } });
+    const a = await make('A', new MemoryStore(), { switchHosts: async (moves: Moves) => { switched.push(...moves.map((m): [string, number] => [m.unit, m.host])); return all(moves); } });
     const b = await make('B');
     // B is host 0 for this mouse, and has said so since the mouse was last there.
-    b.e.setMice([{ id: 'm1', name: 'Mouse', host: 0 }]);
-    b.e.setMice([]);
+    b.e.setDevices([mouseAt(0)]);
+    b.e.setDevices([]);
     const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
     await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
     a.e.confirmPairing(true);
@@ -129,7 +133,7 @@ describe('NetworkFlowEngine mouse', () => {
   it('sends the mouse to the channel the other computer reported', async () => {
     const switched: [string, number][] = [];
     const { a, b } = await paired(switched);
-    a.e.setMice([{ id: 'm1', name: 'Mouse', host: 1 }]);
+    a.e.setDevices([mouseAt(1)]);
     const snapshot = await waitFor(a.e, (s) => s.peers.some((p) => p.host === 0));
     expect(snapshot.mouse?.host).toBe(1);
     expect(await a.e.sendMouse(b.e.identity.id)).toBeNull();
@@ -140,7 +144,7 @@ describe('NetworkFlowEngine mouse', () => {
     const switched: [string, number][] = [];
     const { a, b } = await paired(switched);
     expect(await a.e.sendMouse(b.e.identity.id)).toMatch(/No mouse/);
-    a.e.setMice([{ id: 'other', name: 'Mouse', host: 1 }]);
+    a.e.setDevices([{ ...mouseAt(1), id: 'other' }]);
     expect(await a.e.sendMouse(b.e.identity.id)).toMatch(/once/);
     expect(await a.e.sendMouse('nobody')).toMatch(/not connected/);
     expect(switched).toEqual([]);
@@ -170,7 +174,7 @@ describe('NetworkFlowEngine handoff', () => {
   async function pair(bOptions: Record<string, unknown> = {}) {
     const log: string[] = [];
     const options = (name: string) => ({
-      switchHost: async (_id: string, host: number) => { log.push(`${name} switches to ${host}`); return null; },
+      switchHosts: async (moves: Moves) => { log.push(...moves.map((m) => `${name} switches to ${m.host}`)); return all(moves); },
       placePointer: async (at: { x: number; y: number }) => { log.push(`${name} places ${at.x},${at.y}`); return null; },
       onArrival: () => { log.push(`${name} arrival`); },
       enterTimeoutMs: 500
@@ -179,7 +183,7 @@ describe('NetworkFlowEngine handoff', () => {
     const b = await make('B', new MemoryStore(), { ...options('B'), ...bOptions });
     for (const [x, host] of [[a, 1], [b, 0]] as const) {
       x.e.setScreens([{ x: 0, y: 0, width: 1920, height: 1080, label: 's' }]);
-      x.e.setMice([{ id: 'm1', name: 'Mouse', host }]);
+      x.e.setDevices([mouseAt(host)]);
     }
     const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
     await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
@@ -213,5 +217,74 @@ describe('NetworkFlowEngine handoff', () => {
     await waitFor(a.e, (s) => !s.peers.some((p) => p.connected));
     expect(await a.e.handoff(b.e.identity.id, { x: 24, y: 300 })).toMatch(/not connected/);
     expect(log.filter((l) => l.includes('switches'))).toEqual([]);
+  });
+});
+
+describe('NetworkFlowEngine keyboard follow', () => {
+  /** A has both devices; B has seen them before. `refuse` names a device A cannot switch. */
+  async function pair(refuse?: 'm1' | 'k1', bKnowsKeyboard = true) {
+    const log: string[] = [];
+    const switcher = (name: string) => async (moves: Moves) => {
+      const moved: string[] = [];
+      for (const m of moves) {
+        if (name === 'A' && m.unit === refuse) return { error: 'refused', moved };
+        log.push(`${name} sends ${m.unit} to ${m.host}`);
+        moved.push(m.unit);
+      }
+      return { error: null, moved };
+    };
+    const options = (name: string) => ({ switchHosts: switcher(name), arrivalTimeoutMs: 300 });
+    const a = await make('A', new MemoryStore(), options('A'));
+    const b = await make('B', new MemoryStore(), options('B'));
+    b.e.setDevices(bKnowsKeyboard ? [mouseAt(0), keysAt(2)] : [mouseAt(0)]);
+    b.e.setDevices([]);
+    a.e.setDevices([mouseAt(1), keysAt(1)]);
+    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await connected;
+    await waitFor(a.e, (s) => s.peers.some((p) => p.host === 0));
+    return { a, b, log };
+  }
+
+  it('sends the keyboard first, each to its own channel, and hears that both arrived', async () => {
+    const { a, b, log } = await pair();
+    expect(a.e.getSnapshot().peers[0].keyboard).toBe('follows');
+    expect(await a.e.sendMouse(b.e.identity.id)).toBeNull();
+    expect(log).toEqual(['A sends k1 to 2', 'A sends m1 to 0']);
+    b.e.setDevices([mouseAt(0), keysAt(2)]);
+    await new Promise((r) => setTimeout(r, 600));
+    expect(a.e.getSnapshot().error).toBeNull();
+  });
+
+  it('says so when a device does not arrive', async () => {
+    const { a, b } = await pair();
+    await a.e.sendMouse(b.e.identity.id);
+    b.e.setDevices([mouseAt(0)]);
+    const s = await waitFor(a.e, (x) => x.error !== null);
+    expect(s.error).toMatch(/keyboard did not arrive/);
+  });
+
+  it('moves the mouse alone when the other computer has not seen the keyboard', async () => {
+    const { a, b, log } = await pair(undefined, false);
+    expect(a.e.getSnapshot().peers[0].keyboard).toBe('stays');
+    expect(await a.e.sendMouse(b.e.identity.id)).toBeNull();
+    expect(log).toEqual(['A sends m1 to 0']);
+  });
+
+  it('moves nothing when the keyboard refuses', async () => {
+    const { a, b, log } = await pair('k1');
+    expect(await a.e.sendMouse(b.e.identity.id)).toBe('refused');
+    expect(log).toEqual([]);
+  });
+
+  it('has the keyboard sent back when the mouse refuses after it left', async () => {
+    const { a, b, log } = await pair('m1');
+    b.e.setDevices([keysAt(2)]);
+    expect(await a.e.sendMouse(b.e.identity.id)).toMatch(/sent back/);
+    await new Promise((r) => setTimeout(r, 500));
+    // B returns it to A's channel for it.
+    expect(log).toEqual(['A sends k1 to 2', 'B sends k1 to 1']);
   });
 });

@@ -35,7 +35,7 @@ pub enum Message {
     /// Put a mouse's own settings back: the number to answer with, its unit id and the values.
     ResetMouse(u32, String, u16, config::SmartShift),
     /// Send a device to another computer: the number to answer with, its unit id and the host.
-    SwitchHost(u32, String, u8),
+    SwitchHost(u32, Vec<(String, u8)>),
     /// Put the cursor somewhere: the number to answer with and the place.
     Warp(u32, f64, f64),
     /// Open pairing on this receiver.
@@ -51,6 +51,13 @@ pub enum Message {
     Scanned,
     /// The app has gone.
     Quit,
+}
+
+/// One device to send, and the Easy-Switch host (from 0) to send it to.
+#[derive(serde::Deserialize)]
+struct Move {
+    unit: String,
+    host: u8,
 }
 
 #[derive(serde::Deserialize)]
@@ -86,8 +93,7 @@ enum Request {
     #[serde(rename = "switch-host")]
     SwitchHost {
         id: u32,
-        unit: String,
-        host: u8,
+        moves: Vec<Move>,
     },
     #[serde(rename = "reset-mouse", rename_all = "camelCase")]
     ResetMouse {
@@ -114,7 +120,7 @@ struct Pending {
     refresh: Option<bool>,
     remove: Vec<(u32, String)>,
     reset: Vec<(u32, String, u16, config::SmartShift)>,
-    switch: Vec<(u32, String, u8)>,
+    switch: Vec<(u32, Vec<(String, u8)>)>,
     warp: Vec<(u32, f64, f64)>,
 }
 
@@ -227,8 +233,8 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::ResetMouse { id, unit, dpi, smart_shift }) => {
                     let _ = tx.send(Message::ResetMouse(id, unit, dpi, smart_shift));
                 }
-                Ok(Request::SwitchHost { id, unit, host }) => {
-                    let _ = tx.send(Message::SwitchHost(id, unit, host));
+                Ok(Request::SwitchHost { id, moves }) => {
+                    let _ = tx.send(Message::SwitchHost(id, moves.into_iter().map(|m| (m.unit, m.host)).collect()));
                 }
                 Ok(Request::Warp { id, x, y }) => {
                     let _ = tx.send(Message::Warp(id, x, y));
@@ -279,7 +285,7 @@ fn main() -> anyhow::Result<()> {
                 Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
                 Message::Remove(id, unit) => pending.remove.push((id, unit)),
                 Message::ResetMouse(id, unit, dpi, smart_shift) => pending.reset.push((id, unit, dpi, smart_shift)),
-                Message::SwitchHost(id, unit, host) => pending.switch.push((id, unit, host)),
+                Message::SwitchHost(id, moves) => pending.switch.push((id, moves)),
                 Message::Warp(id, x, y) => pending.warp.push((id, x, y)),
                 Message::Pair(receiver) => pairing.start(&receiver),
                 Message::CancelPairing => pairing.cancel(),
@@ -317,11 +323,12 @@ fn main() -> anyhow::Result<()> {
             answer("warp", vec![id], engine.place_pointer(x, y));
         }
         // Last, so that what was changed with it is written while the device is still here.
-        for (id, unit, host) in pending.switch {
-            answer("switch-host", vec![id], engine.switch_host(&unit, host));
-        }
         for (id, unit) in pending.remove {
             answer("remove", vec![id], engine.remove(&unit));
+        }
+        for (id, moves) in pending.switch {
+            let (moved, error) = engine.switch_hosts(&moves);
+            answers.push(serde_json::json!({ "type": "switch-host", "id": id, "error": error, "moved": moved }));
         }
         // Reading comes after writing, so that it never holds a change up.
         if let Some(hosts) = pending.refresh {

@@ -35,6 +35,12 @@ export function FlowScreen() {
             <p>Switch the mouse to {p.name} once with its Easy-Switch button, then back.</p>
           )}
           {p.connected && p.host !== null && <p>Easy-Switch channel {p.host + 1}</p>}
+          {p.connected && p.keyboard === 'follows' && <p>The keyboard will follow the mouse.</p>}
+          {p.connected && p.keyboard === 'stays' && (
+            <p role="status">
+              The keyboard will stay on this computer. Press its Easy-Switch key for {p.name}, then the key to come back.
+            </p>
+          )}
           <div className="actions">
             {p.connected && mouse && p.host !== null && (
               <button className="primary" disabled={sending} onClick={() => sendMouse(p.id)}>SEND MOUSE</button>

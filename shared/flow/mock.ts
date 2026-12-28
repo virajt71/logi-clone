@@ -41,7 +41,7 @@ export class MockFlowEngine implements FlowEngine {
   confirmPairing(): void {}
   forget(): void {}
   start(): void {}
-  setMice(): void {}
+  setDevices(): void {}
   setScreens(): void {}
   setLayout(): void {}
 

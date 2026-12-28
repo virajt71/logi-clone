@@ -238,6 +238,14 @@ fn lock_light(event: &InputEvent) -> Option<LedType> {
     }
 }
 
+/// Whether any key is down on these keyboards, grabbed or not.
+pub fn keys_held(products: &HashSet<u16>) -> bool {
+    keyboards(products)
+        .iter()
+        .filter_map(|path| Device::open(path).ok())
+        .any(|device| device.get_key_state().is_ok_and(|keys| keys.iter().next().is_some()))
+}
+
 /// Whether a mouse button is down on any of these mice, grabbed or not.
 pub fn button_held(products: &HashSet<u16>) -> bool {
     mice(products).iter().filter_map(|path| Device::open(path).ok()).any(|device| {

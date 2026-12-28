@@ -57,11 +57,11 @@ async function chosenApp(file: string): Promise<AppInfo> {
 }
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
-async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival'>): Promise<FlowEngine> {
+async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect'>): Promise<FlowEngine> {
   if (process.env.FLOW_ENGINE === 'mock') return new MockFlowEngine();
   return NetworkFlowEngine.create({
     name: os.hostname(),
-    switchHost: (id, host) => helper.switchHost(id, host),
+    switchHosts: (moves) => helper.switchHosts(moves),
     ...hooks,
     store: new FileStore(path.join(app.getPath('userData'), 'flow'))
   });
@@ -292,14 +292,15 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
     const error = await network?.handoff(peerId, to);
     if (error) console.warn(`[flow] not crossed: ${error}`);
   });
-  const engine = await createEngine(helper, { placePointer: (at) => placePointer(helper, at), onArrival: () => trigger.arrived() });
+  const engine = await createEngine(helper, { placePointer: (at) => placePointer(helper, at), onArrival: () => trigger.arrived(), onExpect: () => helper.rescan() });
   if (engine instanceof NetworkFlowEngine) network = engine;
   const edges = setUpEdges(engine, trigger);
-  const miceHere = (devices: ConnectedDevice[]) => engine.setMice(devices.flatMap((d) =>
-    d.kind === 'mouse' && d.online && d.host && d.id ? [{ id: d.id, name: d.name, host: d.host.current }] : []));
+  // A keyboard is passed on even when it looks away: idle, it may only be asleep.
+  const devicesHere = (devices: ConnectedDevice[]) => engine.setDevices(devices.flatMap((d) =>
+    d.host && d.id ? [{ id: d.id, name: d.name, kind: d.kind, online: d.online, host: d.host.current }] : []));
   const report = helper.onDevices;
-  helper.onDevices = (devices) => { report(devices); miceHere(devices); };
-  miceHere(helper.devices);
+  helper.onDevices = (devices) => { report(devices); devicesHere(devices); };
+  devicesHere(helper.devices);
   // Monitors may be announced one at a time after start-up, so each change is passed on.
   const monitors = () => engine.setScreens(screen.getAllDisplays().map((d) => ({ ...d.bounds, label: d.label })));
   screen.on('display-added', monitors);

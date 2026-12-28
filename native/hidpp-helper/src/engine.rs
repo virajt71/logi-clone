@@ -532,18 +532,39 @@ impl Engine {
         pointer.place(x, y).map_err(|e| e.to_string())
     }
 
-    /// Sends one device to another computer. It shows as away until it is switched back.
-    pub fn switch_host(&mut self, unit: &str, host: u8) -> Result<(), String> {
-        let client =
-            self.clients.iter_mut().find(|c| c.unit_id == unit && c.online).ok_or("That device is not connected")?;
-        // Switching would leave the button down here: a drag in progress stays where it is.
-        if client.is_mouse() && hook::button_held(&client.product_ids.iter().copied().collect()) {
-            return Err("A mouse button is held down".into());
+    /// Sends devices to other computers, in the order given (the keyboard before the mouse, so that a
+    /// refusal leaves both where they are). Returns the ones that left, and why it stopped, if it did.
+    /// A keyboard that cannot be reached is passed over: the mouse may still go.
+    pub fn switch_hosts(&mut self, moves: &[(String, u8)]) -> (Vec<String>, Option<String>) {
+        let mut moved = Vec::new();
+        // Nothing moves while anything is held down: it would stay down here.
+        for (unit, _) in moves {
+            let Some(client) = self.clients.iter().find(|c| &c.unit_id == unit) else { continue };
+            let products = client.product_ids.iter().copied().collect();
+            if client.is_mouse() && hook::button_held(&products) {
+                return (moved, Some("A mouse button is held down".into()));
+            }
+            if !client.is_mouse() && hook::keys_held(&products) {
+                return (moved, Some("A key is held down".into()));
+            }
         }
-        client.change_host(host).map_err(|e| {
-            log::warn!("[engine] switch {}: {e}", client.name);
-            e.to_string()
-        })
+        self.release_all_pressed();
+        for (unit, host) in moves {
+            let found = self.clients.iter_mut().find(|c| &c.unit_id == unit);
+            let Some(client) = found else { continue };
+            if !client.reachable_for_switch() {
+                if client.is_mouse() {
+                    return (moved, Some("The mouse is not connected".into()));
+                }
+                continue;
+            }
+            if let Err(e) = client.change_host(*host) {
+                log::warn!("[engine] switch {}: {e}", client.name);
+                return (moved, Some(e.to_string()));
+            }
+            moved.push(unit.clone());
+        }
+        (moved, None)
     }
 
     pub fn scan_finished(&mut self) {

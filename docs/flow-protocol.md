@@ -41,4 +41,11 @@ The computer with the mouse sends `{t:"enter", id, x, y}`: put your pointer here
 answers `{t:"entered", id, error}` with `error` null once it has. Only then does the sender switch the mouse to the
 receiver's host. No answer, or an error, means nothing is switched.
 
+## Keyboard
+The `mice` list carries every device's channel, keyboards included. The computer that has the devices switches the
+keyboard, then the mouse, and sends `{t:"moved", units:[id]}` for those that left. The receiver looks for them and
+answers `{t:"arrived", units}` with those it has, within 6 s. If the keyboard left and the mouse did not, the sender
+also sends `{t:"return", units}`; the receiver switches those back to the sender's channel, and only for devices just
+announced by `moved`.
+
 Later feature messages (input crossing, clipboard, files) are added as new `t` values after `ready`.

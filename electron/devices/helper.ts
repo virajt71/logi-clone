@@ -52,7 +52,7 @@ export class DeviceHelper {
   private pairing = false;
   private child: ChildProcessWithoutNullStreams | null = null;
   private asked = 0;
-  private readonly waiting = new Map<number, (error: string | null) => void>();
+  private readonly waiting = new Map<number, (error: string | null, moved?: unknown) => void>();
   private config: HelperConfig | null = null;
   private delay = FIRST_DELAY;
   private timer: NodeJS.Timeout | undefined;
@@ -142,9 +142,16 @@ export class DeviceHelper {
     return this.ask({ type: 'reset-mouse', unit, ...defaults }, 'The mouse did not answer');
   }
 
-  /** Sends a device to another of its Easy-Switch hosts, from 0. Resolves like `setBacklight`. */
-  switchHost(unit: string, host: number): Promise<string | null> {
-    return this.ask({ type: 'switch-host', unit, host }, 'The mouse did not answer');
+  /**
+   * Sends devices to other Easy-Switch hosts of theirs (from 0), in the order given. Says which left, and
+   * why it stopped if it did.
+   */
+  async switchHosts(moves: { unit: string; host: number }[]): Promise<{ error: string | null; moved: string[] }> {
+    let moved: string[] = [];
+    const error = await this.ask({ type: 'switch-host', moves }, 'The devices did not answer', (answer) => {
+      if (Array.isArray(answer)) moved = answer.filter((u): u is string => typeof u === 'string');
+    });
+    return { error, moved };
   }
 
   /** Puts the cursor somewhere: fractions of the whole desktop on Linux, physical pixels on Windows. */
@@ -156,12 +163,13 @@ export class DeviceHelper {
     this.request({ type: 'refresh', hosts });
   }
 
-  private ask(message: object, silent = 'The keyboard did not answer'): Promise<string | null> {
+  private ask(message: object, silent = 'The keyboard did not answer', also?: (moved: unknown) => void): Promise<string | null> {
     const id = ++this.asked;
     if (!this.request({ ...message, id })) return Promise.resolve('The device helper is not running');
     return new Promise((resolve) => {
       const late = setTimeout(() => this.waiting.get(id)?.(silent), ANSWER);
-      this.waiting.set(id, (error) => {
+      this.waiting.set(id, (error, moved) => {
+        also?.(moved);
         clearTimeout(late);
         this.waiting.delete(id);
         resolve(error);
@@ -198,7 +206,7 @@ export class DeviceHelper {
   }
 
   private receive(line: string): void {
-    let message: { type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown; ids?: unknown };
+    let message: { moved?: unknown; type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown; ids?: unknown };
     try {
       message = JSON.parse(line);
     } catch {
@@ -209,7 +217,7 @@ export class DeviceHelper {
       this.onFocus(message.ids.filter((i): i is string => typeof i === 'string'));
     }
     else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse' || message?.type === 'switch-host' || message?.type === 'warp') && typeof message.id === 'number') {
-      this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
+      this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null, message.moved);
     }
     else if (message?.type === 'receivers' && Array.isArray(message.receivers)) {
       this.receivers = message.receivers as Receiver[];

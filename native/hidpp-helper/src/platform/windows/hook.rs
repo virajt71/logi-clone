@@ -144,6 +144,14 @@ impl Drop for Hook {
     }
 }
 
+/// Whether any key is down. Windows does not say on which keyboard, so any of them counts.
+pub fn keys_held(_: &HashSet<u16>) -> bool {
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState;
+    // The codes below 8 are the mouse buttons.
+    // SAFETY: the call only reads the state of a key.
+    (0x08..=0xFE).any(|key| unsafe { GetAsyncKeyState(key) } < 0)
+}
+
 /// Whether a mouse button is down. Windows does not say which mouse, so any of them counts.
 pub fn button_held(_: &HashSet<u16>) -> bool {
     use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_MBUTTON, VK_RBUTTON};

@@ -17,9 +17,28 @@ export interface FlowPeer {
   screens: Display[] | null;
   /** Where its desktop sits in this computer's coordinates; null until someone places it. */
   offset: Point | null;
+  /** Whether the keyboard goes with the mouse to that computer; null when there is no keyboard here. */
+  keyboard: 'follows' | 'stays' | null;
 }
 
 /** A mouse connected to this computer that can be sent to another. */
+/** A device as this computer sees it, whether it is here now or has gone to another computer. */
+export interface FlowDevice {
+  id: string;
+  name: string;
+  /** The Easy-Switch host (from 0) this computer is. */
+  host: number;
+  kind: 'mouse' | 'keyboard';
+  online: boolean;
+}
+
+/** What one request to move devices did. */
+export interface Switched {
+  error: string | null;
+  /** The ids of the devices that left. */
+  moved: string[];
+}
+
 export interface FlowMouse {
   /** The device's own unit id, the same on every computer. */
   id: string;
@@ -63,8 +82,8 @@ export interface FlowEngine {
   confirmPairing(accept: boolean): void;
   /** Stay reachable by paired computers, and connect to them when they appear. */
   start(): void;
-  /** The mice that are here now. */
-  setMice(mice: FlowMouse[]): void;
+  /** The devices this computer knows, now and whenever they change. */
+  setDevices(devices: FlowDevice[]): void;
   /** This computer's monitors, now and whenever they change. */
   setScreens(screens: Display[]): void;
   /** Put a paired computer's desktop here, relative to this one's. */

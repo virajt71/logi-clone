@@ -28,6 +28,20 @@ impl HidppClient {
         Ok(self.request(idx, 0, &[], 1000)?.and_then(|data| parse(&data)))
     }
 
+    /// Wakes a device about to be switched. False when it cannot be reached: an idle one may be called
+    /// unreachable at first, so it is asked a few times.
+    pub fn reachable_for_switch(&mut self) -> bool {
+        let Some(idx) = self.change_host_idx else { return false };
+        for _ in 0..5 {
+            if matches!(self.request_waking(idx, 0, &[]), Ok(Some(_))) {
+                self.heard();
+                return true;
+            }
+            std::thread::sleep(Duration::from_millis(200));
+        }
+        false
+    }
+
     /// Sends the device to another computer. Nothing is answered when this works, as the link is already
     /// gone, so it has worked once the device stops answering here.
     pub fn change_host(&mut self, host: u8) -> Result<()> {
