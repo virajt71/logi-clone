@@ -1,4 +1,5 @@
 use super::*;
+use std::cell::Cell;
 
 /// A receiver that acknowledges every register and, once a given command arrives, sends its notifications.
 #[derive(Default)]
@@ -10,6 +11,8 @@ struct Fake {
     /// Fails reads once this register has been written.
     unplug_after: Option<u8>,
     refuse: Option<u8>,
+    /// Questions about this entry left without an answer before one is given.
+    silent: Cell<(u8, u32)>,
 }
 
 fn report(bytes: &[u8]) -> Vec<u8> {
@@ -31,6 +34,8 @@ impl Port for Fake {
         let mut pending = self.pending.borrow_mut();
         if self.refuse == Some(register) {
             pending.push_back(report(&[0x10, 0xFF, 0x8F, sub, register, 0x05]));
+        } else if sub == GET_LONG_REGISTER && self.silent.get().0 == first && self.silent.get().1 > 0 {
+            self.silent.set((first, self.silent.get().1 - 1));
         } else if sub == GET_LONG_REGISTER {
             // Only slot 1 is taken, by a keyboard, until a new device is paired into slot 2.
             let entry = match first {
@@ -181,6 +186,50 @@ fn a_new_slot_counts_before_its_link_is_up() {
     ];
     let fake = Fake { script: vec![(UNIFYING_PAIRING, 0x01, notices)], ..Fake::default() };
     assert!(matches!(run(&fake, Kind::Unifying, false).last(), Some(Progress::Success { .. })));
+}
+
+#[test]
+fn a_receiver_slow_to_list_the_new_device_is_asked_again() {
+    // As on real hardware: paired, then no answer about the new slot.
+    let notices = vec![
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x01, 0]),
+        report(&[0x10, 0x02, DEVICE_CONNECTION, 0x04, 0x62, 0x82, 0x40]),
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x00, 0]),
+    ];
+    let script = vec![(UNIFYING_PAIRING, 0x01, notices)];
+    // Asked once before pairing, which is answered; the two after it are not.
+    let fake = Fake { script, ..Fake::default() };
+    let mut said = Vec::new();
+    pair(&fake, Kind::Unifying, &AtomicBool::new(false), quick(), &mut |p| {
+        if p == Progress::Searching {
+            fake.silent.set((0x21, 2));
+        }
+        said.push(p);
+    });
+    assert!(matches!(said.last(), Some(Progress::Success { .. })), "{said:?}");
+}
+
+#[test]
+fn a_notice_without_a_pairing_entry_is_not_success() {
+    // Slot 3 has no entry in this receiver, whatever its notice says.
+    let notices = vec![
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x01, 0]),
+        report(&[0x10, 0x03, DEVICE_CONNECTION, 0x04, 0x02, 0x82, 0x40]),
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x00, 0]),
+    ];
+    let fake = Fake { script: vec![(UNIFYING_PAIRING, 0x01, notices)], ..Fake::default() };
+    assert!(matches!(run(&fake, Kind::Unifying, false).last(), Some(Progress::Failed { .. })));
+}
+
+#[test]
+fn a_paired_device_reconnecting_is_named_and_not_called_a_pairing() {
+    let notices = vec![
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x01, 0]),
+        report(&[0x10, 0x01, DEVICE_CONNECTION, 0x04, 0xA2, 0x82, 0x40]),
+        report(&[0x10, 0xFF, UNIFYING_LOCK, 0x00, 0x01]),
+    ];
+    let fake = Fake { script: vec![(UNIFYING_PAIRING, 0x01, notices)], ..Fake::default() };
+    assert!(matches!(run(&fake, Kind::Unifying, false).last(), Some(Progress::Existing { .. })));
 }
 
 #[test]

@@ -89,11 +89,26 @@ pub fn receivers() -> Vec<Receiver> {
 #[serde(tag = "state", rename_all = "lowercase")]
 pub enum Progress {
     Searching,
-    Found { name: String },
-    Passkey { name: String, passkey: String, clicks: Option<Vec<&'static str>> },
-    Success { name: String, kind: Option<&'static str> },
+    Found {
+        name: String,
+    },
+    Passkey {
+        name: String,
+        passkey: String,
+        clicks: Option<Vec<&'static str>>,
+    },
+    Success {
+        name: String,
+        kind: Option<&'static str>,
+    },
     Timeout,
-    Failed { error: String },
+    /// Nothing new, but a device the receiver already lists connected while it was open.
+    Existing {
+        name: String,
+    },
+    Failed {
+        error: String,
+    },
     Cancelled,
 }
 
@@ -168,6 +183,21 @@ impl<P: Port> Session<'_, P> {
         bail!("The receiver did not answer")
     }
 
+    /// Reads a pairing entry, asking again when nothing comes back: a real receiver left the question
+    /// unanswered just after pairing a mouse. Only for reads, which do no harm twice.
+    fn entry(&self, entry: u8) -> Result<Answer> {
+        for _ in 0..3 {
+            match self.ask(GET_LONG_REGISTER, PAIRING_INFORMATION, &[entry]) {
+                // The receiver has gone; asking again would say less about why.
+                Err(e) if e.downcast_ref::<hidapi::HidError>().is_none() => {
+                    log::debug!("[pairing] no answer about entry 0x{entry:02X}, asking again");
+                }
+                answer => return answer,
+            }
+        }
+        self.ask(GET_LONG_REGISTER, PAIRING_INFORMATION, &[entry])
+    }
+
     fn command(&self, sub: u8, register: u8, params: &[u8]) -> Result<()> {
         self.ask(sub, register, params)?
             .map(drop)
@@ -196,14 +226,11 @@ impl<P: Port> Session<'_, P> {
 
     /// The kind of the device in a Unifying slot, or None when the slot is empty.
     fn unifying_slot(&self, slot: u8) -> Result<Option<Option<&'static str>>> {
-        Ok(self
-            .ask(GET_LONG_REGISTER, PAIRING_INFORMATION, &[0x20 + slot - 1])?
-            .ok()
-            .map(|info| info.get(7).and_then(|k| kind_name(k & 0x0F))))
+        Ok(self.entry(0x20 + slot - 1)?.ok().map(|info| info.get(7).and_then(|k| kind_name(k & 0x0F))))
     }
 
     fn unifying_name(&self, slot: u8) -> String {
-        let reply = self.ask(GET_LONG_REGISTER, PAIRING_INFORMATION, &[0x40 + slot - 1]).ok().and_then(|a| a.ok());
+        let reply = self.entry(0x40 + slot - 1).ok().and_then(|a| a.ok());
         reply
             .and_then(|r| {
                 let len = usize::from(*r.get(1)?).min(r.len().saturating_sub(2));
@@ -224,6 +251,7 @@ impl<P: Port> Session<'_, P> {
         say(Progress::Searching);
         let mut deadline = Instant::now() + self.limits.search;
         let (mut added, mut closed) = (None, false);
+        let mut reconnected = None;
         let end = loop {
             let raw = match self.next(deadline)? {
                 Ok(raw) => raw,
@@ -238,6 +266,8 @@ impl<P: Port> Session<'_, P> {
                         break End::Timeout;
                     }
                 }
+                // One already paired coming into reach is not a new pairing, but worth saying.
+                DEVICE_CONNECTION if known.contains(&raw[1]) && raw[4] & 0x40 == 0 => reconnected = Some(raw[1]),
                 UNIFYING_LOCK if raw[1] == RECEIVER => {
                     if raw[4] > 0x01 {
                         bail!(match raw[4] {
@@ -263,12 +293,18 @@ impl<P: Port> Session<'_, P> {
             let _ = self.command(SET_SHORT, UNIFYING_PAIRING, &[0x02, 0, 0]);
         }
         if let Some(slot) = added {
-            let kind = self.unifying_slot(slot)?.flatten();
+            // The notice says a device spoke up; only the receiver's own entry says it is paired.
+            let Some(kind) = self.unifying_slot(slot)? else {
+                bail!("The receiver did not keep the pairing. Switch the device off and try again");
+            };
             return Ok(Progress::Success { name: self.unifying_name(slot), kind });
         }
         Ok(match end {
             End::Cancelled => Progress::Cancelled,
-            End::Timeout => Progress::Timeout,
+            End::Timeout => match reconnected {
+                Some(slot) => Progress::Existing { name: self.unifying_name(slot) },
+                None => Progress::Timeout,
+            },
         })
     }
 

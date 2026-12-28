@@ -44,6 +44,11 @@ impl Pairing {
         let thread = std::thread::spawn(move || {
             pairing::pair(&device, receiver.kind, &flag, Limits::default(), &mut |progress| {
                 // A cancel that the app asked for needs no announcing to it.
+                // The passkey is for the screen alone.
+                match &progress {
+                    Progress::Passkey { .. } => log::info!("[pairing] {:?}: waiting for the passkey", receiver.kind),
+                    other => log::info!("[pairing] {:?}: {other:?}", receiver.kind),
+                }
                 if progress != Progress::Cancelled {
                     let _ = events.send(Message::Paired(progress));
                 }

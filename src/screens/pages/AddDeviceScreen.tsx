@@ -19,9 +19,9 @@ const STEPS: Record<ReceiverKind, string[]> = {
     'Keep it close to the receiver.'
   ],
   unifying: [
-    'Switch the mouse or keyboard off.',
+    'Now, while this screen is waiting, switch the mouse or keyboard off.',
     'Switch it on again, close to the receiver.',
-    'Do not hold Easy-Switch until it blinks: that is for Bluetooth and Bolt.'
+    'Holding Easy-Switch until it blinks is not enough: that is for Bluetooth and Bolt.'
   ]
 };
 
@@ -115,7 +115,7 @@ function ReceiverPairing({ receiver, onBack }: { receiver: Receiver; onBack(): v
   switch (pairing.state) {
     case 'searching':
       return (
-        <Stage icon={icon} title={`Searching with ${name}…`} busy actions={cancel}>
+        <Stage icon={icon} title={receiver.kind === 'unifying' ? 'Switch the device off, then on' : `Searching with ${name}…`} busy actions={cancel}>
           <ol>{STEPS[receiver.kind].map((step) => <li key={step}>{step}</li>)}</ol>
         </Stage>
       );
@@ -135,12 +135,21 @@ function ReceiverPairing({ receiver, onBack }: { receiver: Receiver; onBack(): v
         </Stage>
       );
     case 'timeout':
-      return (
+      return receiver.kind === 'unifying' ? (
+        <Stage icon="!" title="The receiver heard no new device" actions={retry}>
+          <p>Press TRY AGAIN, then switch the device off and on with its power switch while it searches.</p>
+          <p>Holding Easy-Switch until it blinks does not reach a Unifying receiver.</p>
+        </Stage>
+      ) : (
         <Stage icon="!" title="No device was paired" actions={retry}>
-          <p>The receiver stopped waiting. {receiver.kind === 'unifying'
-            ? 'Try again, and switch the device off and on while it searches.'
-            : 'Put the device into pairing mode, then try again.'}</p>
-          {receiver.kind === 'unifying' && <p>A device already paired to this receiver does not pair a second time.</p>}
+          <p>The receiver stopped waiting. Put the device into pairing mode, then try again.</p>
+        </Stage>
+      );
+    case 'existing':
+      return (
+        <Stage icon={icon} title={`${pairing.name} is already paired`}
+          actions={<><button className="primary" onClick={home}>DONE</button><button onClick={onBack}>BACK</button></>}>
+          <p>It connected through this receiver. Nothing new was paired.</p>
         </Stage>
       );
     case 'failed':

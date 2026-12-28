@@ -126,6 +126,8 @@ export type Pairing =
   | { state: 'passkey'; name: string; passkey: string; clicks: ('left' | 'right')[] | null }
   | { state: 'success'; name: string; kind: 'mouse' | 'keyboard' | null }
   | { state: 'timeout' }
+  /** Nothing new was paired: this one, already listed by the receiver, connected while it was open. */
+  | { state: 'existing'; name: string }
   | { state: 'failed'; error: string }
   | { state: 'cancelled' };
 
