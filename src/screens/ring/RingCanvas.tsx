@@ -1,6 +1,7 @@
 import { moveSlot, setSlot, type RingProfile } from '../../store/ring';
 import { ActionIcon } from './ActionIcon';
 import { dragged, isRingDrag, startDrag } from './drag';
+import { t } from '../../i18n';
 
 const RADIUS = 74;
 
@@ -26,13 +27,13 @@ function labelStyle(i: number, x: number, y: number) {
 
 export function RingCanvas({ profile, selected, onSelect }: { profile: RingProfile; selected: number | null; onSelect(i: number | null): void }) {
   return (
-    <div className="ring" role="group" aria-label={`Ring of ${profile.name}`}>
+    <div className="ring" role="group" aria-label={t('Ring of {name}', { name: profile.name })}>
       <span className="ring-center" aria-hidden="true">×</span>
       {profile.slots.map((action, i) => {
         const angle = (i * Math.PI) / 4;
         const x = Math.round(Math.sin(angle) * RADIUS);
         const y = Math.round(-Math.cos(angle) * RADIUS);
-        const name = action ?? 'Add an action';
+        const name = t(action ?? 'Add an action');
         const drop = {
           onDragOver: (e: React.DragEvent) => { if (isRingDrag(e)) e.preventDefault(); },
           onDrop: (e: React.DragEvent) => {
@@ -56,8 +57,8 @@ export function RingCanvas({ profile, selected, onSelect }: { profile: RingProfi
         const state = `${action ? 'filled' : 'empty'}${selected === i ? ' selected' : ''}`;
         return (
           <span key={i}>
-            <button {...common} className={`slot ${state}`} style={{ left: x, top: y }} aria-label={`Slot ${i + 1}: ${name}`} aria-pressed={selected === i}
-              title={action === 'Folder' || action === 'Explore AI' ? 'Click to open folder' : undefined}>
+            <button {...common} className={`slot ${state}`} style={{ left: x, top: y }} aria-label={`${t('Slot {n}', { n: i + 1 })}: ${name}`} aria-pressed={selected === i}
+              title={action === 'Folder' || action === 'Explore AI' ? t('Click to open folder') : undefined}>
               {action ? <ActionIcon name={action} /> : '+'}
             </button>
             <button {...common} className={`chip ${state}`} style={labelStyle(i, x, y)} tabIndex={-1} aria-hidden="true">{name}</button>

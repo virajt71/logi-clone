@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNav } from '../../store/nav';
 import { removeSmartAction, saveSmartAction, TEMPLATES, useSmartActions } from '../../store/smartActions';
-import { SmartActionEditor } from './SmartActionEditor';
+import { SmartActionEditor, triggerText } from './SmartActionEditor';
+import { t } from '../../i18n';
 
 const CATEGORIES = ['All', ...new Set(TEMPLATES.map((t) => t.category))];
 const BANNERS: Record<string, string> = {
@@ -22,7 +23,7 @@ export function SmartActionsScreen({ section }: { section: string }) {
   if (creating) {
     return <SmartActionEditor onClose={(done) => { setCreating(false); if (done) selectSection('smart-actions', 'MANAGE'); }} />;
   }
-  const templates = TEMPLATES.filter((t) => (category === 'All' || t.category === category) && t.name.toLowerCase().includes(q));
+  const templates = TEMPLATES.filter((x) => (category === 'All' || x.category === category) && t(x.name).toLowerCase().includes(q));
   const mine = saved.filter((a) => `${a.name} ${a.label}`.toLowerCase().includes(q));
   if (sort === 'Name') mine.sort((a, b) => a.name.localeCompare(b.name));
   else mine.reverse();
@@ -30,52 +31,52 @@ export function SmartActionsScreen({ section }: { section: string }) {
   return (
     <div className="smart-list">
       <div className="smart-bar">
-        <input className="search" type="search" aria-label="Search Smart Actions" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <button disabled title="Import is not built yet">IMPORT</button>
-        <button className="primary" onClick={() => setCreating(true)}>CREATE</button>
+        <input className="search" type="search" aria-label={t('Search Smart Actions')} placeholder={t('Search')} value={query} onChange={(e) => setQuery(e.target.value)} />
+        <button disabled title={t('Import is not built yet')}>{t('IMPORT')}</button>
+        <button className="primary" onClick={() => setCreating(true)}>{t('CREATE')}</button>
       </div>
       {!dismissed.includes(section) && (
-        <div className="banner">{BANNERS[section]} <button className="bare" aria-label="Dismiss" onClick={() => setDismissed([...dismissed, section])}>✕</button></div>
+        <div className="banner">{t(BANNERS[section]!)} <button className="bare" aria-label={t('Dismiss')} onClick={() => setDismissed([...dismissed, section])}>✕</button></div>
       )}
       {section === 'TEMPLATES' ? (
         <>
           <div className="choices">
-            {CATEGORIES.map((c) => <button key={c} className="pill-small" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}
+            {CATEGORIES.map((c) => <button key={c} className="pill-small" aria-pressed={category === c} onClick={() => setCategory(c)}>{t(c)}</button>)}
           </div>
           <div className="template-grid">
-            {templates.map((t) => {
-              const added = saved.some((a) => a.name === t.name);
+            {templates.map((x) => {
+              const added = saved.some((a) => a.name === x.name);
               return (
-                <article key={t.name}>
-                  <h3>{t.name}</h3>
-                  <p>{t.text}</p>
-                  <small>{t.category}</small>
+                <article key={x.name}>
+                  <h3>{t(x.name)}</h3>
+                  <p>{t(x.text)}</p>
+                  <small>{t(x.category)}</small>
                   <button className="primary" disabled={added}
-                    onClick={() => saveSmartAction({ name: t.name, trigger: t.trigger, steps: [...t.steps], label: t.category })}>
-                    {added ? 'ADDED' : 'ADD'}
+                    onClick={() => saveSmartAction({ name: x.name, trigger: x.trigger, steps: [...x.steps], label: x.category })}>
+                    {t(added ? 'ADDED' : 'ADD')}
                   </button>
                 </article>
               );
             })}
           </div>
-          {!templates.length && <p>No results</p>}
+          {!templates.length && <p>{t('No results')}</p>}
         </>
       ) : (
         <>
-          <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)}><option>Most Recent</option><option>Name</option></select>
+          <select aria-label={t('Sort')} value={sort} onChange={(e) => setSort(e.target.value)}><option value="Most Recent">{t('Most Recent')}</option><option value="Name">{t('Name')}</option></select>
           {mine.length ? (
             <ul className="saved">
               {mine.map((a) => (
                 <li key={a.id}>
-                  <span><strong>{a.name}</strong><small>If {a.trigger} → {a.steps.join(', ')}{a.label && ` · ${a.label}`}</small></span>
-                  <button onClick={() => removeSmartAction(a.id)} aria-label={`Remove ${a.name}`}>REMOVE</button>
+                  <span><strong>{t(a.name)}</strong><small>{t('If {trigger}', { trigger: triggerText(a.trigger) })} → {a.steps.map((s) => t(s)).join(', ')}{a.label && ` · ${t(a.label)}`}</small></span>
+                  <button onClick={() => removeSmartAction(a.id)} aria-label={t('Remove {name}', { name: t(a.name) })}>{t('REMOVE')}</button>
                 </li>
               ))}
             </ul>
-          ) : <p className="empty">{saved.length ? 'No results' : 'No Smart Actions yet'}</p>}
+          ) : <p className="empty">{t(saved.length ? 'No results' : 'No Smart Actions yet')}</p>}
         </>
       )}
-      <p><button className="link" disabled>FEATURE TOUR</button> <button className="link" disabled>FEEDBACK</button></p>
+      <p><button className="link" disabled>{t('FEATURE TOUR')}</button> <button className="link" disabled>{t('FEEDBACK')}</button></p>
     </div>
   );
 }

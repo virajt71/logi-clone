@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { t } from '../i18n';
 
 interface Props {
   children: ReactNode;
@@ -26,9 +27,9 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.props.fallback) return this.props.fallback;
     return (
       <main style={{ padding: '2rem', color: '#E6E6E6', fontFamily: 'Outfit, sans-serif' }}>
-        <h1 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>Something went wrong</h1>
-        <p style={{ opacity: 0.8, marginBottom: '1.25rem' }}>{this.state.error.message || 'An unexpected error occurred.'}</p>
-        <button className="primary" onClick={() => window.location.reload()}>Reload</button>
+        <h1 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>{t('Something went wrong')}</h1>
+        <p style={{ opacity: 0.8, marginBottom: '1.25rem' }}>{this.state.error.message || t('An unexpected error occurred.')}</p>
+        <button className="primary" onClick={() => window.location.reload()}>{t('Reload')}</button>
       </main>
     );
   }

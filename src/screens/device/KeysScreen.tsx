@@ -7,6 +7,7 @@ import { useKeyboardDevice } from '../../store/keyboardDevice';
 import { useReturnedPlace } from '../../store/ringReturn';
 import { ActionsPanel } from './ActionsPanel';
 import { AppTabs, SelectApplications } from './AppProfiles';
+import { t } from '../../i18n';
 
 export function KeysScreen() {
   const state = keyboardKeys.use();
@@ -27,17 +28,17 @@ export function KeysScreen() {
           onSelect={(p) => { setProfile(p); close(); }} />
         <div className="keyboard-stage">
           <p className="key-label" aria-live="polite">
-            {control && <><strong>{calloutLines(keyboardKeys.assignmentOf(state, profile, control.id)).join(' · ')}</strong> {control.name}</>}
+            {control && <><strong>{calloutLines(keyboardKeys.assignmentOf(state, profile, control.id)).map((l) => t(l)).join(' · ')}</strong> {t(control.name)}</>}
           </p>
           <Keyboard render={(id, style, legend, shade) => {
             const k = KEYS.find((c) => c.id === id);
             if (!k) return null;
-            const label = `${k.name}: ${calloutLines(keyboardKeys.assignmentOf(state, profile, id)).join(' · ')}`;
+            const label = `${t(k.name)}: ${calloutLines(keyboardKeys.assignmentOf(state, profile, id)).map((l) => t(l)).join(' · ')}`;
             // Without a keyboard, assignments can still be prepared.
             const fixed = remappable !== undefined && !remappable.includes(id);
             return (
               <button key={id} className={`${shade} key`} style={style} aria-label={label} aria-pressed={panel === id}
-                title={fixed ? `${k.name} cannot be remapped on this keyboard` : label} disabled={fixed}
+                title={fixed ? t('{name} cannot be remapped on this keyboard', { name: t(k.name) }) : label} disabled={fixed}
                 onClick={() => { setTicked([]); setPanel(id); }}>{legend}</button>
             );
           }} />
@@ -46,8 +47,8 @@ export function KeysScreen() {
       {panel && (
         <section className="panel" aria-labelledby="panel-title">
           <header>
-            <h2 id="panel-title">{control ? 'Actions' : 'Select Applications'}</h2>
-            <button className="bare" aria-label="Close panel" onClick={close}>✕</button>
+            <h2 id="panel-title">{t(control ? 'Actions' : 'Select Applications')}</h2>
+            <button className="bare" aria-label={t('Close panel')} onClick={close}>✕</button>
           </header>
           <div className="panel-body">
             {control
@@ -58,9 +59,9 @@ export function KeysScreen() {
         </section>
       )}
       <dialog ref={done} aria-labelledby="done-title">
-        <h2 id="done-title">Device configured</h2>
-        <p>Success! You can now customize the buttons for the added applications.</p>
-        <form method="dialog"><button className="primary">CONTINUE</button></form>
+        <h2 id="done-title">{t('Device configured')}</h2>
+        <p>{t('Success! You can now customize the buttons for the added applications.')}</p>
+        <form method="dialog"><button className="primary">{t('CONTINUE')}</button></form>
       </dialog>
     </div>
   );

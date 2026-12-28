@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { localSettings } from './storage';
+import { t } from '../i18n';
 
 export const PATTERNS = ['Static', 'Contrast', 'Breathing', 'Waves', 'Reaction', 'Random'] as const;
 
@@ -12,7 +13,7 @@ export const DURATIONS: readonly number[] = [
 
 export const durationLabel = (i: number) => {
   const s = DURATIONS[i]!;
-  return s < 60 ? `${s} sec` : s === 60 ? '1 min' : `${s / 60} mins`;
+  return s < 60 ? t('{n} sec', { n: s }) : s === 60 ? t('1 min') : t('{n} mins', { n: s / 60 });
 };
 
 /** 'None' is what the keyboard reports when it is set to an effect not offered here. */
@@ -40,7 +41,7 @@ export const update = (patch: Partial<Backlight>) => useBacklight.setState(patch
 export const isDefault = (b: Backlight) => (Object.keys(DEFAULTS) as (keyof Backlight)[]).every((k) => b[k] === DEFAULTS[k]);
 
 export function calloutLines(view: 'backlighting' | 'effects', b: Backlight): string[] {
-  if (!b.on) return ['Disabled'];
-  if (view === 'effects') return [`Pattern: ${b.pattern}`];
-  return [`Time Duration: ${durationLabel(b.duration)}`, `Brightness: ${b.auto ? 'Auto' : `Level ${b.level}`}`];
+  if (!b.on) return [t('Disabled')];
+  if (view === 'effects') return [`${t('Pattern')}: ${t(b.pattern)}`];
+  return [`${t('Time Duration')}: ${durationLabel(b.duration)}`, `${t('Brightness')}: ${b.auto ? t('Auto') : t('Level {n}', { n: b.level })}`];
 }

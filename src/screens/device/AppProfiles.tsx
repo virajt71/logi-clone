@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icons } from '../../components/art';
 import { pickOtherApp, refreshApps, useAppIcon, useAppList } from '../../store/apps';
 import { GLOBAL, type AppStore } from '../../store/profiles';
+import { t } from '../../i18n';
 
 /** The application's own icon, or its initial when none was found. */
 export function AppTile({ name }: { name: string }) {
@@ -21,8 +22,8 @@ export function AppTabs({ store, profile, preview, adding, onSelect, onAdd }:
   const empty = !apps.length && !preview.length;
 
   return (
-    <div className="app-tabs profile-tabs" aria-label="Profiles">
-      <button className="tab" aria-label="Global settings" title="Global settings" aria-current={!adding && profile === GLOBAL}
+    <div className="app-tabs profile-tabs" aria-label={t('Profiles')}>
+      <button className="tab" aria-label={t('Global settings')} title={t('Global settings')} aria-current={!adding && profile === GLOBAL}
         onClick={() => onSelect(GLOBAL)}>{Icons.grid}</button>
       {empty && <span className="divider" />}
       {apps.map((a) => (
@@ -30,19 +31,19 @@ export function AppTabs({ store, profile, preview, adding, onSelect, onAdd }:
           <button className="tab" aria-label={a} title={a} aria-current={!adding && profile === a} onClick={() => onSelect(a)}>
             <AppTile name={a} />
           </button>
-          <button className="remove" aria-label={`Remove ${a}`} onClick={() => setRemoving(a)}>×</button>
+          <button className="remove" aria-label={t('Remove {name}', { name: a })} onClick={() => setRemoving(a)}>×</button>
         </span>
       ))}
       {preview.map((a) => <span key={a} className="tab" title={a}><AppTile name={a} /></span>)}
-      <button className={empty ? 'tab labelled' : 'tab'} aria-label="Add application" title="Add application" aria-current={adding} onClick={onAdd}>
-        {Icons.plus}{empty && ' ADD APPLICATION'}
+      <button className={empty ? 'tab labelled' : 'tab'} aria-label={t('Add application')} title={t('Add application')} aria-current={adding} onClick={onAdd}>
+        {Icons.plus}{empty && ` ${t('ADD APPLICATION')}`}
       </button>
       {removing && (
         <dialog ref={dialog} aria-labelledby="remove-title" onClose={() => setRemoving(null)}>
-          <h2 id="remove-title">Remove custom settings?</h2>
-          <p>This will permanently remove custom settings for the app {removing}.</p>
-          <button className="primary" onClick={() => { store.removeApp(removing); onSelect(GLOBAL); setRemoving(null); }}>REMOVE</button>{' '}
-          <button onClick={() => setRemoving(null)}>CANCEL</button>
+          <h2 id="remove-title">{t('Remove custom settings?')}</h2>
+          <p>{t('This will permanently remove custom settings for the app {name}.', { name: removing })}</p>
+          <button className="primary" onClick={() => { store.removeApp(removing); onSelect(GLOBAL); setRemoving(null); }}>{t('REMOVE')}</button>{' '}
+          <button onClick={() => setRemoving(null)}>{t('CANCEL')}</button>
         </dialog>
       )}
     </div>
@@ -60,26 +61,26 @@ export function SelectApplications({ store, ticked, onTick, onConfirm, onDiscard
 
   return (
     <>
-      <p>Customize the buttons for your favorite applications to be even more efficient.</p>
-      <label className="row"><input type="checkbox" checked disabled /> <span>Global settings</span></label>
-      <input className="search" type="search" aria-label="Search applications" placeholder="Search" value={query}
+      <p>{t('Customize the buttons for your favorite applications to be even more efficient.')}</p>
+      <label className="row"><input type="checkbox" checked disabled /> <span>{t('Global settings')}</span></label>
+      <input className="search" type="search" aria-label={t('Search applications')} placeholder={t('Search')} value={query}
         onChange={(e) => setQuery(e.target.value)} />
-      <button className="group-header" aria-expanded={open} onClick={() => setOpen(!open)}>ALL APPLICATIONS <span>{open ? '▴' : '▾'}</span></button>
+      <button className="group-header" aria-expanded={open} onClick={() => setOpen(!open)}>{t('ALL APPLICATIONS')} <span>{open ? '▴' : '▾'}</span></button>
       {open && shown.map(({ name }) => (
         <label key={name} className="row">
           <input type="checkbox" checked={ticked.includes(name)}
-            onChange={(e) => onTick(e.target.checked ? [...ticked, name] : ticked.filter((t) => t !== name))} />
+            onChange={(e) => onTick(e.target.checked ? [...ticked, name] : ticked.filter((x) => x !== name))} />
           <AppTile name={name} /> <span>{name}</span>
         </label>
       ))}
-      {open && !shown.length && <p>No results</p>}
+      {open && !shown.length && <p>{t('No results')}</p>}
       <button onClick={() => void pickOtherApp().then((name) => { if (name && !added.includes(name) && !ticked.includes(name)) onTick([...ticked, name]); })}>
-        ADD OTHER APPLICATION
+        {t('ADD OTHER APPLICATION')}
       </button>
       {ticked.length > 0 && (
         <div className="confirm">
-          <button className="primary" onClick={onConfirm}>CONFIRM</button>
-          <button onClick={onDiscard}>DISCARD</button>
+          <button className="primary" onClick={onConfirm}>{t('CONFIRM')}</button>
+          <button onClick={onDiscard}>{t('DISCARD')}</button>
         </div>
       )}
     </>

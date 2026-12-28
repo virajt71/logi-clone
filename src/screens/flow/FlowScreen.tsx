@@ -3,6 +3,7 @@ import type { FlowPeer } from '../../../shared/flow/types';
 import { useFlow } from '../../store/flow';
 import { ArrangeScreens } from './ArrangeScreens';
 import { RemovePeer } from './RemovePeer';
+import { t } from '../../i18n';
 
 const icon = (paths: ReactNode) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">{paths}</svg>
@@ -42,16 +43,16 @@ export function FlowScreen() {
     const p = snapshot.pairing;
     return (
       <section className="flow" aria-labelledby="flow-title" role="dialog" aria-modal="true">
-        <Header sub="Add a computer" />
+        <Header sub={t('Add a computer')} />
         <div className="panel-card">
-          <h2>Pair with {p.peerName}</h2>
-          <p>Check that this code is also shown on {p.peerName}.</p>
-          <span className="code" aria-label={`Pairing code ${p.sas.split('').join(' ')}`}>
+          <h2>{t('Pair with {name}', { name: p.peerName })}</h2>
+          <p>{t('Check that this code is also shown on {name}.', { name: p.peerName })}</p>
+          <span className="code" aria-label={t('Pairing code {code}', { code: p.sas.split('').join(' ') })}>
             {p.sas.split('').map((d, i) => <span key={i} aria-hidden="true">{d}</span>)}
           </span>
           <div className="actions">
-            <button className="primary" onClick={() => confirmPairing(true)}>CODES MATCH</button>
-            <button onClick={() => confirmPairing(false)}>DON'T MATCH</button>
+            <button className="primary" onClick={() => confirmPairing(true)}>{t('CODES MATCH')}</button>
+            <button onClick={() => confirmPairing(false)}>{t("DON'T MATCH")}</button>
           </div>
         </div>
       </section>
@@ -65,33 +66,33 @@ export function FlowScreen() {
   if (!paired.length) {
     return (
       <section className="flow" aria-labelledby="flow-title" aria-busy={searching && !found.length}>
-        <Header sub="Use one mouse and keyboard on two computers">
-          {step !== 'welcome' && <button onClick={cancel}>CANCEL</button>}
+        <Header sub={t('Use one mouse and keyboard on two computers')}>
+          {step !== 'welcome' && <button onClick={cancel}>{t('CANCEL')}</button>}
         </Header>
         <div className="panel-card">
           {step === 'not-found' ? (
             <>
-              <h2>No computers found</h2>
-              <p>Check the steps below on the other computer, then try again.</p>
+              <h2>{t('No computers found')}</h2>
+              <p>{t('Check the steps below on the other computer, then try again.')}</p>
             </>
           ) : (
             <div className="pair-art" aria-hidden="true">
-              <span>This computer</span><i /><span className="other">Another computer</span>
+              <span>{t('This computer')}</span><i /><span className="other">{t('Another computer')}</span>
             </div>
           )}
-          {shown && <p role="alert" className="error">{shown}</p>}
-          {searching && !found.length && <p role="status">Searching. This can take up to a minute.</p>}
+          {shown && <p role="alert" className="error">{t(shown)}</p>}
+          {searching && !found.length && <p role="status">{t('Searching. This can take up to a minute.')}</p>}
           {found.map((p) => (
             <div key={p.id} className="found">
               <span>{p.name}</span>
-              <button className="primary" onClick={() => connectPeer(p.id)}>PAIR</button>
+              <button className="primary" onClick={() => connectPeer(p.id)}>{t('PAIR')}</button>
             </div>
           ))}
-          {!searching && <button className="primary big" onClick={search}>{step === 'not-found' ? 'TRY AGAIN' : 'ADD COMPUTER'}</button>}
+          {!searching && <button className="primary big" onClick={search}>{t(step === 'not-found' ? 'TRY AGAIN' : 'ADD COMPUTER')}</button>}
           <ol>
-            <li>1. Open Logi Clone on it</li>
-            <li>2. Join the same network</li>
-            <li>3. Pair the mouse on another channel</li>
+            <li>1. {t('Open Logi Clone on it')}</li>
+            <li>2. {t('Join the same network')}</li>
+            <li>3. {t('Pair the mouse on another channel')}</li>
           </ol>
         </div>
       </section>
@@ -104,17 +105,17 @@ export function FlowScreen() {
       <div className="heading">
         <h2>{DESKTOP}{p.name}</h2>
         <span className={p.connected ? 'state on' : 'state off'}>
-          {p.connected ? `Connected${p.host !== null ? ` · channel ${p.host + 1}` : ''}` : 'Offline'}
+          {p.connected ? `${t('Connected')}${p.host !== null ? ` · ${t('Channel {n}', { n: p.host + 1 })}` : ''}` : t('Offline')}
         </span>
       </div>
       <p>
-        {!p.connected ? 'Check that it is awake, on this network and running Logi Clone.'
-          : mouse && p.host === null ? `Switch the mouse to ${p.name} once with its Easy-Switch button, then back.`
-          : p.keyboard === 'follows' ? <>{KEYS} Keyboard follows the mouse</>
+        {!p.connected ? t('Check that it is awake, on this network and running Logi Clone.')
+          : mouse && p.host === null ? t('Switch the mouse to {name} once with its Easy-Switch button, then back.', { name: p.name })
+          : p.keyboard === 'follows' ? <>{KEYS} {t('Keyboard follows the mouse')}</>
           : null}
       </p>
       <div className="flow-row">
-        {p.connected ? <span /> : <button className="primary" onClick={() => connectPeer(p.id)}>TRY NOW</button>}
+        {p.connected ? <span /> : <button className="primary" onClick={() => connectPeer(p.id)}>{t('TRY NOW')}</button>}
         <RemovePeer name={p.name} onRemove={() => forget(p.id)} />
       </div>
     </article>
@@ -123,40 +124,40 @@ export function FlowScreen() {
   const offline = paired.every((p) => !p.connected);
   return (
     <section className="flow" aria-labelledby="flow-title">
-      <Header sub={offline ? `Waiting for ${paired[0].name}` : 'One mouse and keyboard, across your computers'}>
+      <Header sub={offline ? t('Waiting for {name}', { name: paired[0]!.name }) : t('One mouse and keyboard, across your computers')}>
         <button className="power" role="switch" aria-checked={enabled} aria-label="Flow" onClick={() => setEnabled(!enabled)}>
-          {enabled ? 'Flow is on' : 'Flow is off'}<span />
+          {t(enabled ? 'Flow is on' : 'Flow is off')}<span />
         </button>
       </Header>
       <ArrangeScreens screens={snapshot.screens} peers={paired} onPlace={placePeer} enabled={enabled}
         notice={shown ? (
           <div className="status warn" role="alert">
-            {shown}
-            <button className="quiet" onClick={() => setDismissed(shown)}>DISMISS</button>
+            {t(shown)}
+            <button className="quiet" onClick={() => setDismissed(shown)}>{t('DISMISS')}</button>
           </div>
         ) : undefined} />
       <div className="flow-tiles">
-        <article className="flow-tile" aria-label="This computer">
+        <article className="flow-tile" aria-label={t('This computer')}>
           <div className="heading">
-            <h2>{LAPTOP}This computer</h2>
-            {mouse && <span className="state">Channel {mouse.host + 1}</span>}
+            <h2>{LAPTOP}{t('This computer')}</h2>
+            {mouse && <span className="state">{t('Channel {n}', { n: mouse.host + 1 })}</span>}
           </div>
           <div className="devices-here">
-            <Device glyph={MOUSE} label={mouse ? 'Mouse here' : 'Mouse away'} here={Boolean(mouse)} />
-            {keyboard && <Device glyph={KEYS} label={keyboard.here ? 'Keyboard here' : 'Keyboard away'} here={keyboard.here} />}
+            <Device glyph={MOUSE} label={t(mouse ? 'Mouse here' : 'Mouse away')} here={Boolean(mouse)} />
+            {keyboard && <Device glyph={KEYS} label={t(keyboard.here ? 'Keyboard here' : 'Keyboard away')} here={keyboard.here} />}
           </div>
-          <p>{mouse ? 'You are controlling this one' : 'The mouse is on another computer'}</p>
+          <p>{t(mouse ? 'You are controlling this one' : 'The mouse is on another computer')}</p>
         </article>
         {paired.map(card)}
         {found.map((p) => (
           <article key={p.id} className="flow-tile" aria-label={p.name}>
-            <div className="heading"><h2>{DESKTOP}{p.name}</h2><span className="state">New</span></div>
-            <div className="flow-row"><button className="primary" onClick={() => connectPeer(p.id)}>PAIR</button></div>
+            <div className="heading"><h2>{DESKTOP}{p.name}</h2><span className="state">{t('New')}</span></div>
+            <div className="flow-row"><button className="primary" onClick={() => connectPeer(p.id)}>{t('PAIR')}</button></div>
           </article>
         ))}
         <button className="flow-tile add" onClick={searching ? cancel : search}>
           {icon(searching ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M12 5v14M5 12h14" />)}
-          {searching ? 'STOP SEARCHING' : 'ADD COMPUTER'}
+          {t(searching ? 'STOP SEARCHING' : 'ADD COMPUTER')}
         </button>
       </div>
     </section>

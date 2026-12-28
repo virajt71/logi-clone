@@ -5,11 +5,15 @@ import { Radios, Slider, Toggle } from '../../components/controls';
 import { calloutLines, PANEL_TITLES, pointScrollApps, settingsOf, update, usePointScroll, type PanelId } from '../../store/pointScroll';
 import { GLOBAL } from '../../store/profiles';
 import { AppTabs, SelectApplications } from './AppProfiles';
+import { t } from '../../i18n';
 
 const PANELS: PanelId[] = ['scroll', 'thumb', 'pointer'];
 const PLACES: Record<PanelId, [Hotspot, 'left' | 'right']> = {
   scroll: ['wheel', 'right'], thumb: ['thumbwheel', 'left'], pointer: ['pointer', 'right']
 };
+
+/** "Scroll direction: Standard" reaches the screen as one English line; each side is translated by itself. */
+const calloutText = (line: string) => line.split(': ').map((part) => t(part)).join(': ');
 
 export function PointScrollScreen() {
   const state = usePointScroll();
@@ -38,8 +42,8 @@ export function PointScrollScreen() {
           {PANELS.map((id) => <span key={`dot-${id}`} className="dot" style={dotStyle(PLACES[id][0])} />)}
           {PANELS.map((id) => (
             <button key={id} className="callout" style={calloutStyle(...PLACES[id])} aria-expanded={open === id} onClick={() => { setTicked([]); setOpen(id); }}>
-              <strong>{PANEL_TITLES[id]}</strong>
-              {calloutLines(id, settings).map((line) => <span key={line}>{line}</span>)}
+              <strong>{t(PANEL_TITLES[id])}</strong>
+              {calloutLines(id, settings).map((line) => <span key={line}>{calloutText(line)}</span>)}
             </button>
           ))}
         </div>
@@ -47,8 +51,8 @@ export function PointScrollScreen() {
       {open && (
         <section className="panel" aria-labelledby="panel-title">
           <header>
-            <h2 id="panel-title">{open === 'apps' ? 'Select Applications' : PANEL_TITLES[open]}</h2>
-            <button className="bare" aria-label="Close panel" onClick={close}>✕</button>
+            <h2 id="panel-title">{t(open === 'apps' ? 'Select Applications' : PANEL_TITLES[open])}</h2>
+            <button className="bare" aria-label={t('Close panel')} onClick={close}>✕</button>
           </header>
           <div className="panel-body">
             {open === 'apps' && (
@@ -57,35 +61,35 @@ export function PointScrollScreen() {
             )}
             {open === 'scroll' && (
               <>
-                <Radios name="scroll-direction" legend="Scroll direction" options={['Inverted', 'Standard'] as const}
+                <Radios name="scroll-direction" legend={t('Scroll direction')} options={['Inverted', 'Standard'] as const}
                   value={settings.scrollDirection} onChange={(scrollDirection) => set({ scrollDirection })} />
-                <Toggle label="Smooth scrolling" checked={settings.smoothScrolling} onChange={(smoothScrolling) => set({ smoothScrolling })} />
-                <p>With smooth scrolling, web pages glide across your screen smoothly making it easy to read and navigate them.</p>
+                <Toggle label={t('Smooth scrolling')} checked={settings.smoothScrolling} onChange={(smoothScrolling) => set({ smoothScrolling })} />
+                <p>{t('With smooth scrolling, web pages glide across your screen smoothly making it easy to read and navigate them.')}</p>
                 <Toggle label="SmartShift" checked={settings.smartShift} onChange={(smartShift) => set({ smartShift })} />
-                <p>Automatically switches the scroll wheel from line-by-line scrolling to hyper-fast scrolling when you scroll faster.</p>
+                <p>{t('Automatically switches the scroll wheel from line-by-line scrolling to hyper-fast scrolling when you scroll faster.')}</p>
                 {settings.smartShift
-                  ? <Slider label="SENSITIVITY VALUE" value={settings.sensitivity} onChange={(sensitivity) => set({ sensitivity })} />
-                  : <Radios name="scroll-mode" legend="SCROLL MODE" options={['Free spin', 'Ratchet'] as const}
+                  ? <Slider label={t('SENSITIVITY VALUE')} value={settings.sensitivity} onChange={(sensitivity) => set({ sensitivity })} />
+                  : <Radios name="scroll-mode" legend={t('SCROLL MODE')} options={['Free spin', 'Ratchet'] as const}
                       value={settings.scrollMode} onChange={(scrollMode) => set({ scrollMode })} />}
               </>
             )}
             {open === 'thumb' && (
               <>
-                <Slider label="Speed" value={settings.thumbSpeed} onChange={(thumbSpeed) => set({ thumbSpeed })} />
-                <Radios name="thumb-direction" legend="Scroll direction" options={['Default', 'Inverted'] as const}
+                <Slider label={t('Speed')} value={settings.thumbSpeed} onChange={(thumbSpeed) => set({ thumbSpeed })} />
+                <Radios name="thumb-direction" legend={t('Scroll direction')} options={['Default', 'Inverted'] as const}
                   value={settings.thumbDirection} onChange={(thumbDirection) => set({ thumbDirection })} />
               </>
             )}
             {open === 'pointer' && (
-              <Slider label="Pointer speed" value={settings.pointerSpeed} onChange={(pointerSpeed) => set({ pointerSpeed })} />
+              <Slider label={t('Pointer speed')} value={settings.pointerSpeed} onChange={(pointerSpeed) => set({ pointerSpeed })} />
             )}
           </div>
         </section>
       )}
       <dialog ref={done} aria-labelledby="done-title">
-        <h2 id="done-title">Device configured</h2>
-        <p>Success! You can now customize the settings for the added applications.</p>
-        <form method="dialog"><button className="primary">CONTINUE</button></form>
+        <h2 id="done-title">{t('Device configured')}</h2>
+        <p>{t('Success! You can now customize the settings for the added applications.')}</p>
+        <form method="dialog"><button className="primary">{t('CONTINUE')}</button></form>
       </dialog>
     </div>
   );

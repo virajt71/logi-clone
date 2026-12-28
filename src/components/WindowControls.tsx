@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 /** The window has no system title bar: a drag strip plus minimize and close only (spec section 1). */
 export function WindowControls() {
   const bridge = window.windowBridge;
@@ -6,8 +7,8 @@ export function WindowControls() {
     <>
       <div className="drag-strip" />
       <div className="window-controls">
-        <button aria-label="Minimize window" title="Minimize" onClick={() => void bridge.minimize()}>–</button>
-        <button aria-label="Close window" title="Close" className="close" onClick={() => void bridge.close()}>✕</button>
+        <button aria-label={t('Minimize window')} title={t('Minimize')} onClick={() => void bridge.minimize()}>–</button>
+        <button aria-label={t('Close window')} title={t('Close')} className="close" onClick={() => void bridge.close()}>✕</button>
       </div>
     </>
   );

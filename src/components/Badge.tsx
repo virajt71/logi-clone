@@ -3,6 +3,7 @@ import type { ConnectedDevice, DeviceBattery, DeviceConnection } from '../../sha
 import type { Device } from '../devices';
 import { deviceOf, useConnected } from '../store/connected';
 import { Icons } from './art';
+import { t } from '../i18n';
 
 const CONNECTIONS: Record<DeviceConnection, string> = {
   bolt: 'Logi Bolt', unifying: 'Unifying', receiver: 'USB receiver', bluetooth: 'Bluetooth', usb: 'USB cable'
@@ -14,15 +15,15 @@ const CHARGING = ['charging', 'charging_fast', 'charging_slow', 'charging_nearly
 export function batteryText(battery: DeviceBattery | null): string | null {
   if (!battery) return null;
   const { percentage, level, status } = battery;
-  const charge = percentage !== null ? `${percentage}%` : level ? LEVELS[level] : null;
-  if (CHARGING.includes(status)) return charge ? `${charge}, charging` : 'Charging';
-  return charge ?? (status === 'full' ? 'Full' : null);
+  const charge = percentage !== null ? `${percentage}%` : level ? t(LEVELS[level]) : null;
+  if (CHARGING.includes(status)) return charge ? t('{charge}, charging', { charge }) : t('Charging');
+  return charge ?? (status === 'full' ? t('Full') : null);
 }
 
 /** null for a device that is not connected here: powered off, out of range or switched to another computer. */
 export function badgeText(device: ConnectedDevice | null): { battery: string | null; connection: string | null } | null {
   if (!device?.online) return null;
-  return { battery: batteryText(device.battery), connection: device.connection && CONNECTIONS[device.connection] };
+  return { battery: batteryText(device.battery), connection: device.connection && t(CONNECTIONS[device.connection]) };
 }
 
 const ICONS: Record<DeviceConnection, ReactNode> = {
@@ -32,15 +33,15 @@ const ICONS: Record<DeviceConnection, ReactNode> = {
 export function Badge({ device }: { device: Device }) {
   const found = useConnected((s) => deviceOf(s.devices, device.id));
   const text = badgeText(found);
-  if (!text) return <span className="device-badge" title="Not connected to this computer">Offline</span>;
+  if (!text) return <span className="device-badge" title={t('Not connected to this computer')}>{t('Offline')}</span>;
   const { battery, connection } = text;
   return (
     <span className="device-badge">
-      <span className="charge" title="Battery">{Icons.battery}{battery ?? 'Unavailable'}</span>
+      <span className="charge" title={t('Battery')}>{Icons.battery}{battery ?? t('Unavailable')}</span>
       {connection && found?.connection ? (
         <span className="connection" role="img" aria-label={connection} title={connection}>{ICONS[found.connection]}</span>
       ) : (
-        <span title="Connection">Unavailable</span>
+        <span title={t('Connection')}>{t('Unavailable')}</span>
       )}
     </span>
   );

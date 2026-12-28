@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { RING_WINDOW } from '../../../shared/ring/bridge';
 import { profileOf, useRing } from '../../store/ring';
 import { ActionIcon } from '../ring/ActionIcon';
+import { t } from '../../i18n';
 
 /** Sizes and timings from docs/reference/popup-ring.spec.json (all marked "assumed" there). */
 const RADIUS = 92;
@@ -48,19 +49,19 @@ export function RingPopup() {
   return (
     <main className={closing ? 'ring-popup closing' : 'ring-popup'} style={{ '--scale': scale } as CSSProperties}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div className="bubbles" role="menu" aria-label="Actions Ring">
+      <div className="bubbles" role="menu" aria-label={t('Actions Ring')}>
         {slots.map((action, i) => {
           const angle = (i * Math.PI) / 4;
           const style = { left: Math.sin(angle) * RADIUS, top: -Math.cos(angle) * RADIUS };
           return action ? (
-            <button key={i} ref={(b) => { buttons.current[i] = b; }} role="menuitem" className="bubble" style={style} aria-label={action}
+            <button key={i} ref={(b) => { buttons.current[i] = b; }} role="menuitem" className="bubble" style={style} aria-label={t(action)}
               onClick={() => choose(action)} onFocus={() => setCurrent(i)} onMouseEnter={() => setCurrent(i)}>
               <ActionIcon name={action} />
             </button>
           ) : <span key={i} className="bubble empty" style={style} />;
         })}
-        <button className="bubble-center" aria-label="Close the ring" onClick={close}>×</button>
-        {!picked && current !== null && slots[current] && <output className="ring-label">{slots[current]}</output>}
+        <button className="bubble-center" aria-label={t('Close the ring')} onClick={close}>×</button>
+        {!picked && current !== null && slots[current] && <output className="ring-label">{t(slots[current]!)}</output>}
       </div>
     </main>
   );

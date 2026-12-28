@@ -9,6 +9,7 @@ import { DEVICES } from '../devices';
 import { KEYS } from '../../shared/catalog/keyboard';
 import { GLOBAL, keyboardKeys, mouseButtons, type Assignment, type AssignmentState } from './buttons';
 import { addLinkedProfile, renameGenerated, useHistory, useRing } from './ring';
+import { t } from '../i18n';
 
 const RING = 'Show Actions Ring';
 
@@ -29,7 +30,9 @@ export function describeLink(link: string) {
     /** For tabs: "F5", "Back". */
     name: `${control.name.replace(/ button$/, '')}${suffix}`,
     /** Enough to tell two rings with a similar name apart. */
-    details: `${opener} on ${DEVICES[device].name}, ${app ? `in ${app}` : 'in all applications'}`,
+    details: t(app ? '{control} on {device}, in {app}' : '{control} on {device}, in all applications', {
+      control: device === 'keyboard' ? t('{name} key', { name: t(control.name) }) : t(control.name), device: DEVICES[device].name, app: app ?? ''
+    }),
     /** What these were called before the names were shortened. */
     formerName: `${opener}${suffix}`
   };

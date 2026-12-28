@@ -8,6 +8,7 @@ import { DEFAULTS, update } from './deviceSettings';
 import { toDevice } from './keyboardDevice';
 import { DEFAULTS as POINT_SCROLL, usePointScroll } from './pointScroll';
 import { GLOBAL } from './profiles';
+import { t } from '../i18n';
 
 /** One reset at a time for each device, however often the button is found again. */
 export const useResetting = create<Partial<Record<DeviceId, boolean>>>()(() => ({}));
@@ -44,14 +45,14 @@ async function resetKeyboard(device: ConnectedDevice): Promise<string[]> {
   const state = device.keyboard;
   if (state?.backlight) {
     const failed = await attempt(window.deviceBridge!.setBacklight(defaultBacklight(state.backlight)));
-    if (failed) failures.push(`Backlighting: ${failed}`);
+    if (failed) failures.push(`${t('Backlighting')}: ${t(failed)}`);
     else useBacklight.setState(BACKLIGHT);
   } else {
     failures.push('Backlighting: it could not be read from the keyboard');
   }
   if (state?.disableable.length) {
     const failed = await attempt(window.deviceBridge!.setDisabledKeys([]));
-    if (failed) failures.push(`Disabled keys: ${failed}`);
+    if (failed) failures.push(`${t('Disabled keys')}: ${t(failed)}`);
     // Saved only once the keyboard has them on again, so the boxes keep showing the truth.
     else update({ disabledKeys: [] });
   }
@@ -61,7 +62,7 @@ async function resetKeyboard(device: ConnectedDevice): Promise<string[]> {
 /** Resolves to what could not be reset; an empty list means everything was. */
 export async function restoreDefaults(id: DeviceId, device: ConnectedDevice): Promise<string[]> {
   if (useResetting.getState()[id]) return ['A reset is already running'];
-  if (!window.deviceBridge || !device.online) return [`The ${id} is not connected`];
+  if (!window.deviceBridge || !device.online) return [id === 'mouse' ? 'The mouse is not connected' : 'The keyboard is not connected'];
   useResetting.setState({ [id]: true });
   try {
     return await (id === 'mouse' ? resetMouse(device) : resetKeyboard(device));

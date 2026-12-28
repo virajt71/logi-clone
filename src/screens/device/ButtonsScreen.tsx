@@ -6,6 +6,7 @@ import { calloutLines, GLOBAL, mouseButtons } from '../../store/buttons';
 import { useReturnedPlace } from '../../store/ringReturn';
 import { ActionsPanel } from './ActionsPanel';
 import { AppTabs, SelectApplications } from './AppProfiles';
+import { t } from '../../i18n';
 
 type Panel = string | null;
 
@@ -43,8 +44,8 @@ export function ButtonsScreen() {
           {CONTROLS.map((c) => (
             <button key={c.id} className="callout" style={calloutStyle(...PLACES[c.id]!)} aria-expanded={panel === c.id}
               onClick={() => { setTicked([]); setPanel(c.id); }}>
-              {calloutLines(mouseButtons.assignmentOf(state, profile, c.id)).map((line) => <strong key={line}>{line}</strong>)}
-              <span>{c.name}</span>
+              {calloutLines(mouseButtons.assignmentOf(state, profile, c.id)).map((line) => <strong key={line}>{t(line)}</strong>)}
+              <span>{t(c.name)}</span>
             </button>
           ))}
         </div>
@@ -52,8 +53,8 @@ export function ButtonsScreen() {
       {panel && (
         <section className="panel" aria-labelledby="panel-title">
           <header>
-            <h2 id="panel-title">{control ? 'Actions' : 'Select Applications'}</h2>
-            <button className="bare" aria-label="Close panel" onClick={close}>✕</button>
+            <h2 id="panel-title">{t(control ? 'Actions' : 'Select Applications')}</h2>
+            <button className="bare" aria-label={t('Close panel')} onClick={close}>✕</button>
           </header>
           <div className="panel-body">
             {control
@@ -64,9 +65,9 @@ export function ButtonsScreen() {
         </section>
       )}
       <dialog ref={done} aria-labelledby="done-title">
-        <h2 id="done-title">Device configured</h2>
-        <p>Success! You can now customize the buttons for the added applications.</p>
-        <form method="dialog"><button className="primary">CONTINUE</button></form>
+        <h2 id="done-title">{t('Device configured')}</h2>
+        <p>{t('Success! You can now customize the buttons for the added applications.')}</p>
+        <form method="dialog"><button className="primary">{t('CONTINUE')}</button></form>
       </dialog>
     </div>
   );

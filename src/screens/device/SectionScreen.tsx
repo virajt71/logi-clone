@@ -15,6 +15,7 @@ import { EasySwitchScreen } from './EasySwitchScreen';
 import { KeysScreen } from './KeysScreen';
 import { MENU_ICONS } from '../../components/menuIcons';
 import { PointScrollScreen } from './PointScrollScreen';
+import { t } from '../../i18n';
 
 /** Shell shared by device screens (spec 3.4) and top-bar pages: back arrow, title, left menu, content. */
 export function SectionScreen() {
@@ -44,14 +45,14 @@ export function SectionScreen() {
     <main className="section-screen">
       <aside>
         <header>
-          <button className="bare" aria-label="Back to Home" onClick={back}>{Icons.back}</button>
-          <h1 className={device ? undefined : 'wraps'}>{title}</h1>
+          <button className="bare" aria-label={t('Back to Home')} onClick={back}>{Icons.back}</button>
+          <h1 className={device ? undefined : 'wraps'}>{t(title)}</h1>
         </header>
         {menu.length > 0 && (
-          <nav aria-label={title}>
+          <nav aria-label={t(title)}>
             {menu.map((s) => (
               <button key={s} className="menu-item" aria-current={s === current ? 'page' : undefined}
-                onClick={() => selectSection(route.id, s)}>{MENU_ICONS[s]}<span>{s}</span></button>
+                onClick={() => selectSection(route.id, s)}>{MENU_ICONS[s]}<span>{t(s)}</span></button>
             ))}
           </nav>
         )}

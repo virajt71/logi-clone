@@ -7,6 +7,7 @@ import { describeLink, ringLinks } from '../../store/ringLinks';
 import { exportFileName, writePackage } from '../../profilePackage';
 import { AppTile } from '../device/AppProfiles';
 import { DeleteProfile } from './DeleteProfile';
+import { t } from '../../i18n';
 
 /** Tabs per application with a profile dropdown. It stays open until Escape or an outside click (spec 7.2 row 6). */
 export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: string): void; onAdd(): void }) {
@@ -61,16 +62,16 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
     <div className="app-tabs ring-tabs" ref={root}>
       {apps.map((a) => {
         const linked = links.get(a);
-        const label = linked ? profileOf(state, a)!.name : a || 'Global';
+        const label = linked ? profileOf(state, a)!.name : a || t('Global');
         return (
         <span key={a} className="ring-tab tab-wrap">
           <button className={linked ? 'tab linked' : 'tab'} aria-label={label} title={linked ? `${label}: ${linked}` : label} aria-current={app === a} onClick={() => { onApp(a); close(); }}>
             {linked ? label : a ? <AppTile name={a} /> : Icons.grid}
           </button>
           {/* The same hover cross as the mouse and keyboard tabs; it deletes the profile in use. */}
-          {a && <button className="remove" aria-label={`Delete ${profileOf(state, a)?.name}`} title="Delete profile"
+          {a && <button className="remove" aria-label={t('Delete {name}', { name: profileOf(state, a)?.name ?? '' })} title={t('Delete profile')}
             onClick={() => { close(); setDeleting(profileOf(state, a)!); }}>×</button>}
-          <button className="chevron" aria-label={`${label} profiles`} aria-expanded={open === a}
+          <button className="chevron" aria-label={t('{name} profiles', { name: label })} aria-expanded={open === a}
             onClick={() => { onApp(a); setMenu(null); setOpen(open === a ? null : a); }}>▾</button>
           {open === a && (
             <div className="dropdown">
@@ -79,39 +80,39 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
                   <button className={profileOf(state, a)?.id === p.id ? 'bare active' : 'bare'} onClick={() => { activate(p); close(); }}>
                     {profileOf(state, a)?.id === p.id ? '✓ ' : ''}{p.name}
                   </button>
-                  <button className="bare" aria-label={`Options for ${p.name}`} aria-expanded={menu === p.id} onClick={() => setMenu(menu === p.id ? null : p.id)}>⋮</button>
+                  <button className="bare" aria-label={t('Options for {name}', { name: p.name })} aria-expanded={menu === p.id} onClick={() => setMenu(menu === p.id ? null : p.id)}>⋮</button>
                   {menu === p.id && (
                     <div className="submenu">
-                      <button className="bare" onClick={() => rename(p)}>Rename</button>
-                      {!linked && <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>Duplicate</button>}
-                      <button className="bare" onClick={() => exportProfile(p)}>Export</button>
-                      <button className="bare" disabled={!linked && !canRemove(state, p)} onClick={() => { close(); setDeleting(p); }}>Delete</button>
+                      <button className="bare" onClick={() => rename(p)}>{t('Rename')}</button>
+                      {!linked && <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>{t('Duplicate')}</button>}
+                      <button className="bare" onClick={() => exportProfile(p)}>{t('Export')}</button>
+                      <button className="bare" disabled={!linked && !canRemove(state, p)} onClick={() => { close(); setDeleting(p); }}>{t('Delete')}</button>
                     </div>
                   )}
                 </div>
               ))}
-              {!linked && <button className="bare" onClick={() => { close(); onAdd(); }}>+ ADD PROFILE</button>}
+              {!linked && <button className="bare" onClick={() => { close(); onAdd(); }}>+ {t('ADD PROFILE')}</button>}
             </div>
           )}
         </span>
         );
       })}
-      <button className="tab" aria-label="Add Profile" title="Add Profile" onClick={onAdd}>{Icons.plus}</button>
+      <button className="tab" aria-label={t('Add Profile')} title={t('Add Profile')} onClick={onAdd}>{Icons.plus}</button>
 
-      {failed && <p role="alert" className="warning">The profile could not be saved there.</p>}
+      {failed && <p role="alert" className="warning">{t('The profile could not be saved there.')}</p>}
 
       {target && (
         <dialog ref={dialog} aria-labelledby="profile-dialog" onClose={() => setTarget(null)}>
           <form onSubmit={(e) => { e.preventDefault(); if (renameProfile(target.id, name)) setTarget(null); else setTaken(true); }}>
-            <h2 id="profile-dialog">Rename your Profile</h2>
-            <p>Give your profile a name.</p>
+            <h2 id="profile-dialog">{t('Rename your Profile')}</h2>
+            <p>{t('Give your profile a name.')}</p>
             <div className="field">
-              <input aria-label="Profile name" autoFocus value={name} onChange={(e) => { setName(e.target.value); setTaken(false); }} />
+              <input aria-label={t('Profile name')} autoFocus value={name} onChange={(e) => { setName(e.target.value); setTaken(false); }} />
             </div>
-            {taken && <p role="alert" className="warning">Another profile already has this name. Choose a different one.</p>}
+            {taken && <p role="alert" className="warning">{t('Another profile already has this name. Choose a different one.')}</p>}
             <p>
-              <button type="submit" className="primary" disabled={!name.trim()}>CONFIRM</button>{' '}
-              <button type="button" onClick={() => setTarget(null)}>CANCEL</button>
+              <button type="submit" className="primary" disabled={!name.trim()}>{t('CONFIRM')}</button>{' '}
+              <button type="button" onClick={() => setTarget(null)}>{t('CANCEL')}</button>
             </p>
           </form>
         </dialog>

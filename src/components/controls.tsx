@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { t } from '../i18n';
 
 export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange(v: boolean): void }) {
   return (
@@ -18,7 +19,7 @@ export function Radios<T extends string>({ name, legend, options, value, onChang
         <label key={o}>
           <input type="radio" name={name} checked={value === o} onChange={() => onChange(o)}
             // The device may be doing something else than what is marked, so choosing it again sends it again.
-            onClick={() => { if (value === o) onChange(o); }} /> {o}
+            onClick={() => { if (value === o) onChange(o); }} /> {t(o)}
         </label>
       ))}
     </fieldset>

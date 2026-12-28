@@ -340,3 +340,6 @@ button:disabled { opacity: 0.4; cursor: default; }
 /* a dark edge keeps the white dots visible on the pale drawing */
 .dot { box-shadow: 0 0 0 1.5px var(--cap-dark), inset 0 0 0 1.5px var(--cap-dark); }
 .applying { opacity: .6; font-size: 13px; }
+
+/* Urdu reads right to left. The layout, drawn around the device art, stays as it is; each text orders itself. */
+:root:lang(ur) body :is(h1, h2, h3, p, span, strong, small, button, label, legend, li, option, output) { unicode-bidi: plaintext; }

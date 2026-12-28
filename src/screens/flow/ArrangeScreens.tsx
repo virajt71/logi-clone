@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { beside, crossings, settle, shift, type Display, type Point, type Rect } from '../../../shared/flow/layout';
 import type { FlowPeer } from '../../../shared/flow/types';
+import { t } from '../../i18n';
 
 const ARROWS = { left: '←', right: '→', top: '↑', bottom: '↓' } as const;
 
@@ -62,12 +63,12 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
       <rect x={s.x + 3 * unit} y={s.y + 3 * unit} width={s.width - 6 * unit} height={s.height - 6 * unit} rx={8 * unit} strokeWidth={5 * unit} />
       <text x={s.x + s.width / 2} y={s.y + s.height / 2 - 2 * unit} fontSize={15 * unit} className="title">{title}</text>
       <text x={s.x + s.width / 2} y={s.y + s.height / 2 + 18 * unit} fontSize={12 * unit} className="size">
-        {tone === 'off' ? 'Offline' : `${s.width} × ${s.height}`}
+        {tone === 'off' ? t('Offline') : `${s.width} × ${s.height}`}
       </text>
     </g>
   );
 
-  const name = (s: Display, i: number) => s.label || `Display ${i + 1}`;
+  const name = (s: Display, i: number) => s.label || t('Display {n}', { n: i + 1 });
   const edges = drag ? [] : placed.flatMap(({ peer, at }) => crossings(screens, peer.screens!, at).map((c) => {
     const s = screens[c.local];
     const across = c.side === 'top' || c.side === 'bottom';
@@ -86,15 +87,15 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
   const offline = placed.find((p) => !p.peer.connected)?.peer;
   const open = edges.find((e) => e.live);
   const unplaced = placed.find((p) => p.peer.connected && !p.peer.offset)?.peer;
-  const status = !enabled ? { tone: 'muted', text: 'Flow is off. The arrangement and the pairing are kept.' }
-    : unplaced ? { tone: 'warn', text: `Drag ${unplaced.name} once to turn crossing on.` }
+  const status = !enabled ? { tone: 'muted', text: t('Flow is off. The arrangement and the pairing are kept.') }
+    : unplaced ? { tone: 'warn', text: t('Drag {name} once to turn crossing on.', { name: unplaced.name }) }
     : open ? null
-    : offline ? { tone: 'warn', text: `${offline.name} is offline. The pointer stops at the shared edge.` }
-    : { tone: 'muted', text: 'A computer\'s screens appear once it connects.' };
+    : offline ? { tone: 'warn', text: t('{name} is offline. The pointer stops at the shared edge.', { name: offline.name }) }
+    : { tone: 'muted', text: t("A computer's screens appear once it connects.") };
 
   return (
     <div className="flow-stage">
-      <svg ref={svg} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} role="group" aria-label="Screen arrangement">
+      <svg ref={svg} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} role="group" aria-label={t('Screen arrangement')}>
         {screens.map((s, i) => box(s, i, 'mine', name(s, i)))}
         {placed.map(({ peer, at }) => {
           const shown = drag?.id === peer.id ? drag.at : at;
@@ -104,7 +105,7 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
               className="peer"
               tabIndex={0}
               role="button"
-              aria-label={`${peer.name}: drag, or use the arrow keys, to place it. Shift and an arrow moves it to that side.`}
+              aria-label={t('{name}: drag, or use the arrow keys, to place it. Shift and an arrow moves it to that side.', { name: peer.name })}
               onKeyDown={(e) => nudge(e, peer, at)}
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -138,7 +139,7 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
           </g>
         ))}
       </svg>
-      <span className="flow-hint">Drag a screen to any edge</span>
+      <span className="flow-hint">{t('Drag a screen to any edge')}</span>
       {notice ?? (status && <div className={`status ${status.tone}`} role="status">{status.text}</div>)}
     </div>
   );

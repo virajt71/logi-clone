@@ -5,6 +5,7 @@ import { profileOf, useRing, useRingView } from '../../store/ring';
 import { STATUS_TEXT, useShortcutStatus } from '../../store/ringShortcut';
 import { ActionIcon } from './ActionIcon';
 import { RingEditor } from './RingEditor';
+import { t } from '../../i18n';
 
 function Layout() {
   const editing = useRingView((v) => v.editing);
@@ -20,7 +21,7 @@ function Layout() {
             style={{ left: Math.sin((i * Math.PI) / 4) * 120, top: -Math.cos((i * Math.PI) / 4) * 120 }}>{a && <ActionIcon name={a} />}</span>
         ))}
       </div>
-      <button className="primary pill" onClick={() => { useRingView.setState({ from: null }); setEditing(true); }}>CUSTOMIZE RING →</button>
+      <button className="primary pill" onClick={() => { useRingView.setState({ from: null }); setEditing(true); }}>{t('CUSTOMIZE RING')} →</button>
     </div>
   );
 }
@@ -31,20 +32,20 @@ function Settings() {
   const status = useShortcutStatus((s) => s.status);
   return (
     <div className="device-settings">
-      <h2>APPEARANCE</h2>
-      <Block title="Size" text="How large the ring opens.">
+      <h2>{t('APPEARANCE')}</h2>
+      <Block title={t('Size')} text={t('How large the ring opens.')}>
         {(['Small', 'Medium (Default)', 'Large'] as const).map((o) => (
           <label key={o} className="check">
             <input type="radio" name="ring-size" checked={size === o} onChange={() => useRing.setState({ size: o })} />
-            {o}
+            {t(o)}
           </label>
         ))}
       </Block>
 
-      <h2>SHORTCUT</h2>
-      <Block title="Keyboard shortcut" text="Open Actions Ring at your cursor with a keyboard shortcut. Shortcuts should consist of at least 1 modifier key and 1 other key. For example: Ctrl+T, Ctrl+Alt+A">
+      <h2>{t('SHORTCUT')}</h2>
+      <Block title={t('Keyboard shortcut')} text={t('Open Actions Ring at your cursor with a keyboard shortcut. Shortcuts should consist of at least 1 modifier key and 1 other key. For example: Ctrl+T, Ctrl+Alt+A')}>
         <div className="field">
-          <input aria-label="Ring keyboard shortcut" readOnly placeholder="Press key combination" value={shortcut}
+          <input aria-label={t('Ring keyboard shortcut')} readOnly placeholder={t('Press key combination')} value={shortcut}
             onKeyDown={(e) => {
               if (e.key === 'Tab' || e.key === 'Escape') return;
               e.preventDefault();
@@ -55,11 +56,11 @@ function Settings() {
               setProblem(!ok);
               if (ok) useRing.setState({ shortcut: next });
             }} />
-          {shortcut && <button aria-label="Clear shortcut" onClick={() => useRing.setState({ shortcut: '' })}>✕</button>}
+          {shortcut && <button aria-label={t('Clear shortcut')} onClick={() => useRing.setState({ shortcut: '' })}>✕</button>}
         </div>
-        {problem && <p role="alert" className="warning">Add Ctrl, Alt or Super to the key.</p>}
-        <p role="status">{STATUS_TEXT[status]}</p>
-        <button className="link" onClick={() => void window.ringBridge?.open()}>TRY THE RING</button>
+        {problem && <p role="alert" className="warning">{t('Add Ctrl, Alt or Super to the key.')}</p>}
+        <p role="status">{t(STATUS_TEXT[status])}</p>
+        <button className="link" onClick={() => void window.ringBridge?.open()}>{t('TRY THE RING')}</button>
       </Block>
     </div>
   );
