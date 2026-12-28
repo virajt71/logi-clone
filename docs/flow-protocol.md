@@ -19,4 +19,16 @@ Both sides present certificates (mutual TLS, self-signed accepted at TLS level, 
    `SAS = (first 4 bytes of SHA-256(sort([fpGuest, fpHost]).join("") + nonceGuest + nonceHost)) mod 10^6`, zero-padded. It binds both certificates and fresh nonces, so a man in the middle presents different fingerprints and the codes differ.
 4. Keepalive: `{t:"ping"}` every 1 s, close after 8 s without any message. Unknown fields and unknown `t` are ignored.
 
+`hello` also carries `known: true` when the guest has the host pinned; a host that does not know the guest then closes
+with 4006 instead of asking to pair.
+
+## Reconnecting
+A computer with pinned peers listens and sends beacons from start-up. Of two paired computers, the one with the smaller
+`id` dials when it hears the other's beacon.
+
+## Mice
+After `ready`, and when it changes: `{t:"mice", mice:[{id, host}]}`, where `id` is a mouse's unit id and `host` the
+Easy-Switch host (from 0) that the sender is for it. Sending the mouse is local: the computer that has it asks it to
+switch to the host the other one reported.
+
 Later feature messages (input crossing, clipboard, files) are added as new `t` values after `ready`.

@@ -35,11 +35,17 @@ export interface FlowStore {
   saveIdentity(identity: Identity): void;
   loadPinned(): PinnedPeer[];
   savePinned(peers: PinnedPeer[]): void;
+  /** The Easy-Switch host this computer is, by mouse, remembered for when the mouse is elsewhere. */
+  loadChannels(): Record<string, number>;
+  saveChannels(channels: Record<string, number>): void;
 }
 
 export class MemoryStore implements FlowStore {
   private identity: Identity | null = null;
   private pinned: PinnedPeer[] = [];
+  private channels: Record<string, number> = {};
+  loadChannels() { return this.channels; }
+  saveChannels(c: Record<string, number>) { this.channels = c; }
   loadIdentity() { return this.identity; }
   saveIdentity(i: Identity) { this.identity = i; }
   loadPinned() { return this.pinned; }
@@ -64,4 +70,10 @@ export class FileStore implements FlowStore {
     return Array.isArray(loaded) ? loaded.filter(isValidPinned) : [];
   }
   savePinned(p: PinnedPeer[]) { writeFileAtomic(`${this.dir}/pinned.json`, JSON.stringify(p)); }
+  loadChannels(): Record<string, number> {
+    const loaded = this.read<unknown>('channels.json', {});
+    if (!loaded || typeof loaded !== 'object') return {};
+    return Object.fromEntries(Object.entries(loaded).filter((e): e is [string, number] => Number.isInteger(e[1])));
+  }
+  saveChannels(c: Record<string, number>) { writeFileAtomic(`${this.dir}/channels.json`, JSON.stringify(c)); }
 }

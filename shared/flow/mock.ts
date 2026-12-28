@@ -40,6 +40,12 @@ export class MockFlowEngine implements FlowEngine {
 
   confirmPairing(): void {}
   forget(): void {}
+  start(): void {}
+  setMice(): void {}
+
+  async sendMouse(): Promise<string | null> {
+    return 'No computers are available in the mock engine.';
+  }
 
   dispose(): void {
     this.clearTimer();

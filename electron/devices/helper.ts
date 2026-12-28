@@ -142,6 +142,11 @@ export class DeviceHelper {
     return this.ask({ type: 'reset-mouse', unit, ...defaults }, 'The mouse did not answer');
   }
 
+  /** Sends a device to another of its Easy-Switch hosts, from 0. Resolves like `setBacklight`. */
+  switchHost(unit: string, host: number): Promise<string | null> {
+    return this.ask({ type: 'switch-host', unit, host }, 'The mouse did not answer');
+  }
+
   refresh(hosts = false): void {
     this.request({ type: 'refresh', hosts });
   }
@@ -198,7 +203,7 @@ export class DeviceHelper {
     else if (message?.type === 'focus' && Array.isArray(message.ids)) {
       this.onFocus(message.ids.filter((i): i is string => typeof i === 'string'));
     }
-    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse') && typeof message.id === 'number') {
+    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse' || message?.type === 'switch-host') && typeof message.id === 'number') {
       this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
     }
     else if (message?.type === 'receivers' && Array.isArray(message.receivers)) {

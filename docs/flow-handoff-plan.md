@@ -1,6 +1,7 @@
 # Cursor handoff between computers: design and feasibility plan
 
-Status: plan only. Nothing here is implemented. Written 2026-12-28 on branch `feature/flow-plan`.
+Status: the manual "send mouse" step of phases 1 and 2 is written (branch `feature/flow`); it has not yet
+been tried between two computers. Edge handoff is not started. Written 2026-12-28 on branch `feature/flow-plan`.
 
 Goal: push the pointer across a chosen screen edge and have the **mouse itself** move to the other
 computer's Easy-Switch channel, with the pointer appearing at the matching edge there, and the same

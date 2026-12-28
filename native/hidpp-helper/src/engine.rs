@@ -3,6 +3,7 @@
 use crate::actions::{output, Output as Action};
 use crate::config::{Binding, Config, SmartShift};
 use crate::gesture::{Direction, Gesture};
+use crate::hidpp::change_host::Host;
 use crate::hidpp::keyboard::{BacklightPatch, KeyboardState, HIDPP_KEYS, SOFTWARE_KEYS};
 use crate::hidpp::mouse::button_control;
 use crate::hidpp::pairing::{self, Receiver};
@@ -38,6 +39,7 @@ pub struct DeviceReport {
     pub kind: &'static str,
     pub battery: Option<BatteryReading>,
     pub keyboard: Option<KeyboardState>,
+    pub host: Option<Host>,
 }
 
 /// The device slots already open, which a scan leaves alone.
@@ -519,6 +521,16 @@ impl Engine {
         }
     }
 
+    /// Sends one device to another computer. It shows as away until it is switched back.
+    pub fn switch_host(&mut self, unit: &str, host: u8) -> Result<(), String> {
+        let client =
+            self.clients.iter_mut().find(|c| c.unit_id == unit && c.online).ok_or("That device is not connected")?;
+        client.change_host(host).map_err(|e| {
+            log::warn!("[engine] switch {}: {e}", client.name);
+            e.to_string()
+        })
+    }
+
     pub fn scan_finished(&mut self) {
         self.scanning = false;
         self.scan_ended = Some(Instant::now());
@@ -863,6 +875,7 @@ impl Engine {
                 kind: if c.is_mouse() { "mouse" } else { "keyboard" },
                 battery: c.battery.clone(),
                 keyboard: c.keyboard.clone(),
+                host: c.host,
             })
             .collect();
         (self.reported.as_ref() != Some(&now)).then(|| {
@@ -883,6 +896,7 @@ impl Engine {
                     "productIds": c.product_ids.iter().map(|p| format!("{p:04x}")).collect::<Vec<_>>(),
                     "kind": if c.is_mouse() { "mouse" } else { "keyboard" },
                     "battery": c.battery,
+                    "host": c.host,
                     "dpi": c.read_dpi(),
                     "smartShift": c.read_smart_shift(),
                     "keyboard": c.keyboard,

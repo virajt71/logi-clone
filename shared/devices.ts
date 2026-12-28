@@ -96,6 +96,8 @@ export interface DeviceBattery {
 }
 
 export interface ConnectedDevice {
+  /** Which Easy-Switch host this computer is, from 0, for a device that can be sent to another. */
+  host?: { current: number; count: number } | null;
   /** The device's own unit id, the same however it is reached. */
   id: string;
   /** The way it is paired or plugged in, null when it cannot be told. In use only while `online`. */

@@ -110,3 +110,39 @@ describe('computeSas', () => {
     expect(computeSas('x', 'y', n1, n2)).not.toBe(computeSas('x', 'z', n1, n2));
   });
 });
+
+describe('NetworkFlowEngine mouse', () => {
+  async function paired(switched: [string, number][]) {
+    const a = await make('A', new MemoryStore(), { switchHost: async (id: string, host: number) => { switched.push([id, host]); return null; } });
+    const b = await make('B');
+    // B is host 0 for this mouse, and has said so since the mouse was last there.
+    b.e.setMice([{ id: 'm1', name: 'Mouse', host: 0 }]);
+    b.e.setMice([]);
+    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await connected;
+    return { a, b };
+  }
+
+  it('sends the mouse to the channel the other computer reported', async () => {
+    const switched: [string, number][] = [];
+    const { a, b } = await paired(switched);
+    a.e.setMice([{ id: 'm1', name: 'Mouse', host: 1 }]);
+    const snapshot = await waitFor(a.e, (s) => s.peers.some((p) => p.host === 0));
+    expect(snapshot.mouse?.host).toBe(1);
+    expect(await a.e.sendMouse(b.e.identity.id)).toBeNull();
+    expect(switched).toEqual([['m1', 0]]);
+  });
+
+  it('does not switch without a mouse, a channel or a connection', async () => {
+    const switched: [string, number][] = [];
+    const { a, b } = await paired(switched);
+    expect(await a.e.sendMouse(b.e.identity.id)).toMatch(/No mouse/);
+    a.e.setMice([{ id: 'other', name: 'Mouse', host: 1 }]);
+    expect(await a.e.sendMouse(b.e.identity.id)).toMatch(/once/);
+    expect(await a.e.sendMouse('nobody')).toMatch(/not connected/);
+    expect(switched).toEqual([]);
+  });
+});

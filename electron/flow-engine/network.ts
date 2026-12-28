@@ -8,6 +8,7 @@ import {
   EMPTY_SNAPSHOT,
   type FlowEngine,
   type FlowListener,
+  type FlowMouse,
   type FlowPeer,
   type FlowSnapshot
 } from '../../shared/flow/types';
@@ -29,6 +30,8 @@ export interface NetworkEngineOptions {
   timeoutMs?: number;
   connectTimeoutMs?: number;
   pairingTimeoutMs?: number;
+  /** Sends a mouse here to another of its hosts; resolves to why it could not, or null. */
+  switchHost?: (mouseId: string, host: number) => Promise<string | null>;
 }
 
 type Reason = 'certificate-mismatch' | 'pairing-declined' | 'pairing-timeout' | 'pairing-mismatch' | 'timeout' | 'busy' | 'protocol';
@@ -61,6 +64,8 @@ interface Link {
   theirDecision?: boolean;
   sas?: string;
   connected?: boolean;
+  /** The host that computer is, by mouse, as it says. */
+  mice?: Map<string, number>;
   lastRx: number;
   timers: ReturnType<typeof setInterval>[];
   killTimer?: ReturnType<typeof setTimeout>;
@@ -71,6 +76,8 @@ interface Link {
 const HEX32 = /^[0-9a-f]{32}$/;
 const MAX_SIGHTINGS = 256;
 const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
+/** How long to wait before dialling a paired computer again. */
+const REDIAL_MS = 5000;
 
 export class NetworkFlowEngine implements FlowEngine {
   static async create(opts: NetworkEngineOptions): Promise<NetworkFlowEngine> {
@@ -97,9 +104,15 @@ export class NetworkFlowEngine implements FlowEngine {
   private discovering = false;
   private searchExpired = false;
   private error: string | null = null;
+  private mice: FlowMouse[] = [];
+  private channels: Record<string, number>;
+  private readonly dialled = new Map<string, number>();
+  /** Paired computers that no longer accept us; left alone until the user connects by hand. */
+  private readonly refused = new Set<string>();
 
   private constructor(private readonly opts: NetworkEngineOptions, readonly identity: Identity) {
     for (const p of opts.store.loadPinned()) this.pinned.set(p.id, p);
+    this.channels = opts.store.loadChannels();
     this.publish();
   }
 
@@ -132,25 +145,71 @@ export class NetworkFlowEngine implements FlowEngine {
   cancelDiscovery(): void {
     this.discovering = false;
     this.error = null;
-    this.stopDiscovery();
-    this.sightings.clear();
+    if (this.searchTimer) clearTimeout(this.searchTimer);
+    this.searchTimer = null;
+    // Paired computers are still watched for.
+    if (!this.pinned.size) {
+      this.stopDiscovery();
+      this.sightings.clear();
+    }
     this.publish();
+  }
+
+  start(): void {
+    if (!this.pinned.size) return;
+    void this.watch().catch((e: Error) => {
+      this.error = `Could not listen for paired computers: ${e.message}`;
+      this.publish();
+    });
+  }
+
+  setMice(mice: FlowMouse[]): void {
+    this.mice = mice;
+    let changed = false;
+    for (const m of mice) {
+      if (this.channels[m.id] !== m.host) {
+        this.channels[m.id] = m.host;
+        changed = true;
+      }
+    }
+    if (changed) {
+      this.opts.store.saveChannels(this.channels);
+      for (const l of this.links) if (l.connected) this.sendMice(l);
+    }
+    this.publish();
+  }
+
+  async sendMouse(peerId: string): Promise<string | null> {
+    const link = [...this.links].find((l) => l.connected && l.peerId === peerId);
+    if (!link) return 'That computer is not connected.';
+    const mouse = this.mouseFor(link);
+    if (!mouse) return 'No mouse here can be switched.';
+    const host = link.mice?.get(mouse.id);
+    if (host === undefined) return 'Switch the mouse to that computer once with its button, so its channel is known.';
+    if (host === mouse.host) return 'Both computers report the same channel.';
+    return this.opts.switchHost ? this.opts.switchHost(mouse.id, host) : 'Switching is not available.';
+  }
+
+  /** The mouse here that the other computer knows, else the first one here. */
+  private mouseFor(link?: Link): FlowMouse | undefined {
+    return this.mice.find((m) => link?.mice?.has(m.id)) ?? this.mice[0];
   }
 
   async connect(peerId: string): Promise<void> {
     const s = this.sightings.get(peerId);
     if (!s) throw new Error('That computer is not visible on the network right now.');
+    this.refused.delete(peerId);
     await this.connectTo(s.address, s.port, peerId);
   }
 
   /** Open a session to host:port directly (also used by tests, bypassing discovery). */
-  async connectTo(host: string, port: number, expectedPeerId?: string): Promise<void> {
+  async connectTo(host: string, port: number, expectedPeerId?: string, quiet = false): Promise<void> {
     if (expectedPeerId && [...this.links].some((l) => l.peerId === expectedPeerId)) {
       throw new Error('Already connected to that computer.');
     }
     if (this.pairingLink) throw new Error(REASON_TEXT.busy);
     await this.startServer();
-    this.error = null;
+    if (!quiet) this.error = null;
     const expected = expectedPeerId ? this.pinned.get(expectedPeerId) : undefined;
     const ws = new WebSocket(`wss://${host}:${port}`, {
       cert: this.identity.cert,
@@ -175,7 +234,7 @@ export class NetworkFlowEngine implements FlowEngine {
       throw new Error(REASON_TEXT['certificate-mismatch']);
     }
     const done = new Promise<void>((resolve, reject) => { link.settle = { resolve, reject }; });
-    this.send(link, { t: 'hello', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce });
+    this.send(link, { t: 'hello', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce, known: Boolean(expected) });
     return done;
   }
 
@@ -248,34 +307,57 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   private async begin(): Promise<void> {
-    await this.startServer();
+    await this.watch();
     if (!this.discovering) return;
-    if (this.opts.enableDiscovery !== false) {
-      this.discovery?.stop();
-      this.discovery = new Discovery(
-        { id: this.identity.id, name: this.identity.name, port: this.port, fp: this.identity.fp },
-        (s) => {
-          if (!this.sightings.has(s.id) && this.sightings.size >= MAX_SIGHTINGS) {
-            const oldest = this.sightings.keys().next().value;
-            if (oldest !== undefined) this.sightings.delete(oldest);
-          }
-          this.sightings.set(s.id, { ...s, seenAt: Date.now() });
-          this.publish();
-        },
-        { port: this.opts.discoveryPort, target: this.opts.discoveryTarget }
-      );
-      await this.discovery.start();
-    }
+    if (this.searchTimer) clearTimeout(this.searchTimer);
     this.searchTimer = setTimeout(() => {
       this.searchExpired = true;
       this.publish();
     }, this.opts.searchTimeoutMs ?? DEFAULT_SEARCH_TIMEOUT_MS);
+  }
+
+  /** Listen, announce ourselves and note who else is there. Safe to call again. */
+  private async watch(): Promise<void> {
+    await this.startServer();
+    if (this.opts.enableDiscovery === false || this.discovery) return;
+    const discovery = new Discovery(
+      { id: this.identity.id, name: this.identity.name, port: this.port, fp: this.identity.fp },
+      (s) => {
+        const seen = this.sightings.has(s.id);
+        if (!seen && this.sightings.size >= MAX_SIGHTINGS) {
+          const oldest = this.sightings.keys().next().value;
+          if (oldest !== undefined) this.sightings.delete(oldest);
+        }
+        this.sightings.set(s.id, { ...s, seenAt: Date.now() });
+        if (!seen) this.publish();
+        this.redial(s);
+      },
+      { port: this.opts.discoveryPort, target: this.opts.discoveryTarget }
+    );
+    this.discovery = discovery;
     this.pruneTimer = setInterval(() => {
       const cutoff = Date.now() - 5000;
       let changed = false;
       for (const [id, s] of this.sightings) if (s.seenAt < cutoff) { this.sightings.delete(id); changed = true; }
       if (changed) this.publish();
     }, 1000);
+    try {
+      await discovery.start();
+    } catch (e) {
+      this.stopDiscovery();
+      throw e;
+    }
+  }
+
+  /** Reconnect to a paired computer that has appeared. One side dials, so that the two do not collide. */
+  private redial(s: Sighting): void {
+    if (this.pinned.get(s.id)?.fp !== s.fp || this.identity.id > s.id) return;
+    if (this.pairingLink || this.refused.has(s.id) || [...this.links].some((l) => l.peerId === s.id)) return;
+    if (Date.now() - (this.dialled.get(s.id) ?? 0) < REDIAL_MS) return;
+    this.dialled.set(s.id, Date.now());
+    void this.connectTo(s.address, s.port, s.id, true).catch(() => {
+      // Seen again in a moment, and tried again then.
+    });
   }
 
   private stopDiscovery(): void {
@@ -330,6 +412,14 @@ export class NetworkFlowEngine implements FlowEngine {
         link.theirDecision = msg.ok === true;
         this.evaluate(link);
         break;
+      case 'mice':
+        if (link.connected && Array.isArray(msg.mice)) {
+          link.mice = new Map(msg.mice.slice(0, 8).flatMap((m: { id?: unknown; host?: unknown }) =>
+            typeof m?.id === 'string' && m.id.length <= 64 && Number.isInteger(m.host) && (m.host as number) >= 0 && (m.host as number) < 16
+              ? [[m.id, m.host as number] as const] : []));
+          this.publish();
+        }
+        break;
       default: // ping and unknown message types are ignored (forward compatibility)
     }
   }
@@ -351,6 +441,8 @@ export class NetworkFlowEngine implements FlowEngine {
       this.send(link, { t: 'ready' });
       return this.evaluate(link);
     }
+    // It thinks we are paired and we are not: asking to pair again and again would only nag.
+    if (msg.known === true) return this.closeLink(link, 'pairing-mismatch');
     if (this.pairingLink) return this.closeLink(link, 'busy');
     link.mode = 'pair';
     const guestNonce = link.role === 'guest' ? link.nonce : link.peerNonce!;
@@ -379,7 +471,16 @@ export class NetworkFlowEngine implements FlowEngine {
     link.connected = true;
     link.settle?.resolve();
     link.settle = undefined;
+    this.error = null;
+    this.sendMice(link);
+    // A computer paired just now is to be found again after a restart or a dropped link.
+    this.start();
     this.publish();
+  }
+
+  private sendMice(link: Link): void {
+    const mice = Object.entries(this.channels).slice(0, 8).map(([id, host]) => ({ id, host }));
+    this.send(link, { t: 'mice', mice });
   }
 
   private clearPairingPrompt(link: Link): void {
@@ -406,6 +507,9 @@ export class NetworkFlowEngine implements FlowEngine {
     this.links.delete(link);
     const relevant = Boolean(link.settle || link.connected || link.mode === 'pair' || link === this.pairingLink);
     this.clearPairingPrompt(link);
+    if (link.peerId && (link.closeReason === 'pairing-mismatch' || link.closeReason === 'certificate-mismatch')) {
+      this.refused.add(link.peerId);
+    }
     if (link.closeReason && relevant) this.error = REASON_TEXT[link.closeReason];
     link.settle?.reject(new Error(link.closeReason ? REASON_TEXT[link.closeReason] : 'The connection was closed.'));
     link.settle = undefined;
@@ -420,12 +524,15 @@ export class NetworkFlowEngine implements FlowEngine {
 
   private publish(): void {
     const peers = new Map<string, FlowPeer>();
-    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false });
+    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false, host: null });
     for (const s of this.sightings.values()) {
-      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false });
+      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false, host: null });
     }
     for (const l of this.links) {
-      if (l.connected && l.peerId) peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true });
+      if (!l.connected || !l.peerId) continue;
+      const mouse = this.mouseFor(l);
+      const host = (mouse && l.mice?.get(mouse.id)) ?? null;
+      peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host });
     }
     const list = [...peers.values()];
     const anyOnline = list.some((p) => p.connected || this.sightings.has(p.id));
@@ -436,6 +543,7 @@ export class NetworkFlowEngine implements FlowEngine {
     this.snapshot = {
       state,
       peers: list,
+      mouse: this.mouseFor() ?? null,
       pairing: pl && pl.sas && pl.peerId && pl.myDecision === undefined
         ? { peerId: pl.peerId, peerName: pl.peerName ?? '', sas: pl.sas }
         : null,

@@ -1,3 +1,4 @@
+pub mod change_host;
 pub mod device;
 pub mod diversion;
 pub mod keyboard;
@@ -74,6 +75,9 @@ pub struct HidppClient {
     pub(crate) gesture_held: bool,
     pub(crate) mode_shift_held: bool,
     pub(crate) hosts_idx: Option<u8>,
+    pub(crate) change_host_idx: Option<u8>,
+    /// Which computer it is on, for a device that can be sent to another.
+    pub host: Option<change_host::Host>,
     pub(crate) disable_idx: Option<u8>,
     /// Keyboard controls that can be diverted, those that are, and those held down.
     pub(crate) divertible: Vec<u16>,
@@ -123,6 +127,8 @@ impl HidppClient {
             gesture_held: false,
             mode_shift_held: false,
             hosts_idx: None,
+            change_host_idx: None,
+            host: None,
             disable_idx: None,
             divertible: Vec::new(),
             diverted: Vec::new(),

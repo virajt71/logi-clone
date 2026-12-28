@@ -15,6 +15,9 @@ interface FlowStore {
   connectPeer(id: string): void;
   confirmPairing(accept: boolean): void;
   forget(id: string): void;
+  /** Set while the mouse is being sent. */
+  sending: boolean;
+  sendMouse(id: string): void;
 }
 
 const engine = createFlowClient();
@@ -50,6 +53,13 @@ export const useFlow = create<FlowStore>((set) => {
       engine.connect(id).catch((e: Error) => set({ connectError: e.message }));
     },
     confirmPairing: (accept) => engine.confirmPairing(accept),
-    forget: (id) => engine.forget(id)
+    forget: (id) => engine.forget(id),
+    sending: false,
+    sendMouse: (id) => {
+      set({ sending: true, connectError: null });
+      engine.sendMouse(id)
+        .catch((e: Error) => e.message)
+        .then((error) => set({ sending: false, connectError: error }));
+    }
   };
 });

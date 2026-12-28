@@ -2,8 +2,10 @@ import { useFlow } from '../../store/flow';
 
 /** Welcome, connect, searching and not-found strings are from spec 3.11 (observed); the rest are recreation extensions. */
 export function FlowScreen() {
-  const { step, snapshot, connectError, setupFlow, continueFromConnect, tryAgain, cancel, connectPeer, confirmPairing, forget } =
-    useFlow();
+  const {
+    step, snapshot, connectError, setupFlow, continueFromConnect, tryAgain, cancel, connectPeer, confirmPairing, forget,
+    sending, sendMouse
+  } = useFlow();
   const error = connectError ?? snapshot.error;
 
   if (snapshot.pairing) {
@@ -21,6 +23,41 @@ export function FlowScreen() {
     );
   }
 
+  const { mouse } = snapshot;
+  const list = (peers: typeof snapshot.peers) => (
+    <ul className="peers">
+      {peers.map((p) => (
+        <li key={p.id} className="box">
+          <span>{p.name}</span>{' '}
+          <span className="badge">{p.connected ? 'CONNECTED' : p.paired ? 'PAIRED' : 'NEW'}</span>
+          {p.connected && mouse && p.host === null && (
+            <p>Switch the mouse to {p.name} once with its Easy-Switch button, then back.</p>
+          )}
+          {p.connected && p.host !== null && <p>Easy-Switch channel {p.host + 1}</p>}
+          <div className="actions">
+            {p.connected && mouse && p.host !== null && (
+              <button className="primary" disabled={sending} onClick={() => sendMouse(p.id)}>SEND MOUSE</button>
+            )}
+            {!p.connected && <button className="primary" onClick={() => connectPeer(p.id)}>{p.paired ? 'CONNECT' : 'PAIR'}</button>}
+            {p.paired && <button onClick={() => forget(p.id)}>FORGET</button>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+  const paired = snapshot.peers.filter((p) => p.paired);
+
+  if (step === 'welcome' && paired.length) {
+    return (
+      <section className="flow" aria-labelledby="t">
+        <h1 id="t">Your computers</h1>
+        <p>{mouse ? `${mouse.name} is here, on channel ${mouse.host + 1}.` : 'The mouse is not connected to this computer.'}</p>
+        {error && <p role="alert" className="error">{error}</p>}
+        {list(paired)}
+        <div className="actions"><button onClick={setupFlow}>ADD COMPUTER</button></div>
+      </section>
+    );
+  }
   if (step === 'welcome') {
     return (
       <section className="flow" aria-labelledby="t">
@@ -58,18 +95,7 @@ export function FlowScreen() {
         <h1 id="t">{peers.length ? 'Computers found' : 'Searching for computers'}</h1>
         {peers.length === 0 && <div className="box" role="status">Searching… This process may take up to a minute</div>}
         {error && <p role="alert" className="error">{error}</p>}
-        <ul className="peers">
-          {peers.map((p) => (
-            <li key={p.id} className="box">
-              <span>{p.name}</span>{' '}
-              <span className="badge">{p.connected ? 'CONNECTED' : p.paired ? 'PAIRED' : 'NEW'}</span>
-              <div className="actions">
-                {!p.connected && <button className="primary" onClick={() => connectPeer(p.id)}>{p.paired ? 'CONNECT' : 'PAIR'}</button>}
-                {p.paired && <button onClick={() => forget(p.id)}>FORGET</button>}
-              </div>
-            </li>
-          ))}
-        </ul>
+        {list(peers)}
         <div className="actions"><button onClick={cancel}>CANCEL</button></div>
       </section>
     );

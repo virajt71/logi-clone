@@ -9,6 +9,17 @@ export interface FlowPeer {
   paired: boolean;
   /** An authenticated session is currently open. */
   connected: boolean;
+  /** The Easy-Switch host (from 0) that computer has for the mouse that is here; null until it has said. */
+  host: number | null;
+}
+
+/** A mouse connected to this computer that can be sent to another. */
+export interface FlowMouse {
+  /** The device's own unit id, the same on every computer. */
+  id: string;
+  name: string;
+  /** The Easy-Switch host (from 0) this computer is. */
+  host: number;
 }
 
 /** A pairing waiting for this user to confirm that both screens show the same code. */
@@ -22,6 +33,7 @@ export interface PairingPrompt {
 export interface FlowSnapshot {
   state: DiscoveryState;
   peers: FlowPeer[];
+  mouse: FlowMouse | null;
   pairing: PairingPrompt | null;
   /** Last user-visible error, e.g. certificate mismatch; cleared on the next action. */
   error: string | null;
@@ -41,6 +53,12 @@ export interface FlowEngine {
   connect(peerId: string): Promise<void>;
   /** Answer the current pairing prompt: true if the codes match on both screens. */
   confirmPairing(accept: boolean): void;
+  /** Stay reachable by paired computers, and connect to them when they appear. */
+  start(): void;
+  /** The mice that are here now. */
+  setMice(mice: FlowMouse[]): void;
+  /** Send the mouse to a paired computer. Resolves to why it could not, or null. */
+  sendMouse(peerId: string): Promise<string | null>;
   /** Remove a pinned peer and close its session. */
   forget(peerId: string): void;
   dispose(): void;
@@ -49,4 +67,4 @@ export interface FlowEngine {
 /** Spec 3.11: the original app searches for about a minute before showing "not found". */
 export const DEFAULT_SEARCH_TIMEOUT_MS = 60_000;
 
-export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], pairing: null, error: null };
+export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, pairing: null, error: null };

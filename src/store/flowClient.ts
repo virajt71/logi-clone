@@ -26,6 +26,10 @@ export function createFlowClient(): FlowEngine {
     connect: (id) => bridge.connect(id),
     confirmPairing: (accept) => void bridge.confirmPairing(accept),
     forget: (id) => void bridge.forget(id),
+    // The main process keeps the mouse list and stays reachable by itself.
+    start: () => {},
+    setMice: () => {},
+    sendMouse: (id) => bridge.sendMouse(id),
     dispose: () => {
       off();
       listeners.clear();

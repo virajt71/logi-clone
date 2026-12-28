@@ -14,7 +14,7 @@ import { setUpProfileFiles } from './ring/files';
 import { GlobalShortcut } from './platform/windows/ring-shortcut';
 import { closePopup, togglePopup } from './ring/popup';
 import { stepFor, type Desktop } from './ring/run';
-import { DEVICE_CHANNELS, type BacklightPatch, type SavedSettings } from '../shared/devices';
+import { DEVICE_CHANNELS, type BacklightPatch, type ConnectedDevice, type SavedSettings } from '../shared/devices';
 import { disabledIds, helperConfig, mouseDefaults, settingsFor } from './devices/config';
 import { openBluetooth } from './platform/linux/bluetooth';
 import { FocusWatcher } from './platform/linux/focus';
@@ -54,10 +54,11 @@ async function chosenApp(file: string): Promise<AppInfo> {
 }
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
-async function createEngine(): Promise<FlowEngine> {
+async function createEngine(helper: DeviceHelper): Promise<FlowEngine> {
   if (process.env.FLOW_ENGINE === 'mock') return new MockFlowEngine();
   return NetworkFlowEngine.create({
     name: os.hostname(),
+    switchHost: (id, host) => helper.switchHost(id, host),
     store: new FileStore(path.join(app.getPath('userData'), 'flow'))
   });
 }
@@ -249,7 +250,15 @@ function showWindow(): void {
 
 async function start(helper: DeviceHelper, onResume: () => void): Promise<void> {
   setUpRingActions(helper);
-  const engine = await createEngine();
+  const engine = await createEngine(helper);
+  const miceHere = (devices: ConnectedDevice[]) => engine.setMice(devices.flatMap((d) =>
+    d.kind === 'mouse' && d.online && d.host && d.id ? [{ id: d.id, name: d.name, host: d.host.current }] : []));
+  const report = helper.onDevices;
+  helper.onDevices = (devices) => { report(devices); miceHere(devices); };
+  miceHere(helper.devices);
+  engine.start();
+  ipcMain.handle(FLOW_CHANNELS.sendMouse, (_e, peerId: unknown) =>
+    typeof peerId === 'string' ? engine.sendMouse(peerId) : 'No computer was named');
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());
   ipcMain.handle(FLOW_CHANNELS.start, () => engine.startDiscovery());
   ipcMain.handle(FLOW_CHANNELS.cancel, () => engine.cancelDiscovery());

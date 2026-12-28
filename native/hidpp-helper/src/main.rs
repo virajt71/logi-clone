@@ -34,6 +34,8 @@ pub enum Message {
     Remove(u32, String),
     /// Put a mouse's own settings back: the number to answer with, its unit id and the values.
     ResetMouse(u32, String, u16, config::SmartShift),
+    /// Send a device to another computer: the number to answer with, its unit id and the host.
+    SwitchHost(u32, String, u8),
     /// Open pairing on this receiver.
     Pair(String),
     CancelPairing,
@@ -74,6 +76,12 @@ enum Request {
     Pair {
         receiver: String,
     },
+    #[serde(rename = "switch-host")]
+    SwitchHost {
+        id: u32,
+        unit: String,
+        host: u8,
+    },
     #[serde(rename = "reset-mouse", rename_all = "camelCase")]
     ResetMouse {
         id: u32,
@@ -99,6 +107,7 @@ struct Pending {
     refresh: Option<bool>,
     remove: Vec<(u32, String)>,
     reset: Vec<(u32, String, u16, config::SmartShift)>,
+    switch: Vec<(u32, String, u8)>,
 }
 
 impl Pending {
@@ -210,6 +219,9 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::ResetMouse { id, unit, dpi, smart_shift }) => {
                     let _ = tx.send(Message::ResetMouse(id, unit, dpi, smart_shift));
                 }
+                Ok(Request::SwitchHost { id, unit, host }) => {
+                    let _ = tx.send(Message::SwitchHost(id, unit, host));
+                }
                 Ok(Request::Pair { receiver }) => {
                     let _ = tx.send(Message::Pair(receiver));
                 }
@@ -256,6 +268,7 @@ fn main() -> anyhow::Result<()> {
                 Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
                 Message::Remove(id, unit) => pending.remove.push((id, unit)),
                 Message::ResetMouse(id, unit, dpi, smart_shift) => pending.reset.push((id, unit, dpi, smart_shift)),
+                Message::SwitchHost(id, unit, host) => pending.switch.push((id, unit, host)),
                 Message::Pair(receiver) => pairing.start(&receiver),
                 Message::CancelPairing => pairing.cancel(),
                 Message::Paired(progress) => {
@@ -287,6 +300,10 @@ fn main() -> anyhow::Result<()> {
         }
         for (id, unit, dpi, smart_shift) in pending.reset {
             answer("reset-mouse", vec![id], engine.reset_mouse(&unit, dpi, smart_shift));
+        }
+        // Last, so that what was changed with it is written while the device is still here.
+        for (id, unit, host) in pending.switch {
+            answer("switch-host", vec![id], engine.switch_host(&unit, host));
         }
         for (id, unit) in pending.remove {
             answer("remove", vec![id], engine.remove(&unit));

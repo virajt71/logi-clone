@@ -200,6 +200,8 @@ impl HidppClient {
             self.disable_idx = self.find_feature(super::keyboard::FEAT_DISABLE_KEYS)?;
             self.divertible = self.read_divertible()?;
         }
+        self.change_host_idx = self.find_feature(super::change_host::FEAT_CHANGE_HOST)?;
+        self.host = self.read_host()?;
         if let Some(name) = self.read_name()? {
             self.name = name;
         }

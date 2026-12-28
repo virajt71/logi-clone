@@ -14,6 +14,7 @@ const CH = {
   connect: 'flow:connect',
   confirmPairing: 'flow:confirm-pairing',
   forget: 'flow:forget',
+  sendMouse: 'flow:send-mouse',
   snapshot: 'flow:snapshot',
   ringShortcut: 'ring:set-shortcut',
   ringOpen: 'ring:open',
@@ -48,6 +49,7 @@ const bridge: FlowBridge = {
   connect: (peerId) => ipcRenderer.invoke(CH.connect, peerId),
   confirmPairing: (accept) => ipcRenderer.invoke(CH.confirmPairing, accept),
   forget: (peerId) => ipcRenderer.invoke(CH.forget, peerId),
+  sendMouse: (peerId) => ipcRenderer.invoke(CH.sendMouse, peerId),
   onSnapshot: (listener) => {
     const handler = (_e: unknown, s: FlowSnapshot) => listener(s);
     ipcRenderer.on(CH.snapshot, handler);
