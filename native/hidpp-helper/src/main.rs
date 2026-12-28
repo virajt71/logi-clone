@@ -36,6 +36,8 @@ pub enum Message {
     ResetMouse(u32, String, u16, config::SmartShift),
     /// Send a device to another computer: the number to answer with, its unit id and the host.
     SwitchHost(u32, String, u8),
+    /// Put the cursor somewhere: the number to answer with and the place.
+    Warp(u32, f64, f64),
     /// Open pairing on this receiver.
     Pair(String),
     CancelPairing,
@@ -76,6 +78,11 @@ enum Request {
     Pair {
         receiver: String,
     },
+    Warp {
+        id: u32,
+        x: f64,
+        y: f64,
+    },
     #[serde(rename = "switch-host")]
     SwitchHost {
         id: u32,
@@ -108,6 +115,7 @@ struct Pending {
     remove: Vec<(u32, String)>,
     reset: Vec<(u32, String, u16, config::SmartShift)>,
     switch: Vec<(u32, String, u8)>,
+    warp: Vec<(u32, f64, f64)>,
 }
 
 impl Pending {
@@ -222,6 +230,9 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::SwitchHost { id, unit, host }) => {
                     let _ = tx.send(Message::SwitchHost(id, unit, host));
                 }
+                Ok(Request::Warp { id, x, y }) => {
+                    let _ = tx.send(Message::Warp(id, x, y));
+                }
                 Ok(Request::Pair { receiver }) => {
                     let _ = tx.send(Message::Pair(receiver));
                 }
@@ -269,6 +280,7 @@ fn main() -> anyhow::Result<()> {
                 Message::Remove(id, unit) => pending.remove.push((id, unit)),
                 Message::ResetMouse(id, unit, dpi, smart_shift) => pending.reset.push((id, unit, dpi, smart_shift)),
                 Message::SwitchHost(id, unit, host) => pending.switch.push((id, unit, host)),
+                Message::Warp(id, x, y) => pending.warp.push((id, x, y)),
                 Message::Pair(receiver) => pairing.start(&receiver),
                 Message::CancelPairing => pairing.cancel(),
                 Message::Paired(progress) => {
@@ -300,6 +312,9 @@ fn main() -> anyhow::Result<()> {
         }
         for (id, unit, dpi, smart_shift) in pending.reset {
             answer("reset-mouse", vec![id], engine.reset_mouse(&unit, dpi, smart_shift));
+        }
+        for (id, x, y) in pending.warp {
+            answer("warp", vec![id], engine.place_pointer(x, y));
         }
         // Last, so that what was changed with it is written while the device is still here.
         for (id, unit, host) in pending.switch {

@@ -144,6 +144,13 @@ impl Drop for Hook {
     }
 }
 
+/// Whether a mouse button is down. Windows does not say which mouse, so any of them counts.
+pub fn button_held(_: &HashSet<u16>) -> bool {
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_MBUTTON, VK_RBUTTON};
+    // SAFETY: the call only reads the state of a key.
+    [VK_LBUTTON, VK_RBUTTON, VK_MBUTTON].iter().any(|&key| unsafe { GetAsyncKeyState(i32::from(key)) } < 0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

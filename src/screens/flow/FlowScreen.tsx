@@ -59,7 +59,8 @@ export function FlowScreen() {
         <p>Drag the other computer against any edge of your screens, at any point along it.</p>
         <ArrangeScreens screens={snapshot.screens} peers={paired} onPlace={placePeer} />
         {paired.some((p) => !p.screens) && <p>A computer's screens appear once it connects with this version of the app.</p>}
-        <p>Crossing an edge does not move the mouse yet; use Send mouse.</p>
+        {paired.some((p) => p.screens && !p.offset) && <p role="status">Drag it once to turn crossing on.</p>}
+        <p>Push the pointer against a lit edge to move across. No click is needed; Send mouse also works.</p>
         {list(snapshot.peers)}
         <div className="actions"><button onClick={step === 'welcome' ? setupFlow : cancel}>{step === 'welcome' ? 'ADD COMPUTER' : 'DONE'}</button></div>
       </section>

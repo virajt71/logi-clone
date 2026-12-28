@@ -120,6 +120,7 @@ pub struct Engine {
     /// The same for the keyboard, whose navigation keys can only be remapped this way.
     key_rules: Arc<Mutex<Rules>>,
     output: Option<inject::Output>,
+    pointer: Option<inject::Pointer>,
     events: Sender<Message>,
     /// Gesture in progress per physical button.
     gestures: HashMap<&'static str, Gesture>,
@@ -205,6 +206,7 @@ impl Engine {
             rules: Arc::default(),
             key_rules: Arc::default(),
             output: None,
+            pointer: None,
             events,
             gestures: HashMap::new(),
             pressed: HashMap::new(),
@@ -521,10 +523,23 @@ impl Engine {
         }
     }
 
+    /// Puts the cursor somewhere. The units are the platform's: see `inject::Pointer::place`.
+    pub fn place_pointer(&mut self, x: f64, y: f64) -> Result<(), String> {
+        if self.pointer.is_none() {
+            self.pointer = Some(inject::Pointer::create().map_err(|e| e.to_string())?);
+        }
+        let pointer = self.pointer.as_mut().ok_or("There is no pointer to move")?;
+        pointer.place(x, y).map_err(|e| e.to_string())
+    }
+
     /// Sends one device to another computer. It shows as away until it is switched back.
     pub fn switch_host(&mut self, unit: &str, host: u8) -> Result<(), String> {
         let client =
             self.clients.iter_mut().find(|c| c.unit_id == unit && c.online).ok_or("That device is not connected")?;
+        // Switching would leave the button down here: a drag in progress stays where it is.
+        if client.is_mouse() && hook::button_held(&client.product_ids.iter().copied().collect()) {
+            return Err("A mouse button is held down".into());
+        }
         client.change_host(host).map_err(|e| {
             log::warn!("[engine] switch {}: {e}", client.name);
             e.to_string()

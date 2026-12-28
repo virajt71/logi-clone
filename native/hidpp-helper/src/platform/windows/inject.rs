@@ -183,25 +183,6 @@ pub fn release_combo(_: &Output, keys: &[Key]) {
     send(&keys.iter().filter_map(|&k| input(k, false)).collect::<Vec<_>>());
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::actions::{output, Output as Action};
-
-    #[test]
-    fn every_key_an_action_can_name_can_be_typed() {
-        let letters = "a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9";
-        for name in letters.split(' ') {
-            let Some(Action::Keys(keys)) = output(&format!("custom:{name}")) else { panic!("{name}") };
-            assert_eq!(virtual_key(keys[0]).unwrap().0, u16::from(name.to_ascii_uppercase().as_bytes()[0]), "{name}");
-        }
-        for id in ["copy", "task_view", "show_desktop", "print_screen", "calculator", "stop", "context_menu"] {
-            let Some(Action::Keys(keys)) = output(id) else { panic!("{id}") };
-            assert!(keys.iter().all(|&k| virtual_key(k).is_some()), "{id}");
-        }
-    }
-}
-
 /// Types for real, so it is run by hand: `cargo test -- --ignored`. A lone right Ctrl does nothing anywhere.
 #[cfg(test)]
 mod live {
@@ -218,5 +199,49 @@ mod live {
         release_combo(&Output, &held);
         std::thread::sleep(std::time::Duration::from_millis(50));
         assert!(!down());
+    }
+}
+
+/// Puts the cursor where it arrives from another computer.
+pub struct Pointer;
+
+impl Pointer {
+    pub fn create() -> Result<Pointer> {
+        use windows_sys::Win32::UI::HiDpi::{
+            SetProcessDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
+        };
+        // Without this Windows would scale the coordinates. It fails only when already set.
+        // SAFETY: the call takes a constant and changes how this process is told about screens.
+        unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
+        Ok(Pointer)
+    }
+
+    /// `x` and `y` are physical pixels.
+    pub fn place(&mut self, x: f64, y: f64) -> Result<()> {
+        use windows_sys::Win32::UI::WindowsAndMessaging::SetCursorPos;
+        // SAFETY: the call takes two numbers.
+        if unsafe { SetCursorPos(x.round() as i32, y.round() as i32) } == 0 {
+            anyhow::bail!("Windows would not move the pointer: {}", std::io::Error::last_os_error());
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::actions::{output, Output as Action};
+
+    #[test]
+    fn every_key_an_action_can_name_can_be_typed() {
+        let letters = "a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9";
+        for name in letters.split(' ') {
+            let Some(Action::Keys(keys)) = output(&format!("custom:{name}")) else { panic!("{name}") };
+            assert_eq!(virtual_key(keys[0]).unwrap().0, u16::from(name.to_ascii_uppercase().as_bytes()[0]), "{name}");
+        }
+        for id in ["copy", "task_view", "show_desktop", "print_screen", "calculator", "stop", "context_menu"] {
+            let Some(Action::Keys(keys)) = output(id) else { panic!("{id}") };
+            assert!(keys.iter().all(|&k| virtual_key(k).is_some()), "{id}");
+        }
     }
 }

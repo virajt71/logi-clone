@@ -36,4 +36,9 @@ After `ready`, and when they change: `{t:"screens", screens:[{x, y, width, heigh
 its own coordinates. `{t:"layout", x, y, at}` says where the receiver's desktop origin is in the sender's coordinates,
 placed at time `at` (ms); the receiver keeps the negation if `at` is newer than what it has.
 
+## Crossing an edge
+The computer with the mouse sends `{t:"enter", id, x, y}`: put your pointer here, in your coordinates. The receiver
+answers `{t:"entered", id, error}` with `error` null once it has. Only then does the sender switch the mouse to the
+receiver's host. No answer, or an error, means nothing is switched.
+
 Later feature messages (input crossing, clipboard, files) are added as new `t` values after `ready`.

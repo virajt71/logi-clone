@@ -238,6 +238,15 @@ fn lock_light(event: &InputEvent) -> Option<LedType> {
     }
 }
 
+/// Whether a mouse button is down on any of these mice, grabbed or not.
+pub fn button_held(products: &HashSet<u16>) -> bool {
+    mice(products).iter().filter_map(|path| Device::open(path).ok()).any(|device| {
+        device.get_key_state().is_ok_and(|keys| {
+            [Key::BTN_LEFT, Key::BTN_RIGHT, Key::BTN_MIDDLE].iter().any(|&button| keys.contains(button))
+        })
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

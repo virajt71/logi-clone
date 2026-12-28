@@ -165,3 +165,53 @@ describe('NetworkFlowEngine screens', () => {
     expect(seen.peers[0].screens?.[0].label).toBe('wide');
   });
 });
+
+describe('NetworkFlowEngine handoff', () => {
+  async function pair(bOptions: Record<string, unknown> = {}) {
+    const log: string[] = [];
+    const options = (name: string) => ({
+      switchHost: async (_id: string, host: number) => { log.push(`${name} switches to ${host}`); return null; },
+      placePointer: async (at: { x: number; y: number }) => { log.push(`${name} places ${at.x},${at.y}`); return null; },
+      onArrival: () => { log.push(`${name} arrival`); },
+      enterTimeoutMs: 500
+    });
+    const a = await make('A', new MemoryStore(), options('A'));
+    const b = await make('B', new MemoryStore(), { ...options('B'), ...bOptions });
+    for (const [x, host] of [[a, 1], [b, 0]] as const) {
+      x.e.setScreens([{ x: 0, y: 0, width: 1920, height: 1080, label: 's' }]);
+      x.e.setMice([{ id: 'm1', name: 'Mouse', host }]);
+    }
+    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await connected;
+    await Promise.all([a, b].map((x) => waitFor(x.e, (s) => s.peers.some((p) => p.host !== null && p.screens !== null))));
+    return { a, b, log };
+  }
+
+  it('places the pointer there before moving the mouse, in both directions', async () => {
+    const { a, b, log } = await pair();
+    expect(await a.e.handoff(b.e.identity.id, { x: 24, y: 300 })).toBeNull();
+    expect(log).toEqual(['B arrival', 'B places 24,300', 'A switches to 0']);
+    log.length = 0;
+    expect(await b.e.handoff(a.e.identity.id, { x: 1895, y: 300 })).toBeNull();
+    expect(log).toEqual(['A arrival', 'A places 1895,300', 'B switches to 1']);
+  });
+
+  it('keeps the mouse when the other computer cannot take the pointer', async () => {
+    const { a, b, log } = await pair({ placePointer: async () => 'no pointer' });
+    expect(await a.e.handoff(b.e.identity.id, { x: 24, y: 300 })).toBe('no pointer');
+    expect(await a.e.handoff(b.e.identity.id, { x: 9999, y: 300 })).toMatch(/cannot place/);
+    expect(log.filter((l) => l.includes('switches'))).toEqual([]);
+  });
+
+  it('keeps the mouse when the other computer is slow or gone', async () => {
+    const { a, b, log } = await pair({ placePointer: () => new Promise(() => {}) });
+    expect(await a.e.handoff(b.e.identity.id, { x: 24, y: 300 })).toMatch(/did not answer/);
+    b.e.dispose();
+    await waitFor(a.e, (s) => !s.peers.some((p) => p.connected));
+    expect(await a.e.handoff(b.e.identity.id, { x: 24, y: 300 })).toMatch(/not connected/);
+    expect(log.filter((l) => l.includes('switches'))).toEqual([]);
+  });
+});

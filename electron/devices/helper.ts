@@ -147,6 +147,11 @@ export class DeviceHelper {
     return this.ask({ type: 'switch-host', unit, host }, 'The mouse did not answer');
   }
 
+  /** Puts the cursor somewhere: fractions of the whole desktop on Linux, physical pixels on Windows. */
+  placePointer(x: number, y: number): Promise<string | null> {
+    return this.ask({ type: 'warp', x, y }, 'The pointer could not be placed');
+  }
+
   refresh(hosts = false): void {
     this.request({ type: 'refresh', hosts });
   }
@@ -203,7 +208,7 @@ export class DeviceHelper {
     else if (message?.type === 'focus' && Array.isArray(message.ids)) {
       this.onFocus(message.ids.filter((i): i is string => typeof i === 'string'));
     }
-    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse' || message?.type === 'switch-host') && typeof message.id === 'number') {
+    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse' || message?.type === 'switch-host' || message?.type === 'warp') && typeof message.id === 'number') {
       this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
     }
     else if (message?.type === 'receivers' && Array.isArray(message.receivers)) {

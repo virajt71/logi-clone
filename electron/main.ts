@@ -4,7 +4,10 @@ import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
 import { MockFlowEngine } from '../shared/flow/mock';
 import type { FlowEngine } from '../shared/flow/types';
-import { NetworkFlowEngine } from './flow-engine/network';
+import { NetworkFlowEngine, type NetworkEngineOptions } from './flow-engine/network';
+import { EdgeTrigger } from './flow-engine/edge';
+import { watchPointer } from './flow-engine/pointer';
+import { zones } from '../shared/flow/edges';
 import { FileStore } from './flow-engine/store';
 import { RING_CHANNELS, ringLink } from '../shared/ring/bridge';
 import { CONTROLS } from '../shared/catalog/buttons';
@@ -54,11 +57,12 @@ async function chosenApp(file: string): Promise<AppInfo> {
 }
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
-async function createEngine(helper: DeviceHelper): Promise<FlowEngine> {
+async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival'>): Promise<FlowEngine> {
   if (process.env.FLOW_ENGINE === 'mock') return new MockFlowEngine();
   return NetworkFlowEngine.create({
     name: os.hostname(),
     switchHost: (id, host) => helper.switchHost(id, host),
+    ...hooks,
     store: new FileStore(path.join(app.getPath('userData'), 'flow'))
   });
 }
@@ -248,9 +252,49 @@ function showWindow(): void {
   }
 }
 
+/** Puts the pointer at a point given in the coordinates the screens are reported in. */
+function placePointer(helper: DeviceHelper, at: { x: number; y: number }): Promise<string | null> {
+  if (isWindows) {
+    const physical = screen.dipToScreenPoint(at);
+    return helper.placePointer(physical.x, physical.y);
+  }
+  const all = screen.getAllDisplays().map((d) => d.bounds);
+  const left = Math.min(...all.map((r) => r.x));
+  const top = Math.min(...all.map((r) => r.y));
+  const width = Math.max(...all.map((r) => r.x + r.width)) - left;
+  const height = Math.max(...all.map((r) => r.y + r.height)) - top;
+  // The middle of the pixel, so that rounding does not land in its neighbour.
+  return helper.placePointer((at.x - left + 0.5) / width, (at.y - top + 0.5) / height);
+}
+
+/** Watches the shared edges of the computers that are connected and placed. Returns how to reload and stop. */
+function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger): { reload: () => void; dispose: () => void } {
+  const watch = watchPointer(app.getPath('userData'), () => screen.getCursorScreenPoint(), trigger);
+  if (!watch) console.warn('[flow] this desktop does not say where the pointer is; use Send mouse');
+  let last = '';
+  engine.subscribe((s) => {
+    const found = zones(s.screens, s.peers.flatMap((p) =>
+      p.connected && p.host !== null && p.offset && p.screens ? [{ peerId: p.id, screens: p.screens, offset: p.offset }] : []));
+    const next = JSON.stringify(found);
+    if (next === last) return;
+    last = next;
+    trigger.setZones(found);
+    watch?.setZones(found);
+  });
+  return { reload: () => watch?.reload(), dispose: () => { trigger.dispose(); watch?.dispose(); } };
+}
+
 async function start(helper: DeviceHelper, onResume: () => void): Promise<void> {
   setUpRingActions(helper);
-  const engine = await createEngine(helper);
+  // Each calls the other, so the trigger is given the engine once there is one.
+  let network: NetworkFlowEngine | null = null;
+  const trigger = new EdgeTrigger(async (peerId, to) => {
+    const error = await network?.handoff(peerId, to);
+    if (error) console.warn(`[flow] not crossed: ${error}`);
+  });
+  const engine = await createEngine(helper, { placePointer: (at) => placePointer(helper, at), onArrival: () => trigger.arrived() });
+  if (engine instanceof NetworkFlowEngine) network = engine;
+  const edges = setUpEdges(engine, trigger);
   const miceHere = (devices: ConnectedDevice[]) => engine.setMice(devices.flatMap((d) =>
     d.kind === 'mouse' && d.online && d.host && d.id ? [{ id: d.id, name: d.name, host: d.host.current }] : []));
   const report = helper.onDevices;
@@ -293,12 +337,14 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
   // Re-sync devices, KWin scripts, and journal watchers after suspend/resume.
   powerMonitor.on('resume', () => {
     onResume();
+    edges.reload();
     if (helper.running) helper.refresh(false);
   });
 
   // Every way of quitting ends here. Wait for the device helper to give the mouse back before leaving.
   app.once('will-quit', (e) => {
     e.preventDefault();
+    edges.dispose();
     engine.dispose();
     unloadRaise();
     void Promise.allSettled([removeTray(), helper.dispose()]).then(() => app.exit());

@@ -33,6 +33,12 @@ export interface NetworkEngineOptions {
   pairingTimeoutMs?: number;
   /** Sends a mouse here to another of its hosts; resolves to why it could not, or null. */
   switchHost?: (mouseId: string, host: number) => Promise<string | null>;
+  /** Puts this computer's pointer somewhere; resolves to why it could not, or null. */
+  placePointer?: (at: Point) => Promise<string | null>;
+  /** Told when another computer has handed the pointer over to this one. */
+  onArrival?: () => void;
+  /** How long the other computer has to say it is ready. */
+  enterTimeoutMs?: number;
 }
 
 type Reason = 'certificate-mismatch' | 'pairing-declined' | 'pairing-timeout' | 'pairing-mismatch' | 'timeout' | 'busy' | 'protocol';
@@ -67,6 +73,8 @@ interface Link {
   connected?: boolean;
   /** The host that computer is, by mouse, as it says. */
   mice?: Map<string, number>;
+  /** Waiting for it to say the pointer is in place. */
+  entering?: { id: number; done: (error: string | null) => void };
   lastRx: number;
   timers: ReturnType<typeof setInterval>[];
   killTimer?: ReturnType<typeof setTimeout>;
@@ -108,6 +116,7 @@ export class NetworkFlowEngine implements FlowEngine {
   private mice: FlowMouse[] = [];
   private channels: Record<string, number>;
   private screens: Display[] = [];
+  private handoffs = 0;
   private layouts: Record<string, Layout>;
   private readonly dialled = new Map<string, number>();
   /** Paired computers that no longer accept us; left alone until the user connects by hand. */
@@ -216,6 +225,44 @@ export class NetworkFlowEngine implements FlowEngine {
     if (host === undefined) return 'Switch the mouse to that computer once with its button, so its channel is known.';
     if (host === mouse.host) return 'Both computers report the same channel.';
     return this.opts.switchHost ? this.opts.switchHost(mouse.id, host) : 'Switching is not available.';
+  }
+
+  /**
+   * The pointer has been pushed across to another computer: put its pointer in place there, then move the
+   * mouse. Nothing changes here unless the other computer says it is ready.
+   */
+  async handoff(peerId: string, to: Point): Promise<string | null> {
+    const link = [...this.links].find((l) => l.connected && l.peerId === peerId);
+    const mouse = link && this.mouseFor(link);
+    const host = mouse && link.mice?.get(mouse.id);
+    // Without a way to move the mouse, the other pointer is left alone.
+    if (!link || !mouse || host === undefined || host === mouse.host) return this.report(await this.sendMouse(peerId));
+    if (link.entering) return 'A handoff is already under way.';
+    const id = ++this.handoffs;
+    const ready = await new Promise<string | null>((resolve) => {
+      const late = setTimeout(() => link.entering?.done('The other computer did not answer.'), this.opts.enterTimeoutMs ?? 1500);
+      link.entering = { id, done: (error) => { clearTimeout(late); link.entering = undefined; resolve(error); } };
+      this.send(link, { t: 'enter', id, x: to.x, y: to.y });
+    });
+    return this.report(ready ?? await this.sendMouse(peerId));
+  }
+
+  /** A crossing has no button to answer to, so why it failed is shown with the computers. */
+  private report(error: string | null): string | null {
+    this.error = error;
+    this.publish();
+    return error;
+  }
+
+  private async onEnter(link: Link, id: number, to: Point): Promise<void> {
+    const inside = this.screens.some((s) => to.x >= s.x && to.x < s.x + s.width && to.y >= s.y && to.y < s.y + s.height);
+    let error: string | null = 'This computer cannot place the pointer.';
+    if (inside && this.opts.placePointer) {
+      // Before the pointer lands, so that it is not sent straight back.
+      this.opts.onArrival?.();
+      error = await this.opts.placePointer(to).catch((e: Error) => e.message);
+    }
+    this.send(link, { t: 'entered', id, error });
   }
 
   /** The mouse here that the other computer knows, else the first one here. */
@@ -461,6 +508,17 @@ export class NetworkFlowEngine implements FlowEngine {
         }
         break;
       }
+      case 'enter': {
+        const { id, x, y } = msg as { id?: unknown; x?: unknown; y?: unknown };
+        if (!link.connected || !Number.isInteger(id) || !Number.isFinite(x) || !Number.isFinite(y)) break;
+        void this.onEnter(link, id as number, { x: x as number, y: y as number });
+        break;
+      }
+      case 'entered':
+        if (link.entering && link.entering.id === msg.id) {
+          link.entering.done(typeof msg.error === 'string' ? msg.error.slice(0, 200) : null);
+        }
+        break;
       default: // ping and unknown message types are ignored (forward compatibility)
     }
   }
@@ -554,6 +612,7 @@ export class NetworkFlowEngine implements FlowEngine {
       this.refused.add(link.peerId);
     }
     if (link.closeReason && relevant) this.error = REASON_TEXT[link.closeReason];
+    link.entering?.done('The connection was closed.');
     link.settle?.reject(new Error(link.closeReason ? REASON_TEXT[link.closeReason] : 'The connection was closed.'));
     link.settle = undefined;
     this.publish();

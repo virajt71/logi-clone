@@ -1,7 +1,10 @@
 # Cursor handoff between computers: design and feasibility plan
 
 Status: the manual "send mouse" step of phases 1 and 2 is written (branch `feature/flow`); it has not yet
-been tried between two computers. Edge handoff is not started. Written 2026-12-28 on branch `feature/flow-plan`.
+been tried between two computers. Edge handoff is written too. On KDE Wayland the pointer is read by a KWin
+script (over D-Bus, read with `dbus-monitor`) and placed with a uinput absolute device (both tried on this machine, which settles A6), in place of the
+InputCapture portal of section 6; Windows polls the pointer and uses `SetCursorPos`, not yet compiled or run.
+Other Wayland desktops have no edge handoff. Written 2026-12-28 on branch `feature/flow-plan`.
 
 Goal: push the pointer across a chosen screen edge and have the **mouse itself** move to the other
 computer's Easy-Switch channel, with the pointer appearing at the matching edge there, and the same

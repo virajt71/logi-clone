@@ -1,12 +1,12 @@
 pkgname=logi-clone
 pkgver=0.1.0
-pkgrel=36
+pkgrel=37
 pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
 arch=('x86_64')
 url="file://$startdir"
 # The device helper in native/hidpp-helper is MIT.
 license=('LicenseRef-unknown' 'MIT')
-depends=('electron43' 'systemd-libs' 'gcc-libs' 'glibc')
+depends=('electron43' 'systemd-libs' 'gcc-libs' 'glibc' 'dbus')
 optdepends=('qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma')
 makedepends=('nodejs' 'npm' 'cargo')
 # !lto: makepkg's C flags would hand the Rust linker objects it cannot read.

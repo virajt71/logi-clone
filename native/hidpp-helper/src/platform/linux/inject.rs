@@ -2,7 +2,7 @@
 
 use anyhow::Result;
 use evdev::uinput::{VirtualDevice, VirtualDeviceBuilder};
-use evdev::{AttributeSet, EventType, InputEvent, Key, RelativeAxisType};
+use evdev::{AbsInfo, AbsoluteAxisType, AttributeSet, EventType, InputEvent, Key, RelativeAxisType, UinputAbsSetup};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
@@ -62,4 +62,56 @@ pub fn tap(output: &Output, keys: &[Key]) {
     let release = press_combo(output, keys);
     thread::sleep(Duration::from_millis(30));
     release_combo(output, &release);
+}
+
+/// The range of the pointer device's axes, which the desktop stretches over all the screens together.
+const SPAN: i32 = 0xFFFF;
+
+/// An absolute pointer, for putting the cursor where the pointer arrives from another computer.
+pub struct Pointer(VirtualDevice);
+
+impl Pointer {
+    pub fn create() -> Result<Pointer> {
+        let mut keys = AttributeSet::<Key>::new();
+        // A button makes it a pointer rather than a joystick.
+        keys.insert(Key::BTN_LEFT);
+        let axis = |code| UinputAbsSetup::new(code, AbsInfo::new(0, 0, SPAN, 0, 0, 0));
+        let device = VirtualDeviceBuilder::new()?
+            .name("logi-clone pointer")
+            .with_keys(&keys)?
+            .with_absolute_axis(&axis(AbsoluteAxisType::ABS_X))?
+            .with_absolute_axis(&axis(AbsoluteAxisType::ABS_Y))?
+            .build()?;
+        // The desktop needs a moment to notice a new device; what it is sent before that is lost.
+        thread::sleep(Duration::from_millis(400));
+        Ok(Pointer(device))
+    }
+
+    /// `x` and `y` are fractions of the box around all the screens.
+    pub fn place(&mut self, x: f64, y: f64) -> Result<()> {
+        let value = |f: f64| (f.clamp(0.0, 1.0) * f64::from(SPAN)).round() as i32;
+        let at = |axis: AbsoluteAxisType, v| InputEvent::new(EventType::ABSOLUTE, axis.0, v);
+        // A position the device already reports is not passed on, so it is moved aside first.
+        let (x, y) = (value(x), value(y));
+        let aside = if x > 0 { x - 1 } else { 1 };
+        self.0.emit(&[at(AbsoluteAxisType::ABS_X, aside), at(AbsoluteAxisType::ABS_Y, y)])?;
+        self.0.emit(&[at(AbsoluteAxisType::ABS_X, x), at(AbsoluteAxisType::ABS_Y, y)])?;
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `WARP=0.25,0.5 cargo test -- --ignored moves_the_cursor` moves the real cursor.
+    #[test]
+    #[ignore]
+    fn moves_the_cursor() {
+        let at = std::env::var("WARP").unwrap_or_else(|_| "0.5,0.5".into());
+        let (x, y) = at.split_once(',').expect("WARP=x,y");
+        let mut pointer = Pointer::create().unwrap();
+        pointer.place(x.parse().unwrap(), y.parse().unwrap()).unwrap();
+        thread::sleep(Duration::from_millis(200));
+    }
 }
