@@ -7,7 +7,7 @@ when the helper is compiled (`cfg`) and, in the app, by `process.platform`.
 
 | Linux | Windows |
 | --- | --- |
-| hidraw, one node per device | hidapi; short and long reports on separate collections (`src/transport.rs`) |
+| hidraw, one node per device | hidapi; short and long reports on separate collections (`src/platform/windows/transport.rs`) |
 | Receivers found in sysfs | Receivers found by listing HID devices |
 | evdev grab of the mouse for middle, back, forward, wheel direction, thumb wheel | The mouse does it itself: HID++ 0x1B04, 0x2121, 0x2150 (`src/hidpp/mouse.rs`) |
 | evdev grab of the keyboard for Insert, Home, End, Page up/down | Low-level keyboard hook |

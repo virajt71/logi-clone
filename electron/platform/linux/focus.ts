@@ -2,8 +2,8 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
-import { writeFileAtomic } from '../atomic';
-import { isKde, qdbus, qdbusAsync } from '../kde';
+import { writeFileAtomic } from '../../atomic';
+import { isKde, qdbus, qdbusAsync } from './kde';
 
 const SCRIPT_NAME = 'logi-clone-focus';
 

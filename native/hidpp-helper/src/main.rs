@@ -3,22 +3,19 @@
 mod actions;
 mod config;
 mod engine;
-#[cfg(windows)]
-#[path = "windows/focus.rs"]
-mod focus;
 mod gesture;
 mod hidpp;
-#[cfg_attr(windows, path = "windows/hook.rs")]
-mod hook;
-#[cfg_attr(windows, path = "windows/inject.rs")]
-mod inject;
 mod keys;
 mod pairing_session;
+mod platform;
 mod rules;
 mod timing;
-mod transport;
+
+#[cfg(windows)]
+use platform::focus;
 #[cfg(target_os = "linux")]
-mod tray;
+use platform::tray;
+use platform::{hook, inject, transport};
 
 use std::io::{BufRead, Write};
 use std::sync::atomic::{AtomicBool, Ordering};

@@ -1,7 +1,7 @@
 /** The ring shortcut on Windows, where Electron's own global shortcuts work. */
 import { globalShortcut } from 'electron';
-import type { ShortcutStatus } from '../../shared/ring/bridge';
-import { toKdeKey } from './kwin';
+import type { ShortcutStatus } from '../../../shared/ring/bridge';
+import { toKdeKey } from '../../ring/shortcut';
 
 /** "Super + Shift + ArrowUp" as saved, to Electron's "Super+Shift+Up"; null when it cannot be used. */
 export function toAccelerator(shortcut: string): string | null {

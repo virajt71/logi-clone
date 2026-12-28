@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import type { AppInfo } from '../shared/apps';
+import type { AppInfo } from '../../../shared/apps';
 
 /** Installed applications and their icons, following the freedesktop.org desktop-entry and icon-theme layouts. */
 type Env = Record<string, string | undefined>;

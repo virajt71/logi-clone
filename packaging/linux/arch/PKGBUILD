@@ -18,7 +18,7 @@ prepare() {
   # Build from a clean copy of the checkout, so its node_modules are left alone.
   rm -rf "$srcdir/app"
   mkdir "$srcdir/app"
-  tar -C "$startdir/../.." --exclude=./.git --exclude=./node_modules --exclude=./dist \
+  tar -C "$startdir/../../.." --exclude=./.git --exclude=./node_modules --exclude=./dist \
     --exclude=./dist-electron --exclude=./release --exclude=./packaging --exclude=./graft --exclude=./native/hidpp-helper/target -cf - . |
     tar -C "$srcdir/app" -xf -
 }

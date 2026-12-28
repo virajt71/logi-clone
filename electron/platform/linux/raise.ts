@@ -3,9 +3,9 @@
  * do that itself, and is not even told that it was minimized, so on KDE we ask KWin.
  */
 import path from 'node:path';
-import { writeFileAtomic } from './atomic';
+import { writeFileAtomic } from '../../atomic';
 import { isKde, qdbus, qdbusAsync } from './kde';
-import { RING_TITLE } from './ring/kwin';
+import { RING_TITLE } from './kwin';
 
 const SCRIPT_NAME = 'logi-clone-raise';
 

@@ -3,8 +3,8 @@
 Device process for logi-clone. It talks HID++ to Logitech devices, grabs a Logitech mouse through evdev when a
 button or wheel is remapped, and injects actions through uinput. Electron speaks to it in JSON lines over stdio.
 
-On Windows nothing is grabbed: see `docs/windows.md`. The code for it is in `src/windows/`, `src/transport.rs`
-and `src/hidpp/mouse.rs`.
+On Windows nothing is grabbed: see `docs/windows.md`. Code for one system is in `src/platform/`; the Windows mouse
+settings are in `src/hidpp/mouse.rs`.
 
 Adapted from mouser-rs (MIT, see `LICENSE`), branch `new_interagation`, commit `b8b47eb`:
 `src/hidpp/` and the mouse hook, key injection, gesture and thumb-wheel logic.

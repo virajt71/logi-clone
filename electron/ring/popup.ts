@@ -2,7 +2,7 @@ import { BrowserWindow, screen } from 'electron';
 import path from 'node:path';
 import { RING_SCALE, RING_WINDOW } from '../../shared/ring/bridge';
 import { devServerUrl } from '../navigation';
-import { RING_TITLE } from './kwin';
+import { RING_TITLE } from './shortcut';
 
 let popup: BrowserWindow | null = null;
 let showing = '';

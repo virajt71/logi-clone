@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { writeFileAtomic } from '../atomic';
-import { isKde, qdbus, qdbusAsync } from '../kde';
-import type { ShortcutStatus } from '../../shared/ring/bridge';
+import { writeFileAtomic } from '../../atomic';
+import { isKde, qdbus, qdbusAsync } from './kde';
+import type { ShortcutStatus } from '../../../shared/ring/bridge';
 import { kwinScript, SCRIPT_NAME, toKdeKey } from './kwin';
 
 /** Removes our script and shortcut. Also clears what a crashed run left behind. */
