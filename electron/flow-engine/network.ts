@@ -77,6 +77,8 @@ interface Link {
   theirDecision?: boolean;
   sas?: string;
   connected?: boolean;
+  /** What it can do, as its hello or welcome says; a version without keyboard follow says nothing. */
+  caps?: string[];
   /** The host that computer is, by mouse, as it says. */
   mice?: Map<string, number>;
   /** Waiting for it to say the pointer is in place. */
@@ -97,6 +99,8 @@ const MAX_SIGHTINGS = 256;
 const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 /** How long to wait before dialling a paired computer again. */
 const REDIAL_MS = 5000;
+/** What this version can do, told to the other computer. */
+const CAPS = ['keyboard'];
 const DEFAULT_ARRIVAL_MS = 6000;
 /** How long after handing the devices over the other computer may ask for the keyboard back. */
 const RETURN_MS = 10_000;
@@ -191,7 +195,7 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   setDevices(devices: FlowDevice[]): void {
-    this.devices = devices;
+    this.devices = devices.map((d) => ({ ...d, channelNames: d.channelNames ?? this.devices.find((o) => o.id === d.id)?.channelNames }));
     let changed = false;
     for (const d of devices) {
       if (this.channels[d.id] !== d.host) {
@@ -242,10 +246,10 @@ export class NetworkFlowEngine implements FlowEngine {
     if (host === mouse.host) return 'Both computers report the same channel.';
     if (!this.opts.switchHosts) return 'Switching is not available.';
     const keyboard = this.keyboardFor(link);
-    const theirs = keyboard && link.mice?.get(keyboard.id);
+    const theirs = keyboard && this.keyboardChannel(link, keyboard);
     // The keyboard first: if it refuses, the mouse has not moved and the two stay together.
     const moves = [{ unit: mouse.id, host }];
-    if (keyboard && theirs !== undefined && theirs !== keyboard.host) moves.unshift({ unit: keyboard.id, host: theirs });
+    if (keyboard && theirs !== undefined) moves.unshift({ unit: keyboard.id, host: theirs });
     const { error, moved } = await this.opts.switchHosts(moves);
     if (!moved.includes(mouse.id)) {
       if (!keyboard || !moved.includes(keyboard.id)) return error ?? 'The mouse did not switch.';
@@ -253,9 +257,22 @@ export class NetworkFlowEngine implements FlowEngine {
       this.send(link, { t: 'return', units: [keyboard.id] });
       return `${error ?? 'The mouse did not switch'}. The keyboard is being sent back; if it does not come, press its Easy-Switch key.`;
     }
-    this.expect(link, moved);
+    // Only a version that can answer is asked whether they arrived.
+    if (link.caps?.includes('keyboard')) this.expect(link, moved);
     if (keyboard && moves.length === 2 && !moved.includes(keyboard.id)) return 'The keyboard could not be reached, so typing stays where it is.';
     return error;
+  }
+
+  /**
+   * The channel the other computer is for this keyboard, if it is another than ours: as it reports it, else
+   * the one the keyboard itself names after that computer. One too old to send the keyboard back gets none.
+   */
+  private keyboardChannel(link: Link, keyboard: FlowDevice): number | undefined {
+    if (!link.caps?.includes('keyboard')) return undefined;
+    const name = link.peerName?.toLowerCase();
+    const named = keyboard.channelNames?.findIndex((n) => n !== null && n.toLowerCase() === name);
+    const host = link.mice?.get(keyboard.id) ?? (named === undefined || named < 0 ? undefined : named);
+    return host === keyboard.host ? undefined : host;
   }
 
   /** Waits to hear that what was sent has arrived, and says so if it has not. */
@@ -404,7 +421,7 @@ export class NetworkFlowEngine implements FlowEngine {
       throw new Error(REASON_TEXT['certificate-mismatch']);
     }
     const done = new Promise<void>((resolve, reject) => { link.settle = { resolve, reject }; });
-    this.send(link, { t: 'hello', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce, known: Boolean(expected) });
+    this.send(link, { t: 'hello', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce, known: Boolean(expected), caps: CAPS });
     return done;
   }
 
@@ -599,6 +616,12 @@ export class NetworkFlowEngine implements FlowEngine {
           link.mice = new Map(msg.mice.slice(0, 8).flatMap((m: { id?: unknown; host?: unknown }) =>
             typeof m?.id === 'string' && m.id.length <= 64 && Number.isInteger(m.host) && (m.host as number) >= 0 && (m.host as number) < 16
               ? [[m.id, m.host as number] as const] : []));
+          const keys = this.keyboardFor(link);
+          if (keys) {
+            const channel = this.keyboardChannel(link, keys);
+            console.info(`[flow] ${link.peerName}: ${!link.caps?.includes('keyboard') ? 'runs a version without keyboard follow'
+              : channel === undefined ? 'keyboard channel unknown' : `keyboard follows to channel ${channel + 1}`}`);
+          }
           this.publish();
         }
         break;
@@ -636,7 +659,8 @@ export class NetworkFlowEngine implements FlowEngine {
     link.peerName = msg.name.slice(0, 64);
     link.peerNonce = msg.nonce;
     if ([...this.links].some((l) => l !== link && l.peerId === link.peerId)) return this.closeLink(link, 'busy');
-    if (replyWelcome) this.send(link, { t: 'welcome', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce });
+    link.caps = Array.isArray(msg.caps) ? msg.caps.slice(0, 8).filter((c): c is string => typeof c === 'string') : [];
+    if (replyWelcome) this.send(link, { t: 'welcome', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce, caps: CAPS });
 
     const pin = this.pinned.get(link.peerId);
     if (pin) {
@@ -741,8 +765,7 @@ export class NetworkFlowEngine implements FlowEngine {
       const mouse = this.mouseFor(l);
       const host = (mouse && l.mice?.get(mouse.id)) ?? null;
       const keys = this.keyboardFor(l);
-      const theirs = keys && l.mice?.get(keys.id);
-      const keyboard = !keys ? null : theirs !== undefined && theirs !== keys.host ? 'follows' : 'stays';
+      const keyboard = !keys ? null : this.keyboardChannel(l, keys) === undefined ? 'stays' : 'follows';
       peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host, screens: null, offset: null, keyboard });
     }
     const list = [...peers.values()].map((p) => {

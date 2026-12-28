@@ -297,7 +297,10 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
   const edges = setUpEdges(engine, trigger);
   // A keyboard is passed on even when it looks away: idle, it may only be asleep.
   const devicesHere = (devices: ConnectedDevice[]) => engine.setDevices(devices.flatMap((d) =>
-    d.host && d.id ? [{ id: d.id, name: d.name, kind: d.kind, online: d.online, host: d.host.current }] : []));
+    d.host && d.id ? [{
+      id: d.id, name: d.name, kind: d.kind, online: d.online, host: d.host.current,
+      channelNames: d.keyboard?.hosts?.map((h) => (h.paired ? h.name : null))
+    }] : []));
   const report = helper.onDevices;
   helper.onDevices = (devices) => { report(devices); devicesHere(devices); };
   devicesHere(helper.devices);

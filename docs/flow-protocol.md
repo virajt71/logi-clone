@@ -42,6 +42,8 @@ answers `{t:"entered", id, error}` with `error` null once it has. Only then does
 receiver's host. No answer, or an error, means nothing is switched.
 
 ## Keyboard
+`hello` and `welcome` carry `caps`; `"keyboard"` says the sender does what follows. Without it the keyboard is not sent.
+If the peer has not reported a channel for the keyboard, the one the keyboard itself names after that computer is used.
 The `mice` list carries every device's channel, keyboards included. The computer that has the devices switches the
 keyboard, then the mouse, and sends `{t:"moved", units:[id]}` for those that left. The receiver looks for them and
 answers `{t:"arrived", units}` with those it has, within 6 s. If the keyboard left and the mouse did not, the sender

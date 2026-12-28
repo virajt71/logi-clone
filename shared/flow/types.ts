@@ -30,6 +30,8 @@ export interface FlowDevice {
   host: number;
   kind: 'mouse' | 'keyboard';
   online: boolean;
+  /** What a keyboard itself calls its channels, in order; null for a free or unnamed one. */
+  channelNames?: (string | null)[];
 }
 
 /** What one request to move devices did. */

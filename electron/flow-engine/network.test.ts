@@ -288,3 +288,23 @@ describe('NetworkFlowEngine keyboard follow', () => {
     expect(log).toEqual(['A sends k1 to 2', 'B sends k1 to 1']);
   });
 });
+
+describe('NetworkFlowEngine keyboard channel by name', () => {
+  it('uses the channel the keyboard names after the other computer when that computer has not seen it', async () => {
+    const sent: string[] = [];
+    const a = await make('A', new MemoryStore(), { switchHosts: async (moves: Moves) => { sent.push(...moves.map((m) => `${m.unit}>${m.host}`)); return all(moves); } });
+    const b = await make('Desk-PC');
+    b.e.setDevices([mouseAt(0)]);
+    a.e.setDevices([mouseAt(1), { ...keysAt(1), channelNames: ['DESK-PC', 'receiver', 'tablet'] }]);
+    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await connected;
+    await waitFor(a.e, (s) => s.peers.some((p) => p.host === 0 && p.keyboard === 'follows'));
+    // A later report without the names does not forget them.
+    a.e.setDevices([mouseAt(1), keysAt(1)]);
+    expect(await a.e.sendMouse(b.e.identity.id)).toBeNull();
+    expect(sent).toEqual(['k1>0', 'm1>0']);
+  });
+});
