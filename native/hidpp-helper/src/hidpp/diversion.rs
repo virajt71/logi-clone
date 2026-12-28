@@ -6,7 +6,7 @@ pub const CID_GESTURE: u16 = 0x00C3;
 pub const CID_MODE_SHIFT: u16 = 0x00C4;
 
 impl HidppClient {
-    fn set_control_reporting(&self, cid: u16, flags: u8) -> Result<()> {
+    pub(super) fn set_control_reporting(&self, cid: u16, flags: u8) -> Result<()> {
         let feat = self.reprog_idx.ok_or_else(|| anyhow!("REPROG_V4 feature missing"))?;
         let [hi, lo] = cid.to_be_bytes();
         self.request(feat, 3, &[hi, lo, flags, 0x00, 0x00], 1000)?
@@ -57,6 +57,7 @@ impl HidppClient {
         self.gesture_diverted = false;
         self.mode_shift_diverted = false;
         self.diverted.clear();
+        self.mouse = Default::default();
         self.held.clear();
     }
 }

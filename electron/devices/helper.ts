@@ -21,7 +21,10 @@ function timing(what: string): void {
 /** The installed binary, else the one built in this checkout. LOGI_CLONE_HIDPP_HELPER overrides; "off" disables. */
 export function helperPath(appPath: string, env = process.env.LOGI_CLONE_HIDPP_HELPER): string | null {
   if (env === 'off') return null;
-  const candidates = env ? [env] : [path.join(appPath, 'hidpp-helper'), path.join(appPath, 'native/hidpp-helper/target/release/hidpp-helper')];
+  const name = process.platform === 'win32' ? 'hidpp-helper.exe' : 'hidpp-helper';
+  // A packaged app is an archive, which cannot run a program; the installer puts the helper beside it.
+  const installed = appPath.endsWith('.asar') ? path.dirname(appPath) : appPath;
+  const candidates = env ? [env] : [path.join(installed, name), path.join(appPath, 'native/hidpp-helper/target/release', name)];
   return candidates.find((p) => existsSync(p)) ?? null;
 }
 
@@ -44,6 +47,8 @@ export class DeviceHelper {
   receivers: Receiver[] = [];
   onReceivers: (receivers: Receiver[]) => void = () => {};
   onPairing: (pairing: Pairing) => void = () => {};
+  /** The program in front, where the helper is what can tell (Windows). */
+  onFocus: (ids: string[]) => void = () => {};
   private pairing = false;
   private child: ChildProcessWithoutNullStreams | null = null;
   private asked = 0;
@@ -183,13 +188,16 @@ export class DeviceHelper {
   }
 
   private receive(line: string): void {
-    let message: { type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown };
+    let message: { type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown; ids?: unknown };
     try {
       message = JSON.parse(line);
     } catch {
       return;
     }
     if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
+    else if (message?.type === 'focus' && Array.isArray(message.ids)) {
+      this.onFocus(message.ids.filter((i): i is string => typeof i === 'string'));
+    }
     else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse') && typeof message.id === 'number') {
       this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null);
     }

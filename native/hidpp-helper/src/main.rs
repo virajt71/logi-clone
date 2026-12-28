@@ -3,12 +3,21 @@
 mod actions;
 mod config;
 mod engine;
+#[cfg(windows)]
+#[path = "windows/focus.rs"]
+mod focus;
 mod gesture;
 mod hidpp;
+#[cfg_attr(windows, path = "windows/hook.rs")]
 mod hook;
+#[cfg_attr(windows, path = "windows/inject.rs")]
 mod inject;
+mod keys;
 mod pairing_session;
+mod rules;
 mod timing;
+mod transport;
+#[cfg(target_os = "linux")]
 mod tray;
 
 use std::io::{BufRead, Write};
@@ -109,8 +118,33 @@ impl Pending {
 
 static STOP: AtomicBool = AtomicBool::new(false);
 
-extern "C" fn stop(_: std::ffi::c_int) {
-    STOP.store(true, Ordering::Relaxed);
+/// Lets an interrupted helper give the devices back before it leaves.
+#[cfg(target_os = "linux")]
+fn stop_on_signals() -> anyhow::Result<()> {
+    use nix::sys::signal::{sigaction, SaFlags, SigAction, SigHandler, SigSet, Signal};
+    extern "C" fn stop(_: std::ffi::c_int) {
+        STOP.store(true, Ordering::Relaxed);
+    }
+    let action = SigAction::new(SigHandler::Handler(stop), SaFlags::empty(), SigSet::empty());
+    for signal in [Signal::SIGINT, Signal::SIGTERM, Signal::SIGHUP] {
+        // SAFETY: the handler only stores to an atomic.
+        unsafe { sigaction(signal, &action)? };
+    }
+    Ok(())
+}
+
+#[cfg(windows)]
+fn stop_on_signals() -> anyhow::Result<()> {
+    use windows_sys::Win32::System::Console::SetConsoleCtrlHandler;
+    unsafe extern "system" fn stop(_: u32) -> i32 {
+        STOP.store(true, Ordering::Relaxed);
+        1
+    }
+    // SAFETY: the handler only stores to an atomic.
+    if unsafe { SetConsoleCtrlHandler(Some(stop), 1) } == 0 {
+        log::warn!("[main] no console to listen to: {}", std::io::Error::last_os_error());
+    }
+    Ok(())
 }
 
 struct Stderr;
@@ -134,7 +168,9 @@ fn main() -> anyhow::Result<()> {
     timing::start();
     let _ = log::set_logger(&Stderr);
     // The tray is a process of its own, so that it stays while the device side restarts.
+    #[cfg(target_os = "linux")]
     let mut args = std::env::args().skip(1);
+    #[cfg(target_os = "linux")]
     if args.next().as_deref() == Some("--tray") {
         return tray::run(args.next().unwrap_or_default());
     }
@@ -152,12 +188,7 @@ fn main() -> anyhow::Result<()> {
         return Ok(());
     }
 
-    use nix::sys::signal::{sigaction, SaFlags, SigAction, SigHandler, SigSet, Signal};
-    let action = SigAction::new(SigHandler::Handler(stop), SaFlags::empty(), SigSet::empty());
-    for signal in [Signal::SIGINT, Signal::SIGTERM, Signal::SIGHUP] {
-        // SAFETY: the handler only stores to an atomic.
-        unsafe { sigaction(signal, &action)? };
-    }
+    stop_on_signals()?;
 
     let pairing_events = tx.clone();
     std::thread::spawn(move || {
@@ -201,6 +232,8 @@ fn main() -> anyhow::Result<()> {
     });
 
     let mut pairing = pairing_session::Pairing::new(pairing_events);
+    #[cfg(windows)]
+    let mut focus = focus::Watcher::default();
     // Leaving the loop drops the engine, which releases the grab and the diverted buttons.
     while !STOP.load(Ordering::Relaxed) {
         let wait = engine.next_wait();
@@ -266,6 +299,13 @@ fn main() -> anyhow::Result<()> {
             engine.refresh(hosts);
         }
         ring |= engine.tick();
+        // On Linux the app asks KWin for this itself.
+        #[cfg(windows)]
+        if let Some(program) = focus.changed() {
+            if !say(serde_json::json!({ "type": "focus", "ids": [program] })) {
+                break;
+            }
+        }
         if ring && !say(serde_json::json!({ "type": "ring", "source": engine.ring_from.take() })) {
             break;
         }

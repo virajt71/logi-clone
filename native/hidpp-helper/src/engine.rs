@@ -4,13 +4,14 @@ use crate::actions::{output, Output as Action};
 use crate::config::{Binding, Config, SmartShift};
 use crate::gesture::{Direction, Gesture};
 use crate::hidpp::keyboard::{BacklightPatch, KeyboardState, HIDPP_KEYS, SOFTWARE_KEYS};
+use crate::hidpp::mouse::button_control;
 use crate::hidpp::pairing::{self, Receiver};
 use crate::hidpp::receiver::Listener;
 use crate::hidpp::{device, BatteryReading, HidppClient, HidppEvent};
 use crate::hook::{self, Hook, HookEvent, Rules};
 use crate::inject;
+use crate::keys::Key;
 use crate::Message;
-use evdev::Key;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::{channel, Sender};
@@ -328,6 +329,21 @@ impl Engine {
             }
             let (gesture, mode_shift) = (m.buttons.contains_key("gesture"), m.buttons.contains_key("shift"));
             report("buttons", client.set_diversion(gesture, mode_shift));
+            // Linux does these by taking the mouse over; on Windows the mouse does them itself.
+            if cfg!(windows) {
+                let wanted: Vec<(u16, bool)> = m
+                    .buttons
+                    .iter()
+                    .filter_map(|(name, b)| Some((button_control(name)?, matches!(b, Binding::Gestures { .. }))))
+                    .collect();
+                report("buttons", client.set_mouse_buttons(&wanted));
+                if client.wheel_idx.is_some() {
+                    report("scroll direction", client.set_wheel_inverted(m.invert_scroll));
+                }
+                if client.thumb_idx.is_some() {
+                    report("thumb wheel", client.set_thumb_wheel(m.thumbwheel.is_some(), m.invert_thumb));
+                }
+            }
         }
         if !client.is_mouse() {
             let keys = &self.config.keyboard.keys;
@@ -443,6 +459,12 @@ impl Engine {
             old.device = None;
         }
         log::info!("[engine] found {} (slot {})", client.name, client.dev_idx);
+        log::debug!(
+            "[engine] wheel {:?}, thumb wheel {:?}, divertible {:04x?}",
+            client.wheel_idx,
+            client.thumb_idx,
+            client.divertible
+        );
         self.clients.push(client);
         let i = self.clients.len() - 1;
         self.apply(i, None);
@@ -486,7 +508,7 @@ impl Engine {
                 failed.push("scroll wheel");
             }
         }
-        if let Err(e) = client.set_diversion(false, false) {
+        if let Err(e) = client.set_diversion(false, false).and_then(|()| client.release_mouse()) {
             log::warn!("[engine] reset buttons: {e}");
             failed.push("buttons");
         }
@@ -570,6 +592,8 @@ impl Engine {
             HidppEvent::GestureDown => self.press("gesture", true),
             HidppEvent::GestureUp => self.press("gesture", false),
             HidppEvent::GestureMove { dx, dy } => self.motion(Some("gesture"), dx.into(), dy.into()),
+            HidppEvent::ButtonMove { dx, dy } => self.motion(None, dx.into(), dy.into()),
+            HidppEvent::Thumb(ticks) => self.thumb(ticks),
             HidppEvent::ModeShiftDown => {
                 let ring = self.press("shift", true);
                 self.press("shift", false) || ring
@@ -605,6 +629,7 @@ impl Engine {
     }
 
     fn press(&mut self, button: &'static str, down: bool) -> bool {
+        log::debug!("[engine] {button} {}", if down { "down" } else { "up" });
         if !down {
             if let Some(key) = self.pressed.remove(button) {
                 if let Some(out) = self.output() {
@@ -644,6 +669,7 @@ impl Engine {
         let found = self.gestures.iter_mut().find(|(b, _)| button.map_or(**b != "gesture", |wanted| wanted == **b));
         let Some((&button, gesture)) = found else { return false };
         let Some(direction) = gesture.motion(dx, dy) else { return false };
+        log::debug!("[engine] {button} gesture {direction:?}");
         let Some(Binding::Gestures { gestures }) = self.config.mouse.buttons.get(button) else { return false };
         let action = match direction {
             Direction::Left => &gestures.left,
@@ -657,6 +683,7 @@ impl Engine {
     }
 
     fn thumb(&mut self, ticks: i32) -> bool {
+        log::debug!("[engine] thumb wheel {ticks}");
         let Some(wheel) = self.config.mouse.thumbwheel.clone() else { return false };
         let action = if ticks > 0 { wheel.right } else { wheel.left };
         // Volume follows the wheel closely; anything else is once per turn of it.
@@ -939,7 +966,7 @@ mod tests {
 /// The whole path on real input devices: a made-up mouse is grabbed, remapped and replayed, and the result is
 /// read from the virtual device with a grab of its own, so none of it reaches the desktop.
 /// Needs /dev/uinput: `cargo test -- --ignored --test-threads=1`.
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 mod live {
     use super::*;
     use evdev::uinput::{VirtualDevice, VirtualDeviceBuilder};

@@ -24,7 +24,7 @@ describe('installed applications', () => {
     expect(parseDesktop(entry('A', '[Desktop Action new]\nName=New window'), [])?.name).toBe('A');
   });
 
-  it('lets an earlier directory override a later one and finds themed icons', () => {
+  it.skipIf(process.platform === 'win32')('lets an earlier directory override a later one and finds themed icons', () => {
     write('user/applications/hidden.desktop', entry('Gone', 'Hidden=true'));
     write('sys/applications/hidden.desktop', entry('Gone'));
     write('sys/applications/zed.desktop', entry('Zed'));
@@ -41,7 +41,7 @@ describe('installed applications', () => {
     expect(apps[1]!.icon).toMatch(/^data:image\/png;base64,/);
   });
 
-  it('takes the theme from the KDE defaults when the user has not chosen one', () => {
+  it.skipIf(process.platform === 'win32')('takes the theme from the KDE defaults when the user has not chosen one', () => {
     write('other/kdeglobals', '[General]\nx=1\n');
     write('other/kdedefaults/kdeglobals', '[Icons]\nTheme=fancy\n');
     const apps = listApps({ XDG_CONFIG_HOME: path.join(root, 'other') }, root, [path.join(root, 'sys')]);

@@ -133,11 +133,11 @@ fn enable_link_notices(link: &impl Link) -> Result<()> {
 
 /// A receiver's own node, held open to hear which devices come and go, including ones not yet known.
 pub struct Listener {
-    device: hidapi::HidDevice,
+    device: crate::transport::Device,
     pub path: String,
 }
 
-impl Link for hidapi::HidDevice {
+impl Link for crate::transport::Device {
     fn exchange(&self, message: &[u8]) -> Result<Answer> {
         self.write(message)?;
         let deadline = Instant::now() + Duration::from_secs(1);
@@ -154,7 +154,7 @@ impl Link for hidapi::HidDevice {
 
 impl Listener {
     pub fn open(api: &hidapi::HidApi, path: &str) -> Result<Listener> {
-        let device = api.open_path(&std::ffi::CString::new(path)?)?;
+        let device = crate::transport::open(api, &std::ffi::CString::new(path)?)?;
         if let Err(e) = enable_link_notices(&device) {
             log::warn!("[HID++] {path} may not say when a device leaves: {e}");
         }

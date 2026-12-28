@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json && tsc -p tsconfig.test.json",
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run check:helper",
-    "check:helper": "cd native/hidpp-helper && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked"
+    "check:helper": "cd native/hidpp-helper && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked",
+    "dist:win": "npm run build && cross-env RUSTFLAGS=-Ctarget-feature=+crt-static cargo build --release --locked --manifest-path native/hidpp-helper/Cargo.toml && electron-builder --win --x64 --publish never"
   },
   "dependencies": {
     "@fontsource/outfit": "^5.3.1",
@@ -32,9 +33,51 @@
     "concurrently": "^9.0.0",
     "cross-env": "^7.0.3",
     "electron": "^43.10.1",
+    "electron-builder": "^26.18.0",
     "typescript": "^5.6.0",
     "vite": "^5.4.0",
     "vitest": "^2.1.0",
     "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "local.logiclone.app",
+    "productName": "Logi Clone",
+    "directories": {
+      "output": "release"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "assets/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/hidpp-helper/target/release/hidpp-helper.exe",
+        "to": "hidpp-helper.exe"
+      },
+      {
+        "from": "native/hidpp-helper/LICENSE",
+        "to": "LICENSE.mouser-rs"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "LogiClone-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "LogiClone-Portable-${version}.${ext}"
+    }
   }
 }

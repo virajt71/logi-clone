@@ -11,6 +11,7 @@ import { CONTROLS } from '../shared/catalog/buttons';
 import { GLOBAL } from '../shared/catalog/profiles';
 import { DesktopShortcut } from './ring/desktop';
 import { setUpProfileFiles } from './ring/files';
+import { GlobalShortcut } from './ring/global';
 import { closePopup, togglePopup } from './ring/popup';
 import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type BacklightPatch, type SavedSettings } from '../shared/devices';
@@ -22,9 +23,35 @@ import { readSaved, writeSaved } from './devices/saved';
 import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
 import { APPS_CHANNELS } from '../shared/apps';
 import { appFromFile, listApps, windowNames } from './apps';
-import { APP_NAME, createTray } from './tray';
+import { programId, programNames, startEntries, startMenuDirs } from './apps-windows';
+import type { AppInfo } from '../shared/apps';
+import { APP_ICON, APP_NAME, createTray } from './tray';
 import { raiseWindows, unloadRaise } from './raise';
 import { devServerUrl, lockNavigation } from './navigation';
+
+const isWindows = process.platform === 'win32';
+
+const startMenu = () => startEntries((file) => shell.readShortcutLink(file).target);
+
+async function fileIcon(file: string): Promise<string | undefined> {
+  try {
+    return (await app.getFileIcon(file, { size: 'large' })).toDataURL();
+  } catch {
+    return undefined;
+  }
+}
+
+const installedApps = async (): Promise<AppInfo[]> => isWindows
+  ? Promise.all(startMenu().map(async ({ name, target }) => ({ name, icon: await fileIcon(target) })))
+  : listApps();
+
+/** A file chosen by hand: a program or a shortcut on Windows. */
+async function chosenApp(file: string): Promise<AppInfo> {
+  if (!isWindows) return appFromFile(file);
+  const target = /\.lnk$/i.test(file) ? shell.readShortcutLink(file).target : file;
+  // Named as the Start menu names it, where it does, so that its window is recognised.
+  return { name: programNames(startMenu()).get(programId(target)) ?? path.basename(target).replace(/\.exe$/i, ''), icon: await fileIcon(target) };
+}
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
 async function createEngine(): Promise<FlowEngine> {
@@ -46,6 +73,7 @@ function createWindow(engine: FlowEngine): BrowserWindow {
     maximizable: false,
     fullscreenable: false,
     title: APP_NAME,
+    icon: APP_ICON,
     backgroundColor: '#1A1A1A',
     autoHideMenuBar: true,
     webPreferences: {
@@ -77,7 +105,8 @@ function createWindow(engine: FlowEngine): BrowserWindow {
 /** The ring shortcut and pop-up. The renderer owns the settings and passes them along. Returns how to open it. */
 function setUpRing(): { open: (link?: string) => void; reload: () => void } {
   let size = 'Medium (Default)';
-  const shortcut = new DesktopShortcut(app.getPath('userData'), () => togglePopup(size));
+  const toggle = () => togglePopup(size);
+  const shortcut = isWindows ? new GlobalShortcut(toggle) : new DesktopShortcut(app.getPath('userData'), toggle);
   ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
     if (typeof nextSize === 'string') size = nextSize;
     return shortcut.set(typeof key === 'string' ? key : '');
@@ -102,8 +131,10 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
   let front: string | null = null;
   let names: Map<string, string> | null = null;
   const apply = () => helper.apply(helperConfig(settingsFor(saved, front)));
-  const focus = new FocusWatcher(app.getPath('userData'), (ids) => {
-    names ??= windowNames();
+  let lastFocus: string[] = [];
+  const onFocus = (ids: string[]) => {
+    lastFocus = ids;
+    names ??= isWindows ? programNames(startMenu()) : windowNames();
     const profiles = Object.keys(saved.apps ?? {});
     // By desktop entry, else by the name itself, for programs added by hand.
     const next = ids.map((id) => names!.get(id.toLowerCase()) ?? profiles.find((p) => p.toLowerCase() === id.toLowerCase()))
@@ -111,13 +142,18 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
     if (next === front) return;
     front = next;
     apply();
-  });
+  };
+  const focus = new FocusWatcher(app.getPath('userData'), onFocus);
+  // Windows has no KWin to ask: the helper says which program is in front.
+  helper.onFocus = onFocus;
   const use = (settings: SavedSettings) => {
     saved = settings;
     // Windows are only watched while there is an application profile to switch to.
     if (Object.keys(saved.apps ?? {}).length) focus.start();
     else { focus.stop(); front = null; }
     apply();
+    // A profile just added may be for the program already in front.
+    if (lastFocus.length) onFocus(lastFocus);
   };
   ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
     if (!settings || typeof settings !== 'object') return;
@@ -148,7 +184,8 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
   ipcMain.handle(DEVICE_CHANNELS.bluetooth, () => {
     // Whatever gets connected there should show up promptly.
     helper.rescan();
-    return openBluetooth();
+    if (!isWindows) return openBluetooth();
+    return shell.openExternal('ms-settings:bluetooth').then(() => null, () => 'The Bluetooth settings could not be opened');
   });
   const tell = (channel: string, value: unknown) => {
     for (const win of BrowserWindow.getAllWindows()) {
@@ -204,7 +241,10 @@ function showWindow(): void {
   if (mainWindow.isMinimized()) mainWindow.restore();
   mainWindow.show();
   mainWindow.focus();
-  if (onDesktop) raiseWindows(app.getPath('userData'));
+  if (onDesktop) {
+    if (isWindows) mainWindow.moveTop();
+    else raiseWindows(app.getPath('userData'));
+  }
 }
 
 async function start(helper: DeviceHelper, onResume: () => void): Promise<void> {
@@ -246,17 +286,17 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
     void Promise.allSettled([removeTray(), helper.dispose()]).then(() => app.exit());
   });
   setUpProfileFiles(win);
-  ipcMain.handle(APPS_CHANNELS.list, () => listApps());
+  ipcMain.handle(APPS_CHANNELS.list, () => installedApps());
   ipcMain.handle(APPS_CHANNELS.pick, async () => {
     const { filePaths } = await dialog.showOpenDialog(win, {
       title: 'Add other application',
       properties: ['openFile'],
-      defaultPath: '/usr/share/applications',
-      filters: [{ name: 'All files', extensions: ['*'] }]
+      defaultPath: isWindows ? startMenuDirs().at(-1) : '/usr/share/applications',
+      filters: isWindows ? [{ name: 'Programs', extensions: ['exe', 'lnk'] }] : [{ name: 'All files', extensions: ['*'] }]
     });
     if (!filePaths[0]) return null;
     try {
-      return appFromFile(filePaths[0]);
+      return await chosenApp(filePaths[0]);
     } catch (e) {
       console.warn(`[apps] could not read selected application: ${(e as Error).message}`);
       return null;

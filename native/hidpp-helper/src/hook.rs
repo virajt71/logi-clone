@@ -2,6 +2,7 @@
 //! The kernel drops the grab by itself if this process dies.
 
 use crate::inject::{self, Output};
+pub use crate::rules::{HookEvent, Rules};
 use anyhow::{Context, Result};
 use evdev::{Device, EventType, InputEvent, Key, LedType, PropType, RelativeAxisType};
 use nix::fcntl::{fcntl, FcntlArg, OFlag};
@@ -12,37 +13,6 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
-
-#[derive(Debug, Default, Clone, PartialEq)]
-pub struct Rules {
-    pub invert_wheel: bool,
-    pub invert_thumb: bool,
-    /// The thumb wheel has actions, so its scrolling is not passed on.
-    pub take_thumb: bool,
-    /// Buttons with their own action.
-    pub taken: HashSet<u16>,
-    /// The taken buttons whose movement is a gesture rather than cursor motion.
-    pub gestures: HashSet<u16>,
-}
-
-impl Rules {
-    pub fn needs_grab(&self) -> bool {
-        self.invert_wheel || self.invert_thumb || self.take_thumb || !self.taken.is_empty()
-    }
-}
-
-pub enum HookEvent {
-    Button {
-        key: u16,
-        down: bool,
-    },
-    /// Whole thumb wheel notches, positive to the right.
-    Thumb(i32),
-    Motion {
-        dx: i32,
-        dy: i32,
-    },
-}
 
 /// The filtering itself, kept apart from the device so it can be tested.
 #[derive(Default)]
