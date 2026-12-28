@@ -273,7 +273,7 @@ function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger): { reload: () => v
   if (!watch) console.warn('[flow] this desktop does not say where the pointer is; use Send mouse');
   let last = '';
   engine.subscribe((s) => {
-    const found = zones(s.screens, s.peers.flatMap((p) =>
+    const found = zones(s.screens, !s.enabled ? [] : s.peers.flatMap((p) =>
       p.connected && p.host !== null && p.offset && p.screens ? [{ peerId: p.id, screens: p.screens, offset: p.offset }] : []));
     const next = JSON.stringify(found);
     if (next === last) return;
@@ -314,6 +314,7 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
   ipcMain.handle(FLOW_CHANNELS.setLayout, (_e, peerId: unknown, at: unknown) => {
     if (typeof peerId === 'string' && at && typeof at === 'object') engine.setLayout(peerId, at as { x: number; y: number });
   });
+  ipcMain.handle(FLOW_CHANNELS.setEnabled, (_e, on: unknown) => engine.setEnabled(on === true));
   ipcMain.handle(FLOW_CHANNELS.sendMouse, (_e, peerId: unknown) =>
     typeof peerId === 'string' ? engine.sendMouse(peerId) : 'No computer was named');
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());

@@ -308,3 +308,14 @@ describe('NetworkFlowEngine keyboard channel by name', () => {
     expect(sent).toEqual(['k1>0', 'm1>0']);
   });
 });
+
+describe('NetworkFlowEngine on and off', () => {
+  it('stays off after a restart and crosses nothing while off', async () => {
+    const store = new MemoryStore();
+    const first = await make('A', store);
+    first.e.setEnabled(false);
+    const again = await make('A', store);
+    expect(again.e.getSnapshot().enabled).toBe(false);
+    expect(await again.e.handoff('anyone', { x: 0, y: 0 })).toBe('Flow is off.');
+  });
+});

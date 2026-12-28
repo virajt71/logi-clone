@@ -2,15 +2,15 @@ import { create } from 'zustand';
 import { EMPTY_SNAPSHOT, type FlowSnapshot } from '../../shared/flow/types';
 import { createFlowClient } from './flowClient';
 
-export type FlowStep = 'welcome' | 'connect' | 'searching' | 'not-found';
+export type FlowStep = 'welcome' | 'searching' | 'not-found';
 
 interface FlowStore {
   step: FlowStep;
   snapshot: FlowSnapshot;
   connectError: string | null;
-  setupFlow(): void;
-  continueFromConnect(): void;
-  tryAgain(): void;
+  /** Look for computers to add; also tries again after finding none. */
+  search(): void;
+  setEnabled(on: boolean): void;
   cancel(): void;
   connectPeer(id: string): void;
   confirmPairing(accept: boolean): void;
@@ -35,15 +35,11 @@ export const useFlow = create<FlowStore>((set) => {
     step: 'welcome',
     snapshot: engine.getSnapshot() ?? EMPTY_SNAPSHOT,
     connectError: null,
-    setupFlow: () => set({ step: 'connect' }),
-    continueFromConnect: () => {
-      set({ step: 'searching' });
+    search: () => {
+      set({ step: 'searching', connectError: null });
       engine.startDiscovery();
     },
-    tryAgain: () => {
-      set({ step: 'searching' });
-      engine.startDiscovery();
-    },
+    setEnabled: (on) => engine.setEnabled(on),
     // Spec 3.11: cancel returns to the welcome screen.
     cancel: () => {
       engine.cancelDiscovery();

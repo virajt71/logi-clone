@@ -3,7 +3,8 @@
 Status: written 2026-12-28 against `feature/flow` at `cbe9965`. Section 4 (keyboard follow) has since been
 built; it has automated tests only and has not moved a real keyboard through the app. Built differently from the
 plan: a held key stops the crossing at once (no 800 ms wait), there is no "don't cross" setting, and there is no
-test step in setup. Everything else is still a plan.
+test step in setup. The layout of section 2 and the Flow on/off switch are built too (without clipboard
+status or last-seen time). Everything else is still a plan.
 It builds on [flow-handoff-plan.md](flow-handoff-plan.md) and [flow-protocol.md](flow-protocol.md).
 
 ## 0. Summary

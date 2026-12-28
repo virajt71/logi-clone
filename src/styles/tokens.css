@@ -13,6 +13,12 @@
   --text-primary: #ffffff;
   --text-secondary: #a8adb0;
   --hairline: #333333;
+  --card: #232527;
+  --stage: #101112;
+  --stage-dot: #2b2d2f;
+  --glass: #1b1d1f;
+  --glass-other: #07332e;
+  --bezel: #4a4e52;
   --warning: #f5a623; /* not sampled in the original; placeholder */
   --device-key: #8a9094;
   --mouse-light: #55595e; /* matte graphite, sampled from the reference renders */
@@ -57,24 +63,70 @@ button.primary { background: var(--accent); color: var(--bg-surface); border-col
 button.destructive { color: var(--warning); border-color: var(--warning); }
 button.destructive:hover:not(:disabled) { background: var(--warning); color: var(--bg-surface); }
 button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-.flow { max-width: 640px; margin: 8vh auto; padding: 24px; text-align: center; }
-.flow .box { background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; padding: 24px; margin: 16px 0; }
-.flow .box.warn { border-color: var(--warning); }
-.flow .badge { font-size: 12px; letter-spacing: .08em; color: var(--text-secondary); }
-.flow .actions { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
-.flow ol { text-align: left; display: inline-block; }
-.flow .code { font-size: 48px; letter-spacing: .2em; color: var(--accent); }
-.flow .error { color: var(--warning); }
-.flow .peers { list-style: none; padding: 0; }
-.flow .arrange svg { width: 100%; max-height: 300px; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; touch-action: none; user-select: none; }
-.flow .arrange .display rect { fill: var(--bg-surface); stroke: var(--text-secondary); }
-.flow .arrange .display.mine rect { stroke: var(--hairline); }
-.flow .arrange text { fill: currentColor; text-anchor: middle; }
-.flow .arrange text.size { fill: var(--text-secondary); }
-.flow .arrange .peer { cursor: grab; }
-.flow .arrange .peer:focus-visible rect { stroke: var(--accent); }
-.flow .arrange .crossing { stroke: var(--accent); stroke-linecap: round; pointer-events: none; }
-.flow .arrange .crossings { list-style: none; padding: 0; margin: 8px 0; color: var(--text-secondary); }
+.flow { height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; }
+.flow header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.flow header p { margin: 2px 0 0; color: var(--text-secondary); }
+.flow h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 17px; }
+.flow button { min-height: 44px; }
+.flow button.quiet { border-color: transparent; color: var(--text-secondary); padding: 0 10px; }
+.flow button.power { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 22px; padding: 0 16px; background: var(--card); }
+.flow button.power span { position: relative; width: 40px; height: 22px; border-radius: 11px; background: var(--hairline); }
+.flow button.power span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-primary); }
+.flow button.power[aria-checked='true'] span { background: var(--accent); }
+.flow button.power[aria-checked='true'] span::after { left: 21px; }
+.flow .flow-stage { position: relative; flex: 1; min-height: 240px; border-radius: 16px; background-color: var(--stage); background-image: radial-gradient(var(--stage-dot) 1px, transparent 1.5px); background-size: 22px 22px; }
+.flow .flow-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; }
+.flow .flow-stage text { fill: var(--text-primary); text-anchor: middle; }
+.flow .flow-stage text.title { font-weight: 700; }
+.flow .flow-stage text.size { fill: var(--text-secondary); }
+.flow .flow-stage .mine rect { fill: var(--glass); stroke: var(--bezel); }
+.flow .flow-stage .other rect { fill: var(--glass-other); stroke: var(--accent); }
+.flow .flow-stage .other text.size { fill: var(--accent-outline); }
+.flow .flow-stage .off rect { fill: var(--stage); stroke: var(--bezel); }
+.flow .flow-stage .off text { fill: var(--text-secondary); }
+.flow .flow-stage .peer { cursor: grab; }
+.flow .flow-stage .peer:focus { outline: none; }
+.flow .flow-stage .peer:focus-visible rect { stroke: var(--text-primary); }
+.flow .flow-stage .crossing { stroke: var(--accent); stroke-linecap: round; pointer-events: none; filter: drop-shadow(0 0 6px var(--accent)); }
+.flow .flow-stage .crossing.idle { stroke: var(--bezel); filter: none; }
+.flow .flow-stage .crossing.away { stroke: var(--warning); stroke-linecap: butt; filter: none; }
+.flow .flow-stage .arrow { pointer-events: none; }
+.flow .flow-stage .arrow circle { fill: var(--accent); }
+.flow .flow-stage .arrow text { fill: var(--bg-surface); font-weight: 700; }
+.flow .flow-stage .flow-hint { position: absolute; top: 12px; right: 16px; font-size: 12px; color: var(--text-secondary); }
+.flow .flow-stage .status { position: absolute; left: 14px; bottom: 12px; right: 14px; width: fit-content; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: var(--card); font-weight: 500; }
+.flow .flow-stage .status::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); }
+.flow .status.live::before { background: var(--accent); }
+.flow .status.warn { color: var(--warning); }
+.flow .flow-stage .status.warn::before { background: var(--warning); }
+.flow .flow-tiles { display: flex; gap: 14px; height: 180px; flex: none; overflow-x: auto; }
+.flow .flow-tile { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1.6 1 280px; min-width: 0; padding: 14px 18px; border-radius: 16px; background: var(--card); }
+.flow .flow-tile:first-child { flex: 1 1 250px; }
+.flow .flow-tile > p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--text-secondary); }
+.flow .heading, .flow .flow-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.flow .state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; color: var(--text-secondary); }
+.flow .state.on { color: var(--accent); }
+.flow .state.off { color: var(--warning); }
+.flow .state.on::before, .flow .state.off::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.flow .devices-here { display: flex; flex-wrap: wrap; gap: 8px; }
+.flow .device { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; border: 1px dashed var(--bezel); color: var(--text-secondary); font-size: 13px; font-weight: 500; }
+.flow .device.here { border: 0; background: var(--accent); color: var(--bg-surface); }
+.flow button.flow-tile.add { flex: 0 0 150px; align-items: center; justify-content: center; border: 1.5px dashed var(--bezel); background: transparent; }
+.flow .panel-card { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; border-radius: 16px; background: var(--stage); text-align: center; }
+.flow .panel-card p { margin: 0; color: var(--text-secondary); }
+.flow .panel-card p.error { color: var(--warning); }
+.flow .panel-card ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-secondary); }
+.flow button.big { padding: 0 40px; }
+.flow .found { display: flex; align-items: center; gap: 24px; padding: 10px 14px 10px 20px; border-radius: 12px; background: var(--card); }
+.flow .pair-art { display: flex; align-items: center; }
+.flow .pair-art span { display: flex; align-items: center; justify-content: center; width: 180px; height: 104px; border: 2px solid var(--bezel); border-radius: 10px; font-weight: 500; }
+.flow .pair-art span.other { border-style: dashed; color: var(--text-secondary); }
+.flow .pair-art i { width: 6px; height: 104px; background: var(--accent); }
+.flow .code { display: flex; gap: 8px; }
+.flow .code span { display: flex; align-items: center; justify-content: center; width: 44px; height: 60px; border: 1.5px solid var(--accent); border-radius: 8px; font-size: 30px; font-weight: 700; }
+.flow .actions, .flow dialog .actions { display: flex; gap: 12px; justify-content: center; }
+.flow dialog p { line-height: 1.5; }
+.flow dialog .actions { justify-content: flex-end; }
 
 /* Navigation and Home (spec 3.2, 3.4) */
 h1 { font-size: 28px; margin: 0; }

@@ -49,6 +49,9 @@ export interface FlowStore {
   /** Each paired computer's monitors and where they were put. */
   loadLayouts(): Record<string, Layout>;
   saveLayouts(layouts: Record<string, Layout>): void;
+  /** Whether crossing is switched on. */
+  loadEnabled(): boolean;
+  saveEnabled(on: boolean): void;
 }
 
 export class MemoryStore implements FlowStore {
@@ -58,6 +61,9 @@ export class MemoryStore implements FlowStore {
   private layouts: Record<string, Layout> = {};
   loadLayouts() { return this.layouts; }
   saveLayouts(l: Record<string, Layout>) { this.layouts = l; }
+  private enabled = true;
+  loadEnabled() { return this.enabled; }
+  saveEnabled(on: boolean) { this.enabled = on; }
   loadChannels() { return this.channels; }
   saveChannels(c: Record<string, number>) { this.channels = c; }
   loadIdentity() { return this.identity; }
@@ -100,4 +106,6 @@ export class FileStore implements FlowStore {
     }]));
   }
   saveLayouts(l: Record<string, Layout>) { writeFileAtomic(`${this.dir}/layouts.json`, JSON.stringify(l)); }
+  loadEnabled() { return this.read<{ enabled?: unknown }>('settings.json', {})?.enabled !== false; }
+  saveEnabled(on: boolean) { writeFileAtomic(`${this.dir}/settings.json`, JSON.stringify({ enabled: on })); }
 }

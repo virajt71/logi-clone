@@ -15,6 +15,7 @@ const CH = {
   confirmPairing: 'flow:confirm-pairing',
   forget: 'flow:forget',
   sendMouse: 'flow:send-mouse',
+  setEnabled: 'flow:set-enabled',
   setLayout: 'flow:set-layout',
   snapshot: 'flow:snapshot',
   ringShortcut: 'ring:set-shortcut',
@@ -51,6 +52,7 @@ const bridge: FlowBridge = {
   confirmPairing: (accept) => ipcRenderer.invoke(CH.confirmPairing, accept),
   forget: (peerId) => ipcRenderer.invoke(CH.forget, peerId),
   sendMouse: (peerId) => ipcRenderer.invoke(CH.sendMouse, peerId),
+  setEnabled: (on) => ipcRenderer.invoke(CH.setEnabled, on),
   setLayout: (peerId, at) => ipcRenderer.invoke(CH.setLayout, peerId, at),
   onSnapshot: (listener) => {
     const handler = (_e: unknown, s: FlowSnapshot) => listener(s);

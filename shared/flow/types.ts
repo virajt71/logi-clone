@@ -61,6 +61,10 @@ export interface FlowSnapshot {
   state: DiscoveryState;
   peers: FlowPeer[];
   mouse: FlowMouse | null;
+  /** The keyboard this computer knows, and whether it answers here now; null when there is none. */
+  keyboard: { name: string; here: boolean } | null;
+  /** Off stops crossing edges; the computers stay paired and arranged. */
+  enabled: boolean;
   /** This computer's monitors. */
   screens: Display[];
   pairing: PairingPrompt | null;
@@ -90,6 +94,8 @@ export interface FlowEngine {
   setScreens(screens: Display[]): void;
   /** Put a paired computer's desktop here, relative to this one's. */
   setLayout(peerId: string, at: Point): void;
+  /** Turn crossing on or off. */
+  setEnabled(on: boolean): void;
   /** Send the mouse to a paired computer. Resolves to why it could not, or null. */
   sendMouse(peerId: string): Promise<string | null>;
   /** Remove a pinned peer and close its session. */
@@ -100,4 +106,4 @@ export interface FlowEngine {
 /** Spec 3.11: the original app searches for about a minute before showing "not found". */
 export const DEFAULT_SEARCH_TIMEOUT_MS = 60_000;
 
-export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, screens: [], pairing: null, error: null };
+export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, keyboard: null, enabled: true, screens: [], pairing: null, error: null };

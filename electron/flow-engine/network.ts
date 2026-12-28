@@ -136,6 +136,7 @@ export class NetworkFlowEngine implements FlowEngine {
   private screens: Display[] = [];
   private handoffs = 0;
   private layouts: Record<string, Layout>;
+  private enabled: boolean;
   private readonly dialled = new Map<string, number>();
   /** Paired computers that no longer accept us; left alone until the user connects by hand. */
   private readonly refused = new Set<string>();
@@ -144,6 +145,7 @@ export class NetworkFlowEngine implements FlowEngine {
     for (const p of opts.store.loadPinned()) this.pinned.set(p.id, p);
     this.channels = opts.store.loadChannels();
     this.layouts = opts.store.loadLayouts();
+    this.enabled = opts.store.loadEnabled();
     this.publish();
   }
 
@@ -208,6 +210,13 @@ export class NetworkFlowEngine implements FlowEngine {
       for (const l of this.links) if (l.connected) this.sendMice(l);
     }
     this.watchers.forEach((w) => w());
+    this.publish();
+  }
+
+  setEnabled(on: boolean): void {
+    this.enabled = on;
+    this.error = null;
+    this.opts.store.saveEnabled(on);
     this.publish();
   }
 
@@ -335,6 +344,7 @@ export class NetworkFlowEngine implements FlowEngine {
    * mouse. Nothing changes here unless the other computer says it is ready.
    */
   async handoff(peerId: string, to: Point): Promise<string | null> {
+    if (!this.enabled) return 'Flow is off.';
     const link = [...this.links].find((l) => l.connected && l.peerId === peerId);
     const mouse = link && this.mouseFor(link);
     const host = mouse && link.mice?.get(mouse.id);
@@ -361,7 +371,8 @@ export class NetworkFlowEngine implements FlowEngine {
   private async onEnter(link: Link, id: number, to: Point): Promise<void> {
     const inside = this.screens.some((s) => to.x >= s.x && to.x < s.x + s.width && to.y >= s.y && to.y < s.y + s.height);
     let error: string | null = 'This computer cannot place the pointer.';
-    if (inside && this.opts.placePointer) {
+    if (!this.enabled) error = 'Flow is off on that computer.';
+    else if (inside && this.opts.placePointer) {
       // Before the pointer lands, so that it is not sent straight back.
       this.opts.onArrival?.();
       error = await this.opts.placePointer(to).catch((e: Error) => e.message);
@@ -374,6 +385,12 @@ export class NetworkFlowEngine implements FlowEngine {
     const here = this.devices.filter((d) => d.kind === 'mouse' && d.online);
     const found = here.find((m) => link?.mice?.has(m.id)) ?? here[0];
     return found && { id: found.id, name: found.name, host: found.host };
+  }
+
+  private keyboardHere(): FlowSnapshot['keyboard'] {
+    const keys = this.devices.filter((d) => d.kind === 'keyboard');
+    const found = keys.find((k) => k.online) ?? keys[0];
+    return found ? { name: found.name, here: found.online } : null;
   }
 
   /** The keyboard the other computer knows, else the first. It may be asleep, so it need not be online. */
@@ -781,6 +798,8 @@ export class NetworkFlowEngine implements FlowEngine {
       state,
       peers: list,
       mouse: this.mouseFor() ?? null,
+      keyboard: this.keyboardHere(),
+      enabled: this.enabled,
       screens: this.screens,
       pairing: pl && pl.sas && pl.peerId && pl.myDecision === undefined
         ? { peerId: pl.peerId, peerName: pl.peerName ?? '', sas: pl.sas }

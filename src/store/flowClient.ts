@@ -32,6 +32,7 @@ export function createFlowClient(): FlowEngine {
     setScreens: () => {},
     setLayout: (id, at) => void bridge.setLayout(id, at),
     sendMouse: (id) => bridge.sendMouse(id),
+    setEnabled: (on) => void bridge.setEnabled(on),
     dispose: () => {
       off();
       listeners.clear();
