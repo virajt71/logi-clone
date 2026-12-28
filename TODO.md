@@ -2,8 +2,9 @@
 
 ## Before merging to main
 
-- [ ] On Arch: `npm run check` and `cd packaging/linux/arch && makepkg -si`. The Windows port and the per-system
-      folders have never been compiled on Linux.
+- [x] On Arch: `npm run check` and `cd packaging/linux/arch && makepkg` pass with the Windows port and the
+      per-system folders (2026-12-28).
+- [ ] On Arch: install that package (0.1.0-34).
 - [ ] On Arch: try remapping, the ring shortcut, application profiles and the tray.
 
 ## Windows
