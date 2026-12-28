@@ -403,6 +403,7 @@ impl Engine {
                 ring |= self.on_hidpp(i, event);
             }
         }
+        self.clients.iter_mut().for_each(HidppClient::settle_link);
         let had_mouse = self.clients.iter().any(HidppClient::is_mouse);
         let had_keyboard = self.clients.iter().any(|c| !c.is_mouse());
         self.clients.retain(HidppClient::is_connected);

@@ -2,6 +2,7 @@ pub mod change_host;
 pub mod device;
 pub mod diversion;
 pub mod keyboard;
+pub mod link;
 pub mod mouse;
 pub mod pairing;
 pub mod protocol;
@@ -97,6 +98,8 @@ pub struct HidppClient {
     pub battery: Option<BatteryReading>,
     /// Whether the device can be reached now. A receiver keeps a paired device's place while it is away.
     pub online: bool,
+    /// A drop of the radio link that has not lasted long enough to count.
+    pub(crate) link: link::Link,
     /// Status questions sent since the last answer.
     pub(crate) unanswered: u8,
     /// How many more times to try writing the settings, after a write that failed.
@@ -142,9 +145,18 @@ impl HidppClient {
             product_ids: vec![info.product_id()],
             battery: None,
             online: true,
+            link: link::Link::default(),
             unanswered: 0,
             retries: 0,
             pending_reports: Mutex::new(VecDeque::new()),
+        }
+    }
+
+    /// Takes the device to be away once a drop of its link has lasted.
+    pub fn settle_link(&mut self) {
+        if self.link.expired(std::time::Instant::now()) {
+            log::info!("[HID++] {} went offline", self.name);
+            self.lost();
         }
     }
 
@@ -247,12 +259,14 @@ impl HidppClient {
         // Receiver notification 0x41: a device connected. Bit 6 of the flags means the link is down.
         if raw[0] == SHORT_ID && raw[2] == 0x41 {
             if raw[4] & 0x40 == 0 {
-                log::info!("[HID++] {} is back", self.name);
+                match self.link.restored(std::time::Instant::now()) {
+                    Some(gap) => log::info!("[HID++] {} dropped for {} ms", self.name, gap.as_millis()),
+                    None => log::info!("[HID++] {} is back", self.name),
+                }
                 self.heard();
                 events.push(HidppEvent::Reconnected);
             } else {
-                log::info!("[HID++] {} went offline", self.name);
-                self.lost();
+                self.link.dropped(std::time::Instant::now());
             }
             return events;
         }

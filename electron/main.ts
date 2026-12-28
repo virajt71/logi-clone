@@ -289,10 +289,12 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
   // Each calls the other, so the trigger is given the engine once there is one.
   let network: NetworkFlowEngine | null = null;
   const trigger = new EdgeTrigger(async (peerId, to) => {
+    const started = Date.now();
     const error = await network?.handoff(peerId, to);
     if (error) console.warn(`[flow] not crossed: ${error}`);
+    else console.info(`[flow] crossed to the other computer in ${Date.now() - started} ms`);
   });
-  const engine = await createEngine(helper, { placePointer: (at) => placePointer(helper, at), onArrival: () => trigger.arrived(), onExpect: () => helper.rescan() });
+  const engine = await createEngine(helper, { placePointer: (at) => placePointer(helper, at), onArrival: () => { console.info('[flow] the pointer is arriving here'); trigger.arrived(); }, onExpect: () => helper.rescan() });
   if (engine instanceof NetworkFlowEngine) network = engine;
   const edges = setUpEdges(engine, trigger);
   // A keyboard is passed on even when it looks away: idle, it may only be asleep.
