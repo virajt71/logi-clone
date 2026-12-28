@@ -2,7 +2,8 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { t } from '../i18n';
 
 /** A choice of one, shown as its name with an arrow beside it, opening a rounded list over what is below. */
-export function Menu({ label, options, value, onPick }: { label: string; options: string[]; value: string; onPick(v: string): void }) {
+export function Menu({ label, options, value, onPick, name = t }:
+  { label: string; options: string[]; value: string; onPick(v: string): void; name?(v: string): string }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = () => { setOpen(false); button.current?.focus(); };
@@ -23,7 +24,7 @@ export function Menu({ label, options, value, onPick }: { label: string; options
   return (
     <div className="menu" onKeyDown={keys} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <button ref={button} className="menu-button" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {t(value)}
+        {name(value)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       {open && (
@@ -31,7 +32,7 @@ export function Menu({ label, options, value, onPick }: { label: string; options
           {options.map((o) => (
             <button key={o} role="menuitemradio" aria-checked={o === value} autoFocus={o === value}
               onClick={() => { close(); if (o !== value) onPick(o); }}>
-              {t(o)}{o === value && <span aria-hidden="true">✓</span>}
+              {name(o)}{o === value && <span aria-hidden="true">✓</span>}
             </button>
           ))}
         </div>

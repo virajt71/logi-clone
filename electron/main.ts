@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, powerMonitor, screen, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, shell } from 'electron';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -16,6 +16,8 @@ import { DesktopShortcut } from './platform/linux/ring-shortcut';
 import { setUpProfileFiles } from './ring/files';
 import { GlobalShortcut } from './platform/windows/ring-shortcut';
 import { closePopup, togglePopup } from './ring/popup';
+import { Notifier } from './notify';
+import { NOTIFY_CHANNEL, type NotifyConfig } from '../shared/notify';
 import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type BacklightPatch, type KeyboardOption, type ConnectedDevice, type SavedSettings } from '../shared/devices';
 import { disabledIds, helperConfig, mouseDefaults, settingsFor } from './devices/config';
@@ -307,8 +309,18 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
       channelNames: d.keyboard?.hosts?.map((h) => (h.paired ? h.name : null))
     }] : []));
   const report = helper.onDevices;
-  helper.onDevices = (devices) => { report(devices); devicesHere(devices); };
+  // The window says which notices are wanted, and in what words.
+  const notifier = new Notifier((body) => {
+    if (Notification.isSupported()) new Notification({ title: APP_NAME, body, icon: APP_ICON, silent: true }).show();
+  });
+  ipcMain.handle(NOTIFY_CHANNEL, (_e, config: unknown) => {
+    const c = config as NotifyConfig | null;
+    if (c && typeof c === 'object' && c.text && typeof c.text === 'object') notifier.apply(c);
+  });
+  app.on('will-quit', () => notifier.dispose());
+  helper.onDevices = (devices) => { report(devices); devicesHere(devices); notifier.update(devices); };
   devicesHere(helper.devices);
+  notifier.update(helper.devices);
   // Monitors may be announced one at a time after start-up, so each change is passed on.
   const monitors = () => engine.setScreens(screen.getAllDisplays().map((d) => ({ ...d.bounds, label: d.label })));
   screen.on('display-added', monitors);
@@ -386,6 +398,8 @@ if (!app.requestSingleInstanceLock()) {
   app.on('child-process-gone', (_e, details) => console.error(`[app] child process gone (${details.type}): ${details.reason}`));
   process.on('uncaughtException', (err) => console.error('[app] uncaught exception:', err));
   process.on('unhandledRejection', (reason) => console.error('[app] unhandled rejection:', reason));
+  // Windows shows notices only for an app that has named itself.
+  if (isWindows) app.setAppUserModelId('local.logiclone.app');
   app.on('second-instance', showWindow);
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { APPS_CHANNELS } from '../shared/apps';
 import { DEVICE_CHANNELS } from '../shared/devices';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
+import { NOTIFY_CHANNEL } from '../shared/notify';
 import { RING_CHANNELS } from '../shared/ring/bridge';
 import { WINDOW_CHANNELS } from '../shared/window';
 
@@ -18,7 +19,8 @@ describe('preload IPC channel contract', () => {
       ...Object.values(RING_CHANNELS),
       ...Object.values(WINDOW_CHANNELS),
       ...Object.values(APPS_CHANNELS),
-      ...Object.values(DEVICE_CHANNELS)
+      ...Object.values(DEVICE_CHANNELS),
+      NOTIFY_CHANNEL
     ].sort();
     expect(preloadValues).toEqual(sharedValues);
   });

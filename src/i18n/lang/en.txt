@@ -410,3 +410,19 @@
 410|Remove device
 411|Channel {n}
 412|F1–F12 without holding Fn
+413|Check for update
+414|Caps/Num/Scroll lock
+415|{name} battery is low {charge}
+416|Caps Lock on
+417|Caps Lock off
+418|Num Lock on
+419|Num Lock off
+420|Scroll Lock on
+421|Scroll Lock off
+422|Microphone muted
+423|Microphone on
+424|Ring size
+425|Defaults restored
+426|For an application
+427|Import from a file
+428|Ring name

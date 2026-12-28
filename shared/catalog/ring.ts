@@ -32,8 +32,8 @@ export const PLUGINS: readonly Plugin[] = [
   }
 ];
 
-/** Clockwise from the top, as on the original's global ring (Windows names made neutral). */
+/** Clockwise from the top: what the default ring holds, and what a new or restored ring starts with. */
 export const DEFAULT_SLOTS: readonly (string | null)[] =
-  ['Play/Pause', 'New Note', 'Explore AI', 'Lock Screen', 'Logi Clone', 'Screenshot', 'Emoji', 'File Manager'];
+  ['Play/Pause', 'Screenshot', 'Emoji', 'Calculator', 'Lock Screen', 'Toggle Mute', 'Copy', 'File Manager'];
 
 export const SLOT_COUNT = 8;

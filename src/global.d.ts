@@ -7,6 +7,7 @@ import type { AppsBridge } from '../shared/apps';
 declare global {
   interface Window {
     deviceBridge?: DeviceBridge;
+    notifyBridge?: import('../shared/notify').NotifyBridge;
     flowBridge?: FlowBridge;
     ringBridge?: RingBridge;
     windowBridge?: WindowBridge;

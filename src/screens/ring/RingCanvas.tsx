@@ -3,16 +3,17 @@ import { ActionIcon } from './ActionIcon';
 import { dragged, isRingDrag, startDrag } from './drag';
 import { t } from '../../i18n';
 
-const RADIUS = 190;
+const RADIUS = 172;
 
-export function RingCanvas({ profile, selected, onSelect }: { profile: RingProfile; selected: number | null; onSelect(i: number | null): void }) {
+export function RingCanvas({ profile, scale, selected, onSelect }:
+  { profile: RingProfile; scale: number; selected: number | null; onSelect(i: number | null): void }) {
   return (
-    <div className="ring" role="group" aria-label={t('Ring of {name}', { name: profile.name })}>
+    <div className="ring" role="group" aria-label={t('Ring of {name}', { name: profile.name })} style={{ '--k': scale } as React.CSSProperties}>
       <span className="ring-center" aria-hidden="true">×</span>
       {profile.slots.map((action, i) => {
         const angle = (i * Math.PI) / 4;
-        const x = Math.round(Math.sin(angle) * RADIUS);
-        const y = Math.round(-Math.cos(angle) * RADIUS);
+        const x = Math.round(Math.sin(angle) * RADIUS * scale);
+        const y = Math.round(-Math.cos(angle) * RADIUS * scale);
         const name = t(action ?? 'Add an action');
         const drop = {
           onDragOver: (e: React.DragEvent) => { if (isRingDrag(e)) e.preventDefault(); },

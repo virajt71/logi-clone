@@ -8,7 +8,6 @@ import { t } from '../../i18n';
 import { currentSection, useNav } from '../../store/nav';
 import { FlowScreen } from '../flow/FlowScreen';
 import { AddDeviceScreen } from '../pages/AddDeviceScreen';
-import { AppSettingsScreen } from '../pages/AppSettingsScreen';
 import { SmartActionsScreen } from '../pages/SmartActionsScreen';
 import { RingPage } from '../ring/RingPage';
 import { BacklightingScreen } from './BacklightingScreen';
@@ -38,7 +37,6 @@ export function SectionScreen() {
   const content: ReactNode =
     route.screen === 'page' ? (
       route.id === 'smart-actions' ? <SmartActionsScreen />
-        : route.id === 'settings' ? <AppSettingsScreen />
         : <AddDeviceScreen />
     ) : current === 'BUTTONS' ? <ButtonsScreen />
       : current === 'POINT AND SCROLL' ? <PointScrollScreen />
@@ -47,7 +45,7 @@ export function SectionScreen() {
       : current === 'BACKLIGHTING' ? <BacklightingScreen />
       : <EasySwitchScreen />;
 
-  const title = device ? device.name : t(route.screen === 'page' && route.id === 'settings' ? 'Settings' : PAGES[route.id as keyof typeof PAGES].title);
+  const title = device ? device.name : t(PAGES[route.id as keyof typeof PAGES].title);
   return (
     <main className="section-screen">
       <TopBar title={title} large={!!device} onBack={back}>

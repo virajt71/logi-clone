@@ -17,10 +17,6 @@ export const PAGES = {
   'add-device': { title: 'Add Device', sections: [] },
   'smart-actions': { title: 'Smart Actions', sections: ['TEMPLATES', 'MANAGE'] },
   'actions-ring': { title: 'Actions Ring', sections: ['LAYOUT', 'SETTINGS'] },
-  settings: {
-    title: 'Application Settings',
-    sections: ['GENERAL', 'FEEDBACK & SUPPORT', 'LOGI SERVICES', 'BETA FEATURES', 'NOTIFICATIONS', 'PRIVACY & DATA']
-  }
 } as const satisfies Record<string, { title: string; sections: readonly string[] }>;
 
 export type PageId = keyof typeof PAGES;

@@ -49,6 +49,7 @@ body { margin: 0; background: var(--bg-app); color: var(--text-primary); font-fa
 h1 { margin: 0; font-size: 18px; white-space: nowrap; }
 h1.large { font-size: 24px; }
 h1.brand { font-size: 32px; }
+h1.larger { font-size: 28px; }
 h2 { margin: 0; font-size: 15px; }
 h3 { margin: 0; }
 button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; cursor: pointer; border: 0; border-radius: 18px; min-height: 36px; padding: 0 16px; background: var(--raised); color: var(--text-primary); }
@@ -118,7 +119,7 @@ button.profile { flex: none; flex-direction: column; gap: 6px; width: 72px; padd
 button.profile small { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text-secondary); }
 button.profile[aria-current='true'] small { color: var(--text-primary); }
 .profile .round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); }
-.profile[aria-current='true'] .round, .ring-tabs .tab[aria-current='true'] { outline: 2px solid var(--accent); }
+.profile[aria-current='true'] .round { outline: 2px solid var(--accent); }
 .profile .round.add { box-sizing: border-box; background: transparent; border: 1px dashed var(--bezel); }
 .tab-wrap { position: relative; }
 .tab-wrap .remove { position: absolute; top: -2px; right: 6px; width: 16px; min-height: 16px; height: 16px; padding: 0; border-radius: 50%; background: var(--accent); color: var(--bg-surface); opacity: 0; }
@@ -158,6 +159,18 @@ button.menu-button { border: 1px solid var(--raised); background: var(--bg-app);
 .menu-list button { justify-content: space-between; min-height: 32px; padding: 0 12px; border-radius: 10px; background: transparent; }
 .menu-list button:hover { background: var(--raised); }
 .menu-list button[aria-checked='true'] { background: var(--accent); color: var(--bg-surface); }
+/* A little above the middle of what is left under the bar, so that a large ring keeps clear of the bottom. */
+.device-stage.ring-stage { padding-bottom: 52px; }
+.ring-menu { display: flex; flex-direction: column; }
+/* The Settings pop-up on Home: a line each, the notices together below. */
+.popover:has(> .app-settings) { width: 320px; overflow: visible; }
+.app-settings .menu-list { left: auto; right: 0; width: 220px; }
+.app-settings .menu-list button { flex: none; white-space: nowrap; }
+.app-settings { display: flex; flex-direction: column; gap: 10px; }
+.app-settings section { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--raised); padding-top: 10px; }
+.app-settings section h3 { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.menu-list { max-height: 240px; overflow: auto; }
+.menu-list button { flex: none; }
 .toast { position: fixed; z-index: 7; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 48px); padding: 8px 8px 8px 18px; border-radius: 24px; background: var(--text-primary); color: var(--bg-surface); font-weight: 500; }
 .toast span { padding-right: 8px; }
 .toast button { min-height: 32px; background: var(--bg-app); }
@@ -305,33 +318,16 @@ button.peer-chip.add { padding: 0 18px; border: 1px dashed var(--bezel); backgro
 .flow .actions { display: flex; gap: 12px; }
 
 /* Actions Ring */
-.ring-editor > .chip-warning { margin-top: 4px; }
-.ring-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: 12px; max-width: 60%; }
-.ring-tab { display: inline-flex; align-items: center; }
-.ring-tabs .tab { min-height: 36px; min-width: 40px; background: var(--card); }
 button.chevron { padding: 0; width: 20px; background: transparent; color: var(--text-secondary); }
-.dropdown { position: absolute; top: calc(100% + 6px); left: 0; z-index: 3; min-width: 240px; padding: 8px; background: var(--card); border: 1px solid var(--raised); border-radius: 12px; }
-.profile-row { position: relative; display: flex; justify-content: space-between; }
-.dropdown button.bare { background: transparent; }
-.dropdown .active { color: var(--accent); }
-.submenu { position: absolute; right: 0; top: 100%; z-index: 4; display: flex; flex-direction: column; padding: 4px; background: var(--card); border: 1px solid var(--accent); border-radius: 12px; }
 .ring { position: relative; width: 0; height: 0; margin: auto; }
-.ring::before { content: ''; position: absolute; width: 380px; height: 380px; margin: -190px; border: 1px dashed var(--raised); border-radius: 50%; }
 .ring-center { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: var(--card); color: var(--text-secondary); }
-button.slot { position: absolute; width: 72px; height: 72px; margin: -36px; padding: 0; border-radius: 50%; border: 2px solid var(--raised); background: var(--card); font-size: 22px; }
-button.slot svg { width: 28px; height: 28px; }
+button.slot { position: absolute; width: calc(72px * var(--k)); height: calc(72px * var(--k)); margin: calc(-36px * var(--k)); padding: 0; border-radius: 50%; border: 2px solid var(--raised); background: var(--card); font-size: 22px; }
+button.slot svg { width: calc(28px * var(--k)); height: calc(28px * var(--k)); }
 button.slot.empty { background: var(--bg-app); border-style: dashed; color: var(--text-secondary); }
 button.slot.selected { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
-.slot-name { position: absolute; width: 140px; margin: 40px 0 0 -70px; text-align: center; font-size: 12px; color: var(--text-secondary); pointer-events: none; }
+.slot-name { position: absolute; width: 140px; margin: calc(36px * var(--k) + 4px) 0 0 -70px; text-align: center; font-size: 12px; color: var(--text-secondary); pointer-events: none; }
 @media (max-height: 640px) { .ring { transform: scale(0.8); } }
 .history { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 8px; }
-.add-profile { flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 42px 28px 16px; }
-.add-profile header { align-self: stretch; display: flex; justify-content: space-between; padding-right: 110px; }
-.add-profile .search, .add-profile select { max-width: 420px; }
-.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-.cards button { width: 200px; height: 150px; border-radius: 18px; background: var(--panel); }
-.app-grid { display: grid; grid-template-columns: repeat(4, 150px); gap: 12px; }
-.app-grid button { flex-direction: column; padding: 16px 8px; border-radius: 14px; background: var(--panel); }
 
 /* Flow screen arrangement */
 .flow .flow-stage { position: relative; flex: 1; min-height: 240px; border-radius: 16px; background-color: var(--stage); background-image: radial-gradient(var(--stage-dot) 1px, transparent 1.5px); background-size: 22px 22px; }

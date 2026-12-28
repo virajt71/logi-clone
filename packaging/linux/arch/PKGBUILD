@@ -1,13 +1,13 @@
 pkgname=logi-clone
 pkgver=0.1.0
-pkgrel=51
+pkgrel=53
 pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
 arch=('x86_64')
 url="file://$startdir"
 # The device helper in native/hidpp-helper is MIT.
 license=('LicenseRef-unknown' 'MIT')
 depends=('electron43' 'systemd-libs' 'gcc-libs' 'glibc' 'dbus')
-optdepends=('qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma'
+optdepends=('libnotify: notifications' 'qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma'
             'noto-fonts: letters for the Indian and other non-Latin interface languages'
             'noto-fonts-cjk: Chinese, Japanese and Korean interface text')
 makedepends=('nodejs' 'npm' 'cargo')

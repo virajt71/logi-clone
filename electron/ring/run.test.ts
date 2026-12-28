@@ -9,7 +9,7 @@ const all = PLUGINS.flatMap((p) => p.categories.flatMap((c) => c.actions));
 
 describe('Actions Ring items', () => {
   it('runs every item of the default ring except the AI one', () => {
-    expect(DEFAULT_SLOTS.filter((n) => !stepFor(n!))).toEqual(['Explore AI']);
+    expect(DEFAULT_SLOTS.filter((n) => !stepFor(n!))).toEqual([]);
   });
 
   it('leaves out only what needs a parameter or a widget', () => {

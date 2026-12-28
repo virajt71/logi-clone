@@ -10,6 +10,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { WindowControls } from './components/WindowControls';
 import { RingPopup } from './screens/popup/RingPopup';
 import { keepRingsLinked } from './store/ringLinks';
+import { keepNotificationsTold } from './store/notifications';
 import './styles/tokens.css';
 import './styles/popup.css';
 
@@ -20,7 +21,10 @@ window.addEventListener('unhandledrejection', (e) => {
 const popup = window.location.hash === '#ring';
 if (popup) document.documentElement.classList.add('popup');
 
-else keepRingsLinked();
+else {
+  keepRingsLinked();
+  keepNotificationsTold();
+}
 
 // The pop-up is another window: it takes up a language chosen in the main one.
 window.addEventListener('storage', (e) => { if (e.key === 'language') void useLanguage.persist.rehydrate(); });

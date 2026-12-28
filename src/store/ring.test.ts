@@ -13,7 +13,7 @@ describe('actions ring', () => {
 
   it('moves only onto an empty slot, as one undo step', () => {
     moveSlot('default', 0, 1);
-    expect(slots()[1]).toBe('New Note');
+    expect(slots()[1]).toBe('Screenshot');
     expect(useHistory.getState().past).toHaveLength(0);
     setSlot('default', 1, null);
     moveSlot('default', 0, 1);

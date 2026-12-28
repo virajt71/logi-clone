@@ -5,6 +5,7 @@ import type { RingBridge } from '../shared/ring/bridge';
 import type { WindowBridge } from '../shared/window';
 import type { AppsBridge } from '../shared/apps';
 import type { DeviceBridge } from '../shared/devices';
+import type { NotifyBridge } from '../shared/notify';
 
 // Sandboxed preload cannot require local files, so channel names are inlined (keep in sync with shared/flow/bridge.ts).
 const CH = {
@@ -41,7 +42,8 @@ const CH = {
   deviceCancelPairing: 'device:pair-cancel',
   devicePairing: 'device:pairing',
   deviceBluetooth: 'device:bluetooth',
-  deviceChanged: 'device:changed'
+  deviceChanged: 'device:changed',
+  notifyApply: 'notify:apply'
 } as const;
 
 const bridge: FlowBridge = {
@@ -116,3 +118,7 @@ const device: DeviceBridge = {
 };
 
 contextBridge.exposeInMainWorld('deviceBridge', device);
+
+const notify: NotifyBridge = { apply: (config) => ipcRenderer.invoke(CH.notifyApply, config) };
+
+contextBridge.exposeInMainWorld('notifyBridge', notify);

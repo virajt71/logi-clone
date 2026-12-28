@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DEFAULT_SLOTS, SLOT_COUNT } from '../../shared/catalog/ring';
-import { linuxNames } from './linuxNames';
+import { renameSaved } from './linuxNames';
 import type { Place } from './ringReturn';
 import { localSettings } from './storage';
 
@@ -36,7 +36,16 @@ export const INITIAL: RingState = {
   shortcut: ''
 };
 
-export const useRing = create<RingState>()(persist(() => INITIAL, { name: 'actions-ring', ...linuxNames<RingState>(), storage: localSettings<RingState>() }));
+/** Old names are renamed, and once, a default ring with nothing on it is filled again. */
+const upgrade = (saved: unknown): RingState => {
+  const state = renameSaved(saved) as RingState;
+  return {
+    ...state,
+    profiles: state.profiles.map((p) => (p.id === 'default' && p.slots.every((a) => !a) ? { ...p, slots: [...DEFAULT_SLOTS] } : p))
+  };
+};
+
+export const useRing = create<RingState>()(persist(() => INITIAL, { name: 'actions-ring', version: 2, migrate: upgrade, storage: localSettings<RingState>() }));
 
 /** Which ring is being looked at, for this session. */
 /** `from` is where the editor was opened from, and `back` that place while it is being returned to. */
@@ -67,6 +76,12 @@ function edit(id: string, change: (slots: Slots) => void): void {
 }
 
 export const setSlot = (id: string, index: number, action: string | null) => edit(id, (slots) => { slots[index] = action; });
+
+/** The ring's actions, its size, shortcut and Adapt to App as they were to begin with. */
+export function restoreRing(id: string): void {
+  edit(id, (slots) => { slots.splice(0, slots.length, ...DEFAULT_SLOTS); });
+  useRing.setState({ size: INITIAL.size, shortcut: INITIAL.shortcut, adaptToApp: INITIAL.adaptToApp });
+}
 
 /** Dragging a filled slot works only onto an empty one (spec 4.4). */
 export const moveSlot = (id: string, from: number, to: number) =>
