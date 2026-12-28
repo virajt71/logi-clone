@@ -317,8 +317,6 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
     if (typeof peerId === 'string' && at && typeof at === 'object') engine.setLayout(peerId, at as { x: number; y: number });
   });
   ipcMain.handle(FLOW_CHANNELS.setEnabled, (_e, on: unknown) => engine.setEnabled(on === true));
-  ipcMain.handle(FLOW_CHANNELS.sendMouse, (_e, peerId: unknown) =>
-    typeof peerId === 'string' ? engine.sendMouse(peerId) : 'No computer was named');
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());
   ipcMain.handle(FLOW_CHANNELS.start, () => engine.startDiscovery());
   ipcMain.handle(FLOW_CHANNELS.cancel, () => engine.cancelDiscovery());

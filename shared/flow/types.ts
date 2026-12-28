@@ -96,8 +96,6 @@ export interface FlowEngine {
   setLayout(peerId: string, at: Point): void;
   /** Turn crossing on or off. */
   setEnabled(on: boolean): void;
-  /** Send the mouse to a paired computer. Resolves to why it could not, or null. */
-  sendMouse(peerId: string): Promise<string | null>;
   /** Remove a pinned peer and close its session. */
   forget(peerId: string): void;
   dispose(): void;

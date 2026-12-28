@@ -6,7 +6,8 @@ const ARROWS = { left: '←', right: '→', top: '↑', bottom: '↓' } as const
 
 /**
  * Drag another computer to any edge of this one's screens. Lit edges are where the pointer can cross; an
- * offline computer's are dashed. `notice` takes the place of the line saying where to push.
+ * offline computer's are dashed. `notice` takes the place of the status line, which shows only when something
+ * is in the way of crossing.
  */
 export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
   screens: Display[];
@@ -75,7 +76,6 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
     return {
       key: `${peer.id}-${c.local}-${c.remote}-${c.side}`,
       side: c.side,
-      screen: name(s, c.local),
       peer,
       // Placed by hand: until then both computers would guess differently, so nothing crosses.
       live: enabled && peer.connected && peer.offset !== null,
@@ -88,7 +88,7 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
   const unplaced = placed.find((p) => p.peer.connected && !p.peer.offset)?.peer;
   const status = !enabled ? { tone: 'muted', text: 'Flow is off. The arrangement and the pairing are kept.' }
     : unplaced ? { tone: 'warn', text: `Drag ${unplaced.name} once to turn crossing on.` }
-    : open ? { tone: 'live', text: `Push past the ${open.side} edge of ${open.screen} to reach ${open.peer.name}` }
+    : open ? null
     : offline ? { tone: 'warn', text: `${offline.name} is offline. The pointer stops at the shared edge.` }
     : { tone: 'muted', text: 'A computer\'s screens appear once it connects.' };
 
@@ -139,7 +139,7 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
         ))}
       </svg>
       <span className="flow-hint">Drag a screen to any edge</span>
-      {notice ?? <div className={`status ${status.tone}`} role="status">{status.text}</div>}
+      {notice ?? (status && <div className={`status ${status.tone}`} role="status">{status.text}</div>)}
     </div>
   );
 }

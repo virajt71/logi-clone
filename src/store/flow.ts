@@ -15,9 +15,6 @@ interface FlowStore {
   connectPeer(id: string): void;
   confirmPairing(accept: boolean): void;
   forget(id: string): void;
-  /** Set while the mouse is being sent. */
-  sending: boolean;
-  sendMouse(id: string): void;
   placePeer(id: string, at: { x: number; y: number }): void;
 }
 
@@ -51,13 +48,6 @@ export const useFlow = create<FlowStore>((set) => {
     },
     confirmPairing: (accept) => engine.confirmPairing(accept),
     forget: (id) => engine.forget(id),
-    placePeer: (id, at) => engine.setLayout(id, at),
-    sending: false,
-    sendMouse: (id) => {
-      set({ sending: true, connectError: null });
-      engine.sendMouse(id)
-        .catch((e: Error) => e.message)
-        .then((error) => set({ sending: false, connectError: error }));
-    }
+    placePeer: (id, at) => engine.setLayout(id, at)
   };
 });

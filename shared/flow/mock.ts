@@ -48,10 +48,6 @@ export class MockFlowEngine implements FlowEngine {
     this.set({ ...this.snapshot, enabled: on });
   }
 
-  async sendMouse(): Promise<string | null> {
-    return 'No computers are available in the mock engine.';
-  }
-
   dispose(): void {
     this.clearTimer();
     this.listeners.clear();

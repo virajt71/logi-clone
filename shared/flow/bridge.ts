@@ -8,7 +8,6 @@ export interface FlowBridge {
   connect(peerId: string): Promise<void>;
   confirmPairing(accept: boolean): Promise<void>;
   forget(peerId: string): Promise<void>;
-  sendMouse(peerId: string): Promise<string | null>;
   setEnabled(on: boolean): Promise<void>;
   setLayout(peerId: string, at: { x: number; y: number }): Promise<void>;
   onSnapshot(listener: (s: FlowSnapshot) => void): () => void;
@@ -21,7 +20,6 @@ export const FLOW_CHANNELS = {
   connect: 'flow:connect',
   confirmPairing: 'flow:confirm-pairing',
   forget: 'flow:forget',
-  sendMouse: 'flow:send-mouse',
   setEnabled: 'flow:set-enabled',
   setLayout: 'flow:set-layout',
   snapshot: 'flow:snapshot'

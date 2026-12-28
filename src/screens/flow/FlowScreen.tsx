@@ -30,7 +30,7 @@ function Device({ glyph, label, here }: { glyph: ReactNode; label: string; here:
 
 export function FlowScreen() {
   const {
-    step, snapshot, connectError, search, cancel, connectPeer, confirmPairing, forget, sending, sendMouse, placePeer, setEnabled
+    step, snapshot, connectError, search, cancel, connectPeer, confirmPairing, forget, placePeer, setEnabled
   } = useFlow();
   const error = connectError ?? snapshot.error;
   // What was dismissed stays so until there is no error any more.
@@ -114,9 +114,7 @@ export function FlowScreen() {
           : null}
       </p>
       <div className="flow-row">
-        {!p.connected ? <button className="primary" onClick={() => connectPeer(p.id)}>TRY NOW</button>
-          : mouse && p.host !== null ? <button disabled={sending} onClick={() => sendMouse(p.id)}>MOVE MOUSE</button>
-          : <span />}
+        {p.connected ? <span /> : <button className="primary" onClick={() => connectPeer(p.id)}>TRY NOW</button>}
         <RemovePeer name={p.name} onRemove={() => forget(p.id)} />
       </div>
     </article>
