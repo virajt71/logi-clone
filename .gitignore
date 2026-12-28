@@ -3,6 +3,7 @@ dist/
 dist-electron/
 release/
 *.log
+.trail
 # Left by builds made before packaging moved under linux/.
 packaging/arch/
 packaging/linux/arch/src/
