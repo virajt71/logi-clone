@@ -146,3 +146,22 @@ describe('NetworkFlowEngine mouse', () => {
     expect(switched).toEqual([]);
   });
 });
+
+describe('NetworkFlowEngine screens', () => {
+  it('shares monitors and mirrors where one computer puts the other', async () => {
+    const a = await make('A');
+    const b = await make('B');
+    a.e.setScreens([{ x: 0, y: 0, width: 2560, height: 1080, label: 'wide' }]);
+    b.e.setScreens([{ x: 0, y: 0, width: 1920, height: 1080, label: 'pc' }]);
+    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await connected;
+    await waitFor(a.e, (s) => s.peers.some((p) => p.screens?.[0].label === 'pc'));
+    a.e.setLayout(b.e.identity.id, { x: 300, y: -1080 });
+    const seen = await waitFor(b.e, (s) => s.peers.some((p) => p.offset !== null));
+    expect(seen.peers[0].offset).toEqual({ x: -300, y: 1080 });
+    expect(seen.peers[0].screens?.[0].label).toBe('wide');
+  });
+});

@@ -31,4 +31,9 @@ After `ready`, and when it changes: `{t:"mice", mice:[{id, host}]}`, where `id` 
 Easy-Switch host (from 0) that the sender is for it. Sending the mouse is local: the computer that has it asks it to
 switch to the host the other one reported.
 
+## Screens
+After `ready`, and when they change: `{t:"screens", screens:[{x, y, width, height, label}]}`, the sender's monitors in
+its own coordinates. `{t:"layout", x, y, at}` says where the receiver's desktop origin is in the sender's coordinates,
+placed at time `at` (ms); the receiver keeps the negation if `at` is newer than what it has.
+
 Later feature messages (input crossing, clipboard, files) are added as new `t` values after `ready`.

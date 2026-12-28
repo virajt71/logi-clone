@@ -42,6 +42,8 @@ export class MockFlowEngine implements FlowEngine {
   forget(): void {}
   start(): void {}
   setMice(): void {}
+  setScreens(): void {}
+  setLayout(): void {}
 
   async sendMouse(): Promise<string | null> {
     return 'No computers are available in the mock engine.';

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, powerMonitor, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, powerMonitor, screen, shell } from 'electron';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -256,7 +256,16 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
   const report = helper.onDevices;
   helper.onDevices = (devices) => { report(devices); miceHere(devices); };
   miceHere(helper.devices);
+  // Monitors may be announced one at a time after start-up, so each change is passed on.
+  const monitors = () => engine.setScreens(screen.getAllDisplays().map((d) => ({ ...d.bounds, label: d.label })));
+  screen.on('display-added', monitors);
+  screen.on('display-removed', monitors);
+  screen.on('display-metrics-changed', monitors);
+  monitors();
   engine.start();
+  ipcMain.handle(FLOW_CHANNELS.setLayout, (_e, peerId: unknown, at: unknown) => {
+    if (typeof peerId === 'string' && at && typeof at === 'object') engine.setLayout(peerId, at as { x: number; y: number });
+  });
   ipcMain.handle(FLOW_CHANNELS.sendMouse, (_e, peerId: unknown) =>
     typeof peerId === 'string' ? engine.sendMouse(peerId) : 'No computer was named');
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());

@@ -1,3 +1,5 @@
+import type { Display, Point } from './layout';
+
 /** Flow engine contract. Screens depend only on this; engines are swappable (mock, network). */
 
 export type DiscoveryState = 'idle' | 'searching' | 'found' | 'not-found';
@@ -11,6 +13,10 @@ export interface FlowPeer {
   connected: boolean;
   /** The Easy-Switch host (from 0) that computer has for the mouse that is here; null until it has said. */
   host: number | null;
+  /** That computer's monitors, as last heard; null until it has said. */
+  screens: Display[] | null;
+  /** Where its desktop sits in this computer's coordinates; null until someone places it. */
+  offset: Point | null;
 }
 
 /** A mouse connected to this computer that can be sent to another. */
@@ -34,6 +40,8 @@ export interface FlowSnapshot {
   state: DiscoveryState;
   peers: FlowPeer[];
   mouse: FlowMouse | null;
+  /** This computer's monitors. */
+  screens: Display[];
   pairing: PairingPrompt | null;
   /** Last user-visible error, e.g. certificate mismatch; cleared on the next action. */
   error: string | null;
@@ -57,6 +65,10 @@ export interface FlowEngine {
   start(): void;
   /** The mice that are here now. */
   setMice(mice: FlowMouse[]): void;
+  /** This computer's monitors, now and whenever they change. */
+  setScreens(screens: Display[]): void;
+  /** Put a paired computer's desktop here, relative to this one's. */
+  setLayout(peerId: string, at: Point): void;
   /** Send the mouse to a paired computer. Resolves to why it could not, or null. */
   sendMouse(peerId: string): Promise<string | null>;
   /** Remove a pinned peer and close its session. */
@@ -67,4 +79,4 @@ export interface FlowEngine {
 /** Spec 3.11: the original app searches for about a minute before showing "not found". */
 export const DEFAULT_SEARCH_TIMEOUT_MS = 60_000;
 
-export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, pairing: null, error: null };
+export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, screens: [], pairing: null, error: null };

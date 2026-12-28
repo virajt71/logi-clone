@@ -12,9 +12,10 @@ import {
   type FlowPeer,
   type FlowSnapshot
 } from '../../shared/flow/types';
+import { parseDisplays, type Display, type Point } from '../../shared/flow/layout';
 import { Discovery, type Sighting } from './discovery';
 import { computeSas, createIdentity, fingerprintOfDer, type Identity } from './identity';
-import type { FlowStore, PinnedPeer } from './store';
+import type { FlowStore, Layout, PinnedPeer } from './store';
 
 export interface NetworkEngineOptions {
   name: string;
@@ -106,6 +107,8 @@ export class NetworkFlowEngine implements FlowEngine {
   private error: string | null = null;
   private mice: FlowMouse[] = [];
   private channels: Record<string, number>;
+  private screens: Display[] = [];
+  private layouts: Record<string, Layout>;
   private readonly dialled = new Map<string, number>();
   /** Paired computers that no longer accept us; left alone until the user connects by hand. */
   private readonly refused = new Set<string>();
@@ -113,6 +116,7 @@ export class NetworkFlowEngine implements FlowEngine {
   private constructor(private readonly opts: NetworkEngineOptions, readonly identity: Identity) {
     for (const p of opts.store.loadPinned()) this.pinned.set(p.id, p);
     this.channels = opts.store.loadChannels();
+    this.layouts = opts.store.loadLayouts();
     this.publish();
   }
 
@@ -177,6 +181,30 @@ export class NetworkFlowEngine implements FlowEngine {
       for (const l of this.links) if (l.connected) this.sendMice(l);
     }
     this.publish();
+  }
+
+  setScreens(screens: Display[]): void {
+    this.screens = parseDisplays(screens);
+    for (const l of this.links) if (l.connected) this.send(l, { t: 'screens', screens: this.screens });
+    this.publish();
+  }
+
+  setLayout(peerId: string, at: Point): void {
+    if (!this.pinned.has(peerId) || !Number.isFinite(at?.x) || !Number.isFinite(at?.y)) return;
+    this.keepLayout(peerId, { offset: { x: Math.round(at.x), y: Math.round(at.y) }, at: Date.now() });
+    for (const l of this.links) if (l.connected && l.peerId === peerId) this.sendLayout(l);
+  }
+
+  private keepLayout(peerId: string, change: Partial<Layout>): void {
+    this.layouts[peerId] = { ...(this.layouts[peerId] ?? { screens: [], offset: null, at: 0 }), ...change };
+    this.opts.store.saveLayouts(this.layouts);
+    this.publish();
+  }
+
+  /** Where the other computer is from here; to it, we are the same distance the other way. */
+  private sendLayout(link: Link): void {
+    const layout = this.layouts[link.peerId!];
+    if (layout?.offset) this.send(link, { t: 'layout', x: layout.offset.x, y: layout.offset.y, at: layout.at });
   }
 
   async sendMouse(peerId: string): Promise<string | null> {
@@ -249,6 +277,8 @@ export class NetworkFlowEngine implements FlowEngine {
 
   forget(peerId: string): void {
     this.pinned.delete(peerId);
+    delete this.layouts[peerId];
+    this.opts.store.saveLayouts(this.layouts);
     this.opts.store.savePinned([...this.pinned.values()]);
     for (const l of [...this.links]) if (l.peerId === peerId) l.ws.close(1000);
     this.publish();
@@ -420,6 +450,17 @@ export class NetworkFlowEngine implements FlowEngine {
           this.publish();
         }
         break;
+      case 'screens':
+        if (link.connected) this.keepLayout(link.peerId!, { screens: parseDisplays(msg.screens) });
+        break;
+      case 'layout': {
+        const { x, y, at } = msg as { x?: unknown; y?: unknown; at?: unknown };
+        if (!link.connected || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(at)) break;
+        if ((at as number) > (this.layouts[link.peerId!]?.at ?? 0)) {
+          this.keepLayout(link.peerId!, { offset: { x: -(x as number), y: -(y as number) }, at: at as number });
+        }
+        break;
+      }
       default: // ping and unknown message types are ignored (forward compatibility)
     }
   }
@@ -473,6 +514,8 @@ export class NetworkFlowEngine implements FlowEngine {
     link.settle = undefined;
     this.error = null;
     this.sendMice(link);
+    this.send(link, { t: 'screens', screens: this.screens });
+    this.sendLayout(link);
     // A computer paired just now is to be found again after a restart or a dropped link.
     this.start();
     this.publish();
@@ -524,17 +567,20 @@ export class NetworkFlowEngine implements FlowEngine {
 
   private publish(): void {
     const peers = new Map<string, FlowPeer>();
-    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false, host: null });
+    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false, host: null, screens: null, offset: null });
     for (const s of this.sightings.values()) {
-      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false, host: null });
+      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false, host: null, screens: null, offset: null });
     }
     for (const l of this.links) {
       if (!l.connected || !l.peerId) continue;
       const mouse = this.mouseFor(l);
       const host = (mouse && l.mice?.get(mouse.id)) ?? null;
-      peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host });
+      peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host, screens: null, offset: null });
     }
-    const list = [...peers.values()];
+    const list = [...peers.values()].map((p) => {
+      const layout = p.paired ? this.layouts[p.id] : undefined;
+      return layout ? { ...p, screens: layout.screens.length ? layout.screens : null, offset: layout.offset } : p;
+    });
     const anyOnline = list.some((p) => p.connected || this.sightings.has(p.id));
     const state = !this.discovering
       ? 'idle'
@@ -544,6 +590,7 @@ export class NetworkFlowEngine implements FlowEngine {
       state,
       peers: list,
       mouse: this.mouseFor() ?? null,
+      screens: this.screens,
       pairing: pl && pl.sas && pl.peerId && pl.myDecision === undefined
         ? { peerId: pl.peerId, peerName: pl.peerName ?? '', sas: pl.sas }
         : null,

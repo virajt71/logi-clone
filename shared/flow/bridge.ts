@@ -9,6 +9,7 @@ export interface FlowBridge {
   confirmPairing(accept: boolean): Promise<void>;
   forget(peerId: string): Promise<void>;
   sendMouse(peerId: string): Promise<string | null>;
+  setLayout(peerId: string, at: { x: number; y: number }): Promise<void>;
   onSnapshot(listener: (s: FlowSnapshot) => void): () => void;
 }
 
@@ -20,5 +21,6 @@ export const FLOW_CHANNELS = {
   confirmPairing: 'flow:confirm-pairing',
   forget: 'flow:forget',
   sendMouse: 'flow:send-mouse',
+  setLayout: 'flow:set-layout',
   snapshot: 'flow:snapshot'
 } as const;

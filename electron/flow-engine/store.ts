@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { parseDisplays, type Display, type Point } from '../../shared/flow/layout';
 import { writeFileAtomic } from '../atomic';
 import { fingerprintOfPem, type Identity } from './identity';
 
@@ -29,6 +30,13 @@ function isValidPinned(value: unknown): value is PinnedPeer {
   return typeof v.id === 'string' && v.id.length > 0 && typeof v.name === 'string' && typeof v.fp === 'string' && v.fp.length > 0;
 }
 
+export interface Layout {
+  screens: Display[];
+  offset: Point | null;
+  /** When it was placed, so that the newer of the two computers' arrangements wins. */
+  at: number;
+}
+
 /** Persistence for our identity and pinned peers. Tests use MemoryStore. */
 export interface FlowStore {
   loadIdentity(): Identity | null;
@@ -38,12 +46,18 @@ export interface FlowStore {
   /** The Easy-Switch host this computer is, by mouse, remembered for when the mouse is elsewhere. */
   loadChannels(): Record<string, number>;
   saveChannels(channels: Record<string, number>): void;
+  /** Each paired computer's monitors and where they were put. */
+  loadLayouts(): Record<string, Layout>;
+  saveLayouts(layouts: Record<string, Layout>): void;
 }
 
 export class MemoryStore implements FlowStore {
   private identity: Identity | null = null;
   private pinned: PinnedPeer[] = [];
   private channels: Record<string, number> = {};
+  private layouts: Record<string, Layout> = {};
+  loadLayouts() { return this.layouts; }
+  saveLayouts(l: Record<string, Layout>) { this.layouts = l; }
   loadChannels() { return this.channels; }
   saveChannels(c: Record<string, number>) { this.channels = c; }
   loadIdentity() { return this.identity; }
@@ -76,4 +90,14 @@ export class FileStore implements FlowStore {
     return Object.fromEntries(Object.entries(loaded).filter((e): e is [string, number] => Number.isInteger(e[1])));
   }
   saveChannels(c: Record<string, number>) { writeFileAtomic(`${this.dir}/channels.json`, JSON.stringify(c)); }
+  loadLayouts(): Record<string, Layout> {
+    const loaded = this.read<unknown>('layouts.json', {});
+    if (!loaded || typeof loaded !== 'object') return {};
+    return Object.fromEntries(Object.entries(loaded as Record<string, Partial<Layout> | null>).map(([id, l]) => [id, {
+      screens: parseDisplays(l?.screens),
+      offset: Number.isFinite(l?.offset?.x) && Number.isFinite(l?.offset?.y) ? l!.offset! : null,
+      at: Number.isFinite(l?.at) ? l!.at! : 0
+    }]));
+  }
+  saveLayouts(l: Record<string, Layout>) { writeFileAtomic(`${this.dir}/layouts.json`, JSON.stringify(l)); }
 }

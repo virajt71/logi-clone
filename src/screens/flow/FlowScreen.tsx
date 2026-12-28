@@ -1,10 +1,11 @@
 import { useFlow } from '../../store/flow';
+import { ArrangeScreens } from './ArrangeScreens';
 
 /** Welcome, connect, searching and not-found strings are from spec 3.11 (observed); the rest are recreation extensions. */
 export function FlowScreen() {
   const {
     step, snapshot, connectError, setupFlow, continueFromConnect, tryAgain, cancel, connectPeer, confirmPairing, forget,
-    sending, sendMouse
+    sending, sendMouse, placePeer
   } = useFlow();
   const error = connectError ?? snapshot.error;
 
@@ -47,14 +48,20 @@ export function FlowScreen() {
   );
   const paired = snapshot.peers.filter((p) => p.paired);
 
-  if (step === 'welcome' && paired.length) {
+  // Once a computer is paired this is the page; others still being found are listed with it.
+  if (step !== 'connect' && paired.length) {
     return (
       <section className="flow" aria-labelledby="t">
         <h1 id="t">Your computers</h1>
         <p>{mouse ? `${mouse.name} is here, on channel ${mouse.host + 1}.` : 'The mouse is not connected to this computer.'}</p>
         {error && <p role="alert" className="error">{error}</p>}
-        {list(paired)}
-        <div className="actions"><button onClick={setupFlow}>ADD COMPUTER</button></div>
+        <h2>Arrange screens</h2>
+        <p>Drag the other computer against any edge of your screens, at any point along it.</p>
+        <ArrangeScreens screens={snapshot.screens} peers={paired} onPlace={placePeer} />
+        {paired.some((p) => !p.screens) && <p>A computer's screens appear once it connects with this version of the app.</p>}
+        <p>Crossing an edge does not move the mouse yet; use Send mouse.</p>
+        {list(snapshot.peers)}
+        <div className="actions"><button onClick={step === 'welcome' ? setupFlow : cancel}>{step === 'welcome' ? 'ADD COMPUTER' : 'DONE'}</button></div>
       </section>
     );
   }

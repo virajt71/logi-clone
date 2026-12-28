@@ -29,6 +29,8 @@ export function createFlowClient(): FlowEngine {
     // The main process keeps the mouse list and stays reachable by itself.
     start: () => {},
     setMice: () => {},
+    setScreens: () => {},
+    setLayout: (id, at) => void bridge.setLayout(id, at),
     sendMouse: (id) => bridge.sendMouse(id),
     dispose: () => {
       off();

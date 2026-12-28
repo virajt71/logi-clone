@@ -66,6 +66,15 @@ button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .flow .code { font-size: 48px; letter-spacing: .2em; color: var(--accent); }
 .flow .error { color: var(--warning); }
 .flow .peers { list-style: none; padding: 0; }
+.flow .arrange svg { width: 100%; max-height: 300px; background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: 4px; touch-action: none; user-select: none; }
+.flow .arrange .display rect { fill: var(--bg-surface); stroke: var(--text-secondary); }
+.flow .arrange .display.mine rect { stroke: var(--hairline); }
+.flow .arrange text { fill: currentColor; text-anchor: middle; }
+.flow .arrange text.size { fill: var(--text-secondary); }
+.flow .arrange .peer { cursor: grab; }
+.flow .arrange .peer:focus-visible rect { stroke: var(--accent); }
+.flow .arrange .crossing { stroke: var(--accent); stroke-linecap: round; pointer-events: none; }
+.flow .arrange .crossings { list-style: none; padding: 0; margin: 8px 0; color: var(--text-secondary); }
 
 /* Navigation and Home (spec 3.2, 3.4) */
 h1 { font-size: 28px; margin: 0; }
