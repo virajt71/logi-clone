@@ -1,0 +1,412 @@
+1|{charge}, yn gwefru
+2|Yn gwefru
+3|Llawn
+4|Heb ei gysylltu â’r cyfrifiadur hwn
+5|All-lein
+6|Batri
+7|Ddim ar gael
+8|Cysylltiad
+9|Aeth rhywbeth o’i le
+10|Digwyddodd gwall annisgwyl.
+11|Ail-lwytho
+12|Lleihau ffenestr
+13|Lleihau
+14|Cau ffenestr
+15|Cau
+16|Nid pecyn proffil cyflawn yw hwn: mae {entry} ar goll.
+17|Mae’r pecyn proffil hwn wedi’i ddifrodi: ni ellir darllen {entry}.
+18|Mae’r ffeil hon yn wag.
+19|Mae’r ffeil hon yn rhy fawr i fod yn becyn proffil.
+20|Nid pecyn proffil dilys yw hwn.
+21|Mae’r proffil hwn ar gyfer math arall o ddyfais ({type}).
+22|Ni allforiwyd y proffil hwn gan Logi Clone. Ni ellir darllen cynllun cylch ffeiliau Logi Options+ eto.
+23|Mae’r pecyn proffil hwn wedi’i ddifrodi: ni ellir darllen ei slotiau cylch.
+24|Rhagosodiad ystum
+25|Llwybr byr bysellfwrdd
+26|Pwyswch fysellau
+27|Clirio llwybr byr
+28|Chwilio gweithredoedd
+29|Chwilio
+30|Dim canlyniadau
+31|Proffiliau
+32|Gosodiadau eang
+33|Tynnu {name}
+34|Ychwanegu cymhwysiad
+35|CANSLO
+36|Chwilio cymwysiadau
+37|CADARNHAU
+38|Bysellfwrdd heb ei gysylltu
+39|Golau cefn
+40|Disgleirdeb awtomatig
+41|Lefel {n}
+42|Modd arbed batri
+43|Gweithredoedd
+44|Cyfnewid botymau chwith/de
+45|Bysellau wedi’u hanalluogi
+46|Heb ei baru
+47|Wedi’i baru, enw ddim ar gael
+48|Sgrolio llyfn
+49|Cyflymder
+50|Tynnu {name}?
+51|AGOR GOSODIADAU BLUETOOTH
+52|Yn ôl i’r Hafan
+53|Arddangosfa {n}
+54|Trefniant sgriniau
+55|{name}: llusgwch, neu ddefnyddiwch y bysellau saeth, i’w gosod. Mae Shift a saeth yn ei symud i’r ochr honno.
+56|Paru â {name}
+57|Cod paru {code}
+58|Ni chanfuwyd cyfrifiaduron
+59|Y cyfrifiadur hwn
+60|Cyfrifiadur arall
+61|CEISIO ETO
+62|Wedi’i gysylltu
+63|Mae’r bysellfwrdd yn dilyn y llygoden
+64|Mae Flow i ffwrdd
+65|Newydd
+66|Prif
+67|Smart Actions
+68|Actions Ring
+69|YN ÔL
+70|Diffoddwch y ddyfais, yna ei throi ymlaen
+71|Yn paru {name}…
+72|Cadarnhau {name}
+73|Mae {name} wedi’i baru
+74|GORFFEN
+75|YCHWANEGU UN ARALL
+76|Ni chlywodd y derbynnydd unrhyw ddyfais newydd
+77|Ni pharwyd unrhyw ddyfais
+78|Mae {name} eisoes wedi’i baru
+79|Methodd y paru
+80|Chwith
+81|Dde
+82|Mae {name} wedi’i gysylltu
+83|Agor gosodiadau Bluetooth eich hun
+84|Yn aros am eich dyfais…
+85|Fersiwn {version}
+86|Iaith
+87|Defnyddio iaith y system
+88|Batri isel
+89|Clo Caps/Num/Scroll/Fn
+90|Tewi/dad-dewi meicroffon
+91|Llwybr byr
+92|Yn ôl i Smart Actions
+93|Os…
+94|Sbardun
+95|Yna…
+96|Tynnu cam {n}
+97|Ychwanegu label
+98|Label
+99|Llwybr byr sbardun
+100|Diystyru
+101|Cau’r cylch
+102|System
+103|Yn ôl
+104|Dewis cymhwysiad
+105|Ni chanfuwyd cymwysiadau a gefnogir
+106|Cymhwysiad
+107|Proffil cyffredinol
+108|Dewiswch broffil ar gyfer {name}
+109|Canslo
+110|Dileu proffil
+111|Eang
+112|Dileu {name}
+113|Proffiliau {name}
+114|Opsiynau ar gyfer {name}
+115|Ailenwi
+116|Dyblygu
+117|Allforio
+118|Dileu
+119|Ychwanegu proffil
+120|Enw’r proffil
+121|Cylch {name}
+122|Ychwanegu gweithred
+123|Slot {n}
+124|Cliciwch i agor y ffolder
+125|Yn ôl i {name}
+126|Gorffen
+127|Tynnu gweithred
+128|Dadwneud
+129|Ailwneud
+130|Opsiynau cylch
+131|Addasu i Ap
+132|Maint
+133|Llwybr byr bysellfwrdd y cylch
+134|Ychwanegwch Ctrl, Alt neu Super at y fysell.
+135|{n} eil
+136|1 mun
+137|{n} mun
+138|Analluogwyd
+139|Patrwm
+140|Hyd amser
+141|Disgleirdeb
+142|Awtomatig
+143|{control} ar {device}, yn {app}
+144|{control} ar {device}, ym mhob cymhwysiad
+145|Bysell {name}
+146|Botwm yr olwyn
+147|Botwm canol
+148|Newid modd yr olwyn
+149|Golwg tasgau
+150|Dangos/cuddio’r bwrdd gwaith
+151|Ystumiau
+152|Effeithiau Sbotolau
+153|Dangos Actions Ring
+154|Hysbysiadau
+155|Ychwanegu bwrdd gwaith
+156|Clic uwch
+157|Lleihau disgleirdeb
+158|Cynyddu disgleirdeb
+159|Cyfrifiannell
+160|Newid cyflymder pwyntydd
+161|Cau bwrdd gwaith
+162|Copïo
+163|Torri
+164|Bwrdd gwaith i’r chwith
+165|Bwrdd gwaith i’r dde
+166|Arddweud
+167|Gwneud dim
+168|Emoji
+169|Dewislen emoji
+170|Ymlaen
+171|Iaith mewnbwn
+172|Cloi
+173|Ehangu ffenestr
+174|Tewi/Dad-dewi seinydd
+175|Tab porwr newydd
+176|Nesaf
+177|Agor cymhwysiad
+178|Agor ffeil
+179|Agor ffolder
+180|Agor tudalen we
+181|Gludo
+182|Chwarae/Oedi
+183|Blaenorol
+184|Argraffu sgrin
+185|Ctrl Dde
+186|Cipio sgrin
+187|Ardal sgrinlun
+188|Gosod disgleirdeb sgrin
+189|Stopio
+190|Newid cymhwysiad
+191|Ffolder cartref
+192|Sain i lawr
+193|Sain i fyny
+194|Chwyddo i mewn
+195|Chwyddo allan
+196|Botwm uchaf
+197|Botwm ymlaen
+198|Botwm yn ôl
+199|Botwm bawd
+200|Olwyn bawd
+201|Chwyddo i mewn/allan
+202|Sgrolio llorweddol
+203|Sain i fyny/i lawr
+204|Llywio rhwng tabiau
+205|Disgleirdeb i fyny/i lawr
+206|Golau cefn i lawr
+207|Golau cefn i fyny
+208|Dewislen gyd-destun
+209|Tewi/Dad-dewi meicroffon
+210|Mewnosod
+211|Cartref
+212|Tudalen i fyny
+213|Diwedd
+214|Tudalen i lawr
+215|DAL + SYMUD I’R CHWITH
+216|DAL + SYMUD I’R DDE
+217|DAL + SYMUD I FYNY
+218|DAL + SYMUD I LAWR
+219|CLICIO
+220|Byrddau gwaith rhithwir
+221|Rheolyddion cyfryngau
+222|Rheoli ffenestri
+223|Llywio apiau
+224|Chwyddo / Cylchdroi
+225|Panio
+226|Trefnu ffenestri
+227|Personol
+228|Dewislen ddechrau
+229|Clymu i’r chwith
+230|Clymu i’r dde
+231|Cylchdroi
+232|Ailosod chwyddo
+233|Clo Num
+234|Clo Caps
+235|Clo Scroll
+236|Bysell Super (Meta)
+237|CYFRYNGAU A SAIN
+238|Sain y system
+239|Toglo tewi
+240|Sain i fyny
+241|Sain i lawr
+242|Trac nesaf
+243|Trac blaenorol
+244|Chwarae sain
+245|AGOR
+246|Rheolwr ffeiliau
+247|Logi Clone
+248|LLYWIO
+249|Dangos y bwrdd gwaith
+250|CYFLEUSTERAU
+251|Nodyn newydd
+252|Sgrinlun
+253|Archwilio AI
+254|SYSTEM
+255|Cloi sgrin
+256|Cysgu
+257|LLYGODEN
+258|Clic chwith
+259|Clic canol
+260|Clic de
+261|BYSELLFWRDD
+262|DYDDIAD AC AMSER
+263|Cloc
+264|Dyddiad
+265|TECLYNNAU
+266|Defnydd CPU
+267|UWCH
+268|Rhedeg gorchymyn
+269|LLYWIO DYFAIS
+270|Newid proffil
+271|FFOLDERI
+272|Ffolder
+273|ADDASU I AP
+274|Addasu i Ap Ymlaen/I ffwrdd
+275|Ychwanegu dyfais
+276|Yn weithredol tra bo Logi Clone yn rhedeg.
+277|Dim llwybr byr wedi’i osod.
+278|Mae llwybr byr arall eisoes yn defnyddio’r bysellau hyn. Dewiswch rai gwahanol.
+279|Ni ellir defnyddio’r bysellau hyn. Defnyddiwch lythrennau, digidau, F1-F12 neu’r bysellau llywio.
+280|Mae’r llwybr byr ledled y system yn gweithio ar KDE Plasma yn unig.
+281|Dyfais
+282|Cipiad bysell
+283|Testun
+284|Oedi
+285|Dechrau’r diwrnod gwaith
+286|Agorwch eich e-bost, calendr a nodiadau gyda’i gilydd.
+287|Ymuno â chyfarfod
+288|Agorwch yr ap cyfarfod a thewch y meicroffon.
+289|Llofnod e-bost
+290|Teipiwch eich llofnod mewn un pwys.
+291|Amser ffocws
+292|Tawelwch hysbysiadau ar ôl saib byr.
+293|Statig
+294|Cyferbyniad
+295|Anadlu
+296|Tonnau
+297|Ymateb
+298|Ar hap
+299|Ni ellir agor gosodiadau Bluetooth oddi yma
+300|Ni ellid agor gosodiadau Bluetooth
+301|Golau cefn: ni ellid ei ddarllen o’r bysellfwrdd
+302|Mae ailosod eisoes yn rhedeg
+303|Nid yw’r llygoden wedi’i chysylltu
+304|Nid yw’r bysellfwrdd wedi’i gysylltu
+305|Ni ellid cadw’r gosodiadau
+306|Ni ellid anfon y newid
+307|Ni ellid anfon y cais
+308|Nid yw’r cynorthwyydd dyfais yn rhedeg
+309|Ni ellid agor y ffeil.
+310|Ymlaen
+311|I ffwrdd
+312|Dim
+313|Wedi’i wrthdroi
+314|Safonol
+315|Diofyn
+316|Troi’n rhydd
+317|Clicied
+318|Bach
+319|Mawr
+320|Derbynnydd USB
+321|Cebl USB
+322|Critigol
+323|Isel
+324|Da
+325|Ailosod
+326|Llai
+327|Pob gweithred
+328|Hefyd ar {controls}
+329|Newid gweithred
+330|Golygu cylch
+331|Tynnwyd {name}
+332|Arall…
+333|Diffodd ar ôl
+334|Effaith
+335|Botymau
+336|Bysellau
+337|Bysellau F safonol
+338|Cynllun {os}
+339|Analluogi
+340|Rhif cyfresol
+341|Copïwyd
+342|Olwyn
+343|Cyfeiriad
+344|Sensitifrwydd
+345|Modd
+346|Pwyntydd
+347|Paru
+348|Tynnu
+349|Bydd angen i chi ei baru eto.
+350|Wrthi'n tynnu…
+351|Tynnwch ef yng ngosodiadau'r system
+352|Gosodiadau Bluetooth
+353|Wedi ailosod
+354|Rhagosodiadau
+355|Wrthi'n ailosod…
+356|Ailosod {name}?
+357|Gosodiadau
+358|Llusgwch {name} i'w osod
+359|Mae {name} all-lein
+360|Yr un cod yno?
+361|Ie
+362|Na
+363|Wrthi'n chwilio…
+364|Paru
+365|Ceisio eto
+366|Ychwanegu cyfrifiadur
+367|Agorwch Logi Clone ar y cyfrifiadur arall, ar yr un rhwydwaith.
+368|Pwyswch Easy-Switch ato unwaith
+369|Ceisio nawr
+370|Stopio chwilio
+371|Tynnwch y cyfrifiadur hwn yno hefyd.
+372|Dyfeisiau
+373|Wedi'i blygio i mewn
+374|Dim caniatâd
+375|Gosodiadau'r system
+376|Ail-osodwch y rheol udev, yna ail-blygiwch y derbynnydd.
+377|Dim derbynnydd wedi'i blygio i mewn
+378|Daliwch Easy-Switch nes iddo fflachio
+379|Teipiwch hyn, yna pwyswch Enter
+380|Cliciwch y rhain, yna'r ddau fotwm gyda'i gilydd
+381|Ap
+382|Wedi'i ddiweddaru trwy ailadeiladu'r pecyn
+383|Yn gyfredol
+384|Gwirio
+385|Dewiswch sbardun a gweithred
+386|Cadw
+387|Ychwanegwyd
+388|Ychwanegu
+389|Cylch newydd
+390|Cyffredinol
+391|Mewnforio
+392|Dechrau'n wag
+393|Dilëwyd y cylch
+394|Methu cadw.
+395|Mae'r enw eisoes yn cael ei ddefnyddio.
+396|Canolig
+397|Rhoi cynnig ar y cylch
+398|Heb ei gadw. Pwyswch Gorffen i geisio eto.
+399|Sgrolio
+400|Flow
+401|Golau
+402|Easy-Switch
+403|Golygu
+404|Cyfryngau
+405|Ffenestr
+406|Llywio
+407|Apiau
+408|Mwy
+409|Adfer y rhagosodiadau
+410|Tynnu’r ddyfais
+411|Sianel {n}
+412|F1–F12 heb ddal Fn

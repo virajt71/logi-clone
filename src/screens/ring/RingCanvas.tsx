@@ -3,27 +3,7 @@ import { ActionIcon } from './ActionIcon';
 import { dragged, isRingDrag, startDrag } from './drag';
 import { t } from '../../i18n';
 
-const RADIUS = 74;
-
-/**
- * Where each label sits from its slot, measured from the original (spec 4.2): centred above and below the end
- * slots, beside the side ones, and off the outer corner of the diagonal ones. Clockwise from the top.
- */
-const LABELS: readonly [dx: number, dy: number, transform: string][] = [
-  [0, -45, 'translate(-50%, -100%)'],
-  [20, -21, 'translate(0, -100%)'],
-  [38, 0, 'translate(0, -50%)'],
-  [20, 21, 'translate(0, 0)'],
-  [0, 43, 'translate(-50%, 0)'],
-  [-20, 21, 'translate(-100%, 0)'],
-  [-32, 0, 'translate(-100%, -50%)'],
-  [-20, -21, 'translate(-100%, -100%)']
-];
-
-function labelStyle(i: number, x: number, y: number) {
-  const [dx, dy, transform] = LABELS[i]!;
-  return { left: x + dx, top: y + dy, transform };
-}
+const RADIUS = 190;
 
 export function RingCanvas({ profile, selected, onSelect }: { profile: RingProfile; selected: number | null; onSelect(i: number | null): void }) {
   return (
@@ -57,11 +37,11 @@ export function RingCanvas({ profile, selected, onSelect }: { profile: RingProfi
         const state = `${action ? 'filled' : 'empty'}${selected === i ? ' selected' : ''}`;
         return (
           <span key={i}>
-            <button {...common} className={`slot ${state}`} style={{ left: x, top: y }} aria-label={`${t('Slot {n}', { n: i + 1 })}: ${name}`} aria-pressed={selected === i}
+            <button {...common} data-anchor={`slot-${i}`} className={`slot ${state}`} style={{ left: x, top: y }} aria-label={`${t('Slot {n}', { n: i + 1 })}: ${name}`} aria-pressed={selected === i}
               title={action === 'Folder' || action === 'Explore AI' ? t('Click to open folder') : undefined}>
               {action ? <ActionIcon name={action} /> : '+'}
             </button>
-            <button {...common} className={`chip ${state}`} style={labelStyle(i, x, y)} tabIndex={-1} aria-hidden="true">{name}</button>
+            <span className="slot-name" style={{ left: x, top: y }} aria-hidden="true">{action ? t(action) : ''}</span>
           </span>
         );
       })}

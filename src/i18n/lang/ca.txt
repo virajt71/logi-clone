@@ -1,0 +1,412 @@
+1|{charge}, carregant
+2|Carregant
+3|Completa
+4|No està connectat a aquest ordinador
+5|Fora de línia
+6|Bateria
+7|No disponible
+8|Connexió
+9|Alguna cosa ha anat malament
+10|S'ha produït un error inesperat.
+11|Torna a carregar
+12|Minimitza la finestra
+13|Minimitza
+14|Tanca la finestra
+15|Tanca
+16|Aquest no és un paquet de perfil complet: falta {entry}.
+17|Aquest paquet de perfil està malmès: no es pot llegir {entry}.
+18|Aquest fitxer és buit.
+19|Aquest fitxer és massa gran per ser un paquet de perfil.
+20|Aquest no és un paquet de perfil vàlid.
+21|Aquest perfil és per a un altre tipus de dispositiu ({type}).
+22|Aquest perfil no ha estat exportat per Logi Clone. La disposició de l'anell dels fitxers de Logi Options+ encara no es pot llegir.
+23|Aquest paquet de perfil està malmès: no es poden llegir les ranures de l'anell.
+24|Gest predefinit
+25|Drecera de teclat
+26|Prem les tecles
+27|Esborra la drecera
+28|Cerca accions
+29|Cerca
+30|Cap resultat
+31|Perfils
+32|Configuració global
+33|Elimina {name}
+34|Afegeix una aplicació
+35|CANCEL·LA
+36|Cerca aplicacions
+37|CONFIRMA
+38|Teclat no connectat
+39|Retroil·luminació
+40|Brillantor automàtica
+41|Nivell {n}
+42|Mode d'estalvi de bateria
+43|Accions
+44|Intercanvia els botons esquerre i dret
+45|Tecles desactivades
+46|No emparellat
+47|Emparellat, nom no disponible
+48|Desplaçament suau
+49|Velocitat
+50|Vols eliminar {name}?
+51|OBRE LA CONFIGURACIÓ DE BLUETOOTH
+52|Torna a l'inici
+53|Pantalla {n}
+54|Disposició de les pantalles
+55|{name}: arrossega'l o utilitza les tecles de fletxa per col·locar-lo. Shift i una fletxa el mouen cap a aquell costat.
+56|Emparella amb {name}
+57|Codi d'emparellament {code}
+58|No s'ha trobat cap ordinador
+59|Aquest ordinador
+60|Un altre ordinador
+61|TORNA-HO A PROVAR
+62|Connectat
+63|El teclat segueix el ratolí
+64|Flow està desactivat
+65|Nou
+66|Principal
+67|Smart Actions
+68|Actions Ring
+69|ENRERE
+70|Apaga el dispositiu i torna'l a encendre
+71|S'està emparellant {name}…
+72|Confirma {name}
+73|{name} està emparellat
+74|FET
+75|AFEGEIX-NE UN ALTRE
+76|El receptor no ha detectat cap dispositiu nou
+77|No s'ha emparellat cap dispositiu
+78|{name} ja està emparellat
+79|Ha fallat l'emparellament
+80|Esquerre
+81|Dret
+82|{name} està connectat
+83|Obre la configuració de Bluetooth manualment
+84|S'està esperant el dispositiu…
+85|Versió {version}
+86|Idioma
+87|Utilitza l'idioma del sistema
+88|Bateria baixa
+89|Bloqueig de majúscules/numèric/desplaçament/Fn
+90|Silenci/Activació del micròfon
+91|Drecera
+92|Torna a Smart Actions
+93|Si…
+94|Activador
+95|Aleshores…
+96|Elimina el pas {n}
+97|Afegeix una etiqueta
+98|Etiqueta
+99|Drecera activadora
+100|Descarta
+101|Tanca l'anell
+102|Sistema
+103|Enrere
+104|Selecciona una aplicació
+105|No s'ha trobat cap aplicació compatible
+106|Aplicació
+107|Perfil general
+108|Tria un perfil per a {name}
+109|Cancel·la
+110|Suprimeix el perfil
+111|Global
+112|Suprimeix {name}
+113|Perfils de {name}
+114|Opcions per a {name}
+115|Canvia el nom
+116|Duplica
+117|Exporta
+118|Suprimeix
+119|Afegeix un perfil
+120|Nom del perfil
+121|Anell de {name}
+122|Afegeix una acció
+123|Ranura {n}
+124|Fes clic per obrir la carpeta
+125|Torna a {name}
+126|Fet
+127|Elimina l'acció
+128|Desfés
+129|Refés
+130|Opcions de l'anell
+131|Adapta a l'aplicació
+132|Mida
+133|Drecera de teclat de l'anell
+134|Afegeix Ctrl, Alt o Super a la tecla.
+135|{n} s
+136|1 min
+137|{n} min
+138|Desactivat
+139|Patró
+140|Durada
+141|Brillantor
+142|Automàtic
+143|{control} a {device}, a {app}
+144|{control} a {device}, en totes les aplicacions
+145|Tecla {name}
+146|Botó de la roda
+147|Botó central
+148|Canvia el mode de la roda
+149|Vista de tasques
+150|Mostra/amaga l'escriptori
+151|Gestos
+152|Efectes de focus
+153|Mostra Actions Ring
+154|Notificacions
+155|Afegeix un escriptori
+156|Clic avançat
+157|Baixa la brillantor
+158|Puja la brillantor
+159|Calculadora
+160|Canvia la velocitat del punter
+161|Tanca l'escriptori
+162|Copia
+163|Retalla
+164|Escriptori a l'esquerra
+165|Escriptori a la dreta
+166|Dictat
+167|No facis res
+168|Emoji
+169|Menú d'emojis
+170|Endavant
+171|Idioma d'entrada
+172|Bloqueja
+173|Maximitza la finestra
+174|Silencia/Activa l'altaveu
+175|Nova pestanya del navegador
+176|Següent
+177|Obre una aplicació
+178|Obre un fitxer
+179|Obre una carpeta
+180|Obre una pàgina web
+181|Enganxa
+182|Reprodueix/Posa en pausa
+183|Anterior
+184|Imprimeix la pantalla
+185|Ctrl dret
+186|Captura de pantalla
+187|Àrea de captura de pantalla
+188|Defineix la brillantor de la pantalla
+189|Atura
+190|Canvia d'aplicació
+191|Carpeta personal
+192|Baixa el volum
+193|Puja el volum
+194|Apropa
+195|Allunya
+196|Botó superior
+197|Botó endavant
+198|Botó enrere
+199|Botó del polze
+200|Roda del polze
+201|Apropa/Allunya
+202|Desplaçament horitzontal
+203|Puja/baixa el volum
+204|Navega entre pestanyes
+205|Puja/baixa la brillantor
+206|Baixa la retroil·luminació
+207|Puja la retroil·luminació
+208|Menú contextual
+209|Silencia/Activa el micròfon
+210|Insereix
+211|Inici
+212|Pàgina amunt
+213|Fi
+214|Pàgina avall
+215|MANTÉN + MOU A L'ESQUERRA
+216|MANTÉN + MOU A LA DRETA
+217|MANTÉN + MOU AMUNT
+218|MANTÉN + MOU AVALL
+219|CLIC
+220|Escriptoris virtuals
+221|Controls multimèdia
+222|Gestió de finestres
+223|Navegació d'aplicacions
+224|Zoom / Gir
+225|Desplaçament panoràmic
+226|Organitza les finestres
+227|Personalitzat
+228|Menú d'inici
+229|Ajusta a l'esquerra
+230|Ajusta a la dreta
+231|Gira
+232|Restableix el zoom
+233|Bloqueig numèric
+234|Bloqueig de majúscules
+235|Bloqueig de desplaçament
+236|Tecla Super (Meta)
+237|MULTIMÈDIA I VOLUM
+238|Volum del sistema
+239|Commuta el silenci
+240|Puja el volum
+241|Baixa el volum
+242|Pista següent
+243|Pista anterior
+244|Reprodueix un so
+245|OBRE
+246|Gestor de fitxers
+247|Logi Clone
+248|NAVEGACIÓ
+249|Mostra l'escriptori
+250|UTILITATS
+251|Nota nova
+252|Captura de pantalla
+253|Explora la IA
+254|SISTEMA
+255|Bloqueja la pantalla
+256|Suspèn
+257|RATOLÍ
+258|Clic esquerre
+259|Clic central
+260|Clic dret
+261|TECLAT
+262|DATA I HORA
+263|Rellotge
+264|Data
+265|GINYS
+266|Ús de la CPU
+267|AVANÇAT
+268|Executa una ordre
+269|NAVEGACIÓ DEL DISPOSITIU
+270|Canvia de perfil
+271|CARPETES
+272|Carpeta
+273|ADAPTA A L'APLICACIÓ
+274|Adapta a l'aplicació activat/desactivat
+275|Afegeix un dispositiu
+276|Actiu mentre Logi Clone estigui en execució.
+277|No hi ha cap drecera definida.
+278|Una altra drecera ja utilitza aquestes tecles. Tria'n unes altres.
+279|Aquestes tecles no es poden utilitzar. Utilitza lletres, dígits, F1-F12 o les tecles de navegació.
+280|La drecera global del sistema només funciona al KDE Plasma.
+281|Dispositiu
+282|Pulsació de tecla
+283|Text
+284|Retard
+285|Comença la jornada laboral
+286|Obre el correu, el calendari i les notes alhora.
+287|Uneix-te a una reunió
+288|Obre l'aplicació de reunions i silencia el micròfon.
+289|Signatura de correu electrònic
+290|Escriu la teva signatura amb una sola pulsació.
+291|Temps de concentració
+292|Silencia les notificacions després d'una breu pausa.
+293|Estàtic
+294|Contrast
+295|Respiració
+296|Ones
+297|Reacció
+298|Aleatori
+299|No es pot obrir la configuració de Bluetooth des d'aquí
+300|No s'ha pogut obrir la configuració de Bluetooth
+301|Retroil·luminació: no s'ha pogut llegir del teclat
+302|Ja hi ha un restabliment en curs
+303|El ratolí no està connectat
+304|El teclat no està connectat
+305|No s'ha pogut desar la configuració
+306|No s'ha pogut enviar el canvi
+307|No s'ha pogut enviar la sol·licitud
+308|El servei auxiliar del dispositiu no s'està executant
+309|No s'ha pogut obrir el fitxer.
+310|Activat
+311|Desactivat
+312|Cap
+313|Invertida
+314|Estàndard
+315|Predeterminat
+316|Gir lliure
+317|Trinquet
+318|Petit
+319|Gran
+320|Receptor USB
+321|Cable USB
+322|Crític
+323|Baix
+324|Bo
+325|Restableix
+326|Menys
+327|Totes les accions
+328|També a {controls}
+329|Canvia l'acció
+330|Edita l'anell
+331|S'ha eliminat {name}
+332|Altres…
+333|Apaga al cap de
+334|Efecte
+335|Botons
+336|Tecles
+337|Tecles F estàndard
+338|Disposició de {os}
+339|Desactiva
+340|Número de sèrie
+341|Copiat
+342|Roda
+343|Direcció
+344|Sensibilitat
+345|Mode
+346|Punter
+347|Emparellament
+348|Elimina
+349|L'hauràs de tornar a emparellar.
+350|S'està eliminant…
+351|Elimina'l a la configuració del sistema
+352|Configuració del Bluetooth
+353|Restabliment fet
+354|Valors per defecte
+355|S'està restablint…
+356|Vols restablir {name}?
+357|Configuració
+358|Arrossega {name} per col·locar-lo
+359|{name} està fora de línia
+360|Mateix codi allà?
+361|Sí
+362|No
+363|S'està cercant…
+364|Emparella
+365|Torna-ho a provar
+366|Afegeix un ordinador
+367|Obre Logi Clone a l'altre ordinador, a la mateixa xarxa.
+368|Prem Easy-Switch per canviar-hi un cop
+369|Prova-ho ara
+370|Atura la cerca
+371|Elimina també aquest ordinador allà.
+372|Dispositius
+373|Connectat
+374|Sense permís
+375|Configuració del sistema
+376|Torna a instal·lar la regla udev i torna a connectar el receptor.
+377|No hi ha cap receptor connectat
+378|Mantén premut Easy-Switch fins que parpellegi
+379|Escriu això i prem Intro
+380|Fes clic en aquests i després als dos botons alhora
+381|Aplicació
+382|S'actualitza reconstruint el paquet
+383|Actualitzada
+384|Comprova
+385|Tria un activador i una acció
+386|Desa
+387|Afegit
+388|Afegeix
+389|Anell nou
+390|General
+391|Importa
+392|Comença en blanc
+393|S'ha suprimit l'anell
+394|No s'ha pogut desar.
+395|El nom ja està en ús.
+396|Mitjà
+397|Prova l'anell
+398|No s'ha desat. Prem Fet per tornar-ho a provar.
+399|Desplaçament
+400|Flow
+401|Llum
+402|Easy-Switch
+403|Edició
+404|Multimèdia
+405|Finestra
+406|Navegació
+407|Aplicacions
+408|Més
+409|Restableix els valors predeterminats
+410|Elimina el dispositiu
+411|Canal {n}
+412|F1–F12 sense mantenir Fn

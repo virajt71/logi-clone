@@ -1,0 +1,412 @@
+1|{charge}, kraunama
+2|Kraunama
+3|Pilna
+4|Neprijungta prie šio kompiuterio
+5|Neprisijungta
+6|Baterija
+7|Nepasiekiama
+8|Ryšys
+9|Kažkas nutiko
+10|Įvyko netikėta klaida.
+11|Įkelti iš naujo
+12|Sumažinti langą
+13|Sumažinti
+14|Uždaryti langą
+15|Uždaryti
+16|Tai nėra pilnas profilio paketas: trūksta {entry}.
+17|Šis profilio paketas sugadintas: nepavyksta perskaityti {entry}.
+18|Šis failas tuščias.
+19|Šis failas per didelis, kad būtų profilio paketas.
+20|Tai nėra tinkamas profilio paketas.
+21|Šis profilis skirtas kitam įrenginio tipui ({type}).
+22|Šio profilio neeksportavo Logi Clone. Logi Options+ failų žiedo išdėstymo kol kas negalima perskaityti.
+23|Šis profilio paketas sugadintas: nepavyksta perskaityti jo žiedo lizdų.
+24|Gestų šablonas
+25|Spartusis klavišas
+26|Paspauskite klavišus
+27|Išvalyti spartųjį klavišą
+28|Ieškoti veiksmų
+29|Ieškoti
+30|Rezultatų nėra
+31|Profiliai
+32|Visuotiniai nustatymai
+33|Pašalinti {name}
+34|Pridėti programą
+35|ATŠAUKTI
+36|Ieškoti programų
+37|PATVIRTINTI
+38|Klaviatūra neprijungta
+39|Apšvietimas
+40|Automatinis ryškumas
+41|{n} lygis
+42|Baterijos taupymo režimas
+43|Veiksmai
+44|Sukeisti kairįjį ir dešinįjį mygtukus
+45|Išjungti klavišai
+46|Nesuporuota
+47|Suporuota, pavadinimas nepasiekiamas
+48|Sklandus slinkimas
+49|Greitis
+50|Pašalinti {name}?
+51|ATIDARYTI BLUETOOTH NUSTATYMUS
+52|Atgal į pradžią
+53|Ekranas {n}
+54|Ekranų išdėstymas
+55|{name}: vilkite arba naudokite rodyklių klavišus, kad padėtumėte. Shift ir rodyklė perkelia į tą pusę.
+56|Suporuoti su {name}
+57|Suporavimo kodas {code}
+58|Kompiuterių nerasta
+59|Šis kompiuteris
+60|Kitas kompiuteris
+61|BANDYTI DAR KARTĄ
+62|Prijungta
+63|Klaviatūra seka pelę
+64|Flow išjungtas
+65|Naujas
+66|Pagrindinis
+67|Išmanieji veiksmai
+68|Veiksmų žiedas
+69|ATGAL
+70|Išjunkite įrenginį, tada vėl įjunkite
+71|Suporuojamas {name}…
+72|Patvirtinti {name}
+73|{name} suporuotas
+74|ATLIKTA
+75|PRIDĖTI KITĄ
+76|Imtuvas neaptiko jokio naujo įrenginio
+77|Joks įrenginys nesuporuotas
+78|{name} jau suporuotas
+79|Suporuoti nepavyko
+80|Kairė
+81|Dešinė
+82|{name} prijungtas
+83|Atidarykite Bluetooth nustatymus patys
+84|Laukiama jūsų įrenginio…
+85|Versija {version}
+86|Kalba
+87|Naudoti sistemos kalbą
+88|Senka baterija
+89|Caps/Num/Scroll/Fn užraktas
+90|Mikrofono nutildymas / įjungimas
+91|Spartusis klavišas
+92|Atgal į Išmaniuosius veiksmus
+93|Jei…
+94|Paleidiklis
+95|Tada…
+96|Pašalinti {n} žingsnį
+97|Pridėti etiketę
+98|Etiketė
+99|Paleidimo spartusis klavišas
+100|Atmesti
+101|Uždaryti žiedą
+102|Sistema
+103|Atgal
+104|Pasirinkite programą
+105|Palaikomų programų nerasta
+106|Programa
+107|Bendrasis profilis
+108|Pasirinkite {name} profilį
+109|Atšaukti
+110|Ištrinti profilį
+111|Visuotinis
+112|Ištrinti {name}
+113|{name} profiliai
+114|{name} parinktys
+115|Pervadinti
+116|Dubliuoti
+117|Eksportuoti
+118|Ištrinti
+119|Pridėti profilį
+120|Profilio pavadinimas
+121|{name} žiedas
+122|Pridėti veiksmą
+123|{n} lizdas
+124|Spustelėkite, kad atidarytumėte aplanką
+125|Atgal į {name}
+126|Atlikta
+127|Pašalinti veiksmą
+128|Anuliuoti
+129|Pakartoti
+130|Žiedo parinktys
+131|Pritaikyti programai
+132|Dydis
+133|Žiedo spartusis klavišas
+134|Prie klavišo pridėkite Ctrl, Alt arba Super.
+135|{n} sek.
+136|1 min.
+137|{n} min.
+138|Išjungta
+139|Raštas
+140|Trukmė
+141|Ryškumas
+142|Automatinis
+143|{control} įrenginyje {device}, programoje {app}
+144|{control} įrenginyje {device}, visose programose
+145|Klavišas {name}
+146|Ratuko mygtukas
+147|Vidurinis mygtukas
+148|Keisti ratuko režimą
+149|Užduočių rodinys
+150|Rodyti / slėpti darbalaukį
+151|Gestai
+152|Akcentavimo efektai
+153|Rodyti veiksmų žiedą
+154|Pranešimai
+155|Pridėti darbalaukį
+156|Išplėstinis spustelėjimas
+157|Sumažinti ryškumą
+158|Padidinti ryškumą
+159|Skaičiuotuvas
+160|Keisti žymeklio greitį
+161|Uždaryti darbalaukį
+162|Kopijuoti
+163|Iškirpti
+164|Darbalaukis kairėn
+165|Darbalaukis dešinėn
+166|Diktavimas
+167|Nieko nedaryti
+168|Jaustukas
+169|Jaustukų meniu
+170|Pirmyn
+171|Įvesties kalba
+172|Užrakinti
+173|Išdidinti langą
+174|Nutildyti / įjungti garsiakalbį
+175|Nauja naršyklės kortelė
+176|Kitas
+177|Atidaryti programą
+178|Atidaryti failą
+179|Atidaryti aplanką
+180|Atidaryti tinklalapį
+181|Įklijuoti
+182|Groti / pristabdyti
+183|Ankstesnis
+184|Print Screen
+185|Dešinysis Ctrl
+186|Ekrano fiksavimas
+187|Ekrano srities nuotrauka
+188|Nustatyti ekrano ryškumą
+189|Stabdyti
+190|Perjungti programą
+191|Namų aplankas
+192|Sumažinti garsumą
+193|Padidinti garsumą
+194|Priartinti
+195|Atitolinti
+196|Viršutinis mygtukas
+197|Mygtukas „Pirmyn“
+198|Mygtukas „Atgal“
+199|Nykščio mygtukas
+200|Nykščio ratukas
+201|Priartinti / atitolinti
+202|Horizontalus slinkimas
+203|Padidinti / sumažinti garsumą
+204|Naršyti tarp kortelių
+205|Padidinti / sumažinti ryškumą
+206|Sumažinti apšvietimą
+207|Padidinti apšvietimą
+208|Kontekstinis meniu
+209|Nutildyti / įjungti mikrofoną
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|LAIKYTI + JUDINTI KAIRĖN
+216|LAIKYTI + JUDINTI DEŠINĖN
+217|LAIKYTI + JUDINTI AUKŠTYN
+218|LAIKYTI + JUDINTI ŽEMYN
+219|SPUSTELĖJIMAS
+220|Virtualūs darbalaukiai
+221|Medijos valdymas
+222|Langų valdymas
+223|Naršymas programoje
+224|Mastelis / sukimas
+225|Stumdymas
+226|Išdėstyti langus
+227|Pasirinktinis
+228|Pradžios meniu
+229|Pritvirtinti kairėje
+230|Pritvirtinti dešinėje
+231|Pasukti
+232|Atstatyti mastelį
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Klavišas Super (Meta)
+237|MEDIJA IR GARSUMAS
+238|Sistemos garsumas
+239|Perjungti nutildymą
+240|Padidinti garsumą
+241|Sumažinti garsumą
+242|Kitas takelis
+243|Ankstesnis takelis
+244|Leisti garsą
+245|ATIDARYTI
+246|Failų tvarkyklė
+247|Logi Clone
+248|NARŠYMAS
+249|Rodyti darbalaukį
+250|ĮRANKIAI
+251|Naujas užrašas
+252|Ekrano nuotrauka
+253|Atrasti DI
+254|SISTEMA
+255|Užrakinti ekraną
+256|Užmigdyti
+257|PELĖ
+258|Kairysis spustelėjimas
+259|Vidurinis spustelėjimas
+260|Dešinysis spustelėjimas
+261|KLAVIATŪRA
+262|DATA IR LAIKAS
+263|Laikrodis
+264|Data
+265|VALDIKLIAI
+266|CPU apkrova
+267|IŠPLĖSTINIAI
+268|Paleisti komandą
+269|ĮRENGINIO NARŠYMAS
+270|Perjungti profilį
+271|APLANKAI
+272|Aplankas
+273|PRITAIKYTI PROGRAMAI
+274|Pritaikyti programai (įj. / išj.)
+275|Pridėti įrenginį
+276|Veikia, kol veikia Logi Clone.
+277|Spartusis klavišas nenustatytas.
+278|Kitas spartusis klavišas jau naudoja šiuos klavišus. Pasirinkite kitus.
+279|Šių klavišų negalima naudoti. Naudokite raides, skaitmenis, F1-F12 arba naršymo klavišus.
+280|Visuotinis sistemos spartusis klavišas veikia tik KDE Plasma aplinkoje.
+281|Įrenginys
+282|Klavišo paspaudimas
+283|Tekstas
+284|Delsa
+285|Pradėti darbo dieną
+286|Atidarykite el. paštą, kalendorių ir užrašus vienu metu.
+287|Prisijungti prie susitikimo
+288|Atidarykite susitikimų programą ir nutildykite mikrofoną.
+289|El. pašto parašas
+290|Įveskite savo parašą vienu paspaudimu.
+291|Susikaupimo laikas
+292|Nutildykite pranešimus po trumpos pauzės.
+293|Statinis
+294|Kontrastas
+295|Kvėpavimas
+296|Bangos
+297|Reakcija
+298|Atsitiktinis
+299|Bluetooth nustatymų negalima atidaryti iš čia
+300|Nepavyko atidaryti Bluetooth nustatymų
+301|Apšvietimas: nepavyko nuskaityti iš klaviatūros
+302|Atstatymas jau vyksta
+303|Pelė neprijungta
+304|Klaviatūra neprijungta
+305|Nepavyko išsaugoti nustatymų
+306|Nepavyko išsiųsti pakeitimo
+307|Nepavyko išsiųsti užklausos
+308|Įrenginių pagalbinė tarnyba neveikia
+309|Nepavyko atidaryti failo.
+310|Įjungta
+311|Išjungta
+312|Nėra
+313|Atvirkštinis
+314|Standartinis
+315|Numatytasis
+316|Laisvas sukimasis
+317|Žingsninis
+318|Mažas
+319|Didelis
+320|USB imtuvas
+321|USB laidas
+322|Kritinis
+323|Žemas
+324|Geras
+325|Atstatyti
+326|Mažiau
+327|Visi veiksmai
+328|Taip pat: {controls}
+329|Keisti veiksmą
+330|Redaguoti žiedą
+331|{name} pašalintas
+332|Kita…
+333|Išjungti po
+334|Efektas
+335|Mygtukai
+336|Klavišai
+337|Standartiniai F klavišai
+338|{os} išdėstymas
+339|Išjungti
+340|Serijos numeris
+341|Nukopijuota
+342|Ratukas
+343|Kryptis
+344|Jautrumas
+345|Režimas
+346|Žymeklis
+347|Suporavimas
+348|Pašalinti
+349|Turėsite jį suporuoti iš naujo.
+350|Šalinama…
+351|Pašalinkite jį sistemos nustatymuose
+352|Bluetooth nustatymai
+353|Atstatymas baigtas
+354|Numatytieji
+355|Atstatoma…
+356|Atstatyti {name}?
+357|Nustatymai
+358|Vilkite {name}, kad padėtumėte
+359|{name} neprisijungęs
+360|Ar ten tas pats kodas?
+361|Taip
+362|Ne
+363|Ieškoma…
+364|Suporuoti
+365|Bandyti dar kartą
+366|Pridėti kompiuterį
+367|Atidarykite Logi Clone kitame kompiuteryje tame pačiame tinkle.
+368|Kartą paspauskite Easy-Switch, kad persijungtumėte į jį
+369|Bandyti dabar
+370|Sustabdyti paiešką
+371|Pašalinkite šį kompiuterį ir ten.
+372|Įrenginiai
+373|Prijungta
+374|Nėra leidimo
+375|Sistemos nustatymai
+376|Iš naujo įdiekite udev taisyklę, tada atjunkite ir vėl prijunkite imtuvą.
+377|Neprijungtas joks imtuvas
+378|Laikykite Easy-Switch, kol pradės mirksėti
+379|Įveskite tai, tada paspauskite Enter
+380|Spustelėkite šiuos, tada abu mygtukus kartu
+381|Programa
+382|Atnaujinama iš naujo sukuriant paketą
+383|Naujausia versija
+384|Tikrinti
+385|Pasirinkite paleidiklį ir veiksmą
+386|Išsaugoti
+387|Pridėta
+388|Pridėti
+389|Naujas žiedas
+390|Bendra
+391|Importuoti
+392|Pradėti nuo tuščio
+393|Žiedas ištrintas
+394|Nepavyko išsaugoti.
+395|Pavadinimas jau naudojamas.
+396|Vidutinis
+397|Išbandyti žiedą
+398|Neišsaugota. Paspauskite „Atlikta“, kad bandytumėte dar kartą.
+399|Slinkimas
+400|Flow
+401|Šviesa
+402|Easy-Switch
+403|Redagavimas
+404|Medija
+405|Langas
+406|Naršymas
+407|Programos
+408|Daugiau
+409|Atkurti numatytuosius
+410|Pašalinti įrenginį
+411|{n} kanalas
+412|F1–F12 nelaikant Fn

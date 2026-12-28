@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Icons } from '../../components/art';
-import { Keyboard } from '../../components/Keyboard';
-import { useEscape } from '../../components/useEscape';
+import { useEffect } from 'react';
 import type { KeyboardHost } from '../../../shared/devices';
-import { refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
+import { Icons } from '../../components/art';
+import { Keyboard, keySpot } from '../../components/Keyboard';
 import { t } from '../../i18n';
+import { refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
 
 /** A name is only ever one the keyboard gave; being paired says nothing about being switched on. */
 export function hostLabel(host: KeyboardHost): string {
@@ -12,67 +11,52 @@ export function hostLabel(host: KeyboardHost): string {
   return host.name ?? t('Paired, name unavailable');
 }
 
+/** How a channel is linked, under the names the keyboard reports. */
+const LINKS: Record<string, { name: string; icon: keyof typeof Icons }> = {
+  Bolt: { name: 'Logi Bolt', icon: 'bolt' }, Unifying: { name: 'Unifying', icon: 'unifying' },
+  Bluetooth: { name: 'Bluetooth', icon: 'bluetooth' }, USB: { name: 'USB', icon: 'cable' }
+};
+
 export function EasySwitchScreen() {
-  const [configuring, setConfiguring] = useState(false);
-  const close = useCallback(() => setConfiguring(false), []);
-  useEscape(configuring, close);
   const hosts = useKeyboardDevice((s) => s.keyboard?.hosts);
   useEffect(() => refreshKeyboard(true), []);
-  const unread = <p>{t('Pairing information is unavailable. Check that the keyboard is connected.')}</p>;
-
-  if (!configuring) {
-    return (
-      <div className="point-scroll">
-        <div className="stage-wrap">
-          <div className="keyboard-stage">
-            <Keyboard outlined={['switch1']}>
-              <section className="switch-card" aria-labelledby="switch-title">
-                <h2 id="switch-title">Easy-Switch</h2>
-                {hosts ? (
-                  <ol>
-                    {hosts.map((h, i) => <li key={i} aria-current={h.active}><span>{i + 1}</span> {hostLabel(h)}</li>)}
-                  </ol>
-                ) : unread}
-                <button className="link" onClick={() => setConfiguring(true)}>{t('CONFIGURE')}</button>
-              </section>
-            </Keyboard>
-          </div>
-        </div>
-      </div>
-    );
-  }
-  // The original hides the title and menu here, leaving only the back arrow.
+  const channel = hosts ? hosts.findIndex((h) => h.active) : -1;
+  const host = hosts?.[channel];
+  const key = `switch${channel + 1}`;
+  const spot = host ? keySpot(key) : null;
+  const link = host?.connection ? LINKS[host.connection] : undefined;
   return (
-    <div className="point-scroll overlay">
-      <div className="stage-wrap">
-        <button className="bare overlay-back" aria-label={t('Back to Easy-Switch')} autoFocus onClick={close}>{Icons.back}</button>
-        <div className="keyboard-stage"><Keyboard outlined={['switch1']} /></div>
+    <div className="device-stage easy-switch">
+      {!hosts && <p className="chip-warning" role="status">{t('Keyboard not connected')}</p>}
+      <div className="keyboard-stage compact">
+        {host && spot && (
+          <>
+            <div className="host-tag" style={{ left: `${spot.x}%` }}>
+              {link && Icons[link.icon]}
+              <span>
+                <strong>{hostLabel(host)}</strong>
+                <small>{[t('Channel {n}', { n: channel + 1 }), link?.name].filter(Boolean).join(' · ')}</small>
+              </span>
+            </div>
+            <div className="host-lead" aria-hidden="true" style={{ left: `${spot.x}%`, height: `calc(36px + ${spot.top}%)` }} />
+          </>
+        )}
+        <Keyboard render={(id, style, legend, shade) => spot && id === key
+          ? <span key={id} className={`${shade} on`} style={style}>{legend}</span> : null} />
       </div>
-      <section className="panel" aria-labelledby="panel-title">
-        <header><h2 id="panel-title">Easy-Switch</h2></header>
-        <div className="panel-body">
-          {hosts ? (
-            <ol className="tiles">
-              {hosts.map((h, i) => (
-                <li key={i} aria-current={h.active}>
-                  <span className="number">{i + 1}</span>
-                  <span>
-                    <strong>{hostLabel(h)}</strong>
-                    <small>{[h.connection, h.active && t('Active channel')].filter(Boolean).join(' | ')}</small>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          ) : unread}
-          <h3>{t('Link compatible devices')}</h3>
-          <p>{t("Link your mouse and other devices so they switch together when you use your keyboard's Easy-Switch keys.")} <strong className="accent">{t('Learn more')}</strong></p>
-          <h3>{t('COMPATIBLE DEVICES')}</h3>
-          <div className="notice">
-            <strong>{t('No compatible devices found!')}</strong>
-            <p>{t("We weren't able to locate any compatible devices connected to your computer. Please check they're connected and try again")}</p>
-          </div>
-        </div>
-      </section>
+      {hosts && (
+        <ol className="channels">
+          {hosts.map((h, i) => (
+            <li key={i} aria-current={h.active}>
+              <strong>{i + 1}</strong>
+              <span>
+                {hostLabel(h)}
+                <small>{h.active ? t('Connected') : h.connection && LINKS[h.connection]?.name}</small>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }

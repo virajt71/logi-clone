@@ -30,6 +30,8 @@ pub enum Message {
     Backlight(u32, hidpp::keyboard::BacklightPatch),
     /// The keys to switch off, and the number the answer is to carry.
     DisabledKeys(u32, Vec<String>),
+    /// Standard F keys and the OS layout, where named, and the number the answer is to carry.
+    KeyboardOption(u32, Option<bool>, Option<bool>),
     /// The unit id of a device to unpair, and the number the answer is to carry.
     Remove(u32, String),
     /// Put a mouse's own settings back: the number to answer with, its unit id and the values.
@@ -78,6 +80,14 @@ enum Request {
         id: u32,
         keys: Vec<String>,
     },
+    #[serde(rename = "keyboard-option", rename_all = "camelCase")]
+    KeyboardOption {
+        id: u32,
+        #[serde(default)]
+        standard_f_keys: Option<bool>,
+        #[serde(default)]
+        os_layout: Option<bool>,
+    },
     Remove {
         id: u32,
         unit: String,
@@ -117,6 +127,7 @@ struct Pending {
     ids: Vec<u32>,
     keys: Option<Vec<String>>,
     key_ids: Vec<u32>,
+    options: Vec<(u32, Option<bool>, Option<bool>)>,
     refresh: Option<bool>,
     remove: Vec<(u32, String)>,
     reset: Vec<(u32, String, u16, config::SmartShift)>,
@@ -227,6 +238,9 @@ fn main() -> anyhow::Result<()> {
                 Ok(Request::DisabledKeys { id, keys }) => {
                     let _ = tx.send(Message::DisabledKeys(id, keys));
                 }
+                Ok(Request::KeyboardOption { id, standard_f_keys, os_layout }) => {
+                    let _ = tx.send(Message::KeyboardOption(id, standard_f_keys, os_layout));
+                }
                 Ok(Request::Remove { id, unit }) => {
                     let _ = tx.send(Message::Remove(id, unit));
                 }
@@ -283,6 +297,7 @@ fn main() -> anyhow::Result<()> {
                 }
                 Message::Backlight(id, patch) => pending.backlight(id, patch),
                 Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
+                Message::KeyboardOption(id, fn_keys, layout) => pending.options.push((id, fn_keys, layout)),
                 Message::Remove(id, unit) => pending.remove.push((id, unit)),
                 Message::ResetMouse(id, unit, dpi, smart_shift) => pending.reset.push((id, unit, dpi, smart_shift)),
                 Message::SwitchHost(id, moves) => pending.switch.push((id, moves)),
@@ -312,6 +327,9 @@ fn main() -> anyhow::Result<()> {
         };
         if let Some(keys) = pending.keys {
             answer("disabled-keys", pending.key_ids, engine.set_disabled(keys));
+        }
+        for (id, fn_keys, layout) in pending.options {
+            answer("keyboard-option", vec![id], engine.set_keyboard_option(fn_keys, layout));
         }
         if !pending.ids.is_empty() {
             answer("backlight", pending.ids, engine.set_backlight(&pending.patch));

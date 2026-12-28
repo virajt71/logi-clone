@@ -1,0 +1,412 @@
+1|{charge}, in carica
+2|In carica
+3|Carica completa
+4|Non collegato a questo computer
+5|Offline
+6|Batteria
+7|Non disponibile
+8|Connessione
+9|Qualcosa è andato storto
+10|Si è verificato un errore imprevisto.
+11|Ricarica
+12|Riduci finestra a icona
+13|Riduci a icona
+14|Chiudi finestra
+15|Chiudi
+16|Questo pacchetto profilo non è completo: manca {entry}.
+17|Questo pacchetto profilo è danneggiato: impossibile leggere {entry}.
+18|Questo file è vuoto.
+19|Questo file è troppo grande per essere un pacchetto profilo.
+20|Questo pacchetto profilo non è valido.
+21|Questo profilo è per un altro tipo di dispositivo ({type}).
+22|Questo profilo non è stato esportato da Logi Clone. Il layout dell'anello dei file di Logi Options+ non può ancora essere letto.
+23|Questo pacchetto profilo è danneggiato: impossibile leggere gli slot dell'anello.
+24|Preimpostazione gesti
+25|Scorciatoia da tastiera
+26|Premi i tasti
+27|Cancella scorciatoia
+28|Cerca azioni
+29|Cerca
+30|Nessun risultato
+31|Profili
+32|Impostazioni globali
+33|Rimuovi {name}
+34|Aggiungi applicazione
+35|ANNULLA
+36|Cerca applicazioni
+37|CONFERMA
+38|Tastiera non collegata
+39|Retroilluminazione
+40|Luminosità automatica
+41|Livello {n}
+42|Modalità risparmio energetico
+43|Azioni
+44|Scambia pulsanti sinistro/destro
+45|Tasti disattivati
+46|Non associato
+47|Associato, nome non disponibile
+48|Scorrimento fluido
+49|Velocità
+50|Rimuovere {name}?
+51|APRI IMPOSTAZIONI BLUETOOTH
+52|Torna alla Home
+53|Schermo {n}
+54|Disposizione schermi
+55|{name}: trascina o usa i tasti freccia per posizionarlo. Maiusc e una freccia lo spostano su quel lato.
+56|Associa con {name}
+57|Codice di associazione {code}
+58|Nessun computer trovato
+59|Questo computer
+60|Un altro computer
+61|RIPROVA
+62|Collegato
+63|La tastiera segue il mouse
+64|Flow è disattivato
+65|Nuovo
+66|Principale
+67|Smart Actions
+68|Actions Ring
+69|INDIETRO
+70|Spegni e riaccendi il dispositivo
+71|Associazione di {name}…
+72|Conferma {name}
+73|{name} è associato
+74|FATTO
+75|AGGIUNGI UN ALTRO
+76|Il ricevitore non ha rilevato alcun nuovo dispositivo
+77|Nessun dispositivo è stato associato
+78|{name} è già associato
+79|Associazione non riuscita
+80|Sinistra
+81|Destra
+82|{name} è collegato
+83|Apri manualmente le impostazioni Bluetooth
+84|In attesa del dispositivo…
+85|Versione {version}
+86|Lingua
+87|Usa lingua di sistema
+88|Batteria scarica
+89|Blocco Maiusc/Num/Scorr/Fn
+90|Attiva/disattiva microfono
+91|Scorciatoia
+92|Torna a Smart Actions
+93|Se…
+94|Attivatore
+95|Allora…
+96|Rimuovi passaggio {n}
+97|Aggiungi etichetta
+98|Etichetta
+99|Scorciatoia di attivazione
+100|Ignora
+101|Chiudi l'anello
+102|Sistema
+103|Indietro
+104|Seleziona applicazione
+105|Nessuna applicazione supportata trovata
+106|Applicazione
+107|Profilo generale
+108|Scegli un profilo per {name}
+109|Annulla
+110|Elimina profilo
+111|Globale
+112|Elimina {name}
+113|Profili di {name}
+114|Opzioni per {name}
+115|Rinomina
+116|Duplica
+117|Esporta
+118|Elimina
+119|Aggiungi profilo
+120|Nome profilo
+121|Anello di {name}
+122|Aggiungi un'azione
+123|Slot {n}
+124|Clicca per aprire la cartella
+125|Torna a {name}
+126|Fatto
+127|Rimuovi azione
+128|Annulla
+129|Ripeti
+130|Opzioni anello
+131|Adatta all'app
+132|Dimensione
+133|Scorciatoia da tastiera dell'anello
+134|Aggiungi Ctrl, Alt o Super al tasto.
+135|{n} s
+136|1 min
+137|{n} min
+138|Disattivato
+139|Motivo
+140|Durata
+141|Luminosità
+142|Auto
+143|{control} su {device}, in {app}
+144|{control} su {device}, in tutte le applicazioni
+145|Tasto {name}
+146|Pulsante rotella
+147|Pulsante centrale
+148|Cambia modalità rotella
+149|Visualizzazione attività
+150|Mostra/nascondi desktop
+151|Gesti
+152|Effetti riflettore
+153|Mostra Actions Ring
+154|Notifiche
+155|Aggiungi desktop
+156|Clic avanzato
+157|Riduci luminosità
+158|Aumenta luminosità
+159|Calcolatrice
+160|Cambia velocità puntatore
+161|Chiudi desktop
+162|Copia
+163|Taglia
+164|Desktop a sinistra
+165|Desktop a destra
+166|Dettatura
+167|Nessuna azione
+168|Emoji
+169|Menu emoji
+170|Avanti
+171|Lingua di immissione
+172|Blocca
+173|Ingrandisci finestra
+174|Attiva/disattiva audio
+175|Nuova scheda del browser
+176|Successivo
+177|Apri applicazione
+178|Apri file
+179|Apri cartella
+180|Apri pagina web
+181|Incolla
+182|Riproduci/Pausa
+183|Precedente
+184|Stamp
+185|Ctrl destro
+186|Cattura schermo
+187|Cattura area schermo
+188|Imposta luminosità schermo
+189|Ferma
+190|Cambia applicazione
+191|Cartella Home
+192|Abbassa volume
+193|Alza volume
+194|Zoom avanti
+195|Zoom indietro
+196|Pulsante superiore
+197|Pulsante avanti
+198|Pulsante indietro
+199|Pulsante pollice
+200|Rotella pollice
+201|Zoom avanti/indietro
+202|Scorrimento orizzontale
+203|Alza/abbassa volume
+204|Naviga tra le schede
+205|Aumenta/riduci luminosità
+206|Riduci retroilluminazione
+207|Aumenta retroilluminazione
+208|Menu contestuale
+209|Attiva/disattiva microfono
+210|Ins
+211|Home
+212|Pag su
+213|Fine
+214|Pag giù
+215|TIENI PREMUTO + MUOVI A SINISTRA
+216|TIENI PREMUTO + MUOVI A DESTRA
+217|TIENI PREMUTO + MUOVI IN ALTO
+218|TIENI PREMUTO + MUOVI IN BASSO
+219|CLIC
+220|Desktop virtuali
+221|Controlli multimediali
+222|Gestione finestre
+223|Navigazione app
+224|Zoom / Ruota
+225|Panoramica
+226|Disponi finestre
+227|Personalizzato
+228|Menu Start
+229|Affianca a sinistra
+230|Affianca a destra
+231|Ruota
+232|Reimposta zoom
+233|Bloc Num
+234|Bloc Maiusc
+235|Bloc Scorr
+236|Tasto Super (Meta)
+237|MEDIA E VOLUME
+238|Volume di sistema
+239|Attiva/disattiva audio
+240|Alza volume
+241|Abbassa volume
+242|Traccia successiva
+243|Traccia precedente
+244|Riproduci suono
+245|APRI
+246|Gestore file
+247|Logi Clone
+248|NAVIGAZIONE
+249|Mostra desktop
+250|UTILITÀ
+251|Nuova nota
+252|Cattura schermata
+253|Esplora AI
+254|SISTEMA
+255|Blocca schermo
+256|Sospendi
+257|MOUSE
+258|Clic sinistro
+259|Clic centrale
+260|Clic destro
+261|TASTIERA
+262|DATA E ORA
+263|Orologio
+264|Data
+265|WIDGET
+266|Utilizzo CPU
+267|AVANZATE
+268|Esegui comando
+269|NAVIGAZIONE DISPOSITIVO
+270|Cambia profilo
+271|CARTELLE
+272|Cartella
+273|ADATTA ALL'APP
+274|Adatta all'app On/Off
+275|Aggiungi dispositivo
+276|Attivo mentre Logi Clone è in esecuzione.
+277|Nessuna scorciatoia impostata.
+278|Un'altra scorciatoia usa già questi tasti. Scegline altri.
+279|Questi tasti non possono essere usati. Usa lettere, cifre, F1-F12 o i tasti di navigazione.
+280|La scorciatoia globale di sistema funziona solo su KDE Plasma.
+281|Dispositivo
+282|Sequenza di tasti
+283|Testo
+284|Ritardo
+285|Inizia la giornata lavorativa
+286|Apri insieme posta, calendario e note.
+287|Partecipa a una riunione
+288|Apri l'app per le riunioni e disattiva il microfono.
+289|Firma email
+290|Inserisci la firma con una sola pressione.
+291|Tempo di concentrazione
+292|Silenzia le notifiche dopo una breve pausa.
+293|Statico
+294|Contrasto
+295|Respiro
+296|Onde
+297|Reazione
+298|Casuale
+299|Impossibile aprire le impostazioni Bluetooth da qui
+300|Impossibile aprire le impostazioni Bluetooth
+301|Retroilluminazione: impossibile leggere dalla tastiera
+302|Un ripristino è già in corso
+303|Il mouse non è collegato
+304|La tastiera non è collegata
+305|Impossibile salvare le impostazioni
+306|Impossibile inviare la modifica
+307|Impossibile inviare la richiesta
+308|Il servizio di supporto dispositivi non è in esecuzione
+309|Impossibile aprire il file.
+310|Attivo
+311|Disattivo
+312|Nessuno
+313|Invertito
+314|Standard
+315|Predefinito
+316|Scorrimento libero
+317|A scatti
+318|Piccolo
+319|Grande
+320|Ricevitore USB
+321|Cavo USB
+322|Critico
+323|Basso
+324|Buono
+325|Ripristina
+326|Meno
+327|Tutte le azioni
+328|Anche su {controls}
+329|Cambia azione
+330|Modifica anello
+331|{name} rimosso
+332|Altro…
+333|Spegni dopo
+334|Effetto
+335|Pulsanti
+336|Tasti
+337|Tasti F standard
+338|Layout {os}
+339|Disattiva
+340|Numero di serie
+341|Copiato
+342|Rotella
+343|Direzione
+344|Sensibilità
+345|Modalità
+346|Puntatore
+347|Associazione
+348|Rimuovi
+349|Dovrai associarlo di nuovo.
+350|Rimozione…
+351|Rimuovilo nelle impostazioni di sistema
+352|Impostazioni Bluetooth
+353|Ripristino completato
+354|Predefiniti
+355|Ripristino…
+356|Ripristinare {name}?
+357|Impostazioni
+358|Trascina {name} per posizionarlo
+359|{name} è offline
+360|Stesso codice lì?
+361|Sì
+362|No
+363|Ricerca…
+364|Associa
+365|Riprova
+366|Aggiungi computer
+367|Apri Logi Clone sull'altro computer, sulla stessa rete.
+368|Premi Easy-Switch per selezionarlo una volta
+369|Prova ora
+370|Interrompi ricerca
+371|Rimuovi questo computer anche lì.
+372|Dispositivi
+373|Collegato
+374|Nessuna autorizzazione
+375|Impostazioni di sistema
+376|Reinstalla la regola udev, quindi ricollega il ricevitore.
+377|Nessun ricevitore collegato
+378|Tieni premuto Easy-Switch finché non lampeggia
+379|Digita questo, poi premi Invio
+380|Clicca questi, poi entrambi i pulsanti insieme
+381|App
+382|Aggiornato ricompilando il pacchetto
+383|Aggiornato
+384|Verifica
+385|Scegli un attivatore e un'azione
+386|Salva
+387|Aggiunto
+388|Aggiungi
+389|Nuovo anello
+390|Generale
+391|Importa
+392|Inizia da vuoto
+393|Anello eliminato
+394|Impossibile salvare.
+395|Nome già in uso.
+396|Medio
+397|Prova l'anello
+398|Non salvato. Premi Fatto per riprovare.
+399|Scorrimento
+400|Flow
+401|Luce
+402|Easy-Switch
+403|Modifica
+404|Media
+405|Finestra
+406|Navigazione
+407|App
+408|Altro
+409|Ripristina predefiniti
+410|Rimuovi dispositivo
+411|Canale {n}
+412|F1–F12 senza tenere premuto Fn

@@ -1,0 +1,412 @@
+1|{charge}, laeb
+2|Laeb
+3|Täis
+4|Ei ole selle arvutiga ühendatud
+5|Võrgust väljas
+6|Aku
+7|Pole saadaval
+8|Ühendus
+9|Midagi läks valesti
+10|Ilmnes ootamatu viga.
+11|Laadi uuesti
+12|Minimeeri aken
+13|Minimeeri
+14|Sulge aken
+15|Sulge
+16|See ei ole täielik profiilipakett: {entry} puudub.
+17|See profiilipakett on kahjustatud: üksust {entry} ei saa lugeda.
+18|See fail on tühi.
+19|See fail on profiilipaketi jaoks liiga suur.
+20|See ei ole kehtiv profiilipakett.
+21|See profiil on mõeldud teist tüüpi seadmele ({type}).
+22|Seda profiili ei eksportinud Logi Clone. Logi Options+ failide rõngapaigutust ei saa veel lugeda.
+23|See profiilipakett on kahjustatud: selle rõngapesasid ei saa lugeda.
+24|Žesti eelseade
+25|Kiirklahv
+26|Vajuta klahve
+27|Tühjenda kiirklahv
+28|Otsi toiminguid
+29|Otsi
+30|Tulemusi pole
+31|Profiilid
+32|Üldseaded
+33|Eemalda {name}
+34|Lisa rakendus
+35|TÜHISTA
+36|Otsi rakendusi
+37|KINNITA
+38|Klaviatuur pole ühendatud
+39|Taustvalgustus
+40|Automaatne heledus
+41|Tase {n}
+42|Akusäästurežiim
+43|Toimingud
+44|Vaheta vasak ja parem nupp
+45|Keelatud klahvid
+46|Pole seotud
+47|Seotud, nimi pole saadaval
+48|Sujuv kerimine
+49|Kiirus
+50|Kas eemaldada {name}?
+51|AVA BLUETOOTH-SEADED
+52|Tagasi avalehele
+53|Ekraan {n}
+54|Ekraanide paigutus
+55|{name}: asukoha määramiseks lohista või kasuta nooleklahve. Shift ja nool liigutab selle vastavale küljele.
+56|Seo seadmega {name}
+57|Sidumiskood {code}
+58|Arvuteid ei leitud
+59|See arvuti
+60|Teine arvuti
+61|PROOVI UUESTI
+62|Ühendatud
+63|Klaviatuur järgib hiirt
+64|Flow on väljas
+65|Uus
+66|Peamine
+67|Smart Actions
+68|Actions Ring
+69|TAGASI
+70|Lülita seade välja ja seejärel sisse
+71|Seadme {name} sidumine…
+72|Kinnita {name}
+73|{name} on seotud
+74|VALMIS
+75|LISA VEEL ÜKS
+76|Vastuvõtja ei tuvastanud ühtegi uut seadet
+77|Ühtegi seadet ei seotud
+78|{name} on juba seotud
+79|Sidumine ebaõnnestus
+80|Vasak
+81|Parem
+82|{name} on ühendatud
+83|Ava ise Bluetooth-seaded
+84|Sinu seadme ootamine…
+85|Versioon {version}
+86|Keel
+87|Kasuta süsteemi keelt
+88|Aku tühjenemas
+89|Caps/Num/Scroll/Fn lukustus
+90|Mikrofoni vaigistus / vaigistuse tühistamine
+91|Otsetee
+92|Tagasi Smart Actions juurde
+93|Kui…
+94|Käivitaja
+95|Siis…
+96|Eemalda samm {n}
+97|Lisa silt
+98|Silt
+99|Käivitaja kiirklahv
+100|Sulge
+101|Sulge rõngas
+102|Süsteem
+103|Tagasi
+104|Vali rakendus
+105|Ühtegi toetatud rakendust ei leitud
+106|Rakendus
+107|Üldine profiil
+108|Vali profiil rakendusele {name}
+109|Tühista
+110|Kustuta profiil
+111|Üldine
+112|Kustuta {name}
+113|{name} profiilid
+114|Valikud: {name}
+115|Nimeta ümber
+116|Dubleeri
+117|Ekspordi
+118|Kustuta
+119|Lisa profiil
+120|Profiili nimi
+121|Rõngas: {name}
+122|Lisa toiming
+123|Pesa {n}
+124|Klõpsa kausta avamiseks
+125|Tagasi: {name}
+126|Valmis
+127|Eemalda toiming
+128|Võta tagasi
+129|Tee uuesti
+130|Rõnga valikud
+131|Kohanda rakendusele
+132|Suurus
+133|Rõnga kiirklahv
+134|Lisa klahvile Ctrl, Alt või Super.
+135|{n} s
+136|1 min
+137|{n} min
+138|Keelatud
+139|Muster
+140|Kestus
+141|Heledus
+142|Automaatne
+143|{control} seadmel {device}, rakenduses {app}
+144|{control} seadmel {device}, kõigis rakendustes
+145|Klahv {name}
+146|Ratta nupp
+147|Keskmine nupp
+148|Kerimisrežiimi vahetamine
+149|Töölaudade vaade
+150|Näita/peida töölaud
+151|Žestid
+152|Prožektoriefektid
+153|Näita Actions Ringi
+154|Teavitused
+155|Lisa töölaud
+156|Täpsem klõps
+157|Vähenda heledust
+158|Suurenda heledust
+159|Kalkulaator
+160|Muuda kursori kiirust
+161|Sulge töölaud
+162|Kopeeri
+163|Lõika
+164|Töölaud vasakule
+165|Töölaud paremale
+166|Dikteerimine
+167|Ära tee midagi
+168|Emotikon
+169|Emotikonide menüü
+170|Edasi
+171|Sisestuskeel
+172|Lukusta
+173|Maksimeeri aken
+174|Vaigista kõlar / tühista vaigistus
+175|Uus brauseri vahekaart
+176|Järgmine
+177|Ava rakendus
+178|Ava fail
+179|Ava kaust
+180|Ava veebileht
+181|Kleebi
+182|Esita/peata
+183|Eelmine
+184|Ekraanitõmmise klahv
+185|Parem Ctrl
+186|Ekraanipilt
+187|Ekraaniala pilt
+188|Määra ekraani heledus
+189|Peata
+190|Vaheta rakendust
+191|Kodukaust
+192|Vähenda helitugevust
+193|Suurenda helitugevust
+194|Suurenda
+195|Vähenda
+196|Ülemine nupp
+197|Edasinupp
+198|Tagasinupp
+199|Pöidlanupp
+200|Pöidlaratas
+201|Suurenda/vähenda
+202|Horisontaalne kerimine
+203|Helitugevus üles/alla
+204|Liigu vahekaartide vahel
+205|Heledus üles/alla
+206|Vähenda taustvalgustust
+207|Suurenda taustvalgustust
+208|Kontekstimenüü
+209|Vaigista mikrofon / tühista vaigistus
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|HOIA ALL + LIIGUTA VASAKULE
+216|HOIA ALL + LIIGUTA PAREMALE
+217|HOIA ALL + LIIGUTA ÜLES
+218|HOIA ALL + LIIGUTA ALLA
+219|KLÕPS
+220|Virtuaalsed töölauad
+221|Meediajuhtnupud
+222|Akende haldus
+223|Rakendustes navigeerimine
+224|Suurenda / pööra
+225|Nihuta
+226|Korralda aknad
+227|Kohandatud
+228|Start-menüü
+229|Kinnita vasakule
+230|Kinnita paremale
+231|Pööra
+232|Lähtesta suurendus
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Super (Meta) klahv
+237|MEEDIA JA HELITUGEVUS
+238|Süsteemi helitugevus
+239|Lülita vaigistus
+240|Helitugevus üles
+241|Helitugevus alla
+242|Järgmine lugu
+243|Eelmine lugu
+244|Esita heli
+245|AVA
+246|Failihaldur
+247|Logi Clone
+248|NAVIGEERIMINE
+249|Näita töölauda
+250|UTILIIDID
+251|Uus märge
+252|Ekraanitõmmis
+253|Avasta tehisintellekt
+254|SÜSTEEM
+255|Lukusta ekraan
+256|Unerežiim
+257|HIIR
+258|Vasak klõps
+259|Keskmine klõps
+260|Parem klõps
+261|KLAVIATUUR
+262|KUUPÄEV JA KELLAAEG
+263|Kell
+264|Kuupäev
+265|VIDINAD
+266|Protsessori kasutus
+267|TÄPSEM
+268|Käivita käsk
+269|SEADME NAVIGEERIMINE
+270|Vaheta profiili
+271|KAUSTAD
+272|Kaust
+273|KOHANDA RAKENDUSELE
+274|Kohanda rakendusele sees/väljas
+275|Lisa seade
+276|Aktiivne seni, kuni Logi Clone töötab.
+277|Ühtegi kiirklahvi pole määratud.
+278|Teine otsetee kasutab juba neid klahve. Vali teised.
+279|Neid klahve ei saa kasutada. Kasuta tähti, numbreid, F1-F12 või navigeerimisklahve.
+280|Ülesüsteemne kiirklahv töötab ainult KDE Plasmas.
+281|Seade
+282|Klahvivajutus
+283|Tekst
+284|Viivitus
+285|Alusta tööpäeva
+286|Ava koos oma e-post, kalender ja märkmed.
+287|Liitu koosolekuga
+288|Ava koosolekurakendus ja vaigista mikrofon.
+289|E-posti allkiri
+290|Sisesta oma allkiri ühe vajutusega.
+291|Keskendumisaeg
+292|Vaigista teavitused pärast lühikest pausi.
+293|Staatiline
+294|Kontrast
+295|Hingamine
+296|Lained
+297|Reaktsioon
+298|Juhuslik
+299|Bluetooth-seadeid ei saa siit avada
+300|Bluetooth-seadete avamine ebaõnnestus
+301|Taustvalgustus: seda ei õnnestunud klaviatuurilt lugeda
+302|Lähtestamine on juba pooleli
+303|Hiir pole ühendatud
+304|Klaviatuur pole ühendatud
+305|Seadeid ei õnnestunud salvestada
+306|Muudatust ei õnnestunud saata
+307|Päringut ei õnnestunud saata
+308|Seadme abiprogramm ei tööta
+309|Faili ei õnnestunud avada.
+310|Sees
+311|Väljas
+312|Puudub
+313|Pööratud
+314|Standardne
+315|Vaikimisi
+316|Vabakerimine
+317|Astmeline
+318|Väike
+319|Suur
+320|USB-vastuvõtja
+321|USB-kaabel
+322|Kriitiline
+323|Madal
+324|Hea
+325|Lähtesta
+326|Vähem
+327|Kõik toimingud
+328|Ka: {controls}
+329|Muuda toimingut
+330|Muuda rõngast
+331|{name} eemaldati
+332|Muu…
+333|Lülita välja pärast
+334|Efekt
+335|Nupud
+336|Klahvid
+337|Standardsed F-klahvid
+338|{os} paigutus
+339|Keela
+340|Seerianumber
+341|Kopeeritud
+342|Ratas
+343|Suund
+344|Tundlikkus
+345|Režiim
+346|Osuti
+347|Sidumine
+348|Eemalda
+349|See tuleb uuesti siduda.
+350|Eemaldamine…
+351|Eemalda see süsteemiseadetes
+352|Bluetoothi seaded
+353|Lähtestatud
+354|Vaikeväärtused
+355|Lähtestamine…
+356|Kas lähtestada {name}?
+357|Seaded
+358|Paiguta {name} lohistades
+359|{name} on võrgust väljas
+360|Kas seal on sama kood?
+361|Jah
+362|Ei
+363|Otsimine…
+364|Seo
+365|Proovi uuesti
+366|Lisa arvuti
+367|Ava Logi Clone teises sama võrgu arvutis.
+368|Vajuta korra nuppu Easy-Switch, et sellele lülituda
+369|Proovi kohe
+370|Lõpeta otsimine
+371|Eemalda see arvuti ka sealt.
+372|Seadmed
+373|Ühendatud
+374|Õigused puuduvad
+375|Süsteemiseaded
+376|Paigalda udev-reegel uuesti ja ühenda vastuvõtja tagasi.
+377|Vastuvõtjat pole ühendatud
+378|Hoia nuppu Easy-Switch all, kuni see hakkab vilkuma
+379|Sisesta see ja vajuta Enter
+380|Klõpsa neid, seejärel mõlemat nuppu korraga
+381|Rakendus
+382|Uuendatakse paketi uuesti ehitamisega
+383|Ajakohane
+384|Kontrolli
+385|Vali päästik ja toiming
+386|Salvesta
+387|Lisatud
+388|Lisa
+389|Uus rõngas
+390|Üldine
+391|Impordi
+392|Alusta tühjalt
+393|Rõngas kustutati
+394|Salvestamine ebaõnnestus.
+395|Nimi on juba kasutusel.
+396|Keskmine
+397|Proovi rõngast
+398|Salvestamata. Vajuta Valmis, et uuesti proovida.
+399|Kerimine
+400|Flow
+401|Valgus
+402|Easy-Switch
+403|Redigeerimine
+404|Meedia
+405|Aken
+406|Navigeerimine
+407|Rakendused
+408|Rohkem
+409|Taasta vaikesätted
+410|Eemalda seade
+411|Kanal {n}
+412|F1–F12 ilma Fn-klahvi all hoidmata

@@ -1,0 +1,412 @@
+1|{charge}, mengisi daya
+2|Mengisi daya
+3|Penuh
+4|Tidak terhubung ke komputer ini
+5|Offline
+6|Baterai
+7|Tidak tersedia
+8|Koneksi
+9|Terjadi kesalahan
+10|Terjadi kesalahan tak terduga.
+11|Muat ulang
+12|Minimalkan jendela
+13|Minimalkan
+14|Tutup jendela
+15|Tutup
+16|Ini bukan paket profil lengkap: {entry} tidak ada.
+17|Paket profil ini rusak: {entry} tidak dapat dibaca.
+18|File ini kosong.
+19|File ini terlalu besar untuk menjadi paket profil.
+20|Ini bukan paket profil yang valid.
+21|Profil ini untuk jenis perangkat lain ({type}).
+22|Profil ini tidak diekspor oleh Logi Clone. Tata letak ring dari file Logi Options+ belum dapat dibaca.
+23|Paket profil ini rusak: slot ring-nya tidak dapat dibaca.
+24|Prasetel gestur
+25|Pintasan keyboard
+26|Tekan tombol
+27|Hapus pintasan
+28|Cari tindakan
+29|Cari
+30|Tidak ada hasil
+31|Profil
+32|Pengaturan global
+33|Hapus {name}
+34|Tambah aplikasi
+35|BATAL
+36|Cari aplikasi
+37|KONFIRMASI
+38|Keyboard tidak terhubung
+39|Lampu latar
+40|Kecerahan Otomatis
+41|Level {n}
+42|Mode hemat baterai
+43|Tindakan
+44|Tukar tombol kiri/kanan
+45|Tombol nonaktif
+46|Tidak disandingkan
+47|Disandingkan, nama tidak tersedia
+48|Gulir halus
+49|Kecepatan
+50|Hapus {name}?
+51|BUKA PENGATURAN BLUETOOTH
+52|Kembali ke Beranda
+53|Layar {n}
+54|Pengaturan posisi layar
+55|{name}: seret, atau gunakan tombol panah, untuk menempatkannya. Shift dan panah memindahkannya ke sisi tersebut.
+56|Sandingkan dengan {name}
+57|Kode penyandingan {code}
+58|Tidak ada komputer ditemukan
+59|Komputer ini
+60|Komputer lain
+61|COBA LAGI
+62|Terhubung
+63|Keyboard mengikuti mouse
+64|Flow nonaktif
+65|Baru
+66|Utama
+67|Smart Actions
+68|Actions Ring
+69|KEMBALI
+70|Matikan perangkat, lalu nyalakan lagi
+71|Menyandingkan {name}…
+72|Konfirmasi {name}
+73|{name} telah disandingkan
+74|SELESAI
+75|TAMBAH LAGI
+76|Penerima tidak mendeteksi perangkat baru
+77|Tidak ada perangkat yang disandingkan
+78|{name} sudah disandingkan
+79|Penyandingan gagal
+80|Kiri
+81|Kanan
+82|{name} terhubung
+83|Buka pengaturan Bluetooth sendiri
+84|Menunggu perangkat Anda…
+85|Versi {version}
+86|Bahasa
+87|Gunakan bahasa sistem
+88|Baterai lemah
+89|Kunci Caps/Num/Scroll/Fn
+90|Bisukan/bunyikan mikrofon
+91|Pintasan
+92|Kembali ke Smart Actions
+93|Jika…
+94|Pemicu
+95|Lalu…
+96|Hapus langkah {n}
+97|Tambah label
+98|Label
+99|Pintasan pemicu
+100|Abaikan
+101|Tutup ring
+102|Sistem
+103|Kembali
+104|Pilih aplikasi
+105|Tidak ditemukan aplikasi yang didukung
+106|Aplikasi
+107|Profil umum
+108|Pilih profil untuk {name}
+109|Batal
+110|Hapus profil
+111|Global
+112|Hapus {name}
+113|Profil {name}
+114|Opsi untuk {name}
+115|Ubah nama
+116|Duplikat
+117|Ekspor
+118|Hapus
+119|Tambah Profil
+120|Nama profil
+121|Ring {name}
+122|Tambah tindakan
+123|Slot {n}
+124|Klik untuk membuka folder
+125|Kembali ke {name}
+126|Selesai
+127|Hapus tindakan
+128|Urungkan
+129|Ulangi
+130|Opsi ring
+131|Sesuaikan dengan Aplikasi
+132|Ukuran
+133|Pintasan keyboard ring
+134|Tambahkan Ctrl, Alt, atau Super ke tombol.
+135|{n} dtk
+136|1 mnt
+137|{n} mnt
+138|Nonaktif
+139|Pola
+140|Durasi Waktu
+141|Kecerahan
+142|Otomatis
+143|{control} pada {device}, di {app}
+144|{control} pada {device}, di semua aplikasi
+145|Tombol {name}
+146|Tombol roda
+147|Tombol tengah
+148|Ubah mode roda
+149|Tampilan tugas
+150|Tampilkan/sembunyikan desktop
+151|Gestur
+152|Efek Sorotan
+153|Tampilkan Actions Ring
+154|Notifikasi
+155|Tambah desktop
+156|Klik lanjutan
+157|Turunkan kecerahan
+158|Naikkan kecerahan
+159|Kalkulator
+160|Ubah kecepatan penunjuk
+161|Tutup desktop
+162|Salin
+163|Potong
+164|Desktop kiri
+165|Desktop kanan
+166|Dikte
+167|Jangan lakukan apa pun
+168|Emoji
+169|Menu emoji
+170|Maju
+171|Bahasa input
+172|Kunci
+173|Maksimalkan jendela
+174|Bisukan/bunyikan speaker
+175|Tab browser baru
+176|Berikutnya
+177|Buka aplikasi
+178|Buka file
+179|Buka folder
+180|Buka halaman web
+181|Tempel
+182|Putar/Jeda
+183|Sebelumnya
+184|Cetak layar
+185|Ctrl Kanan
+186|Tangkapan layar
+187|Area tangkapan layar
+188|Atur kecerahan layar
+189|Berhenti
+190|Beralih aplikasi
+191|Folder beranda
+192|Turunkan volume
+193|Naikkan volume
+194|Perbesar
+195|Perkecil
+196|Tombol atas
+197|Tombol maju
+198|Tombol kembali
+199|Tombol jempol
+200|Roda jempol
+201|Perbesar/perkecil
+202|Gulir horizontal
+203|Naikkan/turunkan volume
+204|Beralih antar tab
+205|Naikkan/turunkan kecerahan
+206|Turunkan lampu latar
+207|Naikkan lampu latar
+208|Menu konteks
+209|Bisukan/bunyikan mikrofon
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|TAHAN + GESER KIRI
+216|TAHAN + GESER KANAN
+217|TAHAN + GESER ATAS
+218|TAHAN + GESER BAWAH
+219|KLIK
+220|Desktop virtual
+221|Kontrol media
+222|Pengelolaan jendela
+223|Navigasi aplikasi
+224|Perbesar / Putar
+225|Geser
+226|Atur jendela
+227|Kustom
+228|Menu Mulai
+229|Rapatkan ke kiri
+230|Rapatkan ke kanan
+231|Putar
+232|Atur ulang perbesaran
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Tombol Super (Meta)
+237|MEDIA & VOLUME
+238|Volume Sistem
+239|Alihkan Bisu
+240|Naikkan Volume
+241|Turunkan Volume
+242|Trek Berikutnya
+243|Trek Sebelumnya
+244|Putar Suara
+245|BUKA
+246|Manajer File
+247|Logi Clone
+248|NAVIGASI
+249|Tampilkan desktop
+250|UTILITAS
+251|Catatan Baru
+252|Tangkapan Layar
+253|Jelajahi AI
+254|SISTEM
+255|Kunci Layar
+256|Tidur
+257|MOUSE
+258|Klik kiri
+259|Klik tengah
+260|Klik kanan
+261|KEYBOARD
+262|TANGGAL DAN WAKTU
+263|Jam
+264|Tanggal
+265|WIDGET
+266|Penggunaan CPU
+267|LANJUTAN
+268|Jalankan perintah
+269|NAVIGASI PERANGKAT
+270|Ganti Profil
+271|FOLDER
+272|Folder
+273|SESUAIKAN DENGAN APLIKASI
+274|Sesuaikan dengan Aplikasi Aktif/Nonaktif
+275|Tambah Perangkat
+276|Aktif saat Logi Clone berjalan.
+277|Tidak ada pintasan diatur.
+278|Pintasan lain sudah menggunakan tombol ini. Pilih tombol lain.
+279|Tombol ini tidak dapat digunakan. Gunakan huruf, angka, F1-F12, atau tombol navigasi.
+280|Pintasan seluruh sistem hanya berfungsi di KDE Plasma.
+281|Perangkat
+282|Penekanan tombol
+283|Teks
+284|Jeda
+285|Mulai hari kerja
+286|Buka email, kalender, dan catatan Anda bersamaan.
+287|Gabung rapat
+288|Buka aplikasi rapat dan bisukan mikrofon.
+289|Tanda tangan email
+290|Ketik tanda tangan Anda dalam satu tekanan.
+291|Waktu fokus
+292|Bisukan notifikasi setelah jeda singkat.
+293|Statis
+294|Kontras
+295|Bernapas
+296|Gelombang
+297|Reaksi
+298|Acak
+299|Pengaturan Bluetooth tidak dapat dibuka dari sini
+300|Pengaturan Bluetooth tidak dapat dibuka
+301|Lampu latar: tidak dapat dibaca dari keyboard
+302|Pengaturan ulang sedang berjalan
+303|Mouse tidak terhubung
+304|Keyboard tidak terhubung
+305|Pengaturan tidak dapat disimpan
+306|Perubahan tidak dapat dikirim
+307|Permintaan tidak dapat dikirim
+308|Pembantu perangkat tidak berjalan
+309|File tidak dapat dibuka.
+310|Aktif
+311|Nonaktif
+312|Tidak ada
+313|Terbalik
+314|Standar
+315|Default
+316|Putar bebas
+317|Ratchet
+318|Kecil
+319|Besar
+320|Penerima USB
+321|Kabel USB
+322|Kritis
+323|Rendah
+324|Baik
+325|Atur ulang
+326|Lebih sedikit
+327|Semua tindakan
+328|Juga di {controls}
+329|Ubah tindakan
+330|Edit ring
+331|{name} dihapus
+332|Lainnya…
+333|Matikan setelah
+334|Efek
+335|Tombol
+336|Tombol keyboard
+337|Tombol F standar
+338|Tata letak {os}
+339|Nonaktifkan
+340|Nomor seri
+341|Disalin
+342|Roda
+343|Arah
+344|Sensitivitas
+345|Mode
+346|Penunjuk
+347|Penyandingan
+348|Hapus
+349|Anda perlu menyandingkannya lagi.
+350|Menghapus…
+351|Hapus di pengaturan sistem
+352|Pengaturan Bluetooth
+353|Pengaturan ulang selesai
+354|Default
+355|Mengatur ulang…
+356|Atur ulang {name}?
+357|Pengaturan
+358|Seret {name} untuk menempatkannya
+359|{name} offline
+360|Kode sama di sana?
+361|Ya
+362|Tidak
+363|Mencari…
+364|Sandingkan
+365|Coba lagi
+366|Tambah komputer
+367|Buka Logi Clone di komputer lain, pada jaringan yang sama.
+368|Tekan Easy-Switch ke sana sekali
+369|Coba sekarang
+370|Berhenti mencari
+371|Hapus komputer ini di sana juga.
+372|Perangkat
+373|Terpasang
+374|Tidak ada izin
+375|Pengaturan sistem
+376|Pasang ulang aturan udev, lalu pasang kembali penerima.
+377|Tidak ada penerima terpasang
+378|Tahan Easy-Switch hingga berkedip
+379|Ketik ini, lalu tekan Enter
+380|Klik ini, lalu kedua tombol bersamaan
+381|Aplikasi
+382|Diperbarui dengan membangun ulang paket
+383|Sudah terbaru
+384|Periksa
+385|Pilih pemicu dan tindakan
+386|Simpan
+387|Ditambahkan
+388|Tambah
+389|Ring baru
+390|Umum
+391|Impor
+392|Mulai kosong
+393|Ring dihapus
+394|Tidak dapat menyimpan.
+395|Nama sudah digunakan.
+396|Sedang
+397|Coba ring
+398|Belum disimpan. Tekan Selesai untuk mencoba lagi.
+399|Gulir
+400|Flow
+401|Cahaya
+402|Easy-Switch
+403|Pengeditan
+404|Media
+405|Jendela
+406|Navigasi
+407|Aplikasi
+408|Lainnya
+409|Pulihkan default
+410|Hapus perangkat
+411|Saluran {n}
+412|F1–F12 tanpa menahan Fn

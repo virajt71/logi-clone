@@ -1,0 +1,412 @@
+1|{charge}, latautuu
+2|Latautuu
+3|Täynnä
+4|Ei yhteyttä tähän tietokoneeseen
+5|Ei yhteyttä
+6|Akku
+7|Ei saatavilla
+8|Yhteys
+9|Jokin meni pieleen
+10|Tapahtui odottamaton virhe.
+11|Lataa uudelleen
+12|Pienennä ikkuna
+13|Pienennä
+14|Sulje ikkuna
+15|Sulje
+16|Tämä ei ole täydellinen profiilipaketti: {entry} puuttuu.
+17|Tämä profiilipaketti on vioittunut: kohdetta {entry} ei voida lukea.
+18|Tämä tiedosto on tyhjä.
+19|Tämä tiedosto on liian suuri profiilipaketiksi.
+20|Tämä ei ole kelvollinen profiilipaketti.
+21|Tämä profiili on toiselle laitetyypille ({type}).
+22|Tätä profiilia ei ole viety Logi Clonella. Logi Options+ -tiedostojen kehäasettelua ei voi vielä lukea.
+23|Tämä profiilipaketti on vioittunut: sen kehäpaikkoja ei voida lukea.
+24|Eleen esiasetus
+25|Pikanäppäin
+26|Paina näppäimiä
+27|Tyhjennä pikanäppäin
+28|Hae toimintoja
+29|Haku
+30|Ei tuloksia
+31|Profiilit
+32|Yleiset asetukset
+33|Poista {name}
+34|Lisää sovellus
+35|PERUUTA
+36|Hae sovelluksia
+37|VAHVISTA
+38|Näppäimistöä ei ole yhdistetty
+39|Taustavalo
+40|Automaattinen kirkkaus
+41|Taso {n}
+42|Virransäästötila
+43|Toiminnot
+44|Vaihda vasen ja oikea painike
+45|Pois käytöstä olevat näppäimet
+46|Ei paritettu
+47|Paritettu, nimi ei saatavilla
+48|Sulava vieritys
+49|Nopeus
+50|Poistetaanko {name}?
+51|AVAA BLUETOOTH-ASETUKSET
+52|Takaisin alkuun
+53|Näyttö {n}
+54|Näyttöjen asettelu
+55|{name}: sijoita vetämällä tai nuolinäppäimillä. Shift ja nuolinäppäin siirtävät sen sille puolelle.
+56|Parita laitteen {name} kanssa
+57|Parituskoodi {code}
+58|Tietokoneita ei löytynyt
+59|Tämä tietokone
+60|Toinen tietokone
+61|YRITÄ UUDELLEEN
+62|Yhdistetty
+63|Näppäimistö seuraa hiirtä
+64|Flow ei ole käytössä
+65|Uusi
+66|Pääsivu
+67|Smart Actions
+68|Actions Ring
+69|TAKAISIN
+70|Sammuta laite ja kytke se sitten päälle
+71|Paritetaan: {name}…
+72|Vahvista {name}
+73|{name} on paritettu
+74|VALMIS
+75|LISÄÄ TOINEN
+76|Vastaanotin ei havainnut uutta laitetta
+77|Laitetta ei paritettu
+78|{name} on jo paritettu
+79|Paritus epäonnistui
+80|Vasen
+81|Oikea
+82|{name} on yhdistetty
+83|Avaa Bluetooth-asetukset itse
+84|Odotetaan laitettasi…
+85|Versio {version}
+86|Kieli
+87|Käytä järjestelmän kieltä
+88|Alhainen akun varaus
+89|Caps/Num/Scroll/Fn-lukitus
+90|Mikrofonin mykistys / poisto
+91|Pikanäppäin
+92|Takaisin Smart Actionsiin
+93|Jos…
+94|Käynnistin
+95|Sitten…
+96|Poista vaihe {n}
+97|Lisää tunniste
+98|Tunniste
+99|Käynnistimen pikanäppäin
+100|Ohita
+101|Sulje kehä
+102|Järjestelmä
+103|Takaisin
+104|Valitse sovellus
+105|Tuettuja sovelluksia ei löytynyt
+106|Sovellus
+107|Yleinen profiili
+108|Valitse profiili kohteelle {name}
+109|Peruuta
+110|Poista profiili
+111|Yleinen
+112|Poista {name}
+113|{name}-profiilit
+114|Valinnat: {name}
+115|Nimeä uudelleen
+116|Monista
+117|Vie
+118|Poista
+119|Lisää profiili
+120|Profiilin nimi
+121|Kehä: {name}
+122|Lisää toiminto
+123|Paikka {n}
+124|Avaa kansio napsauttamalla
+125|Takaisin: {name}
+126|Valmis
+127|Poista toiminto
+128|Kumoa
+129|Tee uudelleen
+130|Kehän asetukset
+131|Mukauta sovellukseen
+132|Koko
+133|Kehän pikanäppäin
+134|Lisää näppäimeen Ctrl, Alt tai Super.
+135|{n} s
+136|1 min
+137|{n} min
+138|Ei käytössä
+139|Kuvio
+140|Kesto
+141|Kirkkaus
+142|Automaattinen
+143|{control} laitteessa {device}, sovelluksessa {app}
+144|{control} laitteessa {device}, kaikissa sovelluksissa
+145|{name}-näppäin
+146|Pyöräpainike
+147|Keskipainike
+148|Vaihda pyörätilaa
+149|Tehtävänäkymä
+150|Näytä tai piilota työpöytä
+151|Eleet
+152|Kohdevalotehosteet
+153|Näytä Actions Ring
+154|Ilmoitukset
+155|Lisää työpöytä
+156|Edistynyt napsautus
+157|Vähennä kirkkautta
+158|Lisää kirkkautta
+159|Laskin
+160|Muuta osoittimen nopeutta
+161|Sulje työpöytä
+162|Kopioi
+163|Leikkaa
+164|Työpöytä vasemmalle
+165|Työpöytä oikealle
+166|Sanelu
+167|Älä tee mitään
+168|Emoji
+169|Emojivalikko
+170|Eteenpäin
+171|Syöttökieli
+172|Lukitse
+173|Suurenna ikkuna
+174|Mykistä kaiutin / poista mykistys
+175|Uusi selaimen välilehti
+176|Seuraava
+177|Avaa sovellus
+178|Avaa tiedosto
+179|Avaa kansio
+180|Avaa verkkosivu
+181|Liitä
+182|Toista/tauko
+183|Edellinen
+184|Print Screen
+185|Oikea Ctrl
+186|Näyttökaappaus
+187|Kuvakaappausalue
+188|Aseta näytön kirkkaus
+189|Pysäytä
+190|Vaihda sovellusta
+191|Kotikansio
+192|Pienennä äänenvoimakkuutta
+193|Lisää äänenvoimakkuutta
+194|Lähennä
+195|Loitonna
+196|Yläpainike
+197|Eteenpäin-painike
+198|Takaisin-painike
+199|Peukalopainike
+200|Peukalopyörä
+201|Lähennä/loitonna
+202|Vaakavieritys
+203|Lisää/pienennä äänenvoimakkuutta
+204|Siirry välilehtien välillä
+205|Lisää/vähennä kirkkautta
+206|Vähennä taustavaloa
+207|Lisää taustavaloa
+208|Pikavalikko
+209|Mykistä mikrofoni / poista mykistys
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|PIDÄ POHJASSA + SIIRRÄ VASEMMALLE
+216|PIDÄ POHJASSA + SIIRRÄ OIKEALLE
+217|PIDÄ POHJASSA + SIIRRÄ YLÖS
+218|PIDÄ POHJASSA + SIIRRÄ ALAS
+219|NAPSAUTA
+220|Virtuaalityöpöydät
+221|Median ohjaus
+222|Ikkunoiden hallinta
+223|Sovellusnavigointi
+224|Zoomaus / kierto
+225|Panorointi
+226|Järjestä ikkunat
+227|Mukautettu
+228|Käynnistysvalikko
+229|Kiinnitä vasemmalle
+230|Kiinnitä oikealle
+231|Kierrä
+232|Palauta zoomaus
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Super (Meta) -näppäin
+237|MEDIA JA ÄÄNENVOIMAKKUUS
+238|Järjestelmän äänenvoimakkuus
+239|Vaihda mykistys
+240|Lisää äänenvoimakkuutta
+241|Pienennä äänenvoimakkuutta
+242|Seuraava kappale
+243|Edellinen kappale
+244|Toista ääni
+245|AVAA
+246|Tiedostonhallinta
+247|Logi Clone
+248|NAVIGOINTI
+249|Näytä työpöytä
+250|APUTYÖKALUT
+251|Uusi muistiinpano
+252|Kuvakaappaus
+253|Tutustu tekoälyyn
+254|JÄRJESTELMÄ
+255|Lukitse näyttö
+256|Lepotila
+257|HIIRI
+258|Vasen napsautus
+259|Keskinapsautus
+260|Oikea napsautus
+261|NÄPPÄIMISTÖ
+262|PÄIVÄMÄÄRÄ JA AIKA
+263|Kello
+264|Päivämäärä
+265|PIENOISOHJELMAT
+266|Suorittimen käyttö
+267|EDISTYNEET
+268|Suorita komento
+269|LAITENAVIGOINTI
+270|Vaihda profiilia
+271|KANSIOT
+272|Kansio
+273|MUKAUTA SOVELLUKSEEN
+274|Mukauta sovellukseen käytössä/pois
+275|Lisää laite
+276|Aktiivinen, kun Logi Clone on käynnissä.
+277|Pikanäppäintä ei ole asetettu.
+278|Toinen pikanäppäin käyttää jo näitä näppäimiä. Valitse eri näppäimet.
+279|Näitä näppäimiä ei voi käyttää. Käytä kirjaimia, numeroita, näppäimiä F1-F12 tai navigointinäppäimiä.
+280|Järjestelmänlaajuinen pikanäppäin toimii vain KDE Plasmassa.
+281|Laite
+282|Näppäinpainallus
+283|Teksti
+284|Viive
+285|Aloita työpäivä
+286|Avaa sähköposti, kalenteri ja muistiinpanot yhdessä.
+287|Liity kokoukseen
+288|Avaa kokoussovellus ja mykistä mikrofoni.
+289|Sähköpostiallekirjoitus
+290|Kirjoita allekirjoituksesi yhdellä painalluksella.
+291|Keskittymisaika
+292|Hiljennä ilmoitukset lyhyen tauon jälkeen.
+293|Kiinteä
+294|Kontrasti
+295|Hengittävä
+296|Aallot
+297|Reaktio
+298|Satunnainen
+299|Bluetooth-asetuksia ei voi avata tästä
+300|Bluetooth-asetuksia ei voitu avata
+301|Taustavalo: tietoja ei voitu lukea näppäimistöstä
+302|Nollaus on jo käynnissä
+303|Hiirtä ei ole yhdistetty
+304|Näppäimistöä ei ole yhdistetty
+305|Asetuksia ei voitu tallentaa
+306|Muutosta ei voitu lähettää
+307|Pyyntöä ei voitu lähettää
+308|Laiteapuri ei ole käynnissä
+309|Tiedostoa ei voitu avata.
+310|Päällä
+311|Pois
+312|Ei mitään
+313|Käänteinen
+314|Normaali
+315|Oletus
+316|Vapaa pyörintä
+317|Pykälätila
+318|Pieni
+319|Suuri
+320|USB-vastaanotin
+321|USB-kaapeli
+322|Kriittinen
+323|Alhainen
+324|Hyvä
+325|Nollaa
+326|Vähemmän
+327|Kaikki toiminnot
+328|Myös: {controls}
+329|Vaihda toiminto
+330|Muokkaa rengasta
+331|{name} poistettu
+332|Muu…
+333|Sammuta tämän jälkeen
+334|Tehoste
+335|Painikkeet
+336|Näppäimet
+337|Tavalliset F-näppäimet
+338|{os}-asettelu
+339|Poista käytöstä
+340|Sarjanumero
+341|Kopioitu
+342|Rulla
+343|Suunta
+344|Herkkyys
+345|Tila
+346|Osoitin
+347|Pariliitos
+348|Poista
+349|Pariliitos on tehtävä uudelleen.
+350|Poistetaan…
+351|Poista se järjestelmäasetuksissa
+352|Bluetooth-asetukset
+353|Nollaus valmis
+354|Oletusarvot
+355|Nollataan…
+356|Nollataanko {name}?
+357|Asetukset
+358|Aseta {name} vetämällä
+359|{name} ei ole yhteydessä
+360|Sama koodi siellä?
+361|Kyllä
+362|Ei
+363|Etsitään…
+364|Parita
+365|Yritä uudelleen
+366|Lisää tietokone
+367|Avaa Logi Clone toisella tietokoneella samassa verkossa.
+368|Vaihda siihen kerran Easy-Switch-painikkeella
+369|Yritä nyt
+370|Lopeta etsiminen
+371|Poista tämä tietokone myös sieltä.
+372|Laitteet
+373|Kytketty
+374|Ei käyttöoikeutta
+375|Järjestelmäasetukset
+376|Asenna udev-sääntö uudelleen ja irrota ja kytke vastaanotin uudelleen.
+377|Vastaanotinta ei ole kytketty
+378|Pidä Easy-Switch-painiketta pohjassa, kunnes se vilkkuu
+379|Kirjoita tämä ja paina Enter-näppäintä
+380|Napsauta näitä ja sitten molempia painikkeita yhdessä
+381|Sovellus
+382|Päivitetään rakentamalla paketti uudelleen
+383|Ajan tasalla
+384|Tarkista
+385|Valitse laukaisin ja toiminto
+386|Tallenna
+387|Lisätty
+388|Lisää
+389|Uusi rengas
+390|Yleiset
+391|Tuo
+392|Aloita tyhjästä
+393|Rengas poistettu
+394|Tallennus epäonnistui.
+395|Nimi on jo käytössä.
+396|Keskitaso
+397|Kokeile rengasta
+398|Ei tallennettu. Yritä uudelleen painamalla Valmis.
+399|Vieritys
+400|Flow
+401|Valaistus
+402|Easy-Switch
+403|Muokkaus
+404|Media
+405|Ikkuna
+406|Navigointi
+407|Sovellukset
+408|Lisää
+409|Palauta oletukset
+410|Poista laite
+411|Kanava {n}
+412|F1–F12 ilman Fn-näppäintä

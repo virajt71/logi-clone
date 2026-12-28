@@ -6,7 +6,9 @@ import { activate, canRemove, duplicateProfile, profileOf, renameProfile, tabOf,
 import { describeLink, ringLinks } from '../../store/ringLinks';
 import { exportFileName, writePackage } from '../../profilePackage';
 import { AppTile } from '../device/AppProfiles';
-import { DeleteProfile } from './DeleteProfile';
+import { toast } from '../../components/Toast';
+import { deleteProfile, useHistory } from '../../store/ring';
+import { deleteLinkedRing } from '../../store/ringLinks';
 import { t } from '../../i18n';
 
 /** Tabs per application with a profile dropdown. It stays open until Escape or an outside click (spec 7.2 row 6). */
@@ -24,7 +26,6 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
   const [name, setName] = useState('');
   const [taken, setTaken] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [deleting, setDeleting] = useState<RingProfile | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const close = () => { setOpen(null); setMenu(null); };
@@ -47,15 +48,26 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
     setName(profile.name); setTaken(false); setTarget(profile); close();
   };
 
-  // Stay on the application and show what it still has; with nothing left, go back to Global.
-  const deleted = (gone: RingProfile) => {
-    setDeleting(null);
-    const { profiles } = useRing.getState();
+  // Deleted at once, and undone from the notice. Stay on the application while it has a ring left, else go to Global.
+  const remove = async (gone: RingProfile) => {
+    close();
+    setFailed(false);
+    const before = { ring: useRing.getState(), history: useHistory.getState(), mouse: mouseButtons.use.getState(), keys: keyboardKeys.use.getState() };
+    try {
+      if (gone.link) await deleteLinkedRing(gone.link);
+      else await deleteProfile(gone.id);
+    } catch {
+      return setFailed(true);
+    }
     const tab = tabOf(gone);
-    const left = profiles.some((p) => tabOf(p) === tab);
-    onApp(left ? tab : '');
-    setMenu(null);
-    setOpen(left ? tab : null);
+    onApp(useRing.getState().profiles.some((p) => tabOf(p) === tab) ? tab : '');
+    toast(t('Ring deleted'), () => {
+      // The ring first, so that restoring the assignment does not make a new one.
+      useRing.setState(before.ring);
+      mouseButtons.use.setState(before.mouse);
+      keyboardKeys.use.setState(before.keys);
+      useHistory.setState(before.history);
+    });
   };
 
   return (
@@ -70,7 +82,7 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
           </button>
           {/* The same hover cross as the mouse and keyboard tabs; it deletes the profile in use. */}
           {a && <button className="remove" aria-label={t('Delete {name}', { name: profileOf(state, a)?.name ?? '' })} title={t('Delete profile')}
-            onClick={() => { close(); setDeleting(profileOf(state, a)!); }}>×</button>}
+            onClick={() => void remove(profileOf(state, a)!)}>×</button>}
           <button className="chevron" aria-label={t('{name} profiles', { name: label })} aria-expanded={open === a}
             onClick={() => { onApp(a); setMenu(null); setOpen(open === a ? null : a); }}>▾</button>
           {open === a && (
@@ -86,12 +98,12 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
                       <button className="bare" onClick={() => rename(p)}>{t('Rename')}</button>
                       {!linked && <button className="bare" onClick={() => { duplicateProfile(p.id); close(); }}>{t('Duplicate')}</button>}
                       <button className="bare" onClick={() => exportProfile(p)}>{t('Export')}</button>
-                      <button className="bare" disabled={!linked && !canRemove(state, p)} onClick={() => { close(); setDeleting(p); }}>{t('Delete')}</button>
+                      <button className="bare" disabled={!linked && !canRemove(state, p)} onClick={() => void remove(p)}>{t('Delete')}</button>
                     </div>
                   )}
                 </div>
               ))}
-              {!linked && <button className="bare" onClick={() => { close(); onAdd(); }}>+ {t('ADD PROFILE')}</button>}
+              {!linked && <button className="bare" onClick={() => { close(); onAdd(); }}>+ {t('New ring')}</button>}
             </div>
           )}
         </span>
@@ -99,17 +111,16 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
       })}
       <button className="tab" aria-label={t('Add Profile')} title={t('Add Profile')} onClick={onAdd}>{Icons.plus}</button>
 
-      {failed && <p role="alert" className="warning">{t('The profile could not be saved there.')}</p>}
+      {failed && <p role="alert" className="warning">{t('Could not save.')}</p>}
 
       {target && (
         <dialog ref={dialog} aria-labelledby="profile-dialog" onClose={() => setTarget(null)}>
           <form onSubmit={(e) => { e.preventDefault(); if (renameProfile(target.id, name)) setTarget(null); else setTaken(true); }}>
-            <h2 id="profile-dialog">{t('Rename your Profile')}</h2>
-            <p>{t('Give your profile a name.')}</p>
+            <h2 id="profile-dialog">{t('Rename')}</h2>
             <div className="field">
               <input aria-label={t('Profile name')} autoFocus value={name} onChange={(e) => { setName(e.target.value); setTaken(false); }} />
             </div>
-            {taken && <p role="alert" className="warning">{t('Another profile already has this name. Choose a different one.')}</p>}
+            {taken && <p role="alert" className="warning">{t('Name already used.')}</p>}
             <p>
               <button type="submit" className="primary" disabled={!name.trim()}>{t('CONFIRM')}</button>{' '}
               <button type="button" onClick={() => setTarget(null)}>{t('CANCEL')}</button>
@@ -117,7 +128,6 @@ export function ProfileTabs({ app, onApp, onAdd }: { app: string; onApp(a: strin
           </form>
         </dialog>
       )}
-      {deleting && <DeleteProfile profile={deleting} onCancel={() => setDeleting(null)} onDeleted={() => deleted(deleting)} />}
     </div>
   );
 }

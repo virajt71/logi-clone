@@ -17,7 +17,7 @@ import { setUpProfileFiles } from './ring/files';
 import { GlobalShortcut } from './platform/windows/ring-shortcut';
 import { closePopup, togglePopup } from './ring/popup';
 import { stepFor, type Desktop } from './ring/run';
-import { DEVICE_CHANNELS, type BacklightPatch, type ConnectedDevice, type SavedSettings } from '../shared/devices';
+import { DEVICE_CHANNELS, type BacklightPatch, type KeyboardOption, type ConnectedDevice, type SavedSettings } from '../shared/devices';
 import { disabledIds, helperConfig, mouseDefaults, settingsFor } from './devices/config';
 import { openBluetooth } from './platform/linux/bluetooth';
 import { FocusWatcher } from './platform/linux/focus';
@@ -176,6 +176,9 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
   ipcMain.handle(DEVICE_CHANNELS.refresh, (_e, hosts: unknown) => helper.refresh(hosts === true));
   ipcMain.handle(DEVICE_CHANNELS.disabledKeys, (_e, names: unknown) =>
     Array.isArray(names) ? helper.setDisabledKeys(disabledIds(names)) : null);
+  ipcMain.handle(DEVICE_CHANNELS.keyboardOption, (_e, option: unknown) =>
+    // As with the backlight, the helper reads each field by its type.
+    option && typeof option === 'object' ? helper.setKeyboardOption(option as KeyboardOption) : null);
   ipcMain.handle(DEVICE_CHANNELS.remove, (_e, id: unknown) =>
     typeof id === 'string' && id ? helper.removeDevice(id) : 'No device was named');
   ipcMain.handle(DEVICE_CHANNELS.resetMouse, (_e, id: unknown) =>

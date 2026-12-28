@@ -1,0 +1,412 @@
+1|{charge}, töltés
+2|Töltés
+3|Tele
+4|Nincs ehhez a számítógéphez csatlakoztatva
+5|Offline
+6|Akkumulátor
+7|Nem elérhető
+8|Kapcsolat
+9|Hiba történt
+10|Váratlan hiba történt.
+11|Újratöltés
+12|Ablak kis méretre
+13|Kis méret
+14|Ablak bezárása
+15|Bezárás
+16|Ez nem teljes profilcsomag: hiányzik a következő elem: {entry}.
+17|Ez a profilcsomag sérült: a következő elem nem olvasható: {entry}.
+18|Ez a fájl üres.
+19|Ez a fájl túl nagy ahhoz, hogy profilcsomag legyen.
+20|Ez nem érvényes profilcsomag.
+21|Ez a profil másik eszköztípushoz készült ({type}).
+22|Ezt a profilt nem a Logi Clone exportálta. A Logi Options+ fájlok gyűrűelrendezése még nem olvasható.
+23|Ez a profilcsomag sérült: a gyűrűhelyei nem olvashatók.
+24|Gesztusbeállítás
+25|Billentyűparancs
+26|Nyomjon le billentyűket
+27|Parancs törlése
+28|Műveletek keresése
+29|Keresés
+30|Nincs találat
+31|Profilok
+32|Globális beállítások
+33|{name} eltávolítása
+34|Alkalmazás hozzáadása
+35|MÉGSE
+36|Alkalmazások keresése
+37|MEGERŐSÍTÉS
+38|A billentyűzet nincs csatlakoztatva
+39|Háttérvilágítás
+40|Automatikus fényerő
+41|{n}. szint
+42|Energiatakarékos mód
+43|Műveletek
+44|Bal és jobb gomb felcserélése
+45|Letiltott billentyűk
+46|Nincs párosítva
+47|Párosítva, a név nem elérhető
+48|Finom görgetés
+49|Sebesség
+50|Eltávolítja ezt: {name}?
+51|BLUETOOTH-BEÁLLÍTÁSOK MEGNYITÁSA
+52|Vissza a kezdőlapra
+53|{n}. kijelző
+54|Képernyőelrendezés
+55|{name}: húzza át vagy használja a nyílbillentyűket az elhelyezéshez. A Shift + nyíl arra az oldalra mozgatja.
+56|Párosítás ezzel: {name}
+57|Párosítási kód: {code}
+58|Nem található számítógép
+59|Ez a számítógép
+60|Másik számítógép
+61|PRÓBÁLJA ÚJRA
+62|Csatlakoztatva
+63|A billentyűzet követi az egeret
+64|A Flow ki van kapcsolva
+65|Új
+66|Főoldal
+67|Smart Actions
+68|Actions Ring
+69|VISSZA
+70|Kapcsolja ki, majd vissza az eszközt
+71|{name} párosítása…
+72|{name} megerősítése
+73|{name} párosítva
+74|KÉSZ
+75|ÚJABB HOZZÁADÁSA
+76|A vevőegység nem észlelt új eszközt
+77|Nem történt párosítás
+78|{name} már párosítva van
+79|A párosítás sikertelen
+80|Bal
+81|Jobb
+82|{name} csatlakoztatva
+83|Nyissa meg manuálisan a Bluetooth-beállításokat
+84|Várakozás az eszközre…
+85|{version} verzió
+86|Nyelv
+87|A rendszer nyelvének használata
+88|Alacsony akkumulátorszint
+89|Caps/Num/Scroll/Fn Lock
+90|Mikrofon némítása/visszakapcsolása
+91|Parancsikon
+92|Vissza a Smart Actions oldalra
+93|Ha…
+94|Indítóesemény
+95|Akkor…
+96|{n}. lépés eltávolítása
+97|Címke hozzáadása
+98|Címke
+99|Indító billentyűparancs
+100|Elvetés
+101|Gyűrű bezárása
+102|Rendszer
+103|Vissza
+104|Alkalmazás kiválasztása
+105|Nem található támogatott alkalmazás
+106|Alkalmazás
+107|Általános profil
+108|Profil kiválasztása ehhez: {name}
+109|Mégse
+110|Profil törlése
+111|Globális
+112|{name} törlése
+113|{name} profiljai
+114|{name} beállításai
+115|Átnevezés
+116|Kettőzés
+117|Exportálás
+118|Törlés
+119|Profil hozzáadása
+120|Profil neve
+121|{name} gyűrűje
+122|Művelet hozzáadása
+123|{n}. hely
+124|Kattintson a mappa megnyitásához
+125|Vissza ide: {name}
+126|Kész
+127|Művelet eltávolítása
+128|Visszavonás
+129|Újra
+130|Gyűrűbeállítások
+131|Alkalmazáshoz igazítás
+132|Méret
+133|A gyűrű billentyűparancsa
+134|Adjon hozzá Ctrl, Alt vagy Super billentyűt.
+135|{n} mp
+136|1 perc
+137|{n} perc
+138|Letiltva
+139|Minta
+140|Időtartam
+141|Fényerő
+142|Automatikus
+143|{control} ({device}), alkalmazás: {app}
+144|{control} ({device}), minden alkalmazásban
+145|{name} billentyű
+146|Görgőgomb
+147|Középső gomb
+148|Görgetési mód váltása
+149|Feladatnézet
+150|Asztal megjelenítése/elrejtése
+151|Gesztusok
+152|Reflektorfény-effektek
+153|Actions Ring megjelenítése
+154|Értesítések
+155|Új asztal
+156|Speciális kattintás
+157|Fényerő csökkentése
+158|Fényerő növelése
+159|Számológép
+160|Mutatósebesség módosítása
+161|Asztal bezárása
+162|Másolás
+163|Kivágás
+164|Előző asztal
+165|Következő asztal
+166|Diktálás
+167|Ne tegyen semmit
+168|Emoji
+169|Emojik menü
+170|Előre
+171|Beviteli nyelv
+172|Zárolás
+173|Ablak teljes méretre
+174|Hangszóró némítása/visszakapcsolása
+175|Új böngészőlap
+176|Következő
+177|Alkalmazás megnyitása
+178|Fájl megnyitása
+179|Mappa megnyitása
+180|Weboldal megnyitása
+181|Beillesztés
+182|Lejátszás/szünet
+183|Előző
+184|Print Screen
+185|Jobb Ctrl
+186|Képernyőrögzítés
+187|Képernyőterület mentése
+188|Képernyő fényerejének beállítása
+189|Leállítás
+190|Alkalmazásváltás
+191|Saját mappa
+192|Hangerő csökkentése
+193|Hangerő növelése
+194|Nagyítás
+195|Kicsinyítés
+196|Felső gomb
+197|Előre gomb
+198|Vissza gomb
+199|Hüvelykujjgomb
+200|Hüvelykujjgörgő
+201|Nagyítás/kicsinyítés
+202|Vízszintes görgetés
+203|Hangerő fel/le
+204|Váltás a lapok között
+205|Fényerő fel/le
+206|Háttérvilágítás csökkentése
+207|Háttérvilágítás növelése
+208|Helyi menü
+209|Mikrofon némítása/visszakapcsolása
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|LENTARTÁS + MOZGATÁS BALRA
+216|LENTARTÁS + MOZGATÁS JOBBRA
+217|LENTARTÁS + MOZGATÁS FEL
+218|LENTARTÁS + MOZGATÁS LE
+219|KATTINTÁS
+220|Virtuális asztalok
+221|Médiavezérlők
+222|Ablakkezelés
+223|Alkalmazásnavigáció
+224|Nagyítás / forgatás
+225|Pásztázás
+226|Ablakok elrendezése
+227|Egyéni
+228|Start menü
+229|Igazítás balra
+230|Igazítás jobbra
+231|Forgatás
+232|Nagyítás visszaállítása
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Super (Meta) billentyű
+237|MÉDIA ÉS HANGERŐ
+238|Rendszerhangerő
+239|Némítás kapcsolása
+240|Hangerő növelése
+241|Hangerő csökkentése
+242|Következő szám
+243|Előző szám
+244|Hang lejátszása
+245|MEGNYITÁS
+246|Fájlkezelő
+247|Logi Clone
+248|NAVIGÁCIÓ
+249|Asztal megjelenítése
+250|SEGÉDESZKÖZÖK
+251|Új jegyzet
+252|Képernyőkép
+253|AI felfedezése
+254|RENDSZER
+255|Képernyő zárolása
+256|Alvó állapot
+257|EGÉR
+258|Bal kattintás
+259|Középső kattintás
+260|Jobb kattintás
+261|BILLENTYŰZET
+262|DÁTUM ÉS IDŐ
+263|Óra
+264|Dátum
+265|MINIALKALMAZÁSOK
+266|CPU-használat
+267|SPECIÁLIS
+268|Parancs futtatása
+269|ESZKÖZNAVIGÁCIÓ
+270|Profilváltás
+271|MAPPÁK
+272|Mappa
+273|ALKALMAZÁSHOZ IGAZÍTÁS
+274|Alkalmazáshoz igazítás be/ki
+275|Eszköz hozzáadása
+276|Aktív, amíg a Logi Clone fut.
+277|Nincs beállítva billentyűparancs.
+278|Ezeket a billentyűket már egy másik parancs használja. Válasszon másikat.
+279|Ezek a billentyűk nem használhatók. Használjon betűket, számjegyeket, F1-F12 vagy navigációs billentyűket.
+280|A rendszerszintű billentyűparancs csak KDE Plasma alatt működik.
+281|Eszköz
+282|Billentyűleütés
+283|Szöveg
+284|Késleltetés
+285|Munkanap indítása
+286|Nyissa meg egyszerre a levelezőjét, naptárát és jegyzeteit.
+287|Csatlakozás megbeszéléshez
+288|Nyissa meg a megbeszélésalkalmazást, és némítsa el a mikrofont.
+289|E-mail-aláírás
+290|Gépelje be az aláírását egyetlen gombnyomással.
+291|Fókuszidő
+292|Némítsa el az értesítéseket rövid szünet után.
+293|Statikus
+294|Kontraszt
+295|Lélegző
+296|Hullámok
+297|Reakció
+298|Véletlenszerű
+299|A Bluetooth-beállítások nem nyithatók meg innen
+300|Nem sikerült megnyitni a Bluetooth-beállításokat
+301|Háttérvilágítás: nem sikerült beolvasni a billentyűzetről
+302|Már folyamatban van egy visszaállítás
+303|Az egér nincs csatlakoztatva
+304|A billentyűzet nincs csatlakoztatva
+305|Nem sikerült menteni a beállításokat
+306|Nem sikerült elküldeni a módosítást
+307|Nem sikerült elküldeni a kérést
+308|Az eszközsegéd nem fut
+309|Nem sikerült megnyitni a fájlt.
+310|Be
+311|Ki
+312|Nincs
+313|Fordított
+314|Normál
+315|Alapértelmezett
+316|Szabadon futó
+317|Racsnis
+318|Kicsi
+319|Nagy
+320|USB-vevőegység
+321|USB-kábel
+322|Kritikus
+323|Alacsony
+324|Jó
+325|Visszaállítás
+326|Kevesebb
+327|Minden művelet
+328|Itt is: {controls}
+329|Művelet módosítása
+330|Gyűrű szerkesztése
+331|{name} eltávolítva
+332|Egyéb…
+333|Kikapcsolás ennyi idő után
+334|Effekt
+335|Gombok
+336|Billentyűk
+337|Normál F-billentyűk
+338|{os} kiosztás
+339|Letiltás
+340|Sorozatszám
+341|Másolva
+342|Görgő
+343|Irány
+344|Érzékenység
+345|Mód
+346|Mutató
+347|Párosítás
+348|Eltávolítás
+349|Újra párosítania kell.
+350|Eltávolítás…
+351|Távolítsa el a rendszerbeállításokban
+352|Bluetooth-beállítások
+353|Visszaállítás kész
+354|Alapértékek
+355|Visszaállítás…
+356|Visszaállítja ezt: {name}?
+357|Beállítások
+358|Húzza át a következőt az elhelyezéshez: {name}
+359|{name} offline
+360|Ugyanez a kód látható ott?
+361|Igen
+362|Nem
+363|Keresés…
+364|Párosítás
+365|Próbálja újra
+366|Számítógép hozzáadása
+367|Nyissa meg a Logi Clone alkalmazást a másik számítógépen, ugyanazon a hálózaton.
+368|Nyomja meg egyszer az Easy-Switch gombot a váltáshoz
+369|Próbálja meg most
+370|Keresés leállítása
+371|Távolítsa el ezt a számítógépet ott is.
+372|Eszközök
+373|Csatlakoztatva
+374|Nincs jogosultság
+375|Rendszerbeállítások
+376|Telepítse újra az udev-szabályt, majd csatlakoztassa újra a vevőegységet.
+377|Nincs csatlakoztatott vevőegység
+378|Tartsa lenyomva az Easy-Switch gombot, amíg villogni nem kezd
+379|Gépelje be ezt, majd nyomja meg az Enter billentyűt
+380|Kattintson ezekre, majd egyszerre mindkét gombra
+381|Alkalmazás
+382|A csomag újrafordításával frissíthető
+383|Naprakész
+384|Ellenőrzés
+385|Válasszon egy indítóeseményt és egy műveletet
+386|Mentés
+387|Hozzáadva
+388|Hozzáadás
+389|Új gyűrű
+390|Általános
+391|Importálás
+392|Üresen indítás
+393|Gyűrű törölve
+394|Nem sikerült menteni.
+395|A név már foglalt.
+396|Közepes
+397|Gyűrű kipróbálása
+398|Nincs mentve. Nyomja meg a Kész gombot az újrapróbálkozáshoz.
+399|Görgetés
+400|Flow
+401|Világítás
+402|Easy-Switch
+403|Szerkesztés
+404|Média
+405|Ablak
+406|Navigáció
+407|Alkalmazások
+408|Továbbiak
+409|Alapértékek visszaállítása
+410|Eszköz eltávolítása
+411|{n}. csatorna
+412|F1–F12 az Fn nyomva tartása nélkül

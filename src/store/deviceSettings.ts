@@ -7,8 +7,6 @@ import { localSettings } from './storage';
 /** General settings (spec 3.7). Only the disabled keys are applied to a device. */
 export interface DeviceSettings {
   swapButtons: boolean;
-  windowsLayout: boolean;
-  standardFKeys: boolean;
   disabledKeys: string[];
   /** Devices unpaired from here and not seen since; the home screen leaves them out. */
   removed: DeviceId[];
@@ -16,8 +14,6 @@ export interface DeviceSettings {
 
 export const DEFAULTS: DeviceSettings = {
   swapButtons: false,
-  windowsLayout: true,
-  standardFKeys: false,
   disabledKeys: [],
   removed: []
 };

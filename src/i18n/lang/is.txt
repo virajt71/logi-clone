@@ -1,0 +1,412 @@
+1|{charge}, í hleðslu
+2|Í hleðslu
+3|Fullhlaðið
+4|Ekki tengt þessari tölvu
+5|Ótengt
+6|Rafhlaða
+7|Ekki í boði
+8|Tenging
+9|Eitthvað fór úrskeiðis
+10|Óvænt villa kom upp.
+11|Endurhlaða
+12|Lágmarka glugga
+13|Lágmarka
+14|Loka glugga
+15|Loka
+16|Þetta er ekki fullkominn sniðpakki: {entry} vantar.
+17|Þessi sniðpakki er skemmdur: ekki er hægt að lesa {entry}.
+18|Þessi skrá er tóm.
+19|Þessi skrá er of stór til að vera sniðpakki.
+20|Þetta er ekki gildur sniðpakki.
+21|Þetta snið er fyrir aðra gerð tækis ({type}).
+22|Þetta snið var ekki flutt út af Logi Clone. Ekki er enn hægt að lesa skipulag hringsins í Logi Options+ skrám.
+23|Þessi sniðpakki er skemmdur: ekki er hægt að lesa reiti hringsins.
+24|Forstilling bendinga
+25|Flýtilykill
+26|Ýttu á lykla
+27|Hreinsa flýtilykil
+28|Leita að aðgerðum
+29|Leita
+30|Engar niðurstöður
+31|Snið
+32|Víðværar stillingar
+33|Fjarlægja {name}
+34|Bæta við forriti
+35|HÆTTA VIÐ
+36|Leita að forritum
+37|STAÐFESTA
+38|Lyklaborð ekki tengt
+39|Baklýsing
+40|Sjálfvirk birta
+41|Stig {n}
+42|Orkusparnaðarhamur
+43|Aðgerðir
+44|Víxla vinstri/hægri hnöppum
+45|Óvirkir lyklar
+46|Ekki parað
+47|Parað, heiti ekki í boði
+48|Mjúkt skrun
+49|Hraði
+50|Fjarlægja {name}?
+51|OPNA BLUETOOTH-STILLINGAR
+52|Til baka á heimaskjá
+53|Skjár {n}
+54|Skjáfyrirkomulag
+55|{name}: dragðu, eða notaðu örvalyklana, til að staðsetja. Shift og ör færir að þeirri hlið.
+56|Para við {name}
+57|Pörunarkóði {code}
+58|Engar tölvur fundust
+59|Þessi tölva
+60|Önnur tölva
+61|REYNA AFTUR
+62|Tengt
+63|Lyklaborð fylgir músinni
+64|Slökkt er á Flow
+65|Nýtt
+66|Aðal
+67|Snjallaðgerðir
+68|Aðgerðahringur
+69|TIL BAKA
+70|Slökktu á tækinu og kveiktu svo aftur
+71|Para {name}…
+72|Staðfesta {name}
+73|{name} er parað
+74|LOKIÐ
+75|BÆTA VIÐ ÖÐRU
+76|Móttakarinn fann ekkert nýtt tæki
+77|Ekkert tæki var parað
+78|{name} er þegar parað
+79|Pörun mistókst
+80|Vinstri
+81|Hægri
+82|{name} er tengt
+83|Opnaðu Bluetooth-stillingar sjálf(ur)
+84|Beðið eftir tækinu þínu…
+85|Útgáfa {version}
+86|Tungumál
+87|Nota kerfistungumál
+88|Lítil rafhlaða
+89|Caps/Num/Scroll/Fn-lás
+90|Þagga/afþagga hljóðnema
+91|Flýtilykill
+92|Til baka í Snjallaðgerðir
+93|Ef…
+94|Kveikja
+95|Þá…
+96|Fjarlægja skref {n}
+97|Bæta við merki
+98|Merki
+99|Flýtilykill kveikju
+100|Loka
+101|Loka hringnum
+102|Kerfi
+103|Til baka
+104|Velja forrit
+105|Engin studd forrit fundust
+106|Forrit
+107|Almennt snið
+108|Veldu snið fyrir {name}
+109|Hætta við
+110|Eyða sniði
+111|Víðvært
+112|Eyða {name}
+113|{name} snið
+114|Valkostir fyrir {name}
+115|Endurnefna
+116|Tvöfalda
+117|Flytja út
+118|Eyða
+119|Bæta við sniði
+120|Heiti sniðs
+121|Hringur fyrir {name}
+122|Bæta við aðgerð
+123|Reitur {n}
+124|Smelltu til að opna möppu
+125|Til baka í {name}
+126|Lokið
+127|Fjarlægja aðgerð
+128|Afturkalla
+129|Endurgera
+130|Valkostir hrings
+131|Aðlaga að forriti
+132|Stærð
+133|Flýtilykill fyrir hring
+134|Bættu Ctrl, Alt eða Super við lykilinn.
+135|{n} sek
+136|1 mín
+137|{n} mín
+138|Óvirkt
+139|Mynstur
+140|Tímalengd
+141|Birta
+142|Sjálfvirkt
+143|{control} á {device}, í {app}
+144|{control} á {device}, í öllum forritum
+145|{name}-lykill
+146|Hjólhnappur
+147|Miðjuhnappur
+148|Skipta um stillingu hjóls
+149|Verkefnayfirlit
+150|Sýna/fela skjáborð
+151|Bendingar
+152|Kastljósáhrif
+153|Sýna Aðgerðahring
+154|Tilkynningar
+155|Bæta við skjáborði
+156|Ítarlegur smellur
+157|Minnka birtu
+158|Auka birtu
+159|Reiknivél
+160|Breyta hraða bendils
+161|Loka skjáborði
+162|Afrita
+163|Klippa
+164|Skjáborð til vinstri
+165|Skjáborð til hægri
+166|Raddskrift
+167|Gera ekkert
+168|Tjákn
+169|Tjáknvalmynd
+170|Áfram
+171|Innsláttartungumál
+172|Læsa
+173|Hámarka glugga
+174|Þagga/afþagga hátalara
+175|Nýr flipi í vafra
+176|Næsta
+177|Opna forrit
+178|Opna skrá
+179|Opna möppu
+180|Opna vefsíðu
+181|Líma
+182|Spila/Gera hlé
+183|Fyrra
+184|Prenta skjá
+185|Hægri Ctrl
+186|Skjáupptaka
+187|Skjámynd af svæði
+188|Stilla birtu skjás
+189|Stöðva
+190|Skipta um forrit
+191|Heimamappa
+192|Lækka hljóðstyrk
+193|Hækka hljóðstyrk
+194|Þysja inn
+195|Þysja út
+196|Efsti hnappur
+197|Áfram-hnappur
+198|Til baka-hnappur
+199|Þumalhnappur
+200|Þumalhjól
+201|Þysja inn/út
+202|Lárétt skrun
+203|Hækka/lækka hljóðstyrk
+204|Fara á milli flipa
+205|Auka/minnka birtu
+206|Minnka baklýsingu
+207|Auka baklýsingu
+208|Samhengisvalmynd
+209|Þagga/afþagga hljóðnema
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|HALDA + FÆRA TIL VINSTRI
+216|HALDA + FÆRA TIL HÆGRI
+217|HALDA + FÆRA UPP
+218|HALDA + FÆRA NIÐUR
+219|SMELLA
+220|Sýndarskjáborð
+221|Miðlastýringar
+222|Gluggastjórnun
+223|Forritaleiðsögn
+224|Þysja / Snúa
+225|Skima
+226|Raða gluggum
+227|Sérsniðið
+228|Ræsivalmynd
+229|Festa til vinstri
+230|Festa til hægri
+231|Snúa
+232|Endurstilla þysjun
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Super (Meta)-lykill
+237|MIÐLAR OG HLJÓÐSTYRKUR
+238|Hljóðstyrkur kerfis
+239|Þagga/afþagga
+240|Hækka hljóðstyrk
+241|Lækka hljóðstyrk
+242|Næsta lag
+243|Fyrra lag
+244|Spila hljóð
+245|OPNA
+246|Skráastjóri
+247|Logi Clone
+248|LEIÐSÖGN
+249|Sýna skjáborð
+250|VERKFÆRI
+251|Nýr minnismiði
+252|Skjámynd
+253|Skoða gervigreind
+254|KERFI
+255|Læsa skjá
+256|Svæfa
+257|MÚS
+258|Vinstri smellur
+259|Miðjusmellur
+260|Hægri smellur
+261|LYKLABORÐ
+262|DAGSETNING OG TÍMI
+263|Klukka
+264|Dagsetning
+265|SMÁFORRIT
+266|Örgjörvanotkun
+267|ÍTARLEGT
+268|Keyra skipun
+269|TÆKJALEIÐSÖGN
+270|Skipta um snið
+271|MÖPPUR
+272|Mappa
+273|AÐLAGA AÐ FORRITI
+274|Aðlaga að forriti kveikt/slökkt
+275|Bæta við tæki
+276|Virkt á meðan Logi Clone er í gangi.
+277|Enginn flýtilykill stilltur.
+278|Annar flýtilykill notar þegar þessa lykla. Veldu aðra.
+279|Ekki er hægt að nota þessa lykla. Notaðu bókstafi, tölustafi, F1-F12 eða leiðsagnarlykla.
+280|Víðværi flýtilykillinn virkar aðeins á KDE Plasma.
+281|Tæki
+282|Lykilásláttur
+283|Texti
+284|Töf
+285|Byrja vinnudaginn
+286|Opnaðu póstinn, dagatalið og minnismiðana saman.
+287|Taka þátt í fundi
+288|Opnaðu fundarforritið og þaggaðu hljóðnemann.
+289|Undirskrift tölvupósts
+290|Sláðu inn undirskriftina þína með einni ýtingu.
+291|Einbeitingartími
+292|Þagga tilkynningar eftir stutt hlé.
+293|Stöðugt
+294|Birtuskil
+295|Öndun
+296|Bylgjur
+297|Viðbragð
+298|Handahóf
+299|Ekki er hægt að opna Bluetooth-stillingar héðan
+300|Ekki tókst að opna Bluetooth-stillingar
+301|Baklýsing: ekki tókst að lesa hana af lyklaborðinu
+302|Endurstilling er þegar í gangi
+303|Músin er ekki tengd
+304|Lyklaborðið er ekki tengt
+305|Ekki tókst að vista stillingarnar
+306|Ekki tókst að senda breytinguna
+307|Ekki tókst að senda beiðnina
+308|Hjálparforrit tækis er ekki í gangi
+309|Ekki tókst að opna skrána.
+310|Kveikt
+311|Slökkt
+312|Ekkert
+313|Öfugt
+314|Staðlað
+315|Sjálfgefið
+316|Frjáls snúningur
+317|Þrepaskrun
+318|Lítið
+319|Stórt
+320|USB-móttakari
+321|USB-snúra
+322|Mjög lág
+323|Lág
+324|Góð
+325|Endurstilla
+326|Færri
+327|Allar aðgerðir
+328|Einnig á {controls}
+329|Breyta aðgerð
+330|Breyta hring
+331|{name} fjarlægt
+332|Annað…
+333|Slökkva eftir
+334|Áhrif
+335|Hnappar
+336|Lyklar
+337|Staðlaðir F-lyklar
+338|{os}-skipulag
+339|Gera óvirkt
+340|Raðnúmer
+341|Afritað
+342|Hjól
+343|Átt
+344|Næmni
+345|Hamur
+346|Bendill
+347|Pörun
+348|Fjarlægja
+349|Þú þarft að para það aftur.
+350|Fjarlægi…
+351|Fjarlægðu það í kerfisstillingum
+352|Bluetooth-stillingar
+353|Endurstillingu lokið
+354|Sjálfgefin gildi
+355|Endurstilli…
+356|Endurstilla {name}?
+357|Stillingar
+358|Dragðu {name} til að staðsetja
+359|{name} er ótengt
+360|Sami kóði þar?
+361|Já
+362|Nei
+363|Leita…
+364|Para
+365|Reyna aftur
+366|Bæta við tölvu
+367|Opnaðu Logi Clone á hinni tölvunni, á sama neti.
+368|Ýttu einu sinni á Easy-Switch til að skipta yfir á hana
+369|Reyna núna
+370|Hætta að leita
+371|Fjarlægðu þessa tölvu þar líka.
+372|Tæki
+373|Í sambandi
+374|Engin heimild
+375|Kerfisstillingar
+376|Settu udev-regluna upp aftur og tengdu móttakarann svo aftur.
+377|Enginn móttakari tengdur
+378|Haltu Easy-Switch inni þar til það blikkar
+379|Sláðu þetta inn og ýttu svo á Enter
+380|Smelltu á þessa og svo á báða hnappana saman
+381|Forrit
+382|Uppfært með því að endurbyggja pakkann
+383|Nýjasta útgáfa
+384|Athuga
+385|Veldu kveikju og aðgerð
+386|Vista
+387|Bætt við
+388|Bæta við
+389|Nýr hringur
+390|Almennt
+391|Flytja inn
+392|Byrja með tómu
+393|Hring eytt
+394|Ekki tókst að vista.
+395|Heiti er þegar í notkun.
+396|Miðlungs
+397|Prófa hringinn
+398|Ekki vistað. Ýttu á Lokið til að reyna aftur.
+399|Skrun
+400|Flow
+401|Ljós
+402|Easy-Switch
+403|Breytingar
+404|Miðlar
+405|Gluggi
+406|Leiðsögn
+407|Forrit
+408|Meira
+409|Endurheimta sjálfgefið
+410|Fjarlægja tæki
+411|Rás {n}
+412|F1–F12 án þess að halda Fn niðri

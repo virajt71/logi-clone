@@ -1,0 +1,412 @@
+1|{charge}, şarj oluyor
+2|Şarj oluyor
+3|Dolu
+4|Bu bilgisayara bağlı değil
+5|Çevrimdışı
+6|Pil
+7|Kullanılamıyor
+8|Bağlantı
+9|Bir şeyler ters gitti
+10|Beklenmeyen bir hata oluştu.
+11|Yeniden yükle
+12|Pencereyi küçült
+13|Küçült
+14|Pencereyi kapat
+15|Kapat
+16|Bu eksiksiz bir profil paketi değil: {entry} eksik.
+17|Bu profil paketi bozuk: {entry} okunamıyor.
+18|Bu dosya boş.
+19|Bu dosya bir profil paketi olmak için çok büyük.
+20|Bu geçerli bir profil paketi değil.
+21|Bu profil başka bir cihaz türü ({type}) içindir.
+22|Bu profil Logi Clone tarafından dışa aktarılmadı. Logi Options+ dosyalarının halka düzeni henüz okunamıyor.
+23|Bu profil paketi bozuk: halka yuvaları okunamıyor.
+24|Hareket ön ayarı
+25|Klavye kısayolu
+26|Tuşlara basın
+27|Kısayolu temizle
+28|Eylem ara
+29|Ara
+30|Sonuç yok
+31|Profiller
+32|Genel ayarlar
+33|{name} öğesini kaldır
+34|Uygulama ekle
+35|İPTAL
+36|Uygulama ara
+37|ONAYLA
+38|Klavye bağlı değil
+39|Arka aydınlatma
+40|Otomatik Parlaklık
+41|Seviye {n}
+42|Pil tasarruf modu
+43|Eylemler
+44|Sol/sağ düğmeleri değiştir
+45|Devre dışı tuşlar
+46|Eşleştirilmedi
+47|Eşleştirildi, ad kullanılamıyor
+48|Yumuşak kaydırma
+49|Hız
+50|{name} kaldırılsın mı?
+51|BLUETOOTH AYARLARINI AÇ
+52|Ana Sayfaya Dön
+53|Ekran {n}
+54|Ekran düzeni
+55|{name}: yerleştirmek için sürükleyin veya ok tuşlarını kullanın. Shift ve bir ok tuşu o tarafa taşır.
+56|{name} ile eşleştir
+57|Eşleştirme kodu {code}
+58|Bilgisayar bulunamadı
+59|Bu bilgisayar
+60|Başka bir bilgisayar
+61|TEKRAR DENE
+62|Bağlı
+63|Klavye fareyi takip eder
+64|Flow kapalı
+65|Yeni
+66|Ana
+67|Akıllı Eylemler
+68|Eylem Halkası
+69|GERİ
+70|Cihazı kapatıp yeniden açın
+71|{name} eşleştiriliyor…
+72|{name} öğesini onayla
+73|{name} eşleştirildi
+74|BİTTİ
+75|BAŞKA EKLE
+76|Alıcı yeni bir cihaz algılamadı
+77|Hiçbir cihaz eşleştirilmedi
+78|{name} zaten eşleştirilmiş
+79|Eşleştirme başarısız oldu
+80|Sol
+81|Sağ
+82|{name} bağlı
+83|Bluetooth ayarlarını kendiniz açın
+84|Cihazınız bekleniyor…
+85|Sürüm {version}
+86|Dil
+87|Sistem dilini kullan
+88|Düşük pil
+89|Caps/Num/Scroll/Fn kilidi
+90|Mikrofonu sessize al/aç
+91|Kısayol
+92|Akıllı Eylemlere Dön
+93|Eğer…
+94|Tetikleyici
+95|O zaman…
+96|{n}. adımı kaldır
+97|Etiket ekle
+98|Etiket
+99|Tetikleme kısayolu
+100|Kapat
+101|Halkayı kapat
+102|Sistem
+103|Geri
+104|Uygulama seç
+105|Desteklenen uygulama bulunamadı
+106|Uygulama
+107|Genel profil
+108|{name} için bir profil seçin
+109|İptal
+110|Profili sil
+111|Genel
+112|{name} öğesini sil
+113|{name} profilleri
+114|{name} seçenekleri
+115|Yeniden adlandır
+116|Çoğalt
+117|Dışa aktar
+118|Sil
+119|Profil Ekle
+120|Profil adı
+121|{name} halkası
+122|Eylem ekle
+123|Yuva {n}
+124|Klasörü açmak için tıklayın
+125|{name} bölümüne dön
+126|Bitti
+127|Eylemi kaldır
+128|Geri al
+129|Yinele
+130|Halka seçenekleri
+131|Uygulamaya Uyarla
+132|Boyut
+133|Halka klavye kısayolu
+134|Tuşa Ctrl, Alt veya Super ekleyin.
+135|{n} sn
+136|1 dk
+137|{n} dk
+138|Devre dışı
+139|Desen
+140|Süre
+141|Parlaklık
+142|Otomatik
+143|{device} üzerinde {control}, {app} içinde
+144|{device} üzerinde {control}, tüm uygulamalarda
+145|{name} tuşu
+146|Tekerlek düğmesi
+147|Orta düğme
+148|Tekerlek modunu değiştir
+149|Görev görünümü
+150|Masaüstünü göster/gizle
+151|Hareketler
+152|Spotlight Efektleri
+153|Eylem Halkasını Göster
+154|Bildirimler
+155|Masaüstü ekle
+156|Gelişmiş tıklama
+157|Parlaklığı azalt
+158|Parlaklığı artır
+159|Hesap Makinesi
+160|İşaretçi hızını değiştir
+161|Masaüstünü kapat
+162|Kopyala
+163|Kes
+164|Sol masaüstü
+165|Sağ masaüstü
+166|Dikte
+167|Hiçbir şey yapma
+168|Emoji
+169|Emoji menüsü
+170|İleri
+171|Giriş dili
+172|Kilitle
+173|Pencereyi büyüt
+174|Hoparlörü sessize al/aç
+175|Yeni tarayıcı sekmesi
+176|Sonraki
+177|Uygulama aç
+178|Dosya aç
+179|Klasör aç
+180|Web sayfası aç
+181|Yapıştır
+182|Oynat/Duraklat
+183|Önceki
+184|Print Screen
+185|Sağ Ctrl
+186|Ekran yakalama
+187|Ekran alanı görüntüsü
+188|Ekran parlaklığını ayarla
+189|Durdur
+190|Uygulama değiştir
+191|Ana klasör
+192|Sesi azalt
+193|Sesi artır
+194|Yakınlaştır
+195|Uzaklaştır
+196|Üst düğme
+197|İleri düğmesi
+198|Geri düğmesi
+199|Başparmak düğmesi
+200|Başparmak tekerleği
+201|Yakınlaştır/uzaklaştır
+202|Yatay kaydırma
+203|Sesi artır/azalt
+204|Sekmeler arasında geçiş yap
+205|Parlaklığı artır/azalt
+206|Arka ışığı azalt
+207|Arka ışığı artır
+208|İçerik menüsü
+209|Mikrofonu sessize al/aç
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|BASILI TUT + SOLA HAREKET
+216|BASILI TUT + SAĞA HAREKET
+217|BASILI TUT + YUKARI HAREKET
+218|BASILI TUT + AŞAĞI HAREKET
+219|TIKLA
+220|Sanal masaüstleri
+221|Medya kontrolleri
+222|Pencere yönetimi
+223|Uygulama gezintisi
+224|Yakınlaştır / Döndür
+225|Kaydır
+226|Pencereleri düzenle
+227|Özel
+228|Başlat menüsü
+229|Sola yasla
+230|Sağa yasla
+231|Döndür
+232|Yakınlaştırmayı sıfırla
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Super (Meta) tuşu
+237|MEDYA VE SES
+238|Sistem Sesi
+239|Sesi Aç/Kapat
+240|Sesi Artır
+241|Sesi Azalt
+242|Sonraki Parça
+243|Önceki Parça
+244|Ses Çal
+245|AÇ
+246|Dosya Yöneticisi
+247|Logi Clone
+248|GEZİNTİ
+249|Masaüstünü göster
+250|ARAÇLAR
+251|Yeni Not
+252|Ekran Görüntüsü
+253|Yapay Zekâyı Keşfet
+254|SİSTEM
+255|Ekranı Kilitle
+256|Uyku
+257|FARE
+258|Sol tıklama
+259|Orta tıklama
+260|Sağ tıklama
+261|KLAVYE
+262|TARİH VE SAAT
+263|Saat
+264|Tarih
+265|BİLEŞENLER
+266|CPU kullanımı
+267|GELİŞMİŞ
+268|Komut çalıştır
+269|CİHAZ GEZİNTİSİ
+270|Profil Değiştir
+271|KLASÖRLER
+272|Klasör
+273|UYGULAMAYA UYARLA
+274|Uygulamaya Uyarla Açık/Kapalı
+275|Cihaz Ekle
+276|Logi Clone çalışırken etkindir.
+277|Kısayol ayarlanmadı.
+278|Başka bir kısayol bu tuşları zaten kullanıyor. Farklı tuşlar seçin.
+279|Bu tuşlar kullanılamaz. Harf, rakam, F1-F12 veya yön tuşlarını kullanın.
+280|Sistem genelindeki kısayol yalnızca KDE Plasma'da çalışır.
+281|Cihaz
+282|Tuş vuruşu
+283|Metin
+284|Gecikme
+285|İş gününe başla
+286|E-posta, takvim ve notlarınızı birlikte açın.
+287|Toplantıya katıl
+288|Toplantı uygulamasını açın ve mikrofonu sessize alın.
+289|E-posta imzası
+290|İmzanızı tek tuşla yazın.
+291|Odaklanma zamanı
+292|Kısa bir aradan sonra bildirimleri sessize alın.
+293|Sabit
+294|Kontrast
+295|Nefes
+296|Dalgalar
+297|Tepki
+298|Rastgele
+299|Bluetooth ayarları buradan açılamıyor
+300|Bluetooth ayarları açılamadı
+301|Arka aydınlatma: klavyeden okunamadı
+302|Bir sıfırlama zaten sürüyor
+303|Fare bağlı değil
+304|Klavye bağlı değil
+305|Ayarlar kaydedilemedi
+306|Değişiklik gönderilemedi
+307|İstek gönderilemedi
+308|Cihaz yardımcısı çalışmıyor
+309|Dosya açılamadı.
+310|Açık
+311|Kapalı
+312|Yok
+313|Ters
+314|Standart
+315|Varsayılan
+316|Serbest dönüş
+317|Kademeli
+318|Küçük
+319|Büyük
+320|USB alıcı
+321|USB kablosu
+322|Kritik
+323|Düşük
+324|İyi
+325|Sıfırla
+326|Daha az
+327|Tüm eylemler
+328|Şunlarda da var: {controls}
+329|Eylemi değiştir
+330|Halkayı düzenle
+331|{name} kaldırıldı
+332|Diğer…
+333|Şu süre sonra kapat
+334|Efekt
+335|Düğmeler
+336|Tuşlar
+337|Standart F tuşları
+338|{os} düzeni
+339|Devre dışı bırak
+340|Seri numarası
+341|Kopyalandı
+342|Tekerlek
+343|Yön
+344|Hassasiyet
+345|Mod
+346|İşaretçi
+347|Eşleştirme
+348|Kaldır
+349|Yeniden eşleştirmeniz gerekecek.
+350|Kaldırılıyor…
+351|Sistem ayarlarından kaldırın
+352|Bluetooth ayarları
+353|Sıfırlama tamamlandı
+354|Varsayılanlar
+355|Sıfırlanıyor…
+356|{name} sıfırlansın mı?
+357|Ayarlar
+358|Yerleştirmek için {name} öğesini sürükleyin
+359|{name} çevrimdışı
+360|Oradaki kod aynı mı?
+361|Evet
+362|Hayır
+363|Aranıyor…
+364|Eşleştir
+365|Tekrar dene
+366|Bilgisayar ekle
+367|Aynı ağdaki diğer bilgisayarda Logi Clone uygulamasını açın.
+368|Geçmek için Easy-Switch düğmesine bir kez basın
+369|Şimdi dene
+370|Aramayı durdur
+371|Bu bilgisayarı oradan da kaldırın.
+372|Cihazlar
+373|Takılı
+374|İzin yok
+375|Sistem ayarları
+376|udev kuralını yeniden yükleyin, ardından alıcıyı çıkarıp tekrar takın.
+377|Takılı alıcı yok
+378|Easy-Switch düğmesini yanıp sönene kadar basılı tutun
+379|Bunu yazın, ardından Enter tuşuna basın
+380|Bunlara tıklayın, ardından her iki düğmeye birlikte basın
+381|Uygulama
+382|Paket yeniden derlenerek güncellenir
+383|Güncel
+384|Kontrol et
+385|Bir tetikleyici ve bir eylem seçin
+386|Kaydet
+387|Eklendi
+388|Ekle
+389|Yeni halka
+390|Genel
+391|İçe aktar
+392|Boş başla
+393|Halka silindi
+394|Kaydedilemedi.
+395|Bu ad zaten kullanılıyor.
+396|Orta
+397|Halkayı dene
+398|Kaydedilmedi. Tekrar denemek için Bitti'ye basın.
+399|Kaydırma
+400|Flow
+401|Işık
+402|Easy-Switch
+403|Düzenleme
+404|Medya
+405|Pencere
+406|Gezinti
+407|Uygulamalar
+408|Daha fazla
+409|Varsayılanları geri yükle
+410|Aygıtı kaldır
+411|Kanal {n}
+412|Fn tuşunu basılı tutmadan F1–F12

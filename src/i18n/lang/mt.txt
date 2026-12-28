@@ -1,0 +1,412 @@
+1|{charge}, qed jiċċarġja
+2|Qed jiċċarġja
+3|Mimli
+4|Mhux konness ma' dan il-kompjuter
+5|Offline
+6|Batterija
+7|Mhux disponibbli
+8|Konnessjoni
+9|Xi ħaġa marret ħażin
+10|Seħħ żball mhux mistenni.
+11|Erġa' għabbi
+12|Imminimizza t-tieqa
+13|Imminimizza
+14|Agħlaq it-tieqa
+15|Agħlaq
+16|Dan mhuwiex pakkett ta' profil sħiħ: {entry} nieqes.
+17|Dan il-pakkett ta' profil huwa bil-ħsara: {entry} ma jistax jinqara.
+18|Dan il-fajl huwa vojt.
+19|Dan il-fajl huwa kbir wisq biex ikun pakkett ta' profil.
+20|Dan mhuwiex pakkett ta' profil validu.
+21|Dan il-profil huwa għal tip ta' tagħmir ieħor ({type}).
+22|Dan il-profil ma ġiex esportat minn Logi Clone. It-tqassim taċ-ċirku tal-fajls ta' Logi Options+ għadu ma jistax jinqara.
+23|Dan il-pakkett ta' profil huwa bil-ħsara: is-slottijiet taċ-ċirku tiegħu ma jistgħux jinqraw.
+24|Preset ta' ġesti
+25|Shortcut tat-tastjera
+26|Agħfas it-tasti
+27|Ħassar is-shortcut
+28|Fittex azzjonijiet
+29|Fittex
+30|L-ebda riżultat
+31|Profili
+32|Settings globali
+33|Neħħi {name}
+34|Żid applikazzjoni
+35|IKKANĊELLA
+36|Fittex applikazzjonijiet
+37|IKKONFERMA
+38|It-tastjera mhix konnessa
+39|Dawl ta' wara
+40|Luminożità awtomatika
+41|Livell {n}
+42|Modalità li tiffranka l-batterija
+43|Azzjonijiet
+44|Biddel il-buttuni xellug/lemin
+45|Tasti diżattivati
+46|Mhux imqabbad
+47|Imqabbad, l-isem mhux disponibbli
+48|Skrolljar bla xkiel
+49|Veloċità
+50|Tneħħi {name}?
+51|IFTAĦ IS-SETTINGS TA' BLUETOOTH
+52|Lura għall-Paġna Ewlenija
+53|Skrin {n}
+54|Tqassim tal-iskrins
+55|{name}: kaxkar, jew uża t-tasti tal-vleġeġ, biex tpoġġih. Shift u vleġġa jmexxuh lejn dik in-naħa.
+56|Qabbad ma' {name}
+57|Kodiċi ta' tqabbil {code}
+58|Ma nstabu l-ebda kompjuters
+59|Dan il-kompjuter
+60|Kompjuter ieħor
+61|ERĠA' PPROVA
+62|Konness
+63|It-tastjera ssegwi l-maws
+64|Flow huwa mitfi
+65|Ġdid
+66|Ewlieni
+67|Azzjonijiet Intelliġenti
+68|Ċirku tal-Azzjonijiet
+69|LURA
+70|Itfi t-tagħmir, imbagħad ixgħlu
+71|Qed jitqabbad {name}…
+72|Ikkonferma {name}
+73|{name} huwa mqabbad
+74|LEST
+75|ŻID IEĦOR
+76|Ir-riċevitur ma sab l-ebda tagħmir ġdid
+77|Ma ġie mqabbad l-ebda tagħmir
+78|{name} huwa diġà mqabbad
+79|It-tqabbil falla
+80|Xellug
+81|Lemin
+82|{name} huwa konness
+83|Iftaħ is-settings ta' Bluetooth int stess
+84|Qed jistenna t-tagħmir tiegħek…
+85|Verżjoni {version}
+86|Lingwa
+87|Uża l-lingwa tas-sistema
+88|Batterija baxxa
+89|Lokk Caps/Num/Scroll/Fn
+90|Aqta'/ixgħel il-mikrofonu
+91|Shortcut
+92|Lura għal Azzjonijiet Intelliġenti
+93|Jekk…
+94|Attivatur
+95|Imbagħad…
+96|Neħħi l-pass {n}
+97|Żid tikketta
+98|Tikketta
+99|Shortcut tal-attivatur
+100|Warrab
+101|Agħlaq iċ-ċirku
+102|Sistema
+103|Lura
+104|Agħżel applikazzjoni
+105|Ma nstabu l-ebda applikazzjonijiet appoġġjati
+106|Applikazzjoni
+107|Profil ġenerali
+108|Agħżel profil għal {name}
+109|Ikkanċella
+110|Ħassar il-profil
+111|Globali
+112|Ħassar {name}
+113|Profili ta' {name}
+114|Għażliet għal {name}
+115|Biddel l-isem
+116|Idduplika
+117|Esporta
+118|Ħassar
+119|Żid profil
+120|Isem il-profil
+121|Ċirku ta' {name}
+122|Żid azzjoni
+123|Slott {n}
+124|Ikklikkja biex tiftaħ il-fowlder
+125|Lura għal {name}
+126|Lest
+127|Neħħi l-azzjoni
+128|Reġġa' lura
+129|Erġa' agħmel
+130|Għażliet taċ-ċirku
+131|Adatta għall-App
+132|Daqs
+133|Shortcut tat-tastjera taċ-ċirku
+134|Żid Ctrl, Alt jew Super mat-tast.
+135|{n} sek
+136|1 min
+137|{n} min
+138|Diżattivat
+139|Mudell
+140|Tul ta' ħin
+141|Luminożità
+142|Awtomatiku
+143|{control} fuq {device}, f'{app}
+144|{control} fuq {device}, fl-applikazzjonijiet kollha
+145|Tast {name}
+146|Buttuna tar-rota
+147|Buttuna tan-nofs
+148|Biddel il-modalità tar-rota
+149|Veduta tal-ħidmiet
+150|Uri/aħbi d-desktop
+151|Ġesti
+152|Effetti Spotlight
+153|Uri ċ-Ċirku tal-Azzjonijiet
+154|Notifiki
+155|Żid desktop
+156|Klikk avvanzat
+157|Naqqas il-luminożità
+158|Żid il-luminożità
+159|Kalkulatur
+160|Biddel il-veloċità tal-werrej
+161|Agħlaq id-desktop
+162|Ikkopja
+163|Aqta'
+164|Desktop xellug
+165|Desktop lemin
+166|Dettatura
+167|Tagħmel xejn
+168|Emoji
+169|Menù tal-emojis
+170|'Il quddiem
+171|Lingwa tad-dħul
+172|Illokkja
+173|Immassimizza t-tieqa
+174|Aqta'/ixgħel l-ispiker
+175|Tab ġdid fil-brawżer
+176|Li jmiss
+177|Iftaħ applikazzjoni
+178|Iftaħ fajl
+179|Iftaħ fowlder
+180|Iftaħ paġna web
+181|Waħħal
+182|Doqq/Waqqaf
+183|Ta' qabel
+184|Print screen
+185|Ctrl tal-lemin
+186|Qabda tal-iskrin
+187|Ritratt ta' żona
+188|Issettja l-luminożità tal-iskrin
+189|Waqqaf
+190|Biddel l-applikazzjoni
+191|Fowlder ewlieni
+192|Naqqas il-volum
+193|Żid il-volum
+194|Żumja 'l ġewwa
+195|Żumja 'l barra
+196|Buttuna ta' fuq
+197|Buttuna 'l quddiem
+198|Buttuna lura
+199|Buttuna tal-behem
+200|Rota tal-behem
+201|Żumja 'l ġewwa/'l barra
+202|Skrolljar orizzontali
+203|Żid/naqqas il-volum
+204|Innaviga bejn it-tabs
+205|Żid/naqqas il-luminożità
+206|Naqqas id-dawl ta' wara
+207|Żid id-dawl ta' wara
+208|Menù tal-kuntest
+209|Aqta'/ixgħel il-mikrofonu
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|ŻOMM + MEXXI LEJN IX-XELLUG
+216|ŻOMM + MEXXI LEJN IL-LEMIN
+217|ŻOMM + MEXXI 'IL FUQ
+218|ŻOMM + MEXXI 'L ISFEL
+219|IKKLIKKJA
+220|Desktops virtwali
+221|Kontrolli tal-midja
+222|Ġestjoni tat-twieqi
+223|Navigazzjoni tal-apps
+224|Żumja / Dawwar
+225|Mexxi
+226|Irranġa t-twieqi
+227|Personalizzat
+228|Menù Start
+229|Allinja xellug
+230|Allinja lemin
+231|Dawwar
+232|Irrisettja ż-żum
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Tast Super (Meta)
+237|MIDJA U VOLUM
+238|Volum tas-sistema
+239|Ixgħel/itfi l-ħoss
+240|Żid il-volum
+241|Naqqas il-volum
+242|Trekk li jmiss
+243|Trekk ta' qabel
+244|Doqq ħoss
+245|IFTAĦ
+246|Maniġer tal-fajls
+247|Logi Clone
+248|NAVIGAZZJONI
+249|Uri d-desktop
+250|UTILITAJIET
+251|Nota ġdida
+252|Ritratt tal-iskrin
+253|Esplora l-AI
+254|SISTEMA
+255|Illokkja l-iskrin
+256|Rqad
+257|MAWS
+258|Klikk xellugi
+259|Klikk tan-nofs
+260|Klikk lemini
+261|TASTJERA
+262|DATA U ĦIN
+263|Arloġġ
+264|Data
+265|WIDGETS
+266|Użu tas-CPU
+267|AVVANZAT
+268|Mexxi kmand
+269|NAVIGAZZJONI TAT-TAGĦMIR
+270|Biddel il-profil
+271|FOWLDERS
+272|Fowlder
+273|ADATTA GĦALL-APP
+274|Adatta għall-App Mixgħul/Mitfi
+275|Żid tagħmir
+276|Attiv waqt li Logi Clone ikun qed jaħdem.
+277|L-ebda shortcut issettjat.
+278|Shortcut ieħor diġà juża dawn it-tasti. Agħżel oħrajn.
+279|Dawn it-tasti ma jistgħux jintużaw. Uża ittri, ċifri, F1-F12 jew it-tasti tan-navigazzjoni.
+280|Is-shortcut għas-sistema kollha jaħdem fuq KDE Plasma biss.
+281|Tagħmir
+282|Għafsa ta' tast
+283|Test
+284|Dewmien
+285|Ibda l-ġurnata tax-xogħol
+286|Iftaħ il-posta, il-kalendarju u n-noti tiegħek flimkien.
+287|Ingħaqad ma' laqgħa
+288|Iftaħ l-app tal-laqgħat u aqta' l-ħoss tal-mikrofonu.
+289|Firma tal-email
+290|Ittajpja l-firma tiegħek b'għafsa waħda.
+291|Ħin ta' fokus
+292|Sikket in-notifiki wara waqfa qasira.
+293|Statiku
+294|Kuntrast
+295|Nifs
+296|Mewġ
+297|Reazzjoni
+298|Każwali
+299|Is-settings ta' Bluetooth ma jistgħux jinfetħu minn hawn
+300|Is-settings ta' Bluetooth ma setgħux jinfetħu
+301|Dawl ta' wara: ma setax jinqara mit-tastjera
+302|Reset diġà għaddej
+303|Il-maws mhuwiex konness
+304|It-tastjera mhix konnessa
+305|Is-settings ma setgħux jiġu salvati
+306|Il-bidla ma setgħetx tintbagħat
+307|It-talba ma setgħetx tintbagħat
+308|L-għajnuna tat-tagħmir mhix qed taħdem
+309|Il-fajl ma setax jinfetaħ.
+310|Mixgħul
+311|Mitfi
+312|Xejn
+313|Maqlub
+314|Standard
+315|Predefinit
+316|Tidwir ħieles
+317|Ratchet
+318|Żgħir
+319|Kbir
+320|Riċevitur USB
+321|Kejbil USB
+322|Kritiku
+323|Baxx
+324|Tajjeb
+325|Irrisettja
+326|Inqas
+327|L-azzjonijiet kollha
+328|Ukoll fuq {controls}
+329|Biddel l-azzjoni
+330|Editja ċ-ċirku
+331|{name} imneħħi
+332|Ieħor…
+333|Itfi wara
+334|Effett
+335|Buttuni
+336|Tasti
+337|Tasti F standard
+338|Tqassim {os}
+339|Iddiżattiva
+340|Numru tas-serje
+341|Ikkopjat
+342|Rota
+343|Direzzjoni
+344|Sensittività
+345|Modalità
+346|Werrej
+347|Tqabbil
+348|Neħħi
+349|Ikollok terġa' tqabbdu.
+350|Qed jitneħħa…
+351|Neħħih mis-settings tas-sistema
+352|Settings ta' Bluetooth
+353|Ir-reset lest
+354|Valuri predefiniti
+355|Qed jiġi rrisettjat…
+356|Tirrisettja {name}?
+357|Settings
+358|Kaxkar {name} biex tpoġġih
+359|{name} huwa offline
+360|L-istess kodiċi hemm?
+361|Iva
+362|Le
+363|Qed ifittex…
+364|Qabbad
+365|Erġa' pprova
+366|Żid kompjuter
+367|Iftaħ Logi Clone fuq il-kompjuter l-ieħor, fuq l-istess netwerk.
+368|Agħfas Easy-Switch għalih darba
+369|Ipprova issa
+370|Waqqaf it-tfittxija
+371|Neħħi dan il-kompjuter hemm ukoll.
+372|Tagħmir
+373|Imdaħħal
+374|L-ebda permess
+375|Settings tas-sistema
+376|Erġa' installa r-regola udev, imbagħad erġa' daħħal ir-riċevitur.
+377|L-ebda riċevitur imdaħħal
+378|Żomm Easy-Switch sakemm iteptep
+379|Ittajpja dan, imbagħad agħfas Enter
+380|Ikklikkja dawn, imbagħad iż-żewġ buttuni flimkien
+381|App
+382|Jiġi aġġornat billi jerġa' jinbena l-pakkett
+383|Aġġornat
+384|Iċċekkja
+385|Agħżel attivatur u azzjoni
+386|Salva
+387|Miżjud
+388|Żid
+389|Ċirku ġdid
+390|Ġenerali
+391|Importa
+392|Ibda vojt
+393|Iċ-ċirku ġie mħassar
+394|Ma setax jiġi salvat.
+395|Isem diġà użat.
+396|Medju
+397|Ipprova ċ-ċirku
+398|Mhux salvat. Agħfas Lest biex terġa' tipprova.
+399|Skrollja
+400|Flow
+401|Dawl
+402|Easy-Switch
+403|Editjar
+404|Midja
+405|Tieqa
+406|Innaviga
+407|Apps
+408|Aktar
+409|Irrestawra l-valuri awtomatiċi
+410|Neħħi l-apparat
+411|Kanal {n}
+412|F1–F12 mingħajr ma żżomm Fn

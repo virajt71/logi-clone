@@ -131,6 +131,12 @@ const place = ({ x, y, w, h }: Key) => ({
   height: `${((h - 0.07) / H) * 100}%`
 });
 
+/** Where a named key sits on the drawing, as percentages of it: its middle and its top edge. */
+export function keySpot(id: string): { x: number; top: number } | null {
+  const key = LAYOUT.find((k) => k.id === id);
+  return key ? { x: ((key.x + 0.2 + (key.w - 0.07) / 2) / W) * 100, top: ((key.y + TOP + 0.1) / H) * 100 } : null;
+}
+
 function legendPart(text: string, className: string): ReactNode {
   if (!text.startsWith(':')) return <span className={className}>{text}</span>;
   const name = text.slice(1);

@@ -1,35 +1,37 @@
 import { DeviceArt, Icons } from '../../components/art';
 import { Badge } from '../../components/Badge';
 import { DEVICES, type PageId } from '../../devices';
+import { t } from '../../i18n';
 import { useDeviceSettings } from '../../store/deviceSettings';
 import { useNav } from '../../store/nav';
-import { greeting } from './greeting';
-import { t } from '../../i18n';
 
 export function HomeScreen() {
   const open = useNav((s) => s.open);
   const removed = useDeviceSettings((s) => s.removed);
-  const page = (id: PageId) => () => open({ screen: 'page', id });
+  const page = (id: PageId, label: string, icon: React.ReactNode) => (
+    <button className="round" aria-label={t(label)} title={t(label)} onClick={() => open({ screen: 'page', id })}>{icon}</button>
+  );
 
   return (
     <main className="home">
-      <header>
-        <h1>{t(greeting(new Date().getHours()))}</h1>
-        <nav aria-label={t('Main')}>
-          <button className="bare" onClick={page('add-device')}>{Icons.plus} {t('ADD DEVICE')}</button>
-          <span className="divider" />
-          <button className="bare" aria-label={t('Smart Actions')} title={t('Smart Actions')} onClick={page('smart-actions')}>{Icons.smartActions}</button>
-          <button className="bare" aria-label={t('Actions Ring')} title={t('Actions Ring')} onClick={page('actions-ring')}>{Icons.actionsRing}</button>
-          <span className="divider" />
-          <button className="bare" aria-label={t('Application Settings')} title={t('Application Settings')} onClick={page('settings')}>{Icons.gear}</button>
+      <header className="topbar">
+        <h1>Logi Clone</h1>
+        <nav className="topbar-end" aria-label={t('Main')}>
+          {page('smart-actions', 'Smart Actions', Icons.smartActions)}
+          {page('actions-ring', 'Actions Ring', Icons.actionsRing)}
+          {page('add-device', 'Add Device', Icons.plus)}
+          {page('settings', 'Settings', Icons.gear)}
         </nav>
       </header>
       <ul className="devices">
         {Object.values(DEVICES).filter((d) => !removed.includes(d.id)).map((d) => (
           <li key={d.id} className={d.id}>
-            <button className="bare tile" aria-label={d.name} onClick={() => open({ screen: 'device', id: d.id })}>
-              <DeviceArt id={d.id} />
-              <Badge device={d} />
+            <button className="device-card" aria-label={d.name} onClick={() => open({ screen: 'device', id: d.id })}>
+              <span className="device-picture"><DeviceArt id={d.id} /></span>
+              <span className="device-line">
+                <strong>{d.name}</strong>
+                <Badge device={d} />
+              </span>
             </button>
           </li>
         ))}

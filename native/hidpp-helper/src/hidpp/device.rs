@@ -155,6 +155,8 @@ pub struct Profile {
     hosts_idx: Option<u8>,
     change_host_idx: Option<u8>,
     disable_idx: Option<u8>,
+    fn_swap: Option<(u16, u8)>,
+    platform_idx: Option<u8>,
     divertible: Vec<u16>,
     name: String,
     unit_id: String,
@@ -230,6 +232,8 @@ impl HidppClient {
             hosts_idx: self.hosts_idx,
             change_host_idx: self.change_host_idx,
             disable_idx: self.disable_idx,
+            fn_swap: self.fn_swap,
+            platform_idx: self.platform_idx,
             divertible: self.divertible.clone(),
             name: self.name.clone(),
             unit_id: self.unit_id.clone(),
@@ -258,6 +262,8 @@ impl HidppClient {
         self.hosts_idx = known.hosts_idx;
         self.change_host_idx = known.change_host_idx;
         self.disable_idx = known.disable_idx;
+        self.fn_swap = known.fn_swap;
+        self.platform_idx = known.platform_idx;
         self.divertible = known.divertible;
         self.name = known.name;
         self.unit_id = known.unit_id;
@@ -299,6 +305,14 @@ impl HidppClient {
         if self.dpi_idx.is_none() {
             self.hosts_idx = self.find_feature(super::keyboard::FEAT_HOSTS)?;
             self.disable_idx = self.find_feature(super::keyboard::FEAT_DISABLE_KEYS)?;
+            use super::keyboard::{FEAT_FN, FEAT_FN_HOSTS, FEAT_FN_NEW, FEAT_PLATFORMS};
+            for feature in [FEAT_FN_HOSTS, FEAT_FN_NEW, FEAT_FN] {
+                if let Some(idx) = self.find_feature(feature)? {
+                    self.fn_swap = Some((feature, idx));
+                    break;
+                }
+            }
+            self.platform_idx = self.find_feature(FEAT_PLATFORMS)?;
             self.divertible = self.read_divertible()?;
         }
         self.change_host_idx = self.find_feature(super::change_host::FEAT_CHANGE_HOST)?;

@@ -1,0 +1,412 @@
+1|{charge}, bezig met opladen
+2|Opladen
+3|Vol
+4|Niet verbonden met deze computer
+5|Offline
+6|Batterij
+7|Niet beschikbaar
+8|Verbinding
+9|Er is iets misgegaan
+10|Er is een onverwachte fout opgetreden.
+11|Opnieuw laden
+12|Venster minimaliseren
+13|Minimaliseren
+14|Venster sluiten
+15|Sluiten
+16|Dit is geen volledig profielpakket: {entry} ontbreekt.
+17|Dit profielpakket is beschadigd: {entry} kan niet worden gelezen.
+18|Dit bestand is leeg.
+19|Dit bestand is te groot om een profielpakket te zijn.
+20|Dit is geen geldig profielpakket.
+21|Dit profiel is voor een ander apparaattype ({type}).
+22|Dit profiel is niet geëxporteerd door Logi Clone. De ringindeling van Logi Options+-bestanden kan nog niet worden gelezen.
+23|Dit profielpakket is beschadigd: de ringvakken kunnen niet worden gelezen.
+24|Gebaarvoorinstelling
+25|Sneltoets
+26|Druk op toetsen
+27|Sneltoets wissen
+28|Acties zoeken
+29|Zoeken
+30|Geen resultaten
+31|Profielen
+32|Algemene instellingen
+33|{name} verwijderen
+34|Applicatie toevoegen
+35|ANNULEREN
+36|Applicaties zoeken
+37|BEVESTIGEN
+38|Toetsenbord niet verbonden
+39|Achtergrondverlichting
+40|Automatische helderheid
+41|Niveau {n}
+42|Batterijbesparingsmodus
+43|Acties
+44|Linker- en rechterknop omwisselen
+45|Uitgeschakelde toetsen
+46|Niet gekoppeld
+47|Gekoppeld, naam niet beschikbaar
+48|Vloeiend scrollen
+49|Snelheid
+50|{name} verwijderen?
+51|BLUETOOTH-INSTELLINGEN OPENEN
+52|Terug naar Home
+53|Beeldscherm {n}
+54|Schermindeling
+55|{name}: sleep of gebruik de pijltjestoetsen om te plaatsen. Shift en een pijltjestoets verplaatst naar die kant.
+56|Koppelen met {name}
+57|Koppelcode {code}
+58|Geen computers gevonden
+59|Deze computer
+60|Een andere computer
+61|OPNIEUW PROBEREN
+62|Verbonden
+63|Toetsenbord volgt de muis
+64|Flow is uit
+65|Nieuw
+66|Hoofd
+67|Smart Actions
+68|Actions Ring
+69|TERUG
+70|Schakel het apparaat uit en weer in
+71|{name} koppelen…
+72|Bevestig {name}
+73|{name} is gekoppeld
+74|GEREED
+75|NOG EEN TOEVOEGEN
+76|De ontvanger heeft geen nieuw apparaat gevonden
+77|Er is geen apparaat gekoppeld
+78|{name} is al gekoppeld
+79|Koppelen mislukt
+80|Links
+81|Rechts
+82|{name} is verbonden
+83|Open zelf de Bluetooth-instellingen
+84|Wachten op je apparaat…
+85|Versie {version}
+86|Taal
+87|Systeemtaal gebruiken
+88|Batterij bijna leeg
+89|Caps/Num/Scroll/Fn lock
+90|Microfoon dempen/dempen opheffen
+91|Sneltoets
+92|Terug naar Smart Actions
+93|Als…
+94|Trigger
+95|Dan…
+96|Stap {n} verwijderen
+97|Label toevoegen
+98|Label
+99|Triggersneltoets
+100|Negeren
+101|De ring sluiten
+102|Systeem
+103|Terug
+104|Applicatie selecteren
+105|Geen ondersteunde applicaties gevonden
+106|Applicatie
+107|Algemeen profiel
+108|Kies een profiel voor {name}
+109|Annuleren
+110|Profiel verwijderen
+111|Algemeen
+112|{name} verwijderen
+113|Profielen van {name}
+114|Opties voor {name}
+115|Hernoemen
+116|Dupliceren
+117|Exporteren
+118|Verwijderen
+119|Profiel toevoegen
+120|Profielnaam
+121|Ring van {name}
+122|Actie toevoegen
+123|Vak {n}
+124|Klik om map te openen
+125|Terug naar {name}
+126|Gereed
+127|Actie verwijderen
+128|Ongedaan maken
+129|Opnieuw uitvoeren
+130|Ringopties
+131|Aanpassen aan app
+132|Grootte
+133|Sneltoets voor ring
+134|Voeg Ctrl, Alt of Super toe aan de toets.
+135|{n} sec
+136|1 min
+137|{n} min
+138|Uitgeschakeld
+139|Patroon
+140|Tijdsduur
+141|Helderheid
+142|Auto
+143|{control} op {device}, in {app}
+144|{control} op {device}, in alle applicaties
+145|{name}-toets
+146|Wielknop
+147|Middelste knop
+148|Wielmodus wisselen
+149|Taakweergave
+150|Bureaublad tonen/verbergen
+151|Gebaren
+152|Spotlight-effecten
+153|Actions Ring tonen
+154|Meldingen
+155|Bureaublad toevoegen
+156|Geavanceerde klik
+157|Helderheid lager
+158|Helderheid hoger
+159|Rekenmachine
+160|Aanwijzersnelheid wijzigen
+161|Bureaublad sluiten
+162|Kopiëren
+163|Knippen
+164|Bureaublad links
+165|Bureaublad rechts
+166|Dicteren
+167|Niets doen
+168|Emoji
+169|Emojimenu
+170|Vooruit
+171|Invoertaal
+172|Vergrendelen
+173|Venster maximaliseren
+174|Luidspreker dempen/dempen opheffen
+175|Nieuw browsertabblad
+176|Volgende
+177|Applicatie openen
+178|Bestand openen
+179|Map openen
+180|Webpagina openen
+181|Plakken
+182|Afspelen/Pauzeren
+183|Vorige
+184|Print Screen
+185|Rechter Ctrl
+186|Schermafdruk
+187|Schermafdruk van gebied
+188|Schermhelderheid instellen
+189|Stoppen
+190|Van applicatie wisselen
+191|Persoonlijke map
+192|Volume lager
+193|Volume hoger
+194|Inzoomen
+195|Uitzoomen
+196|Bovenste knop
+197|Knop Vooruit
+198|Knop Terug
+199|Duimknop
+200|Duimwiel
+201|In-/uitzoomen
+202|Horizontaal scrollen
+203|Volume hoger/lager
+204|Navigeren tussen tabbladen
+205|Helderheid hoger/lager
+206|Achtergrondverlichting lager
+207|Achtergrondverlichting hoger
+208|Contextmenu
+209|Microfoon dempen/dempen opheffen
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|VASTHOUDEN + NAAR LINKS
+216|VASTHOUDEN + NAAR RECHTS
+217|VASTHOUDEN + OMHOOG
+218|VASTHOUDEN + OMLAAG
+219|KLIKKEN
+220|Virtuele bureaubladen
+221|Mediabediening
+222|Vensterbeheer
+223|App-navigatie
+224|Zoomen / Draaien
+225|Pannen
+226|Vensters rangschikken
+227|Aangepast
+228|Startmenu
+229|Links vastzetten
+230|Rechts vastzetten
+231|Draaien
+232|Zoom resetten
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Super (Meta)-toets
+237|MEDIA & VOLUME
+238|Systeemvolume
+239|Dempen aan/uit
+240|Volume hoger
+241|Volume lager
+242|Volgend nummer
+243|Vorig nummer
+244|Geluid afspelen
+245|OPENEN
+246|Bestandsbeheer
+247|Logi Clone
+248|NAVIGATIE
+249|Bureaublad tonen
+250|HULPPROGRAMMA'S
+251|Nieuwe notitie
+252|Schermafdruk
+253|AI verkennen
+254|SYSTEEM
+255|Scherm vergrendelen
+256|Slaapstand
+257|MUIS
+258|Linksklik
+259|Middelklik
+260|Rechtsklik
+261|TOETSENBORD
+262|DATUM EN TIJD
+263|Klok
+264|Datum
+265|WIDGETS
+266|CPU-gebruik
+267|GEAVANCEERD
+268|Opdracht uitvoeren
+269|APPARAATNAVIGATIE
+270|Van profiel wisselen
+271|MAPPEN
+272|Map
+273|AANPASSEN AAN APP
+274|Aanpassen aan app aan/uit
+275|Apparaat toevoegen
+276|Actief zolang Logi Clone actief is.
+277|Geen sneltoets ingesteld.
+278|Een andere sneltoets gebruikt deze toetsen al. Kies andere toetsen.
+279|Deze toetsen kunnen niet worden gebruikt. Gebruik letters, cijfers, F1-F12 of de navigatietoetsen.
+280|De systeembrede sneltoets werkt alleen op KDE Plasma.
+281|Apparaat
+282|Toetsaanslag
+283|Tekst
+284|Vertraging
+285|De werkdag starten
+286|Open je e-mail, agenda en notities tegelijk.
+287|Deelnemen aan een vergadering
+288|Open de vergaderapp en demp de microfoon.
+289|E-mailhandtekening
+290|Typ je handtekening met één druk op de knop.
+291|Focustijd
+292|Zet meldingen stil na een korte pauze.
+293|Statisch
+294|Contrast
+295|Ademend
+296|Golven
+297|Reactie
+298|Willekeurig
+299|Bluetooth-instellingen kunnen hiervandaan niet worden geopend
+300|Bluetooth-instellingen konden niet worden geopend
+301|Achtergrondverlichting: kon niet van het toetsenbord worden gelezen
+302|Er wordt al een reset uitgevoerd
+303|De muis is niet verbonden
+304|Het toetsenbord is niet verbonden
+305|De instellingen konden niet worden opgeslagen
+306|De wijziging kon niet worden verzonden
+307|Het verzoek kon niet worden verzonden
+308|De apparaathulpservice is niet actief
+309|Het bestand kon niet worden geopend.
+310|Aan
+311|Uit
+312|Geen
+313|Omgekeerd
+314|Standaard
+315|Standaard
+316|Vrij draaien
+317|Getrapt
+318|Klein
+319|Groot
+320|USB-ontvanger
+321|USB-kabel
+322|Kritiek
+323|Laag
+324|Goed
+325|Resetten
+326|Minder
+327|Alle acties
+328|Ook op {controls}
+329|Actie wijzigen
+330|Ring bewerken
+331|{name} verwijderd
+332|Overig…
+333|Uitschakelen na
+334|Effect
+335|Knoppen
+336|Toetsen
+337|Standaard F-toetsen
+338|{os}-indeling
+339|Uitschakelen
+340|Serienummer
+341|Gekopieerd
+342|Wiel
+343|Richting
+344|Gevoeligheid
+345|Modus
+346|Aanwijzer
+347|Koppelen
+348|Verwijderen
+349|Je moet het opnieuw koppelen.
+350|Verwijderen…
+351|Verwijder dit in de systeeminstellingen
+352|Bluetooth-instellingen
+353|Reset voltooid
+354|Standaardwaarden
+355|Resetten…
+356|{name} resetten?
+357|Instellingen
+358|Sleep {name} om te plaatsen
+359|{name} is offline
+360|Dezelfde code daar?
+361|Ja
+362|Nee
+363|Zoeken…
+364|Koppelen
+365|Opnieuw proberen
+366|Computer toevoegen
+367|Open Logi Clone op de andere computer, op hetzelfde netwerk.
+368|Druk eenmaal op Easy-Switch om daarnaar te schakelen
+369|Nu proberen
+370|Zoeken stoppen
+371|Verwijder deze computer daar ook.
+372|Apparaten
+373|Aangesloten
+374|Geen toestemming
+375|Systeeminstellingen
+376|Installeer de udev-regel opnieuw en sluit de ontvanger opnieuw aan.
+377|Geen ontvanger aangesloten
+378|Houd Easy-Switch ingedrukt totdat het lampje knippert
+379|Typ dit en druk op Enter
+380|Klik op deze en daarna op beide knoppen tegelijk
+381|App
+382|Bijgewerkt door het pakket opnieuw te bouwen
+383|Up-to-date
+384|Controleren
+385|Kies een trigger en een actie
+386|Opslaan
+387|Toegevoegd
+388|Toevoegen
+389|Nieuwe ring
+390|Algemeen
+391|Importeren
+392|Leeg beginnen
+393|Ring verwijderd
+394|Kon niet opslaan.
+395|Naam is al in gebruik.
+396|Gemiddeld
+397|De ring uitproberen
+398|Niet opgeslagen. Druk op Gereed om het opnieuw te proberen.
+399|Scrollen
+400|Flow
+401|Licht
+402|Easy-Switch
+403|Bewerken
+404|Media
+405|Venster
+406|Navigeren
+407|Apps
+408|Meer
+409|Standaardwaarden herstellen
+410|Apparaat verwijderen
+411|Kanaal {n}
+412|F1–F12 zonder Fn ingedrukt te houden

@@ -1,0 +1,412 @@
+1|{charge}, kargatzen
+2|Kargatzen
+3|Beteta
+4|Ez dago ordenagailu honetara konektatuta
+5|Lineaz kanpo
+6|Bateria
+7|Ez dago erabilgarri
+8|Konexioa
+9|Zerbait gaizki joan da
+10|Ustekabeko errore bat gertatu da.
+11|Birkargatu
+12|Minimizatu leihoa
+13|Minimizatu
+14|Itxi leihoa
+15|Itxi
+16|Hau ez da profil-pakete oso bat: {entry} falta da.
+17|Profil-pakete hau hondatuta dago: ezin da {entry} irakurri.
+18|Fitxategi hau hutsik dago.
+19|Fitxategi hau handiegia da profil-pakete bat izateko.
+20|Hau ez da baliozko profil-pakete bat.
+21|Profil hau beste gailu mota batentzat da ({type}).
+22|Profil hau ez du Logi Clone-k esportatu. Oraindik ezin da Logi Options+ fitxategien eraztunaren diseinua irakurri.
+23|Profil-pakete hau hondatuta dago: ezin dira eraztunaren zirrikituak irakurri.
+24|Keinu-aurrezarpena
+25|Teklatuko lasterbidea
+26|Sakatu teklak
+27|Garbitu lasterbidea
+28|Bilatu ekintzak
+29|Bilatu
+30|Emaitzarik ez
+31|Profilak
+32|Ezarpen orokorrak
+33|Kendu {name}
+34|Gehitu aplikazioa
+35|UTZI
+36|Bilatu aplikazioak
+37|BERRETSI
+38|Teklatua ez dago konektatuta
+39|Atzeko argiztapena
+40|Distira automatikoa
+41|{n}. maila
+42|Bateria aurrezteko modua
+43|Ekintzak
+44|Trukatu ezkerreko/eskuineko botoiak
+45|Desgaitutako teklak
+46|Parekatu gabe
+47|Parekatuta, izena ez dago erabilgarri
+48|Korritze leuna
+49|Abiadura
+50|Kendu {name}?
+51|IREKI BLUETOOTH EZARPENAK
+52|Itzuli hasierara
+53|{n}. pantaila
+54|Pantailen antolaketa
+55|{name}: arrastatu edo erabili gezi-teklak kokatzeko. Shift eta gezi batek alde horretara mugitzen du.
+56|Parekatu honekin: {name}
+57|{code} parekatze-kodea
+58|Ez da ordenagailurik aurkitu
+59|Ordenagailu hau
+60|Beste ordenagailu bat
+61|SAIATU BERRIRO
+62|Konektatuta
+63|Teklatuak sagua jarraitzen du
+64|Flow desaktibatuta dago
+65|Berria
+66|Nagusia
+67|Smart Actions
+68|Actions Ring
+69|ATZERA
+70|Itzali gailua eta piztu berriro
+71|{name} parekatzen…
+72|Berretsi {name}
+73|{name} parekatuta dago
+74|EGINDA
+75|GEHITU BESTE BAT
+76|Hargailuak ez du gailu berririk detektatu
+77|Ez da gailurik parekatu
+78|{name} dagoeneko parekatuta dago
+79|Parekatzeak huts egin du
+80|Ezkerra
+81|Eskuina
+82|{name} konektatuta dago
+83|Ireki Bluetooth ezarpenak zeuk
+84|Zure gailuaren zain…
+85|{version} bertsioa
+86|Hizkuntza
+87|Erabili sistemako hizkuntza
+88|Bateria baxua
+89|Caps/Num/Scroll/Fn blokeoa
+90|Mikrofonoa isilarazi/aktibatu
+91|Lasterbidea
+92|Itzuli Smart Actions-era
+93|Baldin…
+94|Abiarazlea
+95|Orduan…
+96|Kendu {n}. urratsa
+97|Gehitu etiketa
+98|Etiketa
+99|Abiarazlearen lasterbidea
+100|Itxi
+101|Itxi eraztuna
+102|Sistema
+103|Atzera
+104|Hautatu aplikazioa
+105|Ez da onartutako aplikaziorik aurkitu
+106|Aplikazioa
+107|Profil orokorra
+108|Aukeratu profil bat honentzat: {name}
+109|Utzi
+110|Ezabatu profila
+111|Orokorra
+112|Ezabatu {name}
+113|{name} profilak
+114|{name} aukerak
+115|Aldatu izena
+116|Bikoiztu
+117|Esportatu
+118|Ezabatu
+119|Gehitu profila
+120|Profilaren izena
+121|{name} profilaren eraztuna
+122|Gehitu ekintza bat
+123|{n}. zirrikitua
+124|Egin klik karpeta irekitzeko
+125|Itzuli hona: {name}
+126|Eginda
+127|Kendu ekintza
+128|Desegin
+129|Berregin
+130|Eraztunaren aukerak
+131|Egokitu aplikaziora
+132|Tamaina
+133|Eraztunaren teklatuko lasterbidea
+134|Gehitu Ctrl, Alt edo Super teklari.
+135|{n} s
+136|1 min
+137|{n} min
+138|Desgaituta
+139|Eredua
+140|Iraupena
+141|Distira
+142|Autom.
+143|{control}, {device} gailuan, {app} aplikazioan
+144|{control}, {device} gailuan, aplikazio guztietan
+145|{name} tekla
+146|Gurpileko botoia
+147|Erdiko botoia
+148|Aldatu gurpil-modua
+149|Ataza-ikuspegia
+150|Erakutsi/ezkutatu mahaigaina
+151|Keinuak
+152|Foku-efektuak
+153|Erakutsi Actions Ring
+154|Jakinarazpenak
+155|Gehitu mahaigaina
+156|Klik aurreratua
+157|Jaitsi distira
+158|Igo distira
+159|Kalkulagailua
+160|Aldatu erakuslearen abiadura
+161|Itxi mahaigaina
+162|Kopiatu
+163|Ebaki
+164|Ezkerreko mahaigaina
+165|Eskuineko mahaigaina
+166|Diktaketa
+167|Ez egin ezer
+168|Emojia
+169|Emojien menua
+170|Aurrera
+171|Sarrera-hizkuntza
+172|Blokeatu
+173|Maximizatu leihoa
+174|Isilarazi/aktibatu bozgorailua
+175|Nabigatzaileko fitxa berria
+176|Hurrengoa
+177|Ireki aplikazioa
+178|Ireki fitxategia
+179|Ireki karpeta
+180|Ireki web-orria
+181|Itsatsi
+182|Erreproduzitu/Pausatu
+183|Aurrekoa
+184|Inprimatu pantaila
+185|Eskuineko Ctrl
+186|Pantaila-atzipena
+187|Eremuaren pantaila-argazkia
+188|Ezarri pantailaren distira
+189|Gelditu
+190|Aldatu aplikazioz
+191|Karpeta nagusia
+192|Jaitsi bolumena
+193|Igo bolumena
+194|Handiagotu
+195|Txikiagotu
+196|Goiko botoia
+197|Aurrerako botoia
+198|Atzerako botoia
+199|Erpuru-botoia
+200|Erpuru-gurpila
+201|Handiagotu/txikiagotu
+202|Korritze horizontala
+203|Igo/jaitsi bolumena
+204|Nabigatu fitxen artean
+205|Igo/jaitsi distira
+206|Jaitsi atzeko argia
+207|Igo atzeko argia
+208|Testuinguru-menua
+209|Isilarazi/aktibatu mikrofonoa
+210|Txertatu
+211|Hasiera
+212|Orria gora
+213|Amaiera
+214|Orria behera
+215|EUTSI + MUGITU EZKERRERA
+216|EUTSI + MUGITU ESKUINERA
+217|EUTSI + MUGITU GORA
+218|EUTSI + MUGITU BEHERA
+219|KLIK
+220|Mahaigain birtualak
+221|Multimedia-kontrolak
+222|Leihoen kudeaketa
+223|Aplikazio-nabigazioa
+224|Zooma / Biraketa
+225|Mugitu
+226|Antolatu leihoak
+227|Pertsonalizatua
+228|Hasiera-menua
+229|Lotu ezkerrera
+230|Lotu eskuinera
+231|Biratu
+232|Berrezarri zooma
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Super (Meta) tekla
+237|MULTIMEDIA ETA BOLUMENA
+238|Sistemako bolumena
+239|Txandakatu isilaraztea
+240|Igo bolumena
+241|Jaitsi bolumena
+242|Hurrengo pista
+243|Aurreko pista
+244|Erreproduzitu soinua
+245|IREKI
+246|Fitxategi-kudeatzailea
+247|Logi Clone
+248|NABIGAZIOA
+249|Erakutsi mahaigaina
+250|TRESNAK
+251|Ohar berria
+252|Pantaila-argazkia
+253|Arakatu AA
+254|SISTEMA
+255|Blokeatu pantaila
+256|Lo egin
+257|SAGUA
+258|Ezkerreko klik
+259|Erdiko klik
+260|Eskuineko klik
+261|TEKLATUA
+262|DATA ETA ORDUA
+263|Erlojua
+264|Data
+265|WIDGETAK
+266|PUZ erabilera
+267|AURRERATUA
+268|Exekutatu komandoa
+269|GAILU-NABIGAZIOA
+270|Aldatu profila
+271|KARPETAK
+272|Karpeta
+273|EGOKITU APLIKAZIORA
+274|Egokitu aplikaziora aktibatuta/desaktibatuta
+275|Gehitu gailua
+276|Aktibo dago Logi Clone exekutatzen ari den bitartean.
+277|Ez da lasterbiderik ezarri.
+278|Beste lasterbide batek baditu tekla hauek dagoeneko. Aukeratu beste batzuk.
+279|Tekla hauek ezin dira erabili. Erabili letrak, zifrak, F1-F12 edo nabigazio-teklak.
+280|Sistema osoko lasterbideak KDE Plasma-n bakarrik funtzionatzen du.
+281|Gailua
+282|Tekla-sakapena
+283|Testua
+284|Atzerapena
+285|Hasi lanaldia
+286|Ireki posta, egutegia eta oharrak batera.
+287|Sartu bilera batera
+288|Ireki bilera-aplikazioa eta isilarazi mikrofonoa.
+289|Posta elektronikoko sinadura
+290|Idatzi zure sinadura sakatu batean.
+291|Kontzentrazio-denbora
+292|Isilarazi jakinarazpenak etenaldi labur baten ondoren.
+293|Estatikoa
+294|Kontrastea
+295|Arnasketa
+296|Uhinak
+297|Erreakzioa
+298|Ausazkoa
+299|Ezin dira Bluetooth ezarpenak hemendik ireki
+300|Ezin izan dira Bluetooth ezarpenak ireki
+301|Atzeko argiztapena: ezin izan da teklatutik irakurri
+302|Berrezarpen bat martxan dago dagoeneko
+303|Sagua ez dago konektatuta
+304|Teklatua ez dago konektatuta
+305|Ezin izan dira ezarpenak gorde
+306|Ezin izan da aldaketa bidali
+307|Ezin izan da eskaera bidali
+308|Gailu-laguntzailea ez dago martxan
+309|Ezin izan da fitxategia ireki.
+310|Aktibatuta
+311|Desaktibatuta
+312|Bat ere ez
+313|Alderantzizkoa
+314|Estandarra
+315|Lehenetsia
+316|Biraketa librea
+317|Koskaduna
+318|Txikia
+319|Handia
+320|USB hargailua
+321|USB kablea
+322|Kritikoa
+323|Baxua
+324|Ona
+325|Berrezarri
+326|Gutxiago
+327|Ekintza guztiak
+328|Hemen ere: {controls}
+329|Aldatu ekintza
+330|Editatu eraztuna
+331|{name} kendu da
+332|Beste bat…
+333|Itzali honen ondoren
+334|Efektua
+335|Botoiak
+336|Teklak
+337|F tekla estandarrak
+338|{os} diseinua
+339|Desgaitu
+340|Serie-zenbakia
+341|Kopiatuta
+342|Gurpila
+343|Norabidea
+344|Sentikortasuna
+345|Modua
+346|Erakuslea
+347|Parekatzea
+348|Kendu
+349|Berriro parekatu beharko duzu.
+350|Kentzen…
+351|Kendu sistemaren ezarpenetan
+352|Bluetooth ezarpenak
+353|Berrezarri da
+354|Lehenetsiak
+355|Berrezartzen…
+356|{name} berrezarri?
+357|Ezarpenak
+358|Arrastatu {name} kokatzeko
+359|{name} lineaz kanpo dago
+360|Kode bera dago han?
+361|Bai
+362|Ez
+363|Bilatzen…
+364|Parekatu
+365|Saiatu berriro
+366|Gehitu ordenagailua
+367|Ireki Logi Clone beste ordenagailuan, sare berean.
+368|Sakatu Easy-Switch behin hara aldatzeko
+369|Saiatu orain
+370|Utzi bilatzeari
+371|Kendu ordenagailu hau han ere.
+372|Gailuak
+373|Konektatuta
+374|Baimenik ez
+375|Sistemaren ezarpenak
+376|Berrinstalatu udev araua, eta konektatu hargailua berriro.
+377|Ez dago hargailurik konektatuta
+378|Sakatu luze Easy-Switch keinuka hasi arte
+379|Idatzi hau, eta sakatu Enter
+380|Egin klik hauetan, eta gero bi botoietan batera
+381|Aplikazioa
+382|Paketea berreraikiz eguneratzen da
+383|Eguneratuta
+384|Egiaztatu
+385|Aukeratu abiarazle bat eta ekintza bat
+386|Gorde
+387|Gehituta
+388|Gehitu
+389|Eraztun berria
+390|Orokorra
+391|Inportatu
+392|Hasi hutsetik
+393|Eraztuna ezabatu da
+394|Ezin izan da gorde.
+395|Izena erabilita dago jada.
+396|Ertaina
+397|Probatu eraztuna
+398|Ez da gorde. Sakatu Eginda berriro saiatzeko.
+399|Korritzea
+400|Flow
+401|Argia
+402|Easy-Switch
+403|Edizioa
+404|Multimedia
+405|Leihoa
+406|Nabigazioa
+407|Aplikazioak
+408|Gehiago
+409|Berrezarri lehenetsiak
+410|Kendu gailua
+411|{n}. kanala
+412|F1–F12 Fn sakatuta eduki gabe

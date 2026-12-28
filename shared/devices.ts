@@ -4,6 +4,7 @@ export const DEVICE_CHANNELS = {
   backlight: 'device:backlight',
   refresh: 'device:refresh',
   disabledKeys: 'device:disabled-keys',
+  keyboardOption: 'device:keyboard-option',
   remove: 'device:remove',
   resetMouse: 'device:reset-mouse',
   receivers: 'device:receivers',
@@ -84,6 +85,15 @@ export interface KeyboardState {
   /** Ids of the keys this keyboard can switch off, and of those it has off; null when not read. */
   disableable: string[];
   disabled: string[] | null;
+  /** Both are kept by the keyboard itself; null or absent when it does not say. */
+  standardFKeys?: boolean | null;
+  osLayout?: boolean | null;
+}
+
+/** A change to one of those; what is absent stays. */
+export interface KeyboardOption {
+  standardFKeys?: boolean;
+  osLayout?: boolean;
 }
 
 export type DeviceConnection = 'bolt' | 'unifying' | 'receiver' | 'bluetooth' | 'usb';
@@ -149,6 +159,7 @@ export interface DeviceBridge {
   setBacklight(patch: BacklightPatch): Promise<string | null>;
   /** Switches off these keys, by the names the Settings page lists. Resolves like `setBacklight`. */
   setDisabledKeys(names: string[]): Promise<string | null>;
+  setKeyboardOption(option: KeyboardOption): Promise<string | null>;
   /** Asks the keyboard again, its channels only if wanted; the answer arrives through `onChange`. */
   refresh(hosts?: boolean): Promise<void>;
   /** Unpairs a device from its receiver. Resolves to why it failed, or null once the receiver no longer lists it. */

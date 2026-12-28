@@ -1,0 +1,412 @@
+1|{charge}, ładowanie
+2|Ładowanie
+3|Naładowana
+4|Nie połączono z tym komputerem
+5|Offline
+6|Bateria
+7|Niedostępne
+8|Połączenie
+9|Coś poszło nie tak
+10|Wystąpił nieoczekiwany błąd.
+11|Załaduj ponownie
+12|Minimalizuj okno
+13|Minimalizuj
+14|Zamknij okno
+15|Zamknij
+16|To nie jest kompletny pakiet profilu: brakuje elementu {entry}.
+17|Ten pakiet profilu jest uszkodzony: nie można odczytać elementu {entry}.
+18|Ten plik jest pusty.
+19|Ten plik jest zbyt duży, aby być pakietem profilu.
+20|To nie jest prawidłowy pakiet profilu.
+21|Ten profil jest przeznaczony dla innego typu urządzenia ({type}).
+22|Ten profil nie został wyeksportowany przez Logi Clone. Układ pierścienia z plików Logi Options+ nie jest jeszcze obsługiwany.
+23|Ten pakiet profilu jest uszkodzony: nie można odczytać slotów pierścienia.
+24|Zestaw gestów
+25|Skrót klawiszowy
+26|Naciśnij klawisze
+27|Wyczyść skrót
+28|Szukaj akcji
+29|Szukaj
+30|Brak wyników
+31|Profile
+32|Ustawienia globalne
+33|Usuń {name}
+34|Dodaj aplikację
+35|ANULUJ
+36|Szukaj aplikacji
+37|POTWIERDŹ
+38|Klawiatura nie jest podłączona
+39|Podświetlenie
+40|Automatyczna jasność
+41|Poziom {n}
+42|Tryb oszczędzania baterii
+43|Akcje
+44|Zamień lewy i prawy przycisk
+45|Wyłączone klawisze
+46|Nie sparowano
+47|Sparowano, nazwa niedostępna
+48|Płynne przewijanie
+49|Prędkość
+50|Usunąć {name}?
+51|OTWÓRZ USTAWIENIA BLUETOOTH
+52|Powrót do strony głównej
+53|Ekran {n}
+54|Rozmieszczenie ekranów
+55|{name}: przeciągnij lub użyj klawiszy strzałek, aby ustawić położenie. Shift ze strzałką przenosi na daną stronę.
+56|Sparuj z {name}
+57|Kod parowania {code}
+58|Nie znaleziono komputerów
+59|Ten komputer
+60|Inny komputer
+61|SPRÓBUJ PONOWNIE
+62|Połączono
+63|Klawiatura podąża za myszą
+64|Flow jest wyłączony
+65|Nowość
+66|Główne
+67|Smart Actions
+68|Actions Ring
+69|WSTECZ
+70|Wyłącz urządzenie, a następnie je włącz
+71|Parowanie {name}…
+72|Potwierdź {name}
+73|Urządzenie {name} zostało sparowane
+74|GOTOWE
+75|DODAJ KOLEJNE
+76|Odbiornik nie wykrył nowego urządzenia
+77|Nie sparowano żadnego urządzenia
+78|Urządzenie {name} jest już sparowane
+79|Parowanie nie powiodło się
+80|Lewo
+81|Prawo
+82|Urządzenie {name} zostało połączone
+83|Otwórz ustawienia Bluetooth ręcznie
+84|Oczekiwanie na urządzenie…
+85|Wersja {version}
+86|Język
+87|Użyj języka systemowego
+88|Niski poziom baterii
+89|Blokada Caps/Num/Scroll/Fn
+90|Wyciszenie mikrofonu
+91|Skrót
+92|Powrót do Smart Actions
+93|Jeśli…
+94|Wyzwalacz
+95|Wtedy…
+96|Usuń krok {n}
+97|Dodaj etykietę
+98|Etykieta
+99|Skrót wyzwalający
+100|Odrzuć
+101|Zamknij pierścień
+102|System
+103|Wstecz
+104|Wybierz aplikację
+105|Nie znaleziono obsługiwanych aplikacji
+106|Aplikacja
+107|Profil ogólny
+108|Wybierz profil dla: {name}
+109|Anuluj
+110|Usuń profil
+111|Globalny
+112|Usuń {name}
+113|Profile: {name}
+114|Opcje dla: {name}
+115|Zmień nazwę
+116|Duplikuj
+117|Eksportuj
+118|Usuń
+119|Dodaj profil
+120|Nazwa profilu
+121|Pierścień: {name}
+122|Dodaj akcję
+123|Slot {n}
+124|Kliknij, aby otworzyć folder
+125|Powrót do: {name}
+126|Gotowe
+127|Usuń akcję
+128|Cofnij
+129|Ponów
+130|Opcje pierścienia
+131|Dopasuj do aplikacji
+132|Rozmiar
+133|Skrót klawiszowy pierścienia
+134|Dodaj klawisz Ctrl, Alt lub Super.
+135|{n} s
+136|1 min
+137|{n} min
+138|Wyłączone
+139|Wzór
+140|Czas trwania
+141|Jasność
+142|Auto
+143|{control} na {device}, w: {app}
+144|{control} na {device}, we wszystkich aplikacjach
+145|Klawisz {name}
+146|Przycisk kółka
+147|Środkowy przycisk
+148|Przełącz tryb kółka
+149|Widok zadań
+150|Pokaż/ukryj pulpit
+151|Gesty
+152|Efekty reflektora
+153|Pokaż Actions Ring
+154|Powiadomienia
+155|Dodaj pulpit
+156|Zaawansowane kliknięcie
+157|Zmniejsz jasność
+158|Zwiększ jasność
+159|Kalkulator
+160|Zmień prędkość wskaźnika
+161|Zamknij pulpit
+162|Kopiuj
+163|Wytnij
+164|Pulpit w lewo
+165|Pulpit w prawo
+166|Dyktowanie
+167|Nic nie rób
+168|Emoji
+169|Menu emoji
+170|Dalej
+171|Język wprowadzania
+172|Zablokuj
+173|Maksymalizuj okno
+174|Wycisz/włącz głośnik
+175|Nowa karta przeglądarki
+176|Następny
+177|Otwórz aplikację
+178|Otwórz plik
+179|Otwórz folder
+180|Otwórz stronę WWW
+181|Wklej
+182|Odtwórz/Wstrzymaj
+183|Poprzedni
+184|Print Screen
+185|Prawy Ctrl
+186|Przechwytywanie ekranu
+187|Zrzut obszaru ekranu
+188|Ustaw jasność ekranu
+189|Zatrzymaj
+190|Przełącz aplikację
+191|Folder domowy
+192|Zmniejsz głośność
+193|Zwiększ głośność
+194|Powiększ
+195|Pomniejsz
+196|Górny przycisk
+197|Przycisk Dalej
+198|Przycisk Wstecz
+199|Przycisk kciuka
+200|Kółko kciuka
+201|Powiększanie/pomniejszanie
+202|Przewijanie poziome
+203|Regulacja głośności
+204|Przełączanie kart
+205|Regulacja jasności
+206|Zmniejsz podświetlenie
+207|Zwiększ podświetlenie
+208|Menu kontekstowe
+209|Wycisz/włącz mikrofon
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|PRZYTRZYMAJ + RUCH W LEWO
+216|PRZYTRZYMAJ + RUCH W PRAWO
+217|PRZYTRZYMAJ + RUCH W GÓRĘ
+218|PRZYTRZYMAJ + RUCH W DÓŁ
+219|KLIKNIĘCIE
+220|Pulpity wirtualne
+221|Sterowanie multimediami
+222|Zarządzanie oknami
+223|Nawigacja w aplikacjach
+224|Powiększanie / obrót
+225|Przesuwanie
+226|Rozmieszczanie okien
+227|Niestandardowe
+228|Menu Start
+229|Przyciągnij do lewej
+230|Przyciągnij do prawej
+231|Obróć
+232|Resetuj powiększenie
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Klawisz Super (Meta)
+237|MULTIMEDIA I GŁOŚNOŚĆ
+238|Głośność systemowa
+239|Przełącz wyciszenie
+240|Zwiększ głośność
+241|Zmniejsz głośność
+242|Następny utwór
+243|Poprzedni utwór
+244|Odtwórz dźwięk
+245|OTWÓRZ
+246|Menedżer plików
+247|Logi Clone
+248|NAWIGACJA
+249|Pokaż pulpit
+250|NARZĘDZIA
+251|Nowa notatka
+252|Zrzut ekranu
+253|Poznaj AI
+254|SYSTEM
+255|Zablokuj ekran
+256|Uśpij
+257|MYSZ
+258|Lewe kliknięcie
+259|Środkowe kliknięcie
+260|Prawe kliknięcie
+261|KLAWIATURA
+262|DATA I GODZINA
+263|Zegar
+264|Data
+265|WIDŻETY
+266|Użycie procesora
+267|ZAAWANSOWANE
+268|Uruchom polecenie
+269|NAWIGACJA URZĄDZENIA
+270|Przełącz profil
+271|FOLDERY
+272|Folder
+273|DOPASUJ DO APLIKACJI
+274|Dopasuj do aplikacji: wł./wył.
+275|Dodaj urządzenie
+276|Aktywny, gdy aplikacja Logi Clone jest uruchomiona.
+277|Nie ustawiono skrótu.
+278|Inny skrót używa już tych klawiszy. Wybierz inne.
+279|Nie można użyć tych klawiszy. Użyj liter, cyfr, klawiszy F1-F12 lub nawigacyjnych.
+280|Skrót systemowy działa tylko w środowisku KDE Plasma.
+281|Urządzenie
+282|Naciśnięcie klawisza
+283|Tekst
+284|Opóźnienie
+285|Rozpocznij dzień pracy
+286|Otwórz jednocześnie pocztę, kalendarz i notatki.
+287|Dołącz do spotkania
+288|Otwórz aplikację do spotkań i wycisz mikrofon.
+289|Podpis e-mail
+290|Wpisz swój podpis jednym naciśnięciem.
+291|Czas skupienia
+292|Wycisz powiadomienia po krótkiej przerwie.
+293|Stałe
+294|Kontrast
+295|Oddychanie
+296|Fale
+297|Reakcja
+298|Losowe
+299|Nie można otworzyć ustawień Bluetooth z tego miejsca
+300|Nie udało się otworzyć ustawień Bluetooth
+301|Podświetlenie: nie udało się odczytać z klawiatury
+302|Resetowanie jest już w toku
+303|Mysz nie jest podłączona
+304|Klawiatura nie jest podłączona
+305|Nie udało się zapisać ustawień
+306|Nie udało się wysłać zmiany
+307|Nie udało się wysłać żądania
+308|Usługa pomocnicza urządzeń nie jest uruchomiona
+309|Nie udało się otworzyć pliku.
+310|Wł.
+311|Wył.
+312|Brak
+313|Odwrócony
+314|Standardowy
+315|Domyślny
+316|Swobodne
+317|Skokowe
+318|Mały
+319|Duży
+320|Odbiornik USB
+321|Kabel USB
+322|Krytyczny
+323|Niski
+324|Dobry
+325|Resetuj
+326|Mniej
+327|Wszystkie akcje
+328|Także w: {controls}
+329|Zmień akcję
+330|Edytuj pierścień
+331|Usunięto: {name}
+332|Inne…
+333|Wyłącz po
+334|Efekt
+335|Przyciski
+336|Klawisze
+337|Standardowe klawisze F
+338|Układ {os}
+339|Wyłącz
+340|Numer seryjny
+341|Skopiowano
+342|Kółko
+343|Kierunek
+344|Czułość
+345|Tryb
+346|Wskaźnik
+347|Parowanie
+348|Usuń
+349|Będzie trzeba sparować je ponownie.
+350|Usuwanie…
+351|Usuń je w ustawieniach systemowych
+352|Ustawienia Bluetooth
+353|Zresetowano
+354|Domyślne
+355|Resetowanie…
+356|Zresetować {name}?
+357|Ustawienia
+358|Przeciągnij {name}, aby ustawić położenie
+359|{name} jest offline
+360|Czy tam wyświetla się ten sam kod?
+361|Tak
+362|Nie
+363|Wyszukiwanie…
+364|Sparuj
+365|Spróbuj ponownie
+366|Dodaj komputer
+367|Otwórz Logi Clone na drugim komputerze w tej samej sieci.
+368|Naciśnij raz Easy-Switch, aby przełączyć na ten komputer
+369|Spróbuj teraz
+370|Zatrzymaj wyszukiwanie
+371|Usuń ten komputer również tam.
+372|Urządzenia
+373|Podłączono
+374|Brak uprawnień
+375|Ustawienia systemowe
+376|Zainstaluj ponownie regułę udev, a następnie podłącz odbiornik ponownie.
+377|Nie podłączono odbiornika
+378|Przytrzymaj Easy-Switch, aż zacznie migać
+379|Wpisz to, a następnie naciśnij Enter
+380|Kliknij te przyciski, a potem oba naraz
+381|Aplikacja
+382|Aktualizowane przez ponowne zbudowanie pakietu
+383|Aktualna wersja
+384|Sprawdź
+385|Wybierz wyzwalacz i akcję
+386|Zapisz
+387|Dodano
+388|Dodaj
+389|Nowy pierścień
+390|Ogólne
+391|Importuj
+392|Zacznij od pustego
+393|Usunięto pierścień
+394|Nie udało się zapisać.
+395|Ta nazwa jest już używana.
+396|Średni
+397|Wypróbuj pierścień
+398|Nie zapisano. Naciśnij Gotowe, aby spróbować ponownie.
+399|Przewijanie
+400|Flow
+401|Podświetlenie
+402|Easy-Switch
+403|Edycja
+404|Multimedia
+405|Okno
+406|Nawigacja
+407|Aplikacje
+408|Więcej
+409|Przywróć domyślne
+410|Usuń urządzenie
+411|Kanał {n}
+412|F1–F12 bez przytrzymywania Fn

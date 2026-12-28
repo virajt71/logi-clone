@@ -5,7 +5,7 @@ export type Route = { screen: 'home' } | { screen: 'device'; id: DeviceId } | { 
 
 interface NavStore {
   route: Route;
-  /** Last section per screen, kept for this session only (spec 3.4, 3.14). */
+  /** Last section per screen. A device forgets its own on the way back to Home, so it opens on Buttons or Keys. */
   sections: Record<string, string>;
   open(route: Route): void;
   back(): void;
@@ -17,7 +17,10 @@ export const useNav = create<NavStore>((set) => ({
   route: { screen: 'home' },
   sections: {},
   open: (route) => set({ route }),
-  back: () => set({ route: { screen: 'home' } }),
+  back: () => set((s) => ({
+    route: { screen: 'home' },
+    sections: Object.fromEntries(Object.entries(s.sections).filter(([id]) => !(id in DEVICES)))
+  })),
   selectSection: (id, section) => set((s) => ({ sections: { ...s.sections, [id]: section } }))
 }));
 

@@ -1,0 +1,412 @@
+1|{charge}, nabíjí se
+2|Nabíjení
+3|Plná
+4|Nepřipojeno k tomuto počítači
+5|Offline
+6|Baterie
+7|Nedostupné
+8|Připojení
+9|Něco se pokazilo
+10|Došlo k neočekávané chybě.
+11|Znovu načíst
+12|Minimalizovat okno
+13|Minimalizovat
+14|Zavřít okno
+15|Zavřít
+16|Toto není úplný balíček profilu: chybí {entry}.
+17|Tento balíček profilu je poškozen: {entry} nelze přečíst.
+18|Tento soubor je prázdný.
+19|Tento soubor je pro balíček profilu příliš velký.
+20|Toto není platný balíček profilu.
+21|Tento profil je pro jiný typ zařízení ({type}).
+22|Tento profil nebyl exportován aplikací Logi Clone. Rozložení kruhu ze souborů Logi Options+ zatím nelze načíst.
+23|Tento balíček profilu je poškozen: jeho pozice v kruhu nelze přečíst.
+24|Předvolba gest
+25|Klávesová zkratka
+26|Stiskněte klávesy
+27|Vymazat zkratku
+28|Hledat akce
+29|Hledat
+30|Žádné výsledky
+31|Profily
+32|Globální nastavení
+33|Odebrat {name}
+34|Přidat aplikaci
+35|ZRUŠIT
+36|Hledat aplikace
+37|POTVRDIT
+38|Klávesnice není připojena
+39|Podsvícení
+40|Automatický jas
+41|Úroveň {n}
+42|Úsporný režim baterie
+43|Akce
+44|Prohodit levé a pravé tlačítko
+45|Zakázané klávesy
+46|Nespárováno
+47|Spárováno, název nedostupný
+48|Plynulé posouvání
+49|Rychlost
+50|Odebrat {name}?
+51|OTEVŘÍT NASTAVENÍ BLUETOOTH
+52|Zpět domů
+53|Obrazovka {n}
+54|Uspořádání obrazovek
+55|{name}: přetáhněte nebo použijte klávesy se šipkami k umístění. Shift a šipka jej přesune na danou stranu.
+56|Spárovat s {name}
+57|Párovací kód {code}
+58|Nebyly nalezeny žádné počítače
+59|Tento počítač
+60|Jiný počítač
+61|ZKUSIT ZNOVU
+62|Připojeno
+63|Klávesnice následuje myš
+64|Flow je vypnutý
+65|Nové
+66|Hlavní
+67|Smart Actions
+68|Actions Ring
+69|ZPĚT
+70|Vypněte zařízení a poté jej znovu zapněte
+71|Párování {name}…
+72|Potvrdit {name}
+73|{name} je spárováno
+74|HOTOVO
+75|PŘIDAT DALŠÍ
+76|Přijímač nezachytil žádné nové zařízení
+77|Nebylo spárováno žádné zařízení
+78|{name} je již spárováno
+79|Párování se nezdařilo
+80|Levé
+81|Pravé
+82|{name} je připojeno
+83|Otevřít nastavení Bluetooth ručně
+84|Čeká se na zařízení…
+85|Verze {version}
+86|Jazyk
+87|Použít jazyk systému
+88|Slabá baterie
+89|Zámek Caps/Num/Scroll/Fn
+90|Ztlumení/zapnutí mikrofonu
+91|Zkratka
+92|Zpět na Smart Actions
+93|Když…
+94|Spouštěč
+95|Potom…
+96|Odebrat krok {n}
+97|Přidat štítek
+98|Štítek
+99|Zkratka spouštěče
+100|Zavřít
+101|Zavřít kruh
+102|Systém
+103|Zpět
+104|Vybrat aplikaci
+105|Nebyly nalezeny žádné podporované aplikace
+106|Aplikace
+107|Obecný profil
+108|Vyberte profil pro {name}
+109|Zrušit
+110|Smazat profil
+111|Globální
+112|Smazat {name}
+113|Profily {name}
+114|Možnosti pro {name}
+115|Přejmenovat
+116|Duplikovat
+117|Exportovat
+118|Smazat
+119|Přidat profil
+120|Název profilu
+121|Kruh {name}
+122|Přidat akci
+123|Pozice {n}
+124|Kliknutím otevřete složku
+125|Zpět na {name}
+126|Hotovo
+127|Odebrat akci
+128|Vrátit zpět
+129|Znovu
+130|Možnosti kruhu
+131|Přizpůsobit aplikaci
+132|Velikost
+133|Klávesová zkratka kruhu
+134|Přidejte ke klávese Ctrl, Alt nebo Super.
+135|{n} s
+136|1 min
+137|{n} min
+138|Zakázáno
+139|Vzor
+140|Časový interval
+141|Jas
+142|Automaticky
+143|{control} na {device}, v aplikaci {app}
+144|{control} na {device}, ve všech aplikacích
+145|Klávesa {name}
+146|Tlačítko kolečka
+147|Prostřední tlačítko
+148|Přepnout režim kolečka
+149|Přehled úloh
+150|Zobrazit/skrýt plochu
+151|Gesta
+152|Efekty reflektoru
+153|Zobrazit Actions Ring
+154|Oznámení
+155|Přidat plochu
+156|Pokročilé kliknutí
+157|Snížit jas
+158|Zvýšit jas
+159|Kalkulačka
+160|Změnit rychlost ukazatele
+161|Zavřít plochu
+162|Kopírovat
+163|Vyjmout
+164|Plocha vlevo
+165|Plocha vpravo
+166|Diktování
+167|Nedělat nic
+168|Emodži
+169|Nabídka emodži
+170|Vpřed
+171|Jazyk vstupu
+172|Zamknout
+173|Maximalizovat okno
+174|Ztlumit/zapnout reproduktor
+175|Nová karta prohlížeče
+176|Další
+177|Otevřít aplikaci
+178|Otevřít soubor
+179|Otevřít složku
+180|Otevřít webovou stránku
+181|Vložit
+182|Přehrát/pozastavit
+183|Předchozí
+184|Print Screen
+185|Pravý Ctrl
+186|Záznam obrazovky
+187|Snímek oblasti
+188|Nastavit jas obrazovky
+189|Zastavit
+190|Přepnout aplikaci
+191|Domovská složka
+192|Snížit hlasitost
+193|Zvýšit hlasitost
+194|Přiblížit
+195|Oddálit
+196|Horní tlačítko
+197|Tlačítko vpřed
+198|Tlačítko zpět
+199|Tlačítko pod palcem
+200|Kolečko pod palcem
+201|Přiblížit/oddálit
+202|Vodorovné posouvání
+203|Zvýšit/snížit hlasitost
+204|Přepínat mezi kartami
+205|Zvýšit/snížit jas
+206|Snížit podsvícení
+207|Zvýšit podsvícení
+208|Kontextová nabídka
+209|Ztlumit/zapnout mikrofon
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|PODRŽET + POHYB DOLEVA
+216|PODRŽET + POHYB DOPRAVA
+217|PODRŽET + POHYB NAHORU
+218|PODRŽET + POHYB DOLŮ
+219|KLIKNUTÍ
+220|Virtuální plochy
+221|Ovládání médií
+222|Správa oken
+223|Navigace v aplikacích
+224|Přiblížení / otočení
+225|Posun
+226|Uspořádat okna
+227|Vlastní
+228|Nabídka Start
+229|Přichytit vlevo
+230|Přichytit vpravo
+231|Otočit
+232|Obnovit přiblížení
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Klávesa Super (Meta)
+237|MÉDIA A HLASITOST
+238|Hlasitost systému
+239|Přepnout ztlumení
+240|Zvýšit hlasitost
+241|Snížit hlasitost
+242|Další skladba
+243|Předchozí skladba
+244|Přehrát zvuk
+245|OTEVŘÍT
+246|Správce souborů
+247|Logi Clone
+248|NAVIGACE
+249|Zobrazit plochu
+250|NÁSTROJE
+251|Nová poznámka
+252|Snímek obrazovky
+253|Prozkoumat AI
+254|SYSTÉM
+255|Zamknout obrazovku
+256|Režim spánku
+257|MYŠ
+258|Kliknutí levým tlačítkem
+259|Kliknutí prostředním tlačítkem
+260|Kliknutí pravým tlačítkem
+261|KLÁVESNICE
+262|DATUM A ČAS
+263|Hodiny
+264|Datum
+265|WIDGETY
+266|Využití CPU
+267|POKROČILÉ
+268|Spustit příkaz
+269|NAVIGACE V ZAŘÍZENÍ
+270|Přepnout profil
+271|SLOŽKY
+272|Složka
+273|PŘIZPŮSOBIT APLIKACI
+274|Přizpůsobit aplikaci zap/vyp
+275|Přidat zařízení
+276|Aktivní, když běží Logi Clone.
+277|Není nastavena žádná zkratka.
+278|Tyto klávesy již používá jiná zkratka. Zvolte jiné.
+279|Tyto klávesy nelze použít. Použijte písmena, číslice, F1-F12 nebo navigační klávesy.
+280|Celosystémová zkratka funguje pouze na KDE Plasma.
+281|Zařízení
+282|Stisk klávesy
+283|Text
+284|Zpoždění
+285|Začít pracovní den
+286|Otevřít poštu, kalendář a poznámky najednou.
+287|Připojit se ke schůzce
+288|Otevřít aplikaci pro schůzky a ztlumit mikrofon.
+289|E-mailový podpis
+290|Napsat podpis jedním stisknutím.
+291|Čas na soustředění
+292|Po krátké pauze ztišit oznámení.
+293|Statické
+294|Kontrast
+295|Dýchání
+296|Vlny
+297|Reakce
+298|Náhodné
+299|Nastavení Bluetooth zde nelze otevřít
+300|Nastavení Bluetooth se nepodařilo otevřít
+301|Podsvícení: nepodařilo se jej načíst z klávesnice
+302|Reset již probíhá
+303|Myš není připojena
+304|Klávesnice není připojena
+305|Nastavení se nepodařilo uložit
+306|Změnu se nepodařilo odeslat
+307|Požadavek se nepodařilo odeslat
+308|Pomocná služba zařízení neběží
+309|Soubor se nepodařilo otevřít.
+310|Zapnuto
+311|Vypnuto
+312|Žádné
+313|Obrácené
+314|Standardní
+315|Výchozí
+316|Volné otáčení
+317|Krokování
+318|Malá
+319|Velká
+320|USB přijímač
+321|USB kabel
+322|Kritická
+323|Nízká
+324|Dobrá
+325|Resetovat
+326|Méně
+327|Všechny akce
+328|Také na {controls}
+329|Změnit akci
+330|Upravit kruh
+331|{name} odebráno
+332|Jiné…
+333|Vypnout po
+334|Efekt
+335|Tlačítka
+336|Klávesy
+337|Standardní klávesy F
+338|Rozložení {os}
+339|Zakázat
+340|Sériové číslo
+341|Zkopírováno
+342|Kolečko
+343|Směr
+344|Citlivost
+345|Režim
+346|Ukazatel
+347|Párování
+348|Odebrat
+349|Bude nutné ho znovu spárovat.
+350|Odebírání…
+351|Odeberte ho v nastavení systému
+352|Nastavení Bluetooth
+353|Resetováno
+354|Výchozí
+355|Resetování…
+356|Resetovat {name}?
+357|Nastavení
+358|Umístěte {name} přetažením
+359|{name} je offline
+360|Stejný kód i tam?
+361|Ano
+362|Ne
+363|Hledání…
+364|Spárovat
+365|Zkusit znovu
+366|Přidat počítač
+367|Otevřete Logi Clone na druhém počítači ve stejné síti.
+368|Jednou stiskněte Easy-Switch pro přepnutí
+369|Zkusit nyní
+370|Zastavit hledání
+371|Odeberte tento počítač také tam.
+372|Zařízení
+373|Připojeno
+374|Bez oprávnění
+375|Nastavení systému
+376|Znovu nainstalujte pravidlo udev a poté znovu připojte přijímač.
+377|Žádný přijímač není připojen
+378|Podržte Easy-Switch, dokud nezačne blikat
+379|Napište toto a stiskněte Enter
+380|Klikněte na tato tlačítka a poté na obě současně
+381|Aplikace
+382|Aktualizuje se opětovným sestavením balíčku
+383|Aktuální
+384|Zkontrolovat
+385|Vyberte spouštěč a akci
+386|Uložit
+387|Přidáno
+388|Přidat
+389|Nový kruh
+390|Obecné
+391|Importovat
+392|Začít s prázdným
+393|Kruh smazán
+394|Nepodařilo se uložit.
+395|Název je již použit.
+396|Střední
+397|Vyzkoušet kruh
+398|Neuloženo. Pro další pokus stiskněte Hotovo.
+399|Posouvání
+400|Flow
+401|Osvětlení
+402|Easy-Switch
+403|Úpravy
+404|Média
+405|Okno
+406|Navigace
+407|Aplikace
+408|Více
+409|Obnovit výchozí
+410|Odebrat zařízení
+411|Kanál {n}
+412|F1–F12 bez držení Fn

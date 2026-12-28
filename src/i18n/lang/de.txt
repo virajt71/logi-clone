@@ -1,0 +1,412 @@
+1|{charge}, lädt
+2|Lädt
+3|Voll
+4|Nicht mit diesem Computer verbunden
+5|Offline
+6|Akku
+7|Nicht verfügbar
+8|Verbindung
+9|Etwas ist schiefgelaufen
+10|Ein unerwarteter Fehler ist aufgetreten.
+11|Neu laden
+12|Fenster minimieren
+13|Minimieren
+14|Fenster schließen
+15|Schließen
+16|Dies ist kein vollständiges Profilpaket: {entry} fehlt.
+17|Dieses Profilpaket ist beschädigt: {entry} kann nicht gelesen werden.
+18|Diese Datei ist leer.
+19|Diese Datei ist zu groß für ein Profilpaket.
+20|Dies ist kein gültiges Profilpaket.
+21|Dieses Profil ist für einen anderen Gerätetyp ({type}).
+22|Dieses Profil wurde nicht von Logi Clone exportiert. Das Ring-Layout von Logi Options+-Dateien kann noch nicht gelesen werden.
+23|Dieses Profilpaket ist beschädigt: Die Ring-Plätze können nicht gelesen werden.
+24|Gestenvoreinstellung
+25|Tastenkürzel
+26|Tasten drücken
+27|Tastenkürzel löschen
+28|Aktionen suchen
+29|Suchen
+30|Keine Ergebnisse
+31|Profile
+32|Globale Einstellungen
+33|{name} entfernen
+34|Anwendung hinzufügen
+35|ABBRECHEN
+36|Anwendungen suchen
+37|BESTÄTIGEN
+38|Tastatur nicht verbunden
+39|Hintergrundbeleuchtung
+40|Automatische Helligkeit
+41|Stufe {n}
+42|Energiesparmodus
+43|Aktionen
+44|Linke/rechte Taste vertauschen
+45|Deaktivierte Tasten
+46|Nicht gekoppelt
+47|Gekoppelt, Name nicht verfügbar
+48|Flüssiges Scrollen
+49|Geschwindigkeit
+50|{name} entfernen?
+51|BLUETOOTH-EINSTELLUNGEN ÖFFNEN
+52|Zurück zur Startseite
+53|Bildschirm {n}
+54|Bildschirmanordnung
+55|{name}: Zum Platzieren ziehen oder die Pfeiltasten verwenden. Umschalt und eine Pfeiltaste verschiebt es an diese Seite.
+56|Mit {name} koppeln
+57|Kopplungscode {code}
+58|Keine Computer gefunden
+59|Dieser Computer
+60|Ein anderer Computer
+61|ERNEUT VERSUCHEN
+62|Verbunden
+63|Tastatur folgt der Maus
+64|Flow ist aus
+65|Neu
+66|Hauptbereich
+67|Smart Actions
+68|Actions Ring
+69|ZURÜCK
+70|Gerät aus- und wieder einschalten
+71|{name} wird gekoppelt…
+72|{name} bestätigen
+73|{name} ist gekoppelt
+74|FERTIG
+75|WEITERES HINZUFÜGEN
+76|Der Empfänger hat kein neues Gerät erkannt
+77|Es wurde kein Gerät gekoppelt
+78|{name} ist bereits gekoppelt
+79|Kopplung fehlgeschlagen
+80|Links
+81|Rechts
+82|{name} ist verbunden
+83|Bluetooth-Einstellungen selbst öffnen
+84|Warten auf Ihr Gerät…
+85|Version {version}
+86|Sprache
+87|Systemsprache verwenden
+88|Niedriger Akkustand
+89|Feststell-/Num-/Rollen-/Fn-Sperre
+90|Mikrofon stummschalten/aktivieren
+91|Tastenkürzel
+92|Zurück zu Smart Actions
+93|Wenn…
+94|Auslöser
+95|Dann…
+96|Schritt {n} entfernen
+97|Beschriftung hinzufügen
+98|Beschriftung
+99|Auslöser-Tastenkürzel
+100|Ausblenden
+101|Ring schließen
+102|System
+103|Zurück
+104|Anwendung auswählen
+105|Keine unterstützten Anwendungen gefunden
+106|Anwendung
+107|Allgemeines Profil
+108|Profil für {name} auswählen
+109|Abbrechen
+110|Profil löschen
+111|Global
+112|{name} löschen
+113|{name}-Profile
+114|Optionen für {name}
+115|Umbenennen
+116|Duplizieren
+117|Exportieren
+118|Löschen
+119|Profil hinzufügen
+120|Profilname
+121|Ring von {name}
+122|Aktion hinzufügen
+123|Platz {n}
+124|Klicken, um Ordner zu öffnen
+125|Zurück zu {name}
+126|Fertig
+127|Aktion entfernen
+128|Rückgängig
+129|Wiederholen
+130|Ring-Optionen
+131|An App anpassen
+132|Größe
+133|Ring-Tastenkürzel
+134|Fügen Sie Strg, Alt oder Super zur Taste hinzu.
+135|{n} Sek.
+136|1 Min.
+137|{n} Min.
+138|Deaktiviert
+139|Muster
+140|Zeitdauer
+141|Helligkeit
+142|Automatisch
+143|{control} auf {device}, in {app}
+144|{control} auf {device}, in allen Anwendungen
+145|{name}-Taste
+146|Radtaste
+147|Mittlere Taste
+148|Radmodus wechseln
+149|Aufgabenansicht
+150|Desktop ein-/ausblenden
+151|Gesten
+152|Spotlight-Effekte
+153|Actions Ring anzeigen
+154|Benachrichtigungen
+155|Desktop hinzufügen
+156|Erweiterter Klick
+157|Helligkeit verringern
+158|Helligkeit erhöhen
+159|Taschenrechner
+160|Zeigergeschwindigkeit ändern
+161|Desktop schließen
+162|Kopieren
+163|Ausschneiden
+164|Desktop links
+165|Desktop rechts
+166|Diktat
+167|Nichts tun
+168|Emoji
+169|Emoji-Menü
+170|Vorwärts
+171|Eingabesprache
+172|Sperren
+173|Fenster maximieren
+174|Lautsprecher stummschalten/aktivieren
+175|Neuer Browser-Tab
+176|Weiter
+177|Anwendung öffnen
+178|Datei öffnen
+179|Ordner öffnen
+180|Webseite öffnen
+181|Einfügen
+182|Wiedergabe/Pause
+183|Zurück
+184|Druck
+185|Rechte Strg
+186|Bildschirmaufnahme
+187|Bildschirmbereich aufnehmen
+188|Bildschirmhelligkeit festlegen
+189|Stopp
+190|Anwendung wechseln
+191|Persönlicher Ordner
+192|Lautstärke verringern
+193|Lautstärke erhöhen
+194|Vergrößern
+195|Verkleinern
+196|Obere Taste
+197|Vorwärtstaste
+198|Zurücktaste
+199|Daumentaste
+200|Daumenrad
+201|Vergrößern/Verkleinern
+202|Horizontales Scrollen
+203|Lautstärke erhöhen/verringern
+204|Zwischen Tabs wechseln
+205|Helligkeit erhöhen/verringern
+206|Hintergrundbeleuchtung verringern
+207|Hintergrundbeleuchtung erhöhen
+208|Kontextmenü
+209|Mikrofon stummschalten/aktivieren
+210|Einfg
+211|Pos1
+212|Bild auf
+213|Ende
+214|Bild ab
+215|HALTEN + NACH LINKS
+216|HALTEN + NACH RECHTS
+217|HALTEN + NACH OBEN
+218|HALTEN + NACH UNTEN
+219|KLICKEN
+220|Virtuelle Desktops
+221|Mediensteuerung
+222|Fensterverwaltung
+223|App-Navigation
+224|Zoomen / Drehen
+225|Schwenken
+226|Fenster anordnen
+227|Benutzerdefiniert
+228|Startmenü
+229|Links andocken
+230|Rechts andocken
+231|Drehen
+232|Zoom zurücksetzen
+233|Num-Sperre
+234|Feststelltaste
+235|Rollen-Sperre
+236|Super-Taste (Meta)
+237|MEDIEN & LAUTSTÄRKE
+238|Systemlautstärke
+239|Stummschalten
+240|Lauter
+241|Leiser
+242|Nächster Titel
+243|Vorheriger Titel
+244|Ton abspielen
+245|ÖFFNEN
+246|Dateimanager
+247|Logi Clone
+248|NAVIGATION
+249|Desktop anzeigen
+250|DIENSTPROGRAMME
+251|Neue Notiz
+252|Bildschirmfoto
+253|KI entdecken
+254|SYSTEM
+255|Bildschirm sperren
+256|Ruhezustand
+257|MAUS
+258|Linksklick
+259|Mittelklick
+260|Rechtsklick
+261|TASTATUR
+262|DATUM UND UHRZEIT
+263|Uhr
+264|Datum
+265|WIDGETS
+266|CPU-Auslastung
+267|ERWEITERT
+268|Befehl ausführen
+269|GERÄTENAVIGATION
+270|Profil wechseln
+271|ORDNER
+272|Ordner
+273|AN APP ANPASSEN
+274|An App anpassen Ein/Aus
+275|Gerät hinzufügen
+276|Aktiv, solange Logi Clone läuft.
+277|Kein Tastenkürzel festgelegt.
+278|Ein anderes Tastenkürzel verwendet diese Tasten bereits. Wählen Sie andere.
+279|Diese Tasten können nicht verwendet werden. Verwenden Sie Buchstaben, Ziffern, F1-F12 oder die Navigationstasten.
+280|Das systemweite Tastenkürzel funktioniert nur unter KDE Plasma.
+281|Gerät
+282|Tastendruck
+283|Text
+284|Verzögerung
+285|Arbeitstag starten
+286|Öffnen Sie Ihre E-Mails, Ihren Kalender und Ihre Notizen gleichzeitig.
+287|An einem Meeting teilnehmen
+288|Öffnen Sie die Meeting-App und schalten Sie das Mikrofon stumm.
+289|E-Mail-Signatur
+290|Fügen Sie Ihre Signatur mit einem Tastendruck ein.
+291|Fokuszeit
+292|Schalten Sie Benachrichtigungen nach einer kurzen Pause stumm.
+293|Statisch
+294|Kontrast
+295|Atmend
+296|Wellen
+297|Reaktion
+298|Zufällig
+299|Bluetooth-Einstellungen können von hier aus nicht geöffnet werden
+300|Bluetooth-Einstellungen konnten nicht geöffnet werden
+301|Hintergrundbeleuchtung: Konnte nicht von der Tastatur gelesen werden
+302|Ein Zurücksetzen läuft bereits
+303|Die Maus ist nicht verbunden
+304|Die Tastatur ist nicht verbunden
+305|Die Einstellungen konnten nicht gespeichert werden
+306|Die Änderung konnte nicht gesendet werden
+307|Die Anfrage konnte nicht gesendet werden
+308|Der Geräte-Helper läuft nicht
+309|Die Datei konnte nicht geöffnet werden.
+310|Ein
+311|Aus
+312|Keine
+313|Invertiert
+314|Standard
+315|Standard
+316|Freilauf
+317|Rasterung
+318|Klein
+319|Groß
+320|USB-Empfänger
+321|USB-Kabel
+322|Kritisch
+323|Niedrig
+324|Gut
+325|Zurücksetzen
+326|Weniger
+327|Alle Aktionen
+328|Auch auf {controls}
+329|Aktion ändern
+330|Ring bearbeiten
+331|{name} entfernt
+332|Andere…
+333|Ausschalten nach
+334|Effekt
+335|Maustasten
+336|Tasten
+337|Standard-F-Tasten
+338|{os}-Layout
+339|Deaktivieren
+340|Seriennummer
+341|Kopiert
+342|Scrollrad
+343|Richtung
+344|Empfindlichkeit
+345|Modus
+346|Zeiger
+347|Kopplung
+348|Entfernen
+349|Es muss erneut gekoppelt werden.
+350|Wird entfernt…
+351|In den Systemeinstellungen entfernen
+352|Bluetooth-Einstellungen
+353|Zurückgesetzt
+354|Standardwerte
+355|Wird zurückgesetzt…
+356|{name} zurücksetzen?
+357|Einstellungen
+358|{name} zum Platzieren ziehen
+359|{name} ist offline
+360|Gleicher Code dort?
+361|Ja
+362|Nein
+363|Suche…
+364|Koppeln
+365|Erneut versuchen
+366|Computer hinzufügen
+367|Logi Clone auf dem anderen Computer im selben Netzwerk öffnen.
+368|Einmal Easy-Switch dorthin drücken
+369|Jetzt versuchen
+370|Suche stoppen
+371|Diesen Computer dort ebenfalls entfernen.
+372|Geräte
+373|Angeschlossen
+374|Keine Berechtigung
+375|Systemeinstellungen
+376|Die udev-Regel neu installieren, dann den Empfänger neu einstecken.
+377|Kein Empfänger angeschlossen
+378|Easy-Switch gedrückt halten, bis es blinkt
+379|Dies eingeben, dann Eingabetaste drücken
+380|Diese anklicken, dann beide Tasten zusammen
+381|App
+382|Durch Neuerstellen des Pakets aktualisiert
+383|Auf dem neuesten Stand
+384|Prüfen
+385|Auslöser und Aktion wählen
+386|Speichern
+387|Hinzugefügt
+388|Hinzufügen
+389|Neuer Ring
+390|Allgemein
+391|Importieren
+392|Leer starten
+393|Ring gelöscht
+394|Konnte nicht gespeichert werden.
+395|Name wird bereits verwendet.
+396|Mittel
+397|Ring ausprobieren
+398|Nicht gespeichert. Fertig drücken, um es erneut zu versuchen.
+399|Scrollen
+400|Flow
+401|Licht
+402|Easy-Switch
+403|Bearbeiten
+404|Medien
+405|Fenster
+406|Navigieren
+407|Apps
+408|Mehr
+409|Standard wiederherstellen
+410|Gerät entfernen
+411|Kanal {n}
+412|F1–F12 ohne gedrückte Fn-Taste

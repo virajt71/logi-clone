@@ -13,598 +13,400 @@
 13|Minimize
 14|Close window
 15|Close
-16|Not part of this recreation
-17|This is not a complete profile package: {entry} is missing.
-18|This profile package is damaged: {entry} cannot be read.
-19|This file is empty.
-20|This file is too large to be a profile package.
-21|This is not a valid profile package.
-22|This profile is for another device type ({type}).
-23|This profile was not exported by Logi Clone. The ring layout of Logi Options+ files cannot be read yet.
-24|This profile package is damaged: its ring slots cannot be read.
-25|NEW
-26|Custom gestures
-27|{action} is already used on {controls}.
-28|KEEP
-29|UNDO
-30|Choose a preset or select custom to create your own.
-31|Gesture preset
-32|Press key combination to assign shortcut (Eg. 'Ctrl + C' for Copy)
-33|Keyboard shortcut
-34|Press keys
-35|Clear shortcut
-36|Actions Ring is a customizable digital extension of your device that gives you access to tools, profiles and more in one press.
-37|CONFIGURE ACTIONS RING
-38|Search actions
-39|Search
-40|RESULTS
-41|No results
-42|RECOMMENDED
-43|SMART ACTIONS
-44|Create Smart Actions
-45|OTHER ACTIONS
-46|Profiles
-47|Global settings
-48|Remove {name}
-49|Add application
-50|ADD APPLICATION
-51|Remove custom settings?
-52|This will permanently remove custom settings for the app {name}.
-53|REMOVE
-54|CANCEL
-55|Customize the buttons for your favorite applications to be even more efficient.
-56|Search applications
-57|ALL APPLICATIONS
-58|ADD OTHER APPLICATION
-59|CONFIRM
-60|DISCARD
-61|Keyboard not connected
-62|Modify Settings
-63|Close panel
-64|The settings shown are what the keyboard reports.
-65|Backlighting
-66|Backlighting Duration
-67|This duration may affect the length of your device's battery life.
-68|This duration will use a moderate amount of battery life.
-69|This duration optimizes power consumption for longer battery life.
-70|Automatic Brightness
-71|MANUAL BRIGHTNESS
-72|Level {n}
-73|Disabling automatic brightness may impact the visibility of keys in certain environments
-74|Battery saving mode
-75|Automatically turns off backlighting when battery level drops below 10%.
-76|Backlighting Effects
-77|Choose between different backlighting effects for your keyboard by pressing "Fn + Lightbulb" keys or choose from the list below
-78|PATTERN
-79|This will restore both brightness and backlighting to defaults
-80|RESET BACKLIGHTING
-81|Actions
-82|Select Applications
-83|Device configured
-84|Success! You can now customize the buttons for the added applications.
-85|CONTINUE
-86|ABOUT
-87|Serial number: {serial}
-88|COPIED
-89|COPY
-90|GENERAL
-91|Swap left/right buttons
-92|Always keep the keyboard in {os} layout
-93|Use F1, F2, etc. keys as standard function keys
-94|Press Fn + Esc to toggle this setting anytime.
-95|Disabled keys
-96|Check the keys you want to disable.
-97|(this keyboard cannot disable it)
-98|Applying…
-99|Connect the keyboard to change these.
-100|The boxes show what the keyboard last reported.
-101|OTHER
-102|Not paired
-103|Paired, name unavailable
-104|Pairing information is unavailable. Check that the keyboard is connected.
-105|CONFIGURE
-106|Back to Easy-Switch
-107|Active channel
-108|Link compatible devices
-109|Link your mouse and other devices so they switch together when you use your keyboard's Easy-Switch keys.
-110|Learn more
-111|COMPATIBLE DEVICES
-112|No compatible devices found!
-113|We weren't able to locate any compatible devices connected to your computer. Please check they're connected and try again
-114|{name} cannot be remapped on this keyboard
-115|Scroll direction
-116|Smooth scrolling
-117|With smooth scrolling, web pages glide across your screen smoothly making it easy to read and navigate them.
-118|Automatically switches the scroll wheel from line-by-line scrolling to hyper-fast scrolling when you scroll faster.
-119|SENSITIVITY VALUE
-120|SCROLL MODE
-121|Speed
-122|Pointer speed
-123|Success! You can now customize the settings for the added applications.
-124|It is connected over Bluetooth. Remove it in System Settings, under Bluetooth.
-125|It is connected by cable. Unplug it; if it is also paired over Bluetooth, remove it in System Settings, under Bluetooth.
-126|It is not connected through a Bolt or Unifying receiver. Remove it in your system settings.
-127|Remove device
-128|The device will not be reconnected automatically. You will have to pair the device again to use it.
-129|REMOVE DEVICE
-130|Connect the mouse to remove it.
-131|Connect the keyboard to remove it.
-132|The mouse has not been removed.
-133|The keyboard has not been removed.
-134|Remove {name}?
-135|{name} stops working through its {receiver} receiver at once and will not reconnect automatically. It must be paired again before use.
-136|You can pair it again from Add device on the home screen. Have another way to point until you have.
-137|You can pair it again from Add device on the home screen. Have another way to type until you have.
-138|REMOVING…
-139|{name} cannot be removed here
-140|OPEN BLUETOOTH SETTINGS
-141|CLOSE
-142|Restore to Default
-143|Restore this device’s settings to their defaults.
-144|RESET TO DEFAULT SETTINGS
-145|Connect the mouse to reset it.
-146|Connect the keyboard to reset it.
-147|Restoring defaults…
-148|{name} is back to its default settings.
-149|Not everything could be reset:
-150|Restore {name} to its defaults?
-151|It stays paired. Your other devices and your Actions Ring profiles are not changed.
-152|RESET
-153|Back to Home
-154|Display {n}
-155|Flow is off. The arrangement and the pairing are kept.
-156|Drag {name} once to turn crossing on.
-157|{name} is offline. The pointer stops at the shared edge.
-158|A computer's screens appear once it connects.
-159|Screen arrangement
-160|{name}: drag, or use the arrow keys, to place it. Shift and an arrow moves it to that side.
-161|Drag a screen to any edge
-162|Add a computer
-163|Pair with {name}
-164|Check that this code is also shown on {name}.
-165|Pairing code {code}
-166|CODES MATCH
-167|DON'T MATCH
-168|Use one mouse and keyboard on two computers
-169|No computers found
-170|Check the steps below on the other computer, then try again.
-171|This computer
-172|Another computer
-173|Searching. This can take up to a minute.
-174|PAIR
-175|TRY AGAIN
-176|ADD COMPUTER
-177|Open Logi Clone on it
-178|Join the same network
-179|Pair the mouse on another channel
-180|Connected
-181|Channel {n}
-182|Check that it is awake, on this network and running Logi Clone.
-183|Switch the mouse to {name} once with its Easy-Switch button, then back.
-184|Keyboard follows the mouse
-185|TRY NOW
-186|Waiting for {name}
-187|One mouse and keyboard, across your computers
-188|Flow is on
-189|Flow is off
-190|DISMISS
-191|Mouse here
-192|Mouse away
-193|Keyboard here
-194|Keyboard away
-195|You are controlling this one
-196|The mouse is on another computer
-197|New
-198|STOP SEARCHING
-199|The pointer will stop at the shared edge. The mouse stays paired to both computers.
-200|Before adding it again, remove this computer on {name} too.
-201|Main
-202|ADD DEVICE
-203|Smart Actions
-204|Actions Ring
-205|Application Settings
-206|Add a device
-207|Choose how the mouse or keyboard will connect.
-208|Logi receiver
-209|Receiver plugged in
-210|Receiver found, but it cannot be opened
-211|You do not have permission to use this receiver. Install Logi Clone’s udev rule (the package does), then unplug the receiver and plug it in again.
-212|No receiver detected. Plug in a Logi Bolt or Unifying receiver and it appears here.
-213|Pair in your system’s Bluetooth settings
-214|BACK
-215|Switch the device off, then on
-216|Searching with {name}…
-217|Pairing {name}…
-218|Keep the device on and close by.
-219|Confirm {name}
-220|{name} is paired
-221|DONE
-222|ADD ANOTHER
-223|It is connected through your {name} receiver.
-224|The receiver heard no new device
-225|Press TRY AGAIN, then switch the device off and on with its power switch while it searches.
-226|Holding Easy-Switch until it blinks does not reach a Unifying receiver.
-227|No device was paired
-228|The receiver stopped waiting. Put the device into pairing mode, then try again.
-229|{name} is already paired
-230|It connected through this receiver. Nothing new was paired.
-231|Pairing failed
-232|Type this on the keyboard you are pairing, then press Enter.
-233|Click these on the mouse you are pairing, in order, then both buttons together.
-234|Left
-235|Right
-236|{name} is connected
-237|It is connected over Bluetooth.
-238|Open Bluetooth settings yourself
-239|Waiting for your device…
-240|Pair the device in your system’s Bluetooth settings.
-241|Pair and connect the device in the Bluetooth window. It shows up here by itself.
-242|Version {version}
-243|You have the latest version!
-244|CHECK FOR UPDATE
-245|Automatically install software updates
-246|Release notes
-247|See what changed in this version.
-248|VIEW RELEASE NOTES
-249|Language
-250|Use system language
-251|Feedback
-252|Tell us what you think of the app.
-253|SHARE GENERAL FEEDBACK
-254|RATE NOW
-255|SHARE BETA FEEDBACK
-256|Support
-257|Get help with a problem.
-258|REPORT ISSUES / REQUEST SUPPORT
-259|BLUETOOTH CONNECTIVITY ISSUES REPORT
-260|Run Logi Plugin Service in the background
-261|Logi Plugin Service: not included in this recreation
-262|RESTART LOGI PLUGIN SERVICE
-263|On-Screen Overlay
-264|New Action Picker
-265|Star ratings
-266|Warn if Logi Plugin Service is needed
-267|OVERLAYS
-268|Low battery
-269|Caps/Num/Scroll/Fn lock
-270|Mic mute/unmute
-271|Share usage data for
-272|Nothing is collected or sent.
-273|Analytics
-274|Recommendations
-275|End User License Agreement
-276|READ THE AGREEMENT
-277|Shortcut
-278|Back to Smart Actions
-279|If…
-280|Add trigger
-281|Trigger
-282|Then…
-283|Add action
-284|Remove step {n}
-285|Add label
-286|Label
-287|Choose a trigger and at least one action before saving.
-288|Smart Actions do not run in this recreation
-289|TRY IT
-290|SAVE
-291|Use up to 3 modifier keys (Ctrl, Alt, Shift) and one other key. This shortcut will override OS shortcut.
-292|Trigger shortcut
-293|Search Smart Actions
-294|Import is not built yet
-295|IMPORT
-296|CREATE
-297|Dismiss
-298|ADDED
-299|ADD
-300|Sort
-301|Most Recent
-302|Name
-303|If {trigger}
-304|No Smart Actions yet
-305|FEATURE TOUR
-306|FEEDBACK
-307|Close the ring
-308|ALL ACTIONS
-309|Marketplace
-310|The marketplace is not part of this recreation
-311|search any action…
-312|Plugin settings
-313|INSTALLED PLUGINS
-314|FIND MORE FROM MARKETPLACE
-315|Plugin Settings
-316|System
-317|Show less
-318|Show more
-319|HOMEPAGE
-320|Back
-321|EXIT
-322|Add New Profile for Actions Ring
-323|GENERAL PROFILE
-324|APPLICATION PROFILE
-325|IMPORT PROFILE
-326|Select application
-327|No supported applications found
-328|Choose an application to link with this profile.
-329|Application
-330|General profile
-331|Choose a profile for {name}
-332|No profiles for this app yet
-333|START WITH A BLANK PROFILE
-334|Delete “{name}”?
-335|This is the ring for the {details}. Its actions will be lost.
-336|This clears the Actions Ring assignment of the {control} only, which goes back to its own function ({action}). Other rings are not changed.
-337|This clears the Actions Ring assignment of the {control} key only, which goes back to its own function ({action}). Other rings are not changed.
-338|The actions on this profile’s ring will be lost.
-339|The profile could not be deleted. Try again or cancel.
-340|Cancel
-341|Delete profile
-342|Global
-343|Delete {name}
-344|{name} profiles
-345|Options for {name}
-346|Rename
-347|Duplicate
-348|Export
-349|Delete
-350|ADD PROFILE
-351|Add Profile
-352|The profile could not be saved there.
-353|Rename your Profile
-354|Give your profile a name.
-355|Profile name
-356|Another profile already has this name. Choose a different one.
-357|Ring of {name}
-358|Add an action
-359|Slot {n}
-360|Click to open folder
-361|Back to {name}
-362|Back to Actions Ring
-363|Done
-364|Your changes could not be saved. They are still here: press Done to try again.
-365|Runs “{action}” from the ring.
-366|Remove action
-367|Undo
-368|Redo
-369|Ring options
-370|Adapt to App
-371|Automatically adapt device settings based on the active application
-372|Drag an action onto the ring, or select a slot and click an action.
-373|Click an action to put it in slot {n}.
-374|CUSTOMIZE RING
-375|APPEARANCE
-376|Size
-377|How large the ring opens.
-378|SHORTCUT
-379|Open Actions Ring at your cursor with a keyboard shortcut. Shortcuts should consist of at least 1 modifier key and 1 other key. For example: Ctrl+T, Ctrl+Alt+A
-380|Ring keyboard shortcut
-381|Press key combination
-382|Add Ctrl, Alt or Super to the key.
-383|TRY THE RING
-384|{n} sec
-385|1 min
-386|{n} mins
-387|Disabled
-388|Pattern
-389|Time Duration
-390|Brightness
-391|Auto
-392|{control} on {device}, in {app}
-393|{control} on {device}, in all applications
-394|{name} key
-395|Wheel button
-396|Middle button
-397|Shift wheel mode
-398|Task view
-399|Show/hide desktop
-400|Gestures
-401|Spotlight Effects
-402|Show Actions Ring
-403|Notifications
-404|Add desktop
-405|Advanced click
-406|Brightness down
-407|Brightness up
-408|Calculator
-409|Change pointer speed
-410|Close desktop
-411|Copy
-412|Cut
-413|Desktop left
-414|Desktop right
-415|Dictation
-416|Do nothing
-417|Emoji
-418|Emojis menu
-419|Forward
-420|Input language
-421|Lock
-422|Maximize window
-423|Mute/Unmute speaker
-424|New browser tab
-425|Next
-426|Open application
-427|Open file
-428|Open folder
-429|Open web page
-430|Paste
-431|Play/Pause
-432|Previous
-433|Print screen
-434|Right Ctrl
-435|Screen capture
-436|Screenshot area
-437|Set screen brightness
-438|Stop
-439|Switch application
-440|Home folder
-441|Volume down
-442|Volume up
-443|Zoom in
-444|Zoom out
-445|Top button
-446|Forward button
-447|Back button
-448|Thumb button
-449|Thumb wheel
-450|Zoom in/out
-451|Horizontal scroll
-452|Volume up/down
-453|Navigate between tabs
-454|Brightness up/down
-455|Backlight down
-456|Backlight up
-457|Context menu
-458|Mute/Unmute microphone
-459|Insert
-460|Home
-461|Page up
-462|End
-463|Page down
-464|HOLD + MOVE LEFT
-465|HOLD + MOVE RIGHT
-466|HOLD + MOVE UP
-467|HOLD + MOVE DOWN
-468|CLICK
-469|Virtual desktops
-470|Media controls
-471|Window management
-472|App navigation
-473|Zoom / Rotate
-474|Pan
-475|Arrange windows
-476|Custom
-477|Start menu
-478|Snap left
-479|Snap right
-480|Rotate
-481|Zoom reset
-482|Num lock
-483|Caps lock
-484|Scroll lock
-485|Super (Meta) key
-486|System Actions
-487|MEDIA & VOLUME
-488|System Volume
-489|Toggle Mute
-490|Volume Up
-491|Volume Down
-492|Next Track
-493|Previous Track
-494|Play Sound
-495|OPEN
-496|File Manager
-497|Logi Clone
-498|NAVIGATION
-499|Show desktop
-500|UTILITIES
-501|New Note
-502|Screenshot
-503|Explore AI
-504|SYSTEM
-505|Lock Screen
-506|Sleep
-507|MOUSE
-508|Left click
-509|Middle click
-510|Right click
-511|KEYBOARD
-512|DATE AND TIME
-513|Clock
-514|Date
-515|WIDGETS
-516|CPU usage
-517|ADVANCED
-518|Run command
-519|DEVICE NAVIGATION
-520|Switch Profile
-521|FOLDERS
-522|Folder
-523|ADAPT TO APP
-524|Adapt to App On/Off
-525|BUTTONS
-526|POINT AND SCROLL
-527|FLOW
-528|SETTINGS
-529|KEYS
-530|BACKLIGHTING
-531|EASY-SWITCH
-532|Add Device
-533|TEMPLATES
-534|MANAGE
-535|LAYOUT
-536|FEEDBACK & SUPPORT
-537|LOGI SERVICES
-538|BETA FEATURES
-539|NOTIFICATIONS
-540|PRIVACY & DATA
-541|Active while Logi Clone is running.
-542|No shortcut set.
-543|Another shortcut already uses these keys. Choose different ones.
-544|These keys cannot be used. Use letters, digits, F1-F12 or the navigation keys.
-545|The system-wide shortcut works on KDE Plasma only.
-546|The system-wide shortcut could not be set.
-547|Device
-548|Keystroke
-549|Text
-550|Delay
-551|Start the workday
-552|Productivity
-553|Open your mail, calendar and notes together.
-554|Join a meeting
-555|Meetings
-556|Open the meeting app and mute the microphone.
-557|Email signature
-558|Writing
-559|Type your signature in one press.
-560|Focus time
-561|Silence notifications after a short pause.
-562|All
-563|Scroll wheel
-564|Static
-565|Contrast
-566|Breathing
-567|Waves
-568|Reaction
-569|Random
-570|Good Morning
-571|Good Afternoon
-572|Good Evening
-573|Start from a template, then make it your own.
-574|Your saved Smart Actions are listed here.
-575|Turn the mouse or keyboard on.
-576|Hold an Easy-Switch button, or the pairing button, until its light blinks quickly.
-577|Keep it close to the receiver.
-578|Now, while this screen is waiting, switch the mouse or keyboard off.
-579|Switch it on again, close to the receiver.
-580|Holding Easy-Switch until it blinks is not enough: that is for Bluetooth and Bolt.
-581|Bluetooth settings cannot be opened from here
-582|Bluetooth settings could not be opened
-583|No updates: this recreation is updated by rebuilding its package.
-584|Button and thumb wheel assignments, pointer speed, scrolling, SmartShift, the left/right swap and this mouse’s application profiles go back to their defaults.
-585|Key assignments, backlighting, disabled keys, the layout and function key switches and this keyboard’s application profiles go back to their defaults.
-586|Backlighting: it could not be read from the keyboard
-587|A reset is already running
-588|The mouse is not connected
-589|The keyboard is not connected
-590|The settings could not be saved
-591|The change could not be sent
-592|The request could not be sent
-593|The device helper is not running
-594|The file could not be opened.
-595|On
-596|Off
-597|None
-598|Inverted
-599|Standard
-600|Default
-601|Free spin
-602|Ratchet
-603|Small
-604|Medium (Default)
-605|Large
-606|USB receiver
-607|USB cable
-608|Critical
-609|Low
-610|Good
+16|This is not a complete profile package: {entry} is missing.
+17|This profile package is damaged: {entry} cannot be read.
+18|This file is empty.
+19|This file is too large to be a profile package.
+20|This is not a valid profile package.
+21|This profile is for another device type ({type}).
+22|This profile was not exported by Logi Clone. The ring layout of Logi Options+ files cannot be read yet.
+23|This profile package is damaged: its ring slots cannot be read.
+24|Gesture preset
+25|Keyboard shortcut
+26|Press keys
+27|Clear shortcut
+28|Search actions
+29|Search
+30|No results
+31|Profiles
+32|Global settings
+33|Remove {name}
+34|Add application
+35|CANCEL
+36|Search applications
+37|CONFIRM
+38|Keyboard not connected
+39|Backlighting
+40|Automatic Brightness
+41|Level {n}
+42|Battery saving mode
+43|Actions
+44|Swap left/right buttons
+45|Disabled keys
+46|Not paired
+47|Paired, name unavailable
+48|Smooth scrolling
+49|Speed
+50|Remove {name}?
+51|OPEN BLUETOOTH SETTINGS
+52|Back to Home
+53|Display {n}
+54|Screen arrangement
+55|{name}: drag, or use the arrow keys, to place it. Shift and an arrow moves it to that side.
+56|Pair with {name}
+57|Pairing code {code}
+58|No computers found
+59|This computer
+60|Another computer
+61|TRY AGAIN
+62|Connected
+63|Keyboard follows the mouse
+64|Flow is off
+65|New
+66|Main
+67|Smart Actions
+68|Actions Ring
+69|BACK
+70|Switch the device off, then on
+71|Pairing {name}…
+72|Confirm {name}
+73|{name} is paired
+74|DONE
+75|ADD ANOTHER
+76|The receiver heard no new device
+77|No device was paired
+78|{name} is already paired
+79|Pairing failed
+80|Left
+81|Right
+82|{name} is connected
+83|Open Bluetooth settings yourself
+84|Waiting for your device…
+85|Version {version}
+86|Language
+87|Use system language
+88|Low battery
+89|Caps/Num/Scroll/Fn lock
+90|Mic mute/unmute
+91|Shortcut
+92|Back to Smart Actions
+93|If…
+94|Trigger
+95|Then…
+96|Remove step {n}
+97|Add label
+98|Label
+99|Trigger shortcut
+100|Dismiss
+101|Close the ring
+102|System
+103|Back
+104|Select application
+105|No supported applications found
+106|Application
+107|General profile
+108|Choose a profile for {name}
+109|Cancel
+110|Delete profile
+111|Global
+112|Delete {name}
+113|{name} profiles
+114|Options for {name}
+115|Rename
+116|Duplicate
+117|Export
+118|Delete
+119|Add Profile
+120|Profile name
+121|Ring of {name}
+122|Add an action
+123|Slot {n}
+124|Click to open folder
+125|Back to {name}
+126|Done
+127|Remove action
+128|Undo
+129|Redo
+130|Ring options
+131|Adapt to App
+132|Size
+133|Ring keyboard shortcut
+134|Add Ctrl, Alt or Super to the key.
+135|{n} sec
+136|1 min
+137|{n} mins
+138|Disabled
+139|Pattern
+140|Time Duration
+141|Brightness
+142|Auto
+143|{control} on {device}, in {app}
+144|{control} on {device}, in all applications
+145|{name} key
+146|Wheel button
+147|Middle button
+148|Shift wheel mode
+149|Task view
+150|Show/hide desktop
+151|Gestures
+152|Spotlight Effects
+153|Show Actions Ring
+154|Notifications
+155|Add desktop
+156|Advanced click
+157|Brightness down
+158|Brightness up
+159|Calculator
+160|Change pointer speed
+161|Close desktop
+162|Copy
+163|Cut
+164|Desktop left
+165|Desktop right
+166|Dictation
+167|Do nothing
+168|Emoji
+169|Emojis menu
+170|Forward
+171|Input language
+172|Lock
+173|Maximize window
+174|Mute/Unmute speaker
+175|New browser tab
+176|Next
+177|Open application
+178|Open file
+179|Open folder
+180|Open web page
+181|Paste
+182|Play/Pause
+183|Previous
+184|Print screen
+185|Right Ctrl
+186|Screen capture
+187|Screenshot area
+188|Set screen brightness
+189|Stop
+190|Switch application
+191|Home folder
+192|Volume down
+193|Volume up
+194|Zoom in
+195|Zoom out
+196|Top button
+197|Forward button
+198|Back button
+199|Thumb button
+200|Thumb wheel
+201|Zoom in/out
+202|Horizontal scroll
+203|Volume up/down
+204|Navigate between tabs
+205|Brightness up/down
+206|Backlight down
+207|Backlight up
+208|Context menu
+209|Mute/Unmute microphone
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|HOLD + MOVE LEFT
+216|HOLD + MOVE RIGHT
+217|HOLD + MOVE UP
+218|HOLD + MOVE DOWN
+219|CLICK
+220|Virtual desktops
+221|Media controls
+222|Window management
+223|App navigation
+224|Zoom / Rotate
+225|Pan
+226|Arrange windows
+227|Custom
+228|Start menu
+229|Snap left
+230|Snap right
+231|Rotate
+232|Zoom reset
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Super (Meta) key
+237|MEDIA & VOLUME
+238|System Volume
+239|Toggle Mute
+240|Volume Up
+241|Volume Down
+242|Next Track
+243|Previous Track
+244|Play Sound
+245|OPEN
+246|File Manager
+247|Logi Clone
+248|NAVIGATION
+249|Show desktop
+250|UTILITIES
+251|New Note
+252|Screenshot
+253|Explore AI
+254|SYSTEM
+255|Lock Screen
+256|Sleep
+257|MOUSE
+258|Left click
+259|Middle click
+260|Right click
+261|KEYBOARD
+262|DATE AND TIME
+263|Clock
+264|Date
+265|WIDGETS
+266|CPU usage
+267|ADVANCED
+268|Run command
+269|DEVICE NAVIGATION
+270|Switch Profile
+271|FOLDERS
+272|Folder
+273|ADAPT TO APP
+274|Adapt to App On/Off
+275|Add Device
+276|Active while Logi Clone is running.
+277|No shortcut set.
+278|Another shortcut already uses these keys. Choose different ones.
+279|These keys cannot be used. Use letters, digits, F1-F12 or the navigation keys.
+280|The system-wide shortcut works on KDE Plasma only.
+281|Device
+282|Keystroke
+283|Text
+284|Delay
+285|Start the workday
+286|Open your mail, calendar and notes together.
+287|Join a meeting
+288|Open the meeting app and mute the microphone.
+289|Email signature
+290|Type your signature in one press.
+291|Focus time
+292|Silence notifications after a short pause.
+293|Static
+294|Contrast
+295|Breathing
+296|Waves
+297|Reaction
+298|Random
+299|Bluetooth settings cannot be opened from here
+300|Bluetooth settings could not be opened
+301|Backlighting: it could not be read from the keyboard
+302|A reset is already running
+303|The mouse is not connected
+304|The keyboard is not connected
+305|The settings could not be saved
+306|The change could not be sent
+307|The request could not be sent
+308|The device helper is not running
+309|The file could not be opened.
+310|On
+311|Off
+312|None
+313|Inverted
+314|Standard
+315|Default
+316|Free spin
+317|Ratchet
+318|Small
+319|Large
+320|USB receiver
+321|USB cable
+322|Critical
+323|Low
+324|Good
+325|Reset
+326|Fewer
+327|All actions
+328|Also on {controls}
+329|Change action
+330|Edit ring
+331|{name} removed
+332|Other…
+333|Turn off after
+334|Effect
+335|Buttons
+336|Keys
+337|Standard F keys
+338|{os} layout
+339|Disable
+340|Serial number
+341|Copied
+342|Wheel
+343|Direction
+344|Sensitivity
+345|Mode
+346|Pointer
+347|Pairing
+348|Remove
+349|You will need to pair it again.
+350|Removing…
+351|Remove it in system settings
+352|Bluetooth settings
+353|Reset done
+354|Defaults
+355|Resetting…
+356|Reset {name}?
+357|Settings
+358|Drag {name} to place it
+359|{name} is offline
+360|Same code there?
+361|Yes
+362|No
+363|Searching…
+364|Pair
+365|Try again
+366|Add computer
+367|Open Logi Clone on the other computer, on the same network.
+368|Press Easy-Switch to it once
+369|Try now
+370|Stop searching
+371|Remove this computer there too.
+372|Devices
+373|Plugged in
+374|No permission
+375|System settings
+376|Reinstall the udev rule, then replug the receiver.
+377|No receiver plugged in
+378|Hold Easy-Switch until it blinks
+379|Type this, then press Enter
+380|Click these, then both buttons together
+381|App
+382|Updated by rebuilding the package
+383|Up to date
+384|Check
+385|Pick a trigger and an action
+386|Save
+387|Added
+388|Add
+389|New ring
+390|General
+391|Import
+392|Start blank
+393|Ring deleted
+394|Could not save.
+395|Name already used.
+396|Medium
+397|Try the ring
+398|Not saved. Press Done to try again.
+399|Scroll
+400|Flow
+401|Light
+402|Easy-Switch
+403|Editing
+404|Media
+405|Window
+406|Navigate
+407|Apps
+408|More
+409|Restore defaults
+410|Remove device
+411|Channel {n}
+412|F1–F12 without holding Fn

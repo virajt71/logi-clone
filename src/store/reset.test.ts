@@ -16,7 +16,7 @@ const backlight = {
 const mouse: ConnectedDevice = { id: 'm', kind: 'mouse', name: 'MX Master 3', connection: 'unifying', online: true, battery: null };
 const keyboard: ConnectedDevice = {
   id: 'k', kind: 'keyboard', name: 'MX Mechanical', connection: 'bolt', online: true, battery: null,
-  keyboard: { serial: null, hosts: null, remappable: [], disableable: ['caps-lock'], disabled: ['caps-lock'], backlight }
+  keyboard: { serial: null, hosts: null, remappable: [], disableable: ['caps-lock'], disabled: ['caps-lock'], standardFKeys: true, osLayout: false, backlight }
 };
 
 function customise() {
@@ -25,7 +25,7 @@ function customise() {
   setPointScroll(GLOBAL, { pointerSpeed: 90 });
   keyboardKeys.assign(GLOBAL, 'f9', { action: 'Copy' });
   setBacklight({ pattern: 'Waves' });
-  update({ swapButtons: true, standardFKeys: true, disabledKeys: ['Caps lock'] });
+  update({ swapButtons: true, disabledKeys: ['Caps lock'] });
   ensureRings();
 }
 
@@ -40,7 +40,7 @@ it('resets the mouse alone, and keeps the ring its button opened', async () => {
   expect(resetMouse).toHaveBeenCalledWith('m');
   expect(mouseButtons.use.getState()).toMatchObject({ apps: [], profiles: {} });
   expect(settingsOf(usePointScroll.getState(), GLOBAL).pointerSpeed).toBe(50);
-  expect(useDeviceSettings.getState()).toMatchObject({ swapButtons: false, standardFKeys: true, disabledKeys: ['Caps lock'] });
+  expect(useDeviceSettings.getState()).toMatchObject({ swapButtons: false, disabledKeys: ['Caps lock'] });
   expect(keyboardKeys.use.getState().profiles[GLOBAL]?.f9?.action).toBe('Copy');
   expect(useBacklight.getState().pattern).toBe('Waves');
   expect(useRing.getState().profiles).toEqual(rings);
@@ -48,12 +48,13 @@ it('resets the mouse alone, and keeps the ring its button opened', async () => {
 
 it('resets the keyboard alone and writes its defaults to it', async () => {
   customise();
-  const bridge = { setBacklight: vi.fn(async () => null), setDisabledKeys: vi.fn(async () => null) };
+  const bridge = { setBacklight: vi.fn(async () => null), setDisabledKeys: vi.fn(async () => null), setKeyboardOption: vi.fn(async () => null) };
   vi.stubGlobal('window', { deviceBridge: bridge });
   expect(await restoreDefaults('keyboard', keyboard)).toEqual([]);
   expect(bridge.setBacklight).toHaveBeenCalledWith({ on: true, effect: 0, duration: 30, batterySaving: true, auto: true });
   expect(bridge.setDisabledKeys).toHaveBeenCalledWith([]);
-  expect(useDeviceSettings.getState()).toMatchObject({ swapButtons: true, standardFKeys: false, disabledKeys: [] });
+  expect(useDeviceSettings.getState()).toMatchObject({ swapButtons: true, disabledKeys: [] });
+  expect(bridge.setKeyboardOption).toHaveBeenCalledWith({ standardFKeys: false, osLayout: true });
   expect(keyboardKeys.use.getState().profiles).toEqual({});
   expect(mouseButtons.use.getState().apps).toEqual(['Brave']);
   expect(settingsOf(usePointScroll.getState(), GLOBAL).pointerSpeed).toBe(90);
@@ -64,7 +65,8 @@ it('says what failed, keeps what the keyboard still has, and takes one request a
   let answer: (error: string | null) => void = () => {};
   const bridge = {
     setBacklight: vi.fn(() => new Promise<string | null>((r) => { answer = r; })),
-    setDisabledKeys: vi.fn(async () => 'The keyboard refused to enable those keys')
+    setDisabledKeys: vi.fn(async () => 'The keyboard refused to enable those keys'),
+    setKeyboardOption: vi.fn(async () => null)
   };
   vi.stubGlobal('window', { deviceBridge: bridge });
   const first = restoreDefaults('keyboard', keyboard);

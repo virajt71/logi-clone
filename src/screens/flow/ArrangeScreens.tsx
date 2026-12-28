@@ -87,11 +87,11 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
   const offline = placed.find((p) => !p.peer.connected)?.peer;
   const open = edges.find((e) => e.live);
   const unplaced = placed.find((p) => p.peer.connected && !p.peer.offset)?.peer;
-  const status = !enabled ? { tone: 'muted', text: t('Flow is off. The arrangement and the pairing are kept.') }
-    : unplaced ? { tone: 'warn', text: t('Drag {name} once to turn crossing on.', { name: unplaced.name }) }
+  const status = !enabled ? { tone: 'muted', text: t('Flow is off') }
+    : unplaced ? { tone: 'warn', text: t('Drag {name} to place it', { name: unplaced.name }) }
     : open ? null
-    : offline ? { tone: 'warn', text: t('{name} is offline. The pointer stops at the shared edge.', { name: offline.name }) }
-    : { tone: 'muted', text: t("A computer's screens appear once it connects.") };
+    : offline ? { tone: 'warn', text: t('{name} is offline', { name: offline.name }) }
+    : null;
 
   return (
     <div className="flow-stage">
@@ -139,7 +139,6 @@ export function ArrangeScreens({ screens, peers, onPlace, enabled, notice }: {
           </g>
         ))}
       </svg>
-      <span className="flow-hint">{t('Drag a screen to any edge')}</span>
       {notice ?? (status && <div className={`status ${status.tone}`} role="status">{status.text}</div>)}
     </div>
   );

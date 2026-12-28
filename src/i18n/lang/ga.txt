@@ -1,0 +1,412 @@
+1|{charge}, á luchtú
+2|Á luchtú
+3|Lán
+4|Níl sé ceangailte leis an ríomhaire seo
+5|As líne
+6|Ceallra
+7|Níl ar fáil
+8|Ceangal
+9|Chuaigh rud éigin mícheart
+10|Tharla earráid gan choinne.
+11|Athluchtaigh
+12|Íoslaghdaigh an fhuinneog
+13|Íoslaghdaigh
+14|Dún an fhuinneog
+15|Dún
+16|Ní pacáiste próifíle iomlán é seo: tá {entry} ar iarraidh.
+17|Tá an pacáiste próifíle seo millte: ní féidir {entry} a léamh.
+18|Tá an comhad seo folamh.
+19|Tá an comhad seo ró-mhór le bheith ina phacáiste próifíle.
+20|Ní pacáiste próifíle bailí é seo.
+21|Tá an phróifíl seo do chineál gléis eile ({type}).
+22|Níor easpórtáil Logi Clone an phróifíl seo. Ní féidir leagan amach fáinne comhad Logi Options+ a léamh fós.
+23|Tá an pacáiste próifíle seo millte: ní féidir a shliotáin fáinne a léamh.
+24|Réamhshocrú gotha
+25|Aicearra méarchláir
+26|Brúigh eochracha
+27|Glan an t-aicearra
+28|Cuardaigh gníomhartha
+29|Cuardaigh
+30|Gan torthaí
+31|Próifílí
+32|Socruithe domhanda
+33|Bain {name}
+34|Cuir feidhmchlár leis
+35|CEALAIGH
+36|Cuardaigh feidhmchláir
+37|DEIMHNIGH
+38|Níl an méarchlár ceangailte
+39|Cúlshoilseáil
+40|Gile Uathoibríoch
+41|Leibhéal {n}
+42|Mód coigilt ceallra
+43|Gníomhartha
+44|Malartaigh cnaipí clé/deas
+45|Eochracha díchumasaithe
+46|Gan péireáil
+47|Péireáilte, ainm gan fáil
+48|Scrollú mín
+49|Luas
+50|Bain {name}?
+51|OSCAIL SOCRUITHE BLUETOOTH
+52|Ar ais go Baile
+53|Scáileán {n}
+54|Leagan amach scáileán
+55|{name}: tarraing, nó úsáid na heochracha saighde, chun é a shuíomh. Bogann Shift agus saighead go dtí an taobh sin é.
+56|Péireáil le {name}
+57|Cód péireála {code}
+58|Níor aimsíodh ríomhaire ar bith
+59|An ríomhaire seo
+60|Ríomhaire eile
+61|BAIN TRIAIL EILE AS
+62|Ceangailte
+63|Leanann an méarchlár an luch
+64|Tá Flow múchta
+65|Nua
+66|Príomh
+67|Gníomhartha Cliste
+68|Fáinne Gníomhartha
+69|SIAR
+70|Múch an gléas, ansin cas air arís
+71|{name} á phéireáil…
+72|Deimhnigh {name}
+73|Tá {name} péireáilte
+74|CRÍOCHNAITHE
+75|CUIR CEANN EILE LEIS
+76|Níor chuala an glacadóir gléas nua ar bith
+77|Níor péireáladh gléas ar bith
+78|Tá {name} péireáilte cheana
+79|Theip ar an bpéireáil
+80|Clé
+81|Deas
+82|Tá {name} ceangailte
+83|Oscail socruithe Bluetooth tú féin
+84|Ag fanacht le do ghléas…
+85|Leagan {version}
+86|Teanga
+87|Úsáid teanga an chórais
+88|Ceallra íseal
+89|Glas Caps/Num/Scroll/Fn
+90|Balbhaigh/díbhalbhaigh mic
+91|Aicearra
+92|Ar ais go Gníomhartha Cliste
+93|Más…
+94|Truicear
+95|Ansin…
+96|Bain céim {n}
+97|Cuir lipéad leis
+98|Lipéad
+99|Aicearra truicir
+100|Díbir
+101|Dún an fáinne
+102|Córas
+103|Siar
+104|Roghnaigh feidhmchlár
+105|Níor aimsíodh feidhmchláir tacaithe
+106|Feidhmchlár
+107|Próifíl ghinearálta
+108|Roghnaigh próifíl do {name}
+109|Cealaigh
+110|Scrios an phróifíl
+111|Domhanda
+112|Scrios {name}
+113|Próifílí {name}
+114|Roghanna do {name}
+115|Athainmnigh
+116|Dúblaigh
+117|Easpórtáil
+118|Scrios
+119|Cuir Próifíl Leis
+120|Ainm na próifíle
+121|Fáinne {name}
+122|Cuir gníomh leis
+123|Sliotán {n}
+124|Cliceáil chun fillteán a oscailt
+125|Ar ais go {name}
+126|Críochnaithe
+127|Bain gníomh
+128|Cuir ar ceal
+129|Athdhéan
+130|Roghanna fáinne
+131|Oiriúnaigh d'Fheidhmchlár
+132|Méid
+133|Aicearra méarchláir don fháinne
+134|Cuir Ctrl, Alt nó Super leis an eochair.
+135|{n} soic
+136|1 nóim
+137|{n} nóim
+138|Díchumasaithe
+139|Patrún
+140|Fad Ama
+141|Gile
+142|Uathoibríoch
+143|{control} ar {device}, in {app}
+144|{control} ar {device}, i ngach feidhmchlár
+145|Eochair {name}
+146|Cnaipe rotha
+147|Cnaipe láir
+148|Athraigh mód rotha
+149|Amharc tascanna
+150|Taispeáin/folaigh deasc
+151|Gothaí
+152|Maisíochtaí Spotsolais
+153|Taispeáin Fáinne Gníomhartha
+154|Fógraí
+155|Cuir deasc leis
+156|Cliceáil ardleibhéil
+157|Laghdaigh gile
+158|Ardaigh gile
+159|Áireamhán
+160|Athraigh luas an phointeora
+161|Dún deasc
+162|Cóipeáil
+163|Gearr
+164|Deasc ar chlé
+165|Deasc ar dheis
+166|Deachtú
+167|Ná déan faic
+168|Emoji
+169|Roghchlár emoji
+170|Ar aghaidh
+171|Teanga ionchuir
+172|Glasáil
+173|Uasmhéadaigh an fhuinneog
+174|Balbhaigh/díbhalbhaigh cainteoir
+175|Cluaisín brabhsálaí nua
+176|An chéad cheann eile
+177|Oscail feidhmchlár
+178|Oscail comhad
+179|Oscail fillteán
+180|Oscail leathanach gréasáin
+181|Greamaigh
+182|Seinn/Cuir ar sos
+183|Roimhe seo
+184|Priontáil scáileán
+185|Ctrl deas
+186|Gabháil scáileáin
+187|Limistéar seat scáileáin
+188|Socraigh gile scáileáin
+189|Stop
+190|Athraigh feidhmchlár
+191|Fillteán baile
+192|Laghdaigh airde
+193|Ardaigh airde
+194|Zúmáil isteach
+195|Zúmáil amach
+196|Cnaipe uachtarach
+197|Cnaipe ar aghaidh
+198|Cnaipe siar
+199|Cnaipe ordóige
+200|Roth ordóige
+201|Zúmáil isteach/amach
+202|Scrollú cothrománach
+203|Airde suas/síos
+204|Nascleanúint idir cluaisíní
+205|Gile suas/síos
+206|Laghdaigh cúlsholas
+207|Ardaigh cúlsholas
+208|Roghchlár comhthéacs
+209|Balbhaigh/díbhalbhaigh micreafón
+210|Ionsáigh
+211|Baile
+212|Leathanach suas
+213|Deireadh
+214|Leathanach síos
+215|COINNIGH + BOG AR CHLÉ
+216|COINNIGH + BOG AR DHEIS
+217|COINNIGH + BOG SUAS
+218|COINNIGH + BOG SÍOS
+219|CLICEÁIL
+220|Deasca fíorúla
+221|Rialtáin meán
+222|Bainistíocht fuinneog
+223|Nascleanúint feidhmchláir
+224|Zúmáil / Rothlaigh
+225|Panáil
+226|Socraigh fuinneoga
+227|Saincheaptha
+228|Roghchlár tosaithe
+229|Snaidhm ar chlé
+230|Snaidhm ar dheis
+231|Rothlaigh
+232|Athshocraigh zúmáil
+233|Glas Num
+234|Glas Caps
+235|Glas Scroll
+236|Eochair Super (Meta)
+237|MEÁIN & AIRDE
+238|Airde Córais
+239|Scoránaigh Balbhú
+240|Airde Suas
+241|Airde Síos
+242|An Chéad Rian Eile
+243|An Rian Roimhe Seo
+244|Seinn Fuaim
+245|OSCAIL
+246|Bainisteoir Comhad
+247|Logi Clone
+248|NASCLEANÚINT
+249|Taispeáin deasc
+250|UIRLÍSÍ
+251|Nóta Nua
+252|Seat Scáileáin
+253|Fiosraigh AI
+254|CÓRAS
+255|Glasáil Scáileán
+256|Codladh
+257|LUCH
+258|Cliceáil chlé
+259|Cliceáil láir
+260|Cliceáil dheas
+261|MÉARCHLÁR
+262|DÁTA AGUS AM
+263|Clog
+264|Dáta
+265|GIUIRLÉIDÍ
+266|Úsáid CPU
+267|ARDLEIBHÉAL
+268|Rith ordú
+269|NASCLEANÚINT GLÉIS
+270|Athraigh Próifíl
+271|FILLTEÁIN
+272|Fillteán
+273|OIRIÚNAIGH D'FHEIDHMCHLÁR
+274|Oiriúnaigh d'Fheidhmchlár Air/As
+275|Cuir Gléas Leis
+276|Gníomhach fad atá Logi Clone ag rith.
+277|Níl aicearra socraithe.
+278|Úsáideann aicearra eile na heochracha seo cheana. Roghnaigh cinn eile.
+279|Ní féidir na heochracha seo a úsáid. Úsáid litreacha, digití, F1-F12 nó na heochracha nascleanúna.
+280|Ní oibríonn an t-aicearra ar fud an chórais ach ar KDE Plasma.
+281|Gléas
+282|Buille eochrach
+283|Téacs
+284|Moill
+285|Tosaigh an lá oibre
+286|Oscail do phost, féilire agus nótaí le chéile.
+287|Glac páirt i gcruinniú
+288|Oscail aip an chruinnithe agus balbhaigh an micreafón.
+289|Síniú ríomhphoist
+290|Clóscríobh do shíniú le haon bhrú amháin.
+291|Am fócais
+292|Cuir fógraí ina dtost tar éis sosa gairid.
+293|Statach
+294|Codarsnacht
+295|Análú
+296|Tonnta
+297|Frithghníomh
+298|Randamach
+299|Ní féidir socruithe Bluetooth a oscailt as seo
+300|Níorbh fhéidir socruithe Bluetooth a oscailt
+301|Cúlshoilseáil: níorbh fhéidir í a léamh ón méarchlár
+302|Tá athshocrú ag rith cheana
+303|Níl an luch ceangailte
+304|Níl an méarchlár ceangailte
+305|Níorbh fhéidir na socruithe a shábháil
+306|Níorbh fhéidir an t-athrú a sheoladh
+307|Níorbh fhéidir an t-iarratas a sheoladh
+308|Níl cúntóir na ngléasanna ag rith
+309|Níorbh fhéidir an comhad a oscailt.
+310|Air
+311|As
+312|Ceann ar bith
+313|Inbhéartaithe
+314|Caighdeánach
+315|Réamhshocrú
+316|Casadh saor
+317|Raicéad
+318|Beag
+319|Mór
+320|Glacadóir USB
+321|Cábla USB
+322|Criticiúil
+323|Íseal
+324|Maith
+325|Athshocraigh
+326|Níos lú
+327|Gach gníomh
+328|Freisin ar {controls}
+329|Athraigh gníomh
+330|Cuir fáinne in eagar
+331|Baineadh {name}
+332|Eile…
+333|Múch tar éis
+334|Maisíocht
+335|Cnaipí
+336|Eochracha
+337|Eochracha F caighdeánacha
+338|Leagan amach {os}
+339|Díchumasaigh
+340|Sraithuimhir
+341|Cóipeáilte
+342|Roth
+343|Treo
+344|Íogaireacht
+345|Mód
+346|Pointeoir
+347|Péireáil
+348|Bain
+349|Beidh ort é a phéireáil arís.
+350|Á bhaint…
+351|Bain é i socruithe an chórais
+352|Socruithe Bluetooth
+353|Athshocrú críochnaithe
+354|Réamhshocruithe
+355|Á athshocrú…
+356|Athshocraigh {name}?
+357|Socruithe
+358|Tarraing {name} chun é a shuíomh
+359|Tá {name} as líne
+360|An cód céanna ansin?
+361|Sea
+362|Ní hea
+363|Ag cuardach…
+364|Péireáil
+365|Bain triail eile as
+366|Cuir ríomhaire leis
+367|Oscail Logi Clone ar an ríomhaire eile, ar an líonra céanna.
+368|Brúigh Easy-Switch chuige uair amháin
+369|Bain triail as anois
+370|Stop ag cuardach
+371|Bain an ríomhaire seo ansin freisin.
+372|Gléasanna
+373|Plocáilte isteach
+374|Gan cead
+375|Socruithe an chórais
+376|Athshuiteáil an riail udev, ansin athphlocáil an glacadóir.
+377|Níl glacadóir ar bith plocáilte isteach
+378|Coinnigh Easy-Switch go dtí go gcaochann sé
+379|Clóscríobh é seo, ansin brúigh Enter
+380|Cliceáil iad seo, ansin an dá chnaipe le chéile
+381|Aip
+382|Nuashonraithe trí atógáil an phacáiste
+383|Cothrom le dáta
+384|Seiceáil
+385|Roghnaigh truicear agus gníomh
+386|Sábháil
+387|Curtha leis
+388|Cuir leis
+389|Fáinne nua
+390|Ginearálta
+391|Iompórtáil
+392|Tosaigh folamh
+393|Scriosadh an fáinne
+394|Níorbh fhéidir sábháil.
+395|Ainm in úsáid cheana.
+396|Meánach
+397|Bain triail as an bhfáinne
+398|Gan sábháil. Brúigh Críochnaithe chun triail eile a bhaint as.
+399|Scrollú
+400|Flow
+401|Solas
+402|Easy-Switch
+403|Eagarthóireacht
+404|Meáin
+405|Fuinneog
+406|Nascleanúint
+407|Aipeanna
+408|Tuilleadh
+409|Athchóirigh na réamhshocruithe
+410|Bain an gléas
+411|Cainéal {n}
+412|F1–F12 gan Fn a choinneáil síos

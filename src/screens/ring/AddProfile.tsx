@@ -41,18 +41,18 @@ export function AddProfile({ onDone }: { onDone(app?: string): void }) {
     <div className="add-profile">
       <header>
         <button className="bare" aria-label={t('Back')} onClick={back}>{Icons.back}</button>
-        <button className="bare" onClick={() => onDone()}>{t('EXIT')}</button>
+        <button className="bare" onClick={() => onDone()}>{t('Close')}</button>
       </header>
       {step.at === 'cards' && (
         <>
-          <h1>{t('Add New Profile for Actions Ring')}</h1>
+          <h1>{t('New ring')}</h1>
           <div className="cards">
-            <button onClick={() => { addProfile(null, 'New General Profile'); onDone(''); }}>{t('GENERAL PROFILE')} <span>→</span></button>
-            <button onClick={() => setStep({ at: 'apps' })}>{t('APPLICATION PROFILE')} <span>→</span></button>
-            <button onClick={() => void pickFile()}>{t('IMPORT PROFILE')} <span>→</span></button>
+            <button onClick={() => { addProfile(null, 'New General Profile'); onDone(''); }}>{t('General')} <span>→</span></button>
+            <button onClick={() => setStep({ at: 'apps' })}>{t('Application')} <span>→</span></button>
+            <button onClick={() => void pickFile()}>{t('Import')} <span>→</span></button>
           </div>
           {error && <p role="alert" className="warning">{t(error)}</p>}
-          <button className="link" onClick={() => onDone()}>{t('CANCEL')}</button>
+          <button className="link" onClick={() => onDone()}>{t('Cancel')}</button>
         </>
       )}
       {step.at === 'apps' && (
@@ -69,22 +69,20 @@ export function AddProfile({ onDone }: { onDone(app?: string): void }) {
       {step.at === 'link' && (
         <>
           <h1>{t('Select application')}</h1>
-          <p>{t('Choose an application to link with this profile.')}</p>
           <select aria-label={t('Application')} value={link} onChange={(e) => setLink(e.target.value)}>
             <option value="">{t('General profile')}</option>
             {[...new Set([...names, ...(step.profile.app ? [step.profile.app] : [])])].map((a) => <option key={a}>{a}</option>)}
           </select>
           <p>
-            <button className="primary" onClick={() => { addProfile(link || null, step.profile.name, step.profile.slots); onDone(link); }}>{t('CONFIRM')}</button>{' '}
-            <button onClick={() => onDone()}>{t('CANCEL')}</button>
+            <button className="primary" onClick={() => { addProfile(link || null, step.profile.name, step.profile.slots); onDone(link); }}>{t('Add')}</button>{' '}
+            <button onClick={() => onDone()}>{t('Cancel')}</button>
           </p>
         </>
       )}
       {step.at === 'template' && (
         <>
           <h1>{t('Choose a profile for {name}', { name: step.app })}</h1>
-          <p>{t('No profiles for this app yet')}</p>
-          <button className="primary" onClick={() => { addProfile(step.app, `${step.app} Profile`); onDone(step.app); }}>{t('START WITH A BLANK PROFILE')}</button>
+          <button className="primary" onClick={() => { addProfile(step.app, `${step.app} Profile`); onDone(step.app); }}>{t('Start blank')}</button>
         </>
       )}
     </div>

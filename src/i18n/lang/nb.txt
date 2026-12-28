@@ -1,0 +1,412 @@
+1|{charge}, lader
+2|Lader
+3|Fullt
+4|Ikke tilkoblet denne datamaskinen
+5|Frakoblet
+6|Batteri
+7|Utilgjengelig
+8|Tilkobling
+9|Noe gikk galt
+10|En uventet feil oppsto.
+11|Last inn på nytt
+12|Minimer vindu
+13|Minimer
+14|Lukk vindu
+15|Lukk
+16|Dette er ikke en fullstendig profilpakke: {entry} mangler.
+17|Denne profilpakken er skadet: {entry} kan ikke leses.
+18|Denne filen er tom.
+19|Denne filen er for stor til å være en profilpakke.
+20|Dette er ikke en gyldig profilpakke.
+21|Denne profilen er for en annen enhetstype ({type}).
+22|Denne profilen ble ikke eksportert av Logi Clone. Ringoppsettet i Logi Options+-filer kan ikke leses ennå.
+23|Denne profilpakken er skadet: ringplassene kan ikke leses.
+24|Forhåndsinnstilt gest
+25|Tastatursnarvei
+26|Trykk taster
+27|Tøm snarvei
+28|Søk i handlinger
+29|Søk
+30|Ingen treff
+31|Profiler
+32|Globale innstillinger
+33|Fjern {name}
+34|Legg til program
+35|AVBRYT
+36|Søk i programmer
+37|BEKREFT
+38|Tastatur ikke tilkoblet
+39|Bakgrunnsbelysning
+40|Automatisk lysstyrke
+41|Nivå {n}
+42|Batterisparemodus
+43|Handlinger
+44|Bytt venstre/høyre knapp
+45|Deaktiverte taster
+46|Ikke paret
+47|Paret, navn utilgjengelig
+48|Jevn rulling
+49|Hastighet
+50|Fjerne {name}?
+51|ÅPNE BLUETOOTH-INNSTILLINGER
+52|Tilbake til Hjem
+53|Skjerm {n}
+54|Skjermoppsett
+55|{name}: dra, eller bruk piltastene, for å plassere den. Shift og en pil flytter den til den siden.
+56|Par med {name}
+57|Paringskode {code}
+58|Ingen datamaskiner funnet
+59|Denne datamaskinen
+60|En annen datamaskin
+61|PRØV PÅ NYTT
+62|Tilkoblet
+63|Tastaturet følger musen
+64|Flow er av
+65|Ny
+66|Hoved
+67|Smarte handlinger
+68|Handlingsring
+69|TILBAKE
+70|Slå enheten av og deretter på
+71|Parer {name}…
+72|Bekreft {name}
+73|{name} er paret
+74|FERDIG
+75|LEGG TIL EN TIL
+76|Mottakeren fant ingen ny enhet
+77|Ingen enhet ble paret
+78|{name} er allerede paret
+79|Paring mislyktes
+80|Venstre
+81|Høyre
+82|{name} er tilkoblet
+83|Åpne Bluetooth-innstillinger selv
+84|Venter på enheten din…
+85|Versjon {version}
+86|Språk
+87|Bruk systemspråk
+88|Lavt batteri
+89|Caps-/Num-/Scroll-/Fn-lås
+90|Mikrofon av/på
+91|Snarvei
+92|Tilbake til Smarte handlinger
+93|Hvis…
+94|Utløser
+95|Så…
+96|Fjern trinn {n}
+97|Legg til etikett
+98|Etikett
+99|Utløsersnarvei
+100|Avvis
+101|Lukk ringen
+102|System
+103|Tilbake
+104|Velg program
+105|Ingen støttede programmer funnet
+106|Program
+107|Generell profil
+108|Velg en profil for {name}
+109|Avbryt
+110|Slett profil
+111|Global
+112|Slett {name}
+113|{name}-profiler
+114|Alternativer for {name}
+115|Gi nytt navn
+116|Dupliser
+117|Eksporter
+118|Slett
+119|Legg til profil
+120|Profilnavn
+121|Ring for {name}
+122|Legg til en handling
+123|Plass {n}
+124|Klikk for å åpne mappe
+125|Tilbake til {name}
+126|Ferdig
+127|Fjern handling
+128|Angre
+129|Gjør om
+130|Ringalternativer
+131|Tilpass til app
+132|Størrelse
+133|Tastatursnarvei for ring
+134|Legg til Ctrl, Alt eller Super sammen med tasten.
+135|{n} sek
+136|1 min
+137|{n} min
+138|Deaktivert
+139|Mønster
+140|Varighet
+141|Lysstyrke
+142|Auto
+143|{control} på {device}, i {app}
+144|{control} på {device}, i alle programmer
+145|{name}-tast
+146|Hjulknapp
+147|Midtknapp
+148|Bytt hjulmodus
+149|Oppgavevisning
+150|Vis/skjul skrivebord
+151|Gester
+152|Spotlight-effekter
+153|Vis Handlingsring
+154|Varsler
+155|Legg til skrivebord
+156|Avansert klikk
+157|Reduser lysstyrke
+158|Øk lysstyrke
+159|Kalkulator
+160|Endre pekerhastighet
+161|Lukk skrivebord
+162|Kopier
+163|Klipp ut
+164|Skrivebord til venstre
+165|Skrivebord til høyre
+166|Diktering
+167|Gjør ingenting
+168|Emoji
+169|Emoji-meny
+170|Frem
+171|Inndataspråk
+172|Lås
+173|Maksimer vindu
+174|Demp/opphev demping av høyttaler
+175|Ny nettleserfane
+176|Neste
+177|Åpne program
+178|Åpne fil
+179|Åpne mappe
+180|Åpne nettside
+181|Lim inn
+182|Spill av/pause
+183|Forrige
+184|Skjermutskrift
+185|Høyre Ctrl
+186|Skjermfangst
+187|Skjermbilde av område
+188|Angi skjermlysstyrke
+189|Stopp
+190|Bytt program
+191|Hjemmemappe
+192|Volum ned
+193|Volum opp
+194|Zoom inn
+195|Zoom ut
+196|Toppknapp
+197|Frem-knapp
+198|Tilbake-knapp
+199|Tommelknapp
+200|Tommelhjul
+201|Zoom inn/ut
+202|Vannrett rulling
+203|Volum opp/ned
+204|Naviger mellom faner
+205|Lysstyrke opp/ned
+206|Reduser bakgrunnsbelysning
+207|Øk bakgrunnsbelysning
+208|Hurtigmeny
+209|Demp/opphev demping av mikrofon
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|HOLD + FLYTT TIL VENSTRE
+216|HOLD + FLYTT TIL HØYRE
+217|HOLD + FLYTT OPP
+218|HOLD + FLYTT NED
+219|KLIKK
+220|Virtuelle skrivebord
+221|Mediekontroller
+222|Vindusbehandling
+223|Appnavigering
+224|Zoom / roter
+225|Panorer
+226|Ordne vinduer
+227|Egendefinert
+228|Startmeny
+229|Fest til venstre
+230|Fest til høyre
+231|Roter
+232|Tilbakestill zoom
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Super-tast (Meta)
+237|MEDIER OG VOLUM
+238|Systemvolum
+239|Demp / opphev demping
+240|Volum opp
+241|Volum ned
+242|Neste spor
+243|Forrige spor
+244|Spill av lyd
+245|ÅPNE
+246|Filbehandler
+247|Logi Clone
+248|NAVIGERING
+249|Vis skrivebord
+250|VERKTØY
+251|Nytt notat
+252|Skjermbilde
+253|Utforsk AI
+254|SYSTEM
+255|Lås skjerm
+256|Hvilemodus
+257|MUS
+258|Venstreklikk
+259|Midtklikk
+260|Høyreklikk
+261|TASTATUR
+262|DATO OG KLOKKESLETT
+263|Klokke
+264|Dato
+265|WIDGETER
+266|CPU-bruk
+267|AVANSERT
+268|Kjør kommando
+269|ENHETSNAVIGERING
+270|Bytt profil
+271|MAPPER
+272|Mappe
+273|TILPASS TIL APP
+274|Tilpass til app på/av
+275|Legg til enhet
+276|Aktiv mens Logi Clone kjører.
+277|Ingen snarvei angitt.
+278|En annen snarvei bruker allerede disse tastene. Velg andre taster.
+279|Disse tastene kan ikke brukes. Bruk bokstaver, sifre, F1-F12 eller navigasjonstastene.
+280|Den systemomfattende snarveien fungerer bare på KDE Plasma.
+281|Enhet
+282|Tastetrykk
+283|Tekst
+284|Forsinkelse
+285|Start arbeidsdagen
+286|Åpne e-post, kalender og notater samtidig.
+287|Bli med i et møte
+288|Åpne møteappen og demp mikrofonen.
+289|E-postsignatur
+290|Skriv inn signaturen din med ett trykk.
+291|Fokustid
+292|Demp varsler etter en kort pause.
+293|Statisk
+294|Kontrast
+295|Pustende
+296|Bølger
+297|Reaksjon
+298|Tilfeldig
+299|Bluetooth-innstillinger kan ikke åpnes herfra
+300|Bluetooth-innstillinger kunne ikke åpnes
+301|Bakgrunnsbelysning: kunne ikke leses fra tastaturet
+302|En tilbakestilling pågår allerede
+303|Musen er ikke tilkoblet
+304|Tastaturet er ikke tilkoblet
+305|Innstillingene kunne ikke lagres
+306|Endringen kunne ikke sendes
+307|Forespørselen kunne ikke sendes
+308|Enhetshjelperen kjører ikke
+309|Filen kunne ikke åpnes.
+310|På
+311|Av
+312|Ingen
+313|Omvendt
+314|Standard
+315|Standard
+316|Frispinn
+317|Trinnvis
+318|Liten
+319|Stor
+320|USB-mottaker
+321|USB-kabel
+322|Kritisk
+323|Lav
+324|God
+325|Tilbakestill
+326|Færre
+327|Alle handlinger
+328|Også på {controls}
+329|Endre handling
+330|Rediger ring
+331|{name} fjernet
+332|Annet…
+333|Slå av etter
+334|Effekt
+335|Knapper
+336|Taster
+337|Standard F-taster
+338|{os}-oppsett
+339|Deaktiver
+340|Serienummer
+341|Kopiert
+342|Hjul
+343|Retning
+344|Følsomhet
+345|Modus
+346|Peker
+347|Paring
+348|Fjern
+349|Du må pare den på nytt.
+350|Fjerner…
+351|Fjern den i systeminnstillingene
+352|Bluetooth-innstillinger
+353|Tilbakestilling fullført
+354|Standardverdier
+355|Tilbakestiller…
+356|Tilbakestille {name}?
+357|Innstillinger
+358|Dra {name} for å plassere den
+359|{name} er frakoblet
+360|Samme kode der?
+361|Ja
+362|Nei
+363|Søker…
+364|Par
+365|Prøv på nytt
+366|Legg til datamaskin
+367|Åpne Logi Clone på den andre datamaskinen, på samme nettverk.
+368|Trykk én gang på Easy-Switch for den
+369|Prøv nå
+370|Stopp søk
+371|Fjern denne datamaskinen der også.
+372|Enheter
+373|Koblet til
+374|Ingen tillatelse
+375|Systeminnstillinger
+376|Installer udev-regelen på nytt, og koble mottakeren til igjen.
+377|Ingen mottaker koblet til
+378|Hold inne Easy-Switch til den blinker
+379|Skriv inn dette, og trykk Enter
+380|Klikk disse, og deretter begge knappene samtidig
+381|App
+382|Oppdateres ved å bygge pakken på nytt
+383|Oppdatert
+384|Sjekk
+385|Velg en utløser og en handling
+386|Lagre
+387|Lagt til
+388|Legg til
+389|Ny ring
+390|Generelt
+391|Importer
+392|Start tom
+393|Ring slettet
+394|Kunne ikke lagre.
+395|Navnet er allerede i bruk.
+396|Middels
+397|Prøv ringen
+398|Ikke lagret. Trykk Ferdig for å prøve på nytt.
+399|Rulling
+400|Flow
+401|Lys
+402|Easy-Switch
+403|Redigering
+404|Medier
+405|Vindu
+406|Naviger
+407|Apper
+408|Mer
+409|Gjenopprett standard
+410|Fjern enhet
+411|Kanal {n}
+412|F1–F12 uten å holde Fn

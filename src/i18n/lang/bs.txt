@@ -1,0 +1,412 @@
+1|{charge}, puni se
+2|Punjenje
+3|Puna
+4|Nije povezano sa ovim računarom
+5|Van mreže
+6|Baterija
+7|Nedostupno
+8|Veza
+9|Nešto je pošlo po zlu
+10|Došlo je do neočekivane greške.
+11|Ponovo učitaj
+12|Minimiziraj prozor
+13|Minimiziraj
+14|Zatvori prozor
+15|Zatvori
+16|Ovo nije potpun paket profila: nedostaje {entry}.
+17|Ovaj paket profila je oštećen: {entry} nije moguće pročitati.
+18|Ova datoteka je prazna.
+19|Ova datoteka je prevelika da bi bila paket profila.
+20|Ovo nije važeći paket profila.
+21|Ovaj profil je za drugi tip uređaja ({type}).
+22|Ovaj profil nije izvezen iz Logi Clone. Raspored prstena u Logi Options+ datotekama još nije moguće pročitati.
+23|Ovaj paket profila je oštećen: njegova mjesta na prstenu nije moguće pročitati.
+24|Predložak gesti
+25|Prečica na tastaturi
+26|Pritisni tipke
+27|Očisti prečicu
+28|Pretraži akcije
+29|Pretraži
+30|Nema rezultata
+31|Profili
+32|Globalne postavke
+33|Ukloni {name}
+34|Dodaj aplikaciju
+35|OTKAŽI
+36|Pretraži aplikacije
+37|POTVRDI
+38|Tastatura nije povezana
+39|Pozadinsko osvjetljenje
+40|Automatska svjetlina
+41|Nivo {n}
+42|Režim uštede baterije
+43|Akcije
+44|Zamijeni lijevo/desno dugme
+45|Onemogućene tipke
+46|Nije upareno
+47|Upareno, naziv nije dostupan
+48|Glatko skrolovanje
+49|Brzina
+50|Ukloniti {name}?
+51|OTVORI POSTAVKE BLUETOOTHA
+52|Nazad na početnu
+53|Ekran {n}
+54|Raspored ekrana
+55|{name}: prevuci ili koristi tipke sa strelicama da ga postaviš. Shift i strelica ga pomjeraju na tu stranu.
+56|Upari sa {name}
+57|Kôd za uparivanje {code}
+58|Nisu pronađeni računari
+59|Ovaj računar
+60|Drugi računar
+61|POKUŠAJ PONOVO
+62|Povezano
+63|Tastatura prati miš
+64|Flow je isključen
+65|Novo
+66|Glavno
+67|Smart Actions
+68|Actions Ring
+69|NAZAD
+70|Isključi uređaj, zatim ga uključi
+71|Uparivanje {name}…
+72|Potvrdi {name}
+73|{name} je uparen
+74|GOTOVO
+75|DODAJ JOŠ JEDAN
+76|Prijemnik nije pronašao nijedan novi uređaj
+77|Nijedan uređaj nije uparen
+78|{name} je već uparen
+79|Uparivanje nije uspjelo
+80|Lijevo
+81|Desno
+82|{name} je povezan
+83|Otvori postavke Bluetootha ručno
+84|Čeka se tvoj uređaj…
+85|Verzija {version}
+86|Jezik
+87|Koristi jezik sistema
+88|Slaba baterija
+89|Caps/Num/Scroll/Fn lock
+90|Utišavanje/uključivanje mikrofona
+91|Prečica
+92|Nazad na Smart Actions
+93|Ako…
+94|Okidač
+95|Onda…
+96|Ukloni korak {n}
+97|Dodaj oznaku
+98|Oznaka
+99|Prečica okidača
+100|Odbaci
+101|Zatvori prsten
+102|Sistem
+103|Nazad
+104|Odaberi aplikaciju
+105|Nisu pronađene podržane aplikacije
+106|Aplikacija
+107|Opći profil
+108|Odaberi profil za {name}
+109|Otkaži
+110|Obriši profil
+111|Globalno
+112|Obriši {name}
+113|Profili za {name}
+114|Opcije za {name}
+115|Preimenuj
+116|Dupliciraj
+117|Izvezi
+118|Obriši
+119|Dodaj profil
+120|Naziv profila
+121|Prsten za {name}
+122|Dodaj akciju
+123|Mjesto {n}
+124|Klikni da otvoriš fasciklu
+125|Nazad na {name}
+126|Gotovo
+127|Ukloni akciju
+128|Poništi
+129|Ponovi
+130|Opcije prstena
+131|Prilagodi aplikaciji
+132|Veličina
+133|Prečica na tastaturi za prsten
+134|Dodaj Ctrl, Alt ili Super uz tipku.
+135|{n} sek
+136|1 min
+137|{n} min
+138|Onemogućeno
+139|Uzorak
+140|Trajanje
+141|Svjetlina
+142|Automatski
+143|{control} na {device}, u {app}
+144|{control} na {device}, u svim aplikacijama
+145|Tipka {name}
+146|Dugme točkića
+147|Srednje dugme
+148|Promijeni režim točkića
+149|Prikaz zadataka
+150|Prikaži/sakrij radnu površinu
+151|Geste
+152|Efekti pokazivača Spotlight
+153|Prikaži Actions Ring
+154|Obavještenja
+155|Dodaj radnu površinu
+156|Napredni klik
+157|Smanji svjetlinu
+158|Povećaj svjetlinu
+159|Kalkulator
+160|Promijeni brzinu pokazivača
+161|Zatvori radnu površinu
+162|Kopiraj
+163|Isjeci
+164|Radna površina lijevo
+165|Radna površina desno
+166|Diktiranje
+167|Ne radi ništa
+168|Emoji
+169|Meni sa emotikonima
+170|Naprijed
+171|Jezik unosa
+172|Zaključaj
+173|Maksimiziraj prozor
+174|Utišaj/uključi zvučnik
+175|Nova kartica preglednika
+176|Sljedeće
+177|Otvori aplikaciju
+178|Otvori datoteku
+179|Otvori fasciklu
+180|Otvori web stranicu
+181|Zalijepi
+182|Pusti/Pauziraj
+183|Prethodno
+184|Print Screen
+185|Desni Ctrl
+186|Snimak ekrana
+187|Snimak dijela ekrana
+188|Postavi svjetlinu ekrana
+189|Zaustavi
+190|Prebaci aplikaciju
+191|Početna fascikla
+192|Smanji jačinu zvuka
+193|Povećaj jačinu zvuka
+194|Uvećaj
+195|Umanji
+196|Gornje dugme
+197|Dugme naprijed
+198|Dugme nazad
+199|Dugme za palac
+200|Točkić za palac
+201|Uvećaj/umanji
+202|Horizontalno skrolovanje
+203|Jačina zvuka gore/dolje
+204|Kreći se između kartica
+205|Svjetlina gore/dolje
+206|Smanji pozadinsko osvjetljenje
+207|Povećaj pozadinsko osvjetljenje
+208|Kontekstni meni
+209|Utišaj/uključi mikrofon
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|DRŽI + POMJERI LIJEVO
+216|DRŽI + POMJERI DESNO
+217|DRŽI + POMJERI GORE
+218|DRŽI + POMJERI DOLJE
+219|KLIK
+220|Virtuelne radne površine
+221|Kontrole medija
+222|Upravljanje prozorima
+223|Navigacija kroz aplikacije
+224|Uvećanje / Rotacija
+225|Pomjeranje
+226|Rasporedi prozore
+227|Prilagođeno
+228|Početni meni
+229|Prilijepi lijevo
+230|Prilijepi desno
+231|Rotiraj
+232|Resetuj uvećanje
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Tipka Super (Meta)
+237|MEDIJI I ZVUK
+238|Jačina zvuka sistema
+239|Uključi/isključi zvuk
+240|Povećaj zvuk
+241|Smanji zvuk
+242|Sljedeća numera
+243|Prethodna numera
+244|Pusti zvuk
+245|OTVORI
+246|Upravitelj datoteka
+247|Logi Clone
+248|NAVIGACIJA
+249|Prikaži radnu površinu
+250|ALATI
+251|Nova bilješka
+252|Snimak ekrana
+253|Istraži AI
+254|SISTEM
+255|Zaključaj ekran
+256|Spavanje
+257|MIŠ
+258|Lijevi klik
+259|Srednji klik
+260|Desni klik
+261|TASTATURA
+262|DATUM I VRIJEME
+263|Sat
+264|Datum
+265|VIDŽETI
+266|Korištenje CPU-a
+267|NAPREDNO
+268|Pokreni naredbu
+269|NAVIGACIJA UREĐAJA
+270|Promijeni profil
+271|FASCIKLE
+272|Fascikla
+273|PRILAGODI APLIKACIJI
+274|Prilagodi aplikaciji uključeno/isključeno
+275|Dodaj uređaj
+276|Aktivno dok je Logi Clone pokrenut.
+277|Prečica nije postavljena.
+278|Druga prečica već koristi ove tipke. Odaberi druge.
+279|Ove tipke se ne mogu koristiti. Koristi slova, cifre, F1-F12 ili navigacijske tipke.
+280|Sistemska prečica radi samo na KDE Plasma okruženju.
+281|Uređaj
+282|Pritisak tipke
+283|Tekst
+284|Kašnjenje
+285|Započni radni dan
+286|Otvori svoju e-poštu, kalendar i bilješke zajedno.
+287|Pridruži se sastanku
+288|Otvori aplikaciju za sastanke i utišaj mikrofon.
+289|Potpis e-pošte
+290|Utipkaj svoj potpis jednim pritiskom.
+291|Vrijeme za fokus
+292|Utišaj obavještenja nakon kratke pauze.
+293|Statično
+294|Kontrast
+295|Disanje
+296|Talasi
+297|Reakcija
+298|Nasumično
+299|Postavke Bluetootha nije moguće otvoriti odavde
+300|Postavke Bluetootha nisu mogle biti otvorene
+301|Pozadinsko osvjetljenje: nije ga moguće pročitati sa tastature
+302|Resetovanje je već u toku
+303|Miš nije povezan
+304|Tastatura nije povezana
+305|Postavke nisu mogle biti sačuvane
+306|Promjena nije mogla biti poslana
+307|Zahtjev nije mogao biti poslan
+308|Pomoćni program uređaja nije pokrenut
+309|Datoteku nije moguće otvoriti.
+310|Uključeno
+311|Isključeno
+312|Ništa
+313|Obrnuto
+314|Standardno
+315|Zadano
+316|Slobodno okretanje
+317|Stepenasto okretanje
+318|Malo
+319|Veliko
+320|USB prijemnik
+321|USB kabl
+322|Kritično
+323|Nisko
+324|Dobro
+325|Resetuj
+326|Manje
+327|Sve radnje
+328|Također na {controls}
+329|Promijeni radnju
+330|Uredi prsten
+331|Uklonjeno: {name}
+332|Ostalo…
+333|Isključi nakon
+334|Efekat
+335|Dugmad
+336|Tipke
+337|Standardne F tipke
+338|{os} raspored
+339|Onemogući
+340|Serijski broj
+341|Kopirano
+342|Točkić
+343|Smjer
+344|Osjetljivost
+345|Režim
+346|Pokazivač
+347|Uparivanje
+348|Ukloni
+349|Morat ćeš ga ponovo upariti.
+350|Uklanjanje…
+351|Ukloni ga u sistemskim postavkama
+352|Bluetooth postavke
+353|Resetovanje završeno
+354|Podrazumijevano
+355|Resetovanje…
+356|Resetovati {name}?
+357|Postavke
+358|Prevuci {name} za postavljanje
+359|{name} je van mreže
+360|Isti kod tamo?
+361|Da
+362|Ne
+363|Pretraživanje…
+364|Upari
+365|Pokušaj ponovo
+366|Dodaj računar
+367|Otvori Logi Clone na drugom računaru, na istoj mreži.
+368|Jednom pritisni Easy-Switch da prebaciš na njega
+369|Pokušaj sada
+370|Zaustavi pretragu
+371|Ukloni ovaj računar i tamo.
+372|Uređaji
+373|Priključeno
+374|Nema dozvole
+375|Sistemske postavke
+376|Ponovo instaliraj udev pravilo, pa ponovo priključi prijemnik.
+377|Nema priključenog prijemnika
+378|Drži Easy-Switch dok ne zatreperi
+379|Unesi ovo, pa pritisni Enter
+380|Klikni ove, pa oba dugmeta zajedno
+381|Aplikacija
+382|Ažurira se ponovnom izgradnjom paketa
+383|Ažurno
+384|Provjeri
+385|Odaberi okidač i radnju
+386|Sačuvaj
+387|Dodano
+388|Dodaj
+389|Novi prsten
+390|Opšte
+391|Uvezi
+392|Počni prazno
+393|Prsten obrisan
+394|Nije moguće sačuvati.
+395|Naziv se već koristi.
+396|Srednje
+397|Isprobaj prsten
+398|Nije sačuvano. Pritisni Gotovo da pokušaš ponovo.
+399|Skrolovanje
+400|Flow
+401|Svjetlo
+402|Easy-Switch
+403|Uređivanje
+404|Mediji
+405|Prozor
+406|Navigacija
+407|Aplikacije
+408|Više
+409|Vrati zadano
+410|Ukloni uređaj
+411|Kanal {n}
+412|F1–F12 bez držanja tipke Fn

@@ -1,0 +1,412 @@
+1|{charge}, se încarcă
+2|Se încarcă
+3|Plin
+4|Neconectat la acest computer
+5|Deconectat
+6|Baterie
+7|Indisponibil
+8|Conexiune
+9|A apărut o eroare
+10|A apărut o eroare neașteptată.
+11|Reîncarcă
+12|Minimizează fereastra
+13|Minimizează
+14|Închide fereastra
+15|Închide
+16|Acesta nu este un pachet de profil complet: lipsește {entry}.
+17|Acest pachet de profil este deteriorat: {entry} nu poate fi citit.
+18|Acest fișier este gol.
+19|Acest fișier este prea mare pentru a fi un pachet de profil.
+20|Acesta nu este un pachet de profil valid.
+21|Acest profil este pentru un alt tip de dispozitiv ({type}).
+22|Acest profil nu a fost exportat din Logi Clone. Aspectul inelului din fișierele Logi Options+ nu poate fi citit încă.
+23|Acest pachet de profil este deteriorat: pozițiile inelului nu pot fi citite.
+24|Presetare gesturi
+25|Scurtătură de tastatură
+26|Apasă tastele
+27|Șterge scurtătura
+28|Caută acțiuni
+29|Caută
+30|Niciun rezultat
+31|Profiluri
+32|Setări globale
+33|Elimină {name}
+34|Adaugă aplicație
+35|ANULEAZĂ
+36|Caută aplicații
+37|CONFIRMĂ
+38|Tastatură neconectată
+39|Iluminare de fundal
+40|Luminozitate automată
+41|Nivel {n}
+42|Mod economisire baterie
+43|Acțiuni
+44|Inversează butoanele stânga/dreapta
+45|Taste dezactivate
+46|Neasociat
+47|Asociat, nume indisponibil
+48|Derulare lină
+49|Viteză
+50|Elimini {name}?
+51|DESCHIDE SETĂRILE BLUETOOTH
+52|Înapoi la Acasă
+53|Ecran {n}
+54|Aranjare ecrane
+55|{name}: trage sau folosește tastele săgeți pentru a-l poziționa. Shift și o săgeată îl mută în acea parte.
+56|Asociază cu {name}
+57|Cod de asociere {code}
+58|Nu s-au găsit computere
+59|Acest computer
+60|Alt computer
+61|ÎNCEARCĂ DIN NOU
+62|Conectat
+63|Tastatura urmărește mouse-ul
+64|Flow este dezactivat
+65|Nou
+66|Principal
+67|Acțiuni inteligente
+68|Inel de acțiuni
+69|ÎNAPOI
+70|Oprește dispozitivul, apoi pornește-l
+71|Se asociază {name}…
+72|Confirmă {name}
+73|{name} este asociat
+74|GATA
+75|ADAUGĂ ALTUL
+76|Receptorul nu a detectat niciun dispozitiv nou
+77|Niciun dispozitiv nu a fost asociat
+78|{name} este deja asociat
+79|Asocierea a eșuat
+80|Stânga
+81|Dreapta
+82|{name} este conectat
+83|Deschide manual setările Bluetooth
+84|Se așteaptă dispozitivul…
+85|Versiunea {version}
+86|Limbă
+87|Folosește limba sistemului
+88|Baterie descărcată
+89|Blocare Caps/Num/Scroll/Fn
+90|Dezactivare/activare microfon
+91|Scurtătură
+92|Înapoi la Acțiuni inteligente
+93|Dacă…
+94|Declanșator
+95|Atunci…
+96|Elimină pasul {n}
+97|Adaugă etichetă
+98|Etichetă
+99|Scurtătură declanșator
+100|Închide
+101|Închide inelul
+102|Sistem
+103|Înapoi
+104|Selectează aplicație
+105|Nu s-au găsit aplicații acceptate
+106|Aplicație
+107|Profil general
+108|Alege un profil pentru {name}
+109|Anulează
+110|Șterge profilul
+111|Global
+112|Șterge {name}
+113|Profiluri {name}
+114|Opțiuni pentru {name}
+115|Redenumește
+116|Duplică
+117|Exportă
+118|Șterge
+119|Adaugă profil
+120|Nume profil
+121|Inelul pentru {name}
+122|Adaugă o acțiune
+123|Poziția {n}
+124|Clic pentru a deschide folderul
+125|Înapoi la {name}
+126|Gata
+127|Elimină acțiunea
+128|Revocă
+129|Refă
+130|Opțiuni inel
+131|Adaptare la aplicație
+132|Dimensiune
+133|Scurtătură tastatură inel
+134|Adaugă Ctrl, Alt sau Super la tastă.
+135|{n} sec
+136|1 min
+137|{n} min
+138|Dezactivat
+139|Model
+140|Durată
+141|Luminozitate
+142|Automat
+143|{control} pe {device}, în {app}
+144|{control} pe {device}, în toate aplicațiile
+145|Tasta {name}
+146|Buton rotiță
+147|Buton mijloc
+148|Comută modul rotiței
+149|Vizualizare activități
+150|Afișează/ascunde desktopul
+151|Gesturi
+152|Efecte de evidențiere
+153|Afișează Inelul de acțiuni
+154|Notificări
+155|Adaugă desktop
+156|Clic avansat
+157|Scade luminozitatea
+158|Crește luminozitatea
+159|Calculator
+160|Schimbă viteza indicatorului
+161|Închide desktopul
+162|Copiază
+163|Decupează
+164|Desktop la stânga
+165|Desktop la dreapta
+166|Dictare
+167|Nu face nimic
+168|Emoji
+169|Meniu emoji
+170|Înainte
+171|Limbă de introducere
+172|Blochează
+173|Maximizează fereastra
+174|Dezactivează/activează difuzorul
+175|Filă nouă de browser
+176|Următorul
+177|Deschide aplicație
+178|Deschide fișier
+179|Deschide folder
+180|Deschide pagină web
+181|Lipește
+182|Redare/Pauză
+183|Anteriorul
+184|Print Screen
+185|Ctrl dreapta
+186|Captură de ecran
+187|Captură de ecran zonă
+188|Setează luminozitatea ecranului
+189|Stop
+190|Comută aplicația
+191|Folder principal
+192|Scade volumul
+193|Crește volumul
+194|Mărește
+195|Micșorează
+196|Buton superior
+197|Buton înainte
+198|Buton înapoi
+199|Buton deget mare
+200|Rotiță laterală
+201|Mărire/micșorare
+202|Derulare orizontală
+203|Creștere/scădere volum
+204|Navigare între file
+205|Creștere/scădere luminozitate
+206|Scade iluminarea tastaturii
+207|Crește iluminarea tastaturii
+208|Meniu contextual
+209|Dezactivează/activează microfonul
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|ȚINE APĂSAT + MUTĂ LA STÂNGA
+216|ȚINE APĂSAT + MUTĂ LA DREAPTA
+217|ȚINE APĂSAT + MUTĂ ÎN SUS
+218|ȚINE APĂSAT + MUTĂ ÎN JOS
+219|CLIC
+220|Desktopuri virtuale
+221|Comenzi media
+222|Gestionare ferestre
+223|Navigare aplicații
+224|Mărire / Rotire
+225|Deplasare
+226|Aranjare ferestre
+227|Personalizat
+228|Meniu Start
+229|Aliniază la stânga
+230|Aliniază la dreapta
+231|Rotește
+232|Resetare zoom
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Tasta Super (Meta)
+237|MEDIA ȘI VOLUM
+238|Volum sistem
+239|Comută sunetul
+240|Crește volumul
+241|Scade volumul
+242|Pista următoare
+243|Pista anterioară
+244|Redă sunet
+245|DESCHIDE
+246|Manager de fișiere
+247|Logi Clone
+248|NAVIGARE
+249|Afișează desktopul
+250|UTILITARE
+251|Notă nouă
+252|Captură de ecran
+253|Explorează AI
+254|SISTEM
+255|Blochează ecranul
+256|Repaus
+257|MOUSE
+258|Clic stânga
+259|Clic mijloc
+260|Clic dreapta
+261|TASTATURĂ
+262|DATĂ ȘI ORĂ
+263|Ceas
+264|Dată
+265|WIDGETURI
+266|Utilizare CPU
+267|AVANSAT
+268|Rulează comandă
+269|NAVIGARE DISPOZITIV
+270|Schimbă profilul
+271|FOLDERE
+272|Folder
+273|ADAPTARE LA APLICAȚIE
+274|Adaptare la aplicație Pornit/Oprit
+275|Adaugă dispozitiv
+276|Activ cât timp rulează Logi Clone.
+277|Nicio scurtătură setată.
+278|O altă scurtătură folosește deja aceste taste. Alege alte taste.
+279|Aceste taste nu pot fi folosite. Folosește litere, cifre, F1-F12 sau tastele de navigare.
+280|Scurtătura la nivel de sistem funcționează doar pe KDE Plasma.
+281|Dispozitiv
+282|Combinație de taste
+283|Text
+284|Întârziere
+285|Începe ziua de lucru
+286|Deschide împreună e-mailul, calendarul și notele.
+287|Intră într-o ședință
+288|Deschide aplicația de ședințe și dezactivează microfonul.
+289|Semnătură e-mail
+290|Tastează semnătura cu o singură apăsare.
+291|Timp de concentrare
+292|Dezactivează notificările după o scurtă pauză.
+293|Static
+294|Contrast
+295|Respirație
+296|Valuri
+297|Reacție
+298|Aleatoriu
+299|Setările Bluetooth nu pot fi deschise de aici
+300|Setările Bluetooth nu au putut fi deschise
+301|Iluminare de fundal: nu a putut fi citită de la tastatură
+302|O resetare este deja în desfășurare
+303|Mouse-ul nu este conectat
+304|Tastatura nu este conectată
+305|Setările nu au putut fi salvate
+306|Modificarea nu a putut fi trimisă
+307|Solicitarea nu a putut fi trimisă
+308|Asistentul pentru dispozitive nu rulează
+309|Fișierul nu a putut fi deschis.
+310|Pornit
+311|Oprit
+312|Niciunul
+313|Inversat
+314|Standard
+315|Implicit
+316|Rotire liberă
+317|Clichet
+318|Mic
+319|Mare
+320|Receptor USB
+321|Cablu USB
+322|Critic
+323|Scăzut
+324|Bun
+325|Resetează
+326|Mai puține
+327|Toate acțiunile
+328|De asemenea pe {controls}
+329|Schimbă acțiunea
+330|Editează inelul
+331|{name} a fost eliminat
+332|Altele…
+333|Oprește după
+334|Efect
+335|Butoane
+336|Taste
+337|Taste F standard
+338|Aspect {os}
+339|Dezactivează
+340|Număr de serie
+341|Copiat
+342|Rotiță
+343|Direcție
+344|Sensibilitate
+345|Mod
+346|Indicator
+347|Asociere
+348|Elimină
+349|Va trebui să îl asociezi din nou.
+350|Se elimină…
+351|Elimină-l din setările sistemului
+352|Setări Bluetooth
+353|Resetare finalizată
+354|Valori implicite
+355|Se resetează…
+356|Resetezi {name}?
+357|Setări
+358|Trage {name} pentru a-l poziționa
+359|{name} este deconectat
+360|Este același cod acolo?
+361|Da
+362|Nu
+363|Se caută…
+364|Asociază
+365|Încearcă din nou
+366|Adaugă computer
+367|Deschide Logi Clone pe celălalt computer, în aceeași rețea.
+368|Apasă o dată Easy-Switch către acesta
+369|Încearcă acum
+370|Oprește căutarea
+371|Elimină acest computer și de acolo.
+372|Dispozitive
+373|Conectat
+374|Fără permisiune
+375|Setări sistem
+376|Reinstalează regula udev, apoi reconectează receptorul.
+377|Niciun receptor conectat
+378|Ține apăsat Easy-Switch până clipește
+379|Tastează aceasta, apoi apasă Enter
+380|Dă clic pe acestea, apoi pe ambele butoane simultan
+381|Aplicație
+382|Actualizat prin reconstruirea pachetului
+383|Actualizat
+384|Verifică
+385|Alege un declanșator și o acțiune
+386|Salvează
+387|Adăugat
+388|Adaugă
+389|Inel nou
+390|General
+391|Importă
+392|Începe gol
+393|Inel șters
+394|Nu s-a putut salva.
+395|Nume deja folosit.
+396|Mediu
+397|Încearcă inelul
+398|Nesalvat. Apasă Gata pentru a încerca din nou.
+399|Derulare
+400|Flow
+401|Lumină
+402|Easy-Switch
+403|Editare
+404|Media
+405|Fereastră
+406|Navigare
+407|Aplicații
+408|Mai mult
+409|Restaurează valorile implicite
+410|Elimină dispozitivul
+411|Canal {n}
+412|F1–F12 fără a ține apăsat Fn

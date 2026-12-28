@@ -1,0 +1,412 @@
+1|{charge}, uzlādējas
+2|Uzlādējas
+3|Pilns
+4|Nav savienots ar šo datoru
+5|Bezsaistē
+6|Akumulators
+7|Nav pieejams
+8|Savienojums
+9|Kaut kas nogāja greizi
+10|Radās neparedzēta kļūda.
+11|Pārlādēt
+12|Minimizēt logu
+13|Minimizēt
+14|Aizvērt logu
+15|Aizvērt
+16|Šī nav pilnīga profila pakotne: trūkst {entry}.
+17|Šī profila pakotne ir bojāta: nevar nolasīt {entry}.
+18|Šis fails ir tukšs.
+19|Šis fails ir pārāk liels, lai būtu profila pakotne.
+20|Šī nav derīga profila pakotne.
+21|Šis profils ir paredzēts citam ierīces tipam ({type}).
+22|Šo profilu neeksportēja Logi Clone. Logi Options+ failu gredzena izkārtojumu vēl nevar nolasīt.
+23|Šī profila pakotne ir bojāta: nevar nolasīt tās gredzena vietas.
+24|Žestu sagatave
+25|Tastatūras saīsne
+26|Nospiediet taustiņus
+27|Notīrīt saīsni
+28|Meklēt darbības
+29|Meklēt
+30|Nav rezultātu
+31|Profili
+32|Globālie iestatījumi
+33|Noņemt {name}
+34|Pievienot lietotni
+35|ATCELT
+36|Meklēt lietotnes
+37|APSTIPRINĀT
+38|Tastatūra nav pievienota
+39|Fona apgaismojums
+40|Automātiskais spilgtums
+41|Līmenis {n}
+42|Enerģijas taupīšanas režīms
+43|Darbības
+44|Apmainīt kreiso/labo pogu
+45|Atspējotie taustiņi
+46|Nav sapārots
+47|Sapārots, nosaukums nav pieejams
+48|Vienmērīga ritināšana
+49|Ātrums
+50|Noņemt {name}?
+51|ATVĒRT BLUETOOTH IESTATĪJUMUS
+52|Atpakaļ uz sākumu
+53|Displejs {n}
+54|Ekrānu izkārtojums
+55|{name}: velciet vai izmantojiet bulttaustiņus, lai novietotu. Shift un bulttaustiņš pārvieto to uz attiecīgo pusi.
+56|Sapārot ar {name}
+57|Sapārošanas kods {code}
+58|Datori nav atrasti
+59|Šis dators
+60|Cits dators
+61|MĒĢINĀT VĒLREIZ
+62|Savienots
+63|Tastatūra seko pelei
+64|Flow ir izslēgts
+65|Jauns
+66|Galvenais
+67|Viedās darbības
+68|Darbību gredzens
+69|ATPAKAĻ
+70|Izslēdziet ierīci un pēc tam ieslēdziet
+71|Notiek {name} sapārošana…
+72|Apstiprināt {name}
+73|{name} ir sapārots
+74|GATAVS
+75|PIEVIENOT CITU
+76|Uztvērējs neatrada nevienu jaunu ierīci
+77|Neviena ierīce netika sapārota
+78|{name} jau ir sapārots
+79|Sapārošana neizdevās
+80|Pa kreisi
+81|Pa labi
+82|{name} ir savienots
+83|Atveriet Bluetooth iestatījumus pats
+84|Gaida jūsu ierīci…
+85|Versija {version}
+86|Valoda
+87|Izmantot sistēmas valodu
+88|Zems akumulatora līmenis
+89|Caps/Num/Scroll/Fn bloķēšana
+90|Mikrofona izslēgšana/ieslēgšana
+91|Saīsne
+92|Atpakaļ uz Viedajām darbībām
+93|Ja…
+94|Palaidējs
+95|Tad…
+96|Noņemt soli {n}
+97|Pievienot etiķeti
+98|Etiķete
+99|Palaidēja saīsne
+100|Noraidīt
+101|Aizvērt gredzenu
+102|Sistēma
+103|Atpakaļ
+104|Atlasīt lietotni
+105|Nav atrastas atbalstītas lietotnes
+106|Lietotne
+107|Vispārīgais profils
+108|Izvēlieties profilu lietotnei {name}
+109|Atcelt
+110|Dzēst profilu
+111|Globāls
+112|Dzēst {name}
+113|{name} profili
+114|Opcijas: {name}
+115|Pārdēvēt
+116|Dublēt
+117|Eksportēt
+118|Dzēst
+119|Pievienot profilu
+120|Profila nosaukums
+121|{name} gredzens
+122|Pievienot darbību
+123|Vieta {n}
+124|Noklikšķiniet, lai atvērtu mapi
+125|Atpakaļ uz {name}
+126|Gatavs
+127|Noņemt darbību
+128|Atsaukt
+129|Atkārtot
+130|Gredzena opcijas
+131|Pielāgot lietotnei
+132|Izmērs
+133|Gredzena tastatūras saīsne
+134|Pievienojiet taustiņam Ctrl, Alt vai Super.
+135|{n} s
+136|1 min
+137|{n} min
+138|Atspējots
+139|Raksts
+140|Laika ilgums
+141|Spilgtums
+142|Auto
+143|{control} ierīcē {device}, lietotnē {app}
+144|{control} ierīcē {device}, visās lietotnēs
+145|{name} taustiņš
+146|Ritenīša poga
+147|Vidējā poga
+148|Pārslēgt ritenīša režīmu
+149|Uzdevumu skats
+150|Rādīt/slēpt darbvirsmu
+151|Žesti
+152|Prožektora efekti
+153|Rādīt Darbību gredzenu
+154|Paziņojumi
+155|Pievienot darbvirsmu
+156|Paplašinātais klikšķis
+157|Samazināt spilgtumu
+158|Palielināt spilgtumu
+159|Kalkulators
+160|Mainīt rādītāja ātrumu
+161|Aizvērt darbvirsmu
+162|Kopēt
+163|Izgriezt
+164|Darbvirsma pa kreisi
+165|Darbvirsma pa labi
+166|Diktēšana
+167|Nedarīt neko
+168|Emocijzīme
+169|Emocijzīmju izvēlne
+170|Uz priekšu
+171|Ievades valoda
+172|Bloķēt
+173|Maksimizēt logu
+174|Izslēgt/ieslēgt skaļruni
+175|Jauna pārlūka cilne
+176|Nākamais
+177|Atvērt lietotni
+178|Atvērt failu
+179|Atvērt mapi
+180|Atvērt tīmekļa lapu
+181|Ielīmēt
+182|Atskaņot/Pauzēt
+183|Iepriekšējais
+184|Print Screen
+185|Labais Ctrl
+186|Ekrāna tveršana
+187|Ekrānuzņēmuma apgabals
+188|Iestatīt ekrāna spilgtumu
+189|Apturēt
+190|Pārslēgt lietotni
+191|Mājas mape
+192|Samazināt skaļumu
+193|Palielināt skaļumu
+194|Tuvināt
+195|Tālināt
+196|Augšējā poga
+197|Poga uz priekšu
+198|Poga atpakaļ
+199|Īkšķa poga
+200|Īkšķa ritenītis
+201|Tuvināt/tālināt
+202|Horizontālā ritināšana
+203|Palielināt/samazināt skaļumu
+204|Pārvietoties starp cilnēm
+205|Palielināt/samazināt spilgtumu
+206|Samazināt fona apgaismojumu
+207|Palielināt fona apgaismojumu
+208|Konteksta izvēlne
+209|Izslēgt/ieslēgt mikrofonu
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|TURĒT + PĀRVIETOT PA KREISI
+216|TURĒT + PĀRVIETOT PA LABI
+217|TURĒT + PĀRVIETOT UZ AUGŠU
+218|TURĒT + PĀRVIETOT UZ LEJU
+219|KLIKŠĶIS
+220|Virtuālās darbvirsmas
+221|Multivides vadīklas
+222|Logu pārvaldība
+223|Navigācija lietotnēs
+224|Tuvināt / Pagriezt
+225|Panoramēt
+226|Sakārtot logus
+227|Pielāgots
+228|Sākuma izvēlne
+229|Pielīmēt pa kreisi
+230|Pielīmēt pa labi
+231|Pagriezt
+232|Atiestatīt mērogu
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Super (Meta) taustiņš
+237|MULTIVIDE UN SKAĻUMS
+238|Sistēmas skaļums
+239|Pārslēgt skaņu
+240|Palielināt skaļumu
+241|Samazināt skaļumu
+242|Nākamais celiņš
+243|Iepriekšējais celiņš
+244|Atskaņot skaņu
+245|ATVĒRT
+246|Failu pārvaldnieks
+247|Logi Clone
+248|NAVIGĀCIJA
+249|Rādīt darbvirsmu
+250|RĪKI
+251|Jauna piezīme
+252|Ekrānuzņēmums
+253|Izpētīt MI
+254|SISTĒMA
+255|Bloķēt ekrānu
+256|Miega režīms
+257|PELE
+258|Kreisais klikšķis
+259|Vidējais klikšķis
+260|Labais klikšķis
+261|TASTATŪRA
+262|DATUMS UN LAIKS
+263|Pulkstenis
+264|Datums
+265|LOGRĪKI
+266|CPU noslodze
+267|PAPLAŠINĀTI
+268|Palaist komandu
+269|IERĪCES NAVIGĀCIJA
+270|Pārslēgt profilu
+271|MAPES
+272|Mape
+273|PIELĀGOT LIETOTNEI
+274|Pielāgot lietotnei iesl./izsl.
+275|Pievienot ierīci
+276|Aktīvs, kamēr darbojas Logi Clone.
+277|Nav iestatīta saīsne.
+278|Cita saīsne jau izmanto šos taustiņus. Izvēlieties citus.
+279|Šos taustiņus nevar izmantot. Izmantojiet burtus, ciparus, F1-F12 vai navigācijas taustiņus.
+280|Vispārējā sistēmas saīsne darbojas tikai KDE Plasma.
+281|Ierīce
+282|Taustiņsitiens
+283|Teksts
+284|Aizkave
+285|Sākt darba dienu
+286|Vienlaikus atveriet pastu, kalendāru un piezīmes.
+287|Pievienoties sapulcei
+288|Atveriet sapulču lietotni un izslēdziet mikrofonu.
+289|E-pasta paraksts
+290|Ievadiet parakstu ar vienu nospiedienu.
+291|Koncentrēšanās laiks
+292|Apklusiniet paziņojumus pēc īsas pauzes.
+293|Statisks
+294|Kontrasts
+295|Elpošana
+296|Viļņi
+297|Reakcija
+298|Nejaušs
+299|Bluetooth iestatījumus no šejienes nevar atvērt
+300|Neizdevās atvērt Bluetooth iestatījumus
+301|Fona apgaismojums: to neizdevās nolasīt no tastatūras
+302|Atiestatīšana jau notiek
+303|Pele nav pievienota
+304|Tastatūra nav pievienota
+305|Neizdevās saglabāt iestatījumus
+306|Neizdevās nosūtīt izmaiņas
+307|Neizdevās nosūtīt pieprasījumu
+308|Ierīces palīgs nedarbojas
+309|Failu neizdevās atvērt.
+310|Ieslēgts
+311|Izslēgts
+312|Nav
+313|Apgriezts
+314|Standarta
+315|Noklusējums
+316|Brīvā griešanās
+317|Pakāpeniskais
+318|Mazs
+319|Liels
+320|USB uztvērējs
+321|USB kabelis
+322|Kritisks
+323|Zems
+324|Labs
+325|Atiestatīt
+326|Mazāk
+327|Visas darbības
+328|Arī uz {controls}
+329|Mainīt darbību
+330|Rediģēt gredzenu
+331|{name} noņemts
+332|Cits…
+333|Izslēgt pēc
+334|Efekts
+335|Pogas
+336|Taustiņi
+337|Standarta F taustiņi
+338|{os} izkārtojums
+339|Atspējot
+340|Sērijas numurs
+341|Nokopēts
+342|Ritenītis
+343|Virziens
+344|Jutīgums
+345|Režīms
+346|Rādītājs
+347|Sapārošana
+348|Noņemt
+349|Jums tas būs jāsapāro vēlreiz.
+350|Notiek noņemšana…
+351|Noņemiet to sistēmas iestatījumos
+352|Bluetooth iestatījumi
+353|Atiestatīšana pabeigta
+354|Noklusējuma vērtības
+355|Notiek atiestatīšana…
+356|Atiestatīt {name}?
+357|Iestatījumi
+358|Velciet {name}, lai novietotu
+359|{name} ir bezsaistē
+360|Vai tur ir tas pats kods?
+361|Jā
+362|Nē
+363|Meklē…
+364|Sapārot
+365|Mēģināt vēlreiz
+366|Pievienot datoru
+367|Atveriet Logi Clone otrā datorā tajā pašā tīklā.
+368|Vienreiz nospiediet Easy-Switch uz to
+369|Mēģināt tūlīt
+370|Pārtraukt meklēšanu
+371|Noņemiet šo datoru arī tur.
+372|Ierīces
+373|Pievienots
+374|Nav atļaujas
+375|Sistēmas iestatījumi
+376|Pārinstalējiet udev kārtulu, pēc tam atvienojiet un pievienojiet uztvērēju.
+377|Nav pievienots neviens uztvērējs
+378|Turiet Easy-Switch, līdz tas sāk mirgot
+379|Ierakstiet šo, pēc tam nospiediet Enter
+380|Noklikšķiniet uz šiem, pēc tam uz abām pogām kopā
+381|Lietotne
+382|Tiek atjaunināts, pārbūvējot pakotni
+383|Jaunākā versija
+384|Pārbaudīt
+385|Izvēlieties palaidēju un darbību
+386|Saglabāt
+387|Pievienots
+388|Pievienot
+389|Jauns gredzens
+390|Vispārīgi
+391|Importēt
+392|Sākt tukšu
+393|Gredzens dzēsts
+394|Neizdevās saglabāt.
+395|Nosaukums jau tiek izmantots.
+396|Vidējs
+397|Izmēģināt gredzenu
+398|Nav saglabāts. Nospiediet Gatavs, lai mēģinātu vēlreiz.
+399|Ritināšana
+400|Flow
+401|Apgaismojums
+402|Easy-Switch
+403|Rediģēšana
+404|Multivide
+405|Logs
+406|Navigēt
+407|Lietotnes
+408|Vairāk
+409|Atjaunot noklusējumus
+410|Noņemt ierīci
+411|{n}. kanāls
+412|F1–F12, neturot Fn

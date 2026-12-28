@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icons } from '../../components/art';
+import { Popover } from '../../components/Popover';
+import { toast } from '../../components/Toast';
+import { t } from '../../i18n';
 import { pickOtherApp, refreshApps, useAppIcon, useAppList } from '../../store/apps';
 import { GLOBAL, type AppStore } from '../../store/profiles';
-import { t } from '../../i18n';
 
 /** The application's own icon, or its initial when none was found. */
 export function AppTile({ name }: { name: string }) {
@@ -12,77 +14,55 @@ export function AppTile({ name }: { name: string }) {
     : <span className="app-tile" aria-hidden="true">{name[0]}</span>;
 }
 
-/** Per-application tabs at the top of the screen (spec 3.5). `preview` holds apps ticked but not yet confirmed. */
-export function AppTabs({ store, profile, preview, adding, onSelect, onAdd }:
-  { store: AppStore; profile: string; preview: string[]; adding: boolean; onSelect(p: string): void; onAdd(): void }) {
+/** Per-application profiles, named in a column down the right side, with the list to add one from. */
+export function AppTabs({ store, profile, adding, onSelect, onAdd, onDone }:
+  { store: AppStore; profile: string; adding: boolean; onSelect(p: string): void; onAdd(): void; onDone(): void }) {
   const apps = store.useApps();
-  const [removing, setRemoving] = useState<string | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => { if (removing) dialog.current?.showModal(); }, [removing]);
-  const empty = !apps.length && !preview.length;
-
   return (
-    <div className="app-tabs profile-tabs" aria-label={t('Profiles')}>
-      <button className="tab" aria-label={t('Global settings')} title={t('Global settings')} aria-current={!adding && profile === GLOBAL}
-        onClick={() => onSelect(GLOBAL)}>{Icons.grid}</button>
-      {empty && <span className="divider" />}
+    <nav className="profile-tabs" aria-label={t('Profiles')}>
+      <button className="profile" aria-label={t('Global settings')} title={t('Global settings')} aria-current={!adding && profile === GLOBAL}
+        onClick={() => onSelect(GLOBAL)}>
+        <span className="round">{Icons.grid}</span><small>{t('Global')}</small>
+      </button>
       {apps.map((a) => (
         <span key={a} className="tab-wrap">
-          <button className="tab" aria-label={a} title={a} aria-current={!adding && profile === a} onClick={() => onSelect(a)}>
-            <AppTile name={a} />
+          <button className="profile" aria-label={a} title={a} aria-current={!adding && profile === a} onClick={() => onSelect(a)}>
+            <span className="round"><AppTile name={a} /></span><small>{a}</small>
           </button>
-          <button className="remove" aria-label={t('Remove {name}', { name: a })} onClick={() => setRemoving(a)}>×</button>
+          <button className="remove" aria-label={t('Remove {name}', { name: a })} onClick={() => {
+            const undo = store.removeApp(a);
+            onSelect(GLOBAL);
+            toast(t('{name} removed', { name: a }), undo);
+          }}>×</button>
         </span>
       ))}
-      {preview.map((a) => <span key={a} className="tab" title={a}><AppTile name={a} /></span>)}
-      <button className={empty ? 'tab labelled' : 'tab'} aria-label={t('Add application')} title={t('Add application')} aria-current={adding} onClick={onAdd}>
-        {Icons.plus}{empty && ` ${t('ADD APPLICATION')}`}
+      <button className="profile" data-anchor="add-app" aria-label={t('Add application')} title={t('Add application')} aria-expanded={adding} onClick={onAdd}>
+        <span className="round add">{Icons.plus}</span><small>{t('Add')}</small>
       </button>
-      {removing && (
-        <dialog ref={dialog} aria-labelledby="remove-title" onClose={() => setRemoving(null)}>
-          <h2 id="remove-title">{t('Remove custom settings?')}</h2>
-          <p>{t('This will permanently remove custom settings for the app {name}.', { name: removing })}</p>
-          <button className="primary" onClick={() => { store.removeApp(removing); onSelect(GLOBAL); setRemoving(null); }}>{t('REMOVE')}</button>{' '}
-          <button onClick={() => setRemoving(null)}>{t('CANCEL')}</button>
-        </dialog>
-      )}
-    </div>
+      {adding && <AddApplication store={store} onDone={onDone} />}
+    </nav>
   );
 }
 
-export function SelectApplications({ store, ticked, onTick, onConfirm, onDiscard }:
-  { store: AppStore; ticked: string[]; onTick(apps: string[]): void; onConfirm(): void; onDiscard(): void }) {
+function AddApplication({ store, onDone }: { store: AppStore; onDone(): void }) {
   const added = store.useApps();
   const all = useAppList();
-  const [open, setOpen] = useState(true);
   const [query, setQuery] = useState('');
   useEffect(refreshApps, []);
   const shown = all.filter((a) => !added.includes(a.name) && a.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const add = (name: string) => { store.addApps([name]); onDone(); };
 
   return (
-    <>
-      <p>{t('Customize the buttons for your favorite applications to be even more efficient.')}</p>
-      <label className="row"><input type="checkbox" checked disabled /> <span>{t('Global settings')}</span></label>
-      <input className="search" type="search" aria-label={t('Search applications')} placeholder={t('Search')} value={query}
+    <Popover anchor="[data-anchor=add-app]" label={t('Add application')} onClose={onDone}>
+      <input className="search" type="search" autoFocus aria-label={t('Search applications')} placeholder={t('Search')} value={query}
         onChange={(e) => setQuery(e.target.value)} />
-      <button className="group-header" aria-expanded={open} onClick={() => setOpen(!open)}>{t('ALL APPLICATIONS')} <span>{open ? '▴' : '▾'}</span></button>
-      {open && shown.map(({ name }) => (
-        <label key={name} className="row">
-          <input type="checkbox" checked={ticked.includes(name)}
-            onChange={(e) => onTick(e.target.checked ? [...ticked, name] : ticked.filter((x) => x !== name))} />
-          <AppTile name={name} /> <span>{name}</span>
-        </label>
-      ))}
-      {open && !shown.length && <p>{t('No results')}</p>}
-      <button onClick={() => void pickOtherApp().then((name) => { if (name && !added.includes(name) && !ticked.includes(name)) onTick([...ticked, name]); })}>
-        {t('ADD OTHER APPLICATION')}
+      <div className="action-list">
+        {shown.map(({ name }) => <button key={name} className="action-row" onClick={() => add(name)}><AppTile name={name} />{name}</button>)}
+        {!shown.length && <p>{t('No results')}</p>}
+      </div>
+      <button className="more" onClick={() => void pickOtherApp().then((name) => { if (name && !added.includes(name)) add(name); })}>
+        {t('Other…')}
       </button>
-      {ticked.length > 0 && (
-        <div className="confirm">
-          <button className="primary" onClick={onConfirm}>{t('CONFIRM')}</button>
-          <button onClick={onDiscard}>{t('DISCARD')}</button>
-        </div>
-      )}
-    </>
+    </Popover>
   );
 }

@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
 import { t } from '../i18n';
 
-export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange(v: boolean): void }) {
+export function Toggle({ label, hint, checked, disabled, onChange }: { label: string; hint?: string; checked: boolean; disabled?: boolean; onChange(v: boolean): void }) {
   return (
     <div className="toggle-row">
-      <h3>{label}</h3>
-      <button role="switch" aria-checked={checked} aria-label={label} className="toggle" onClick={() => onChange(!checked)} />
+      <div><h3>{label}</h3>{hint && <small>{hint}</small>}</div>
+      <button role="switch" aria-checked={checked} aria-label={label} className="toggle" disabled={disabled} onClick={() => onChange(!checked)} />
     </div>
   );
 }
@@ -14,7 +14,7 @@ export function Radios<T extends string>({ name, legend, options, value, onChang
   { name: string; legend: string; options: readonly T[]; value: T; onChange(v: T): void }) {
   return (
     <fieldset>
-      <legend>{legend}</legend>
+      {legend && <legend>{legend}</legend>}
       {options.map((o) => (
         <label key={o}>
           <input type="radio" name={name} checked={value === o} onChange={() => onChange(o)}

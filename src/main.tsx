@@ -11,8 +11,6 @@ import { WindowControls } from './components/WindowControls';
 import { RingPopup } from './screens/popup/RingPopup';
 import { keepRingsLinked } from './store/ringLinks';
 import './styles/tokens.css';
-import './styles/ring.css';
-import './styles/pages.css';
 import './styles/popup.css';
 
 window.addEventListener('unhandledrejection', (e) => {

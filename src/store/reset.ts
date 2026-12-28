@@ -1,6 +1,6 @@
 /** Restore to Default, for one device. The other device and the Actions Ring profiles are not touched. */
 import { create } from 'zustand';
-import type { BacklightPatch, ConnectedDevice, KeyboardBacklight } from '../../shared/devices';
+import type { BacklightPatch, ConnectedDevice, KeyboardBacklight, KeyboardOption } from '../../shared/devices';
 import type { DeviceId } from '../devices';
 import { DEFAULTS as BACKLIGHT, DURATIONS, useBacklight } from './backlight';
 import { INITIAL as NO_ASSIGNMENTS, keyboardKeys, mouseButtons } from './buttons';
@@ -41,7 +41,6 @@ async function resetMouse(device: ConnectedDevice): Promise<string[]> {
 async function resetKeyboard(device: ConnectedDevice): Promise<string[]> {
   const failures: string[] = [];
   keyboardKeys.use.setState(NO_ASSIGNMENTS);
-  update({ windowsLayout: DEFAULTS.windowsLayout, standardFKeys: DEFAULTS.standardFKeys });
   const state = device.keyboard;
   if (state?.backlight) {
     const failed = await attempt(window.deviceBridge!.setBacklight(defaultBacklight(state.backlight)));
@@ -49,6 +48,15 @@ async function resetKeyboard(device: ConnectedDevice): Promise<string[]> {
     else useBacklight.setState(BACKLIGHT);
   } else {
     failures.push('Backlighting: it could not be read from the keyboard');
+  }
+  // Only what the keyboard says it has: printed actions on the F keys, laid out for this system.
+  const option: KeyboardOption = {
+    ...(typeof state?.standardFKeys === 'boolean' ? { standardFKeys: false } : {}),
+    ...(typeof state?.osLayout === 'boolean' ? { osLayout: true } : {})
+  };
+  if (Object.keys(option).length) {
+    const failed = await attempt(window.deviceBridge!.setKeyboardOption(option));
+    if (failed) failures.push(t(failed));
   }
   if (state?.disableable.length) {
     const failed = await attempt(window.deviceBridge!.setDisabledKeys([]));

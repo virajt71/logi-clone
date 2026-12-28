@@ -8,8 +8,8 @@ export interface Device {
 }
 
 export const DEVICES: Record<DeviceId, Device> = {
-  mouse: { id: 'mouse', name: 'MX Master 3', sections: ['BUTTONS', 'POINT AND SCROLL', 'FLOW', 'SETTINGS'] },
-  keyboard: { id: 'keyboard', name: 'MX Mechanical', sections: ['KEYS', 'BACKLIGHTING', 'EASY-SWITCH', 'SETTINGS'] }
+  mouse: { id: 'mouse', name: 'MX Master 3', sections: ['BUTTONS', 'POINT AND SCROLL', 'FLOW'] },
+  keyboard: { id: 'keyboard', name: 'MX Mechanical', sections: ['KEYS', 'BACKLIGHTING', 'EASY-SWITCH'] }
 };
 
 /** Screens reached from the top bar, with their menus or tabs (spec section 1). */

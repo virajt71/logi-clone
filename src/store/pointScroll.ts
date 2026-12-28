@@ -55,11 +55,14 @@ export const update = (profile: string, patch: Partial<PointScrollSettings>) =>
 export const pointScrollApps: AppStore = {
   useApps: () => usePointScroll((s) => s.apps),
   addApps: (names) => usePointScroll.setState((s) => ({ apps: [...s.apps, ...names.filter((n) => !s.apps.includes(n))] })),
-  removeApp: (app) =>
+  removeApp: (app) => {
+    const before = usePointScroll.getState();
     usePointScroll.setState((s) => {
       const { [app]: _removed, ...profiles } = s.profiles;
       return { apps: s.apps.filter((a) => a !== app), profiles };
-    })
+    });
+    return () => usePointScroll.setState({ apps: before.apps, profiles: before.profiles });
+  }
 };
 
 export type PanelId = 'scroll' | 'thumb' | 'pointer';

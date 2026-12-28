@@ -901,6 +901,31 @@ impl Engine {
         result
     }
 
+    /// The F keys or the layout, asked for on screen. The keyboard keeps both itself, so nothing is saved.
+    pub fn set_keyboard_option(
+        &mut self,
+        standard_f_keys: Option<bool>,
+        os_layout: Option<bool>,
+    ) -> Result<(), String> {
+        let mut result = Err("Keyboard not connected".to_string());
+        for client in self.clients.iter_mut().filter(|c| !c.is_mouse()) {
+            let fn_keys = standard_f_keys.map(|on| client.set_standard_f_keys(on)).transpose();
+            let layout = os_layout.map(|on| client.set_os_layout(on)).transpose();
+            if let (Some(state), Ok(now)) = (&mut client.keyboard, &fn_keys) {
+                state.standard_f_keys = now.or(state.standard_f_keys);
+            }
+            if let (Some(state), Ok(now)) = (&mut client.keyboard, &layout) {
+                state.os_layout = now.or(state.os_layout);
+            }
+            result = fn_keys.and(layout).map(drop).map_err(|e| {
+                log::warn!("[engine] keyboard option: {e}");
+                e.to_string()
+            });
+        }
+        self.reported = None;
+        result
+    }
+
     /// Reads the keyboards again, for what can change without telling: backlight and Easy-Switch.
     pub fn refresh(&mut self, hosts: bool) {
         for client in &mut self.clients {

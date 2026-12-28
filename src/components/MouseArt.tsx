@@ -14,7 +14,7 @@ export const HOTSPOTS = {
   thumbwheel: [232, 207],
   back: [211, 231],
   gesture: [123, 248],
-  pointer: [312, 225]
+  pointer: [215, 42]
 } as const satisfies Record<string, readonly [number, number]>;
 
 export type Hotspot = keyof typeof HOTSPOTS;

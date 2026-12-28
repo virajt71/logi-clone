@@ -1,0 +1,412 @@
+1|{charge}, sedang mengecas
+2|Sedang mengecas
+3|Penuh
+4|Tidak disambungkan ke komputer ini
+5|Luar talian
+6|Bateri
+7|Tidak tersedia
+8|Sambungan
+9|Berlaku ralat
+10|Ralat yang tidak dijangka telah berlaku.
+11|Muat semula
+12|Kecilkan tetingkap
+13|Kecilkan
+14|Tutup tetingkap
+15|Tutup
+16|Ini bukan pakej profil yang lengkap: {entry} tiada.
+17|Pakej profil ini rosak: {entry} tidak dapat dibaca.
+18|Fail ini kosong.
+19|Fail ini terlalu besar untuk menjadi pakej profil.
+20|Ini bukan pakej profil yang sah.
+21|Profil ini adalah untuk jenis peranti lain ({type}).
+22|Profil ini tidak dieksport oleh Logi Clone. Susun atur gelang fail Logi Options+ belum dapat dibaca.
+23|Pakej profil ini rosak: slot gelangnya tidak dapat dibaca.
+24|Pratetap gerak isyarat
+25|Pintasan papan kekunci
+26|Tekan kekunci
+27|Kosongkan pintasan
+28|Cari tindakan
+29|Cari
+30|Tiada hasil
+31|Profil
+32|Tetapan global
+33|Alih keluar {name}
+34|Tambah aplikasi
+35|BATAL
+36|Cari aplikasi
+37|SAHKAN
+38|Papan kekunci tidak disambungkan
+39|Lampu latar
+40|Kecerahan Automatik
+41|Tahap {n}
+42|Mod jimat bateri
+43|Tindakan
+44|Tukar butang kiri/kanan
+45|Kekunci dilumpuhkan
+46|Tidak digandingkan
+47|Digandingkan, nama tidak tersedia
+48|Tatal lancar
+49|Kelajuan
+50|Alih keluar {name}?
+51|BUKA TETAPAN BLUETOOTH
+52|Kembali ke Utama
+53|Paparan {n}
+54|Susunan skrin
+55|{name}: seret, atau guna kekunci anak panah, untuk meletakkannya. Shift dan kekunci anak panah mengalihkannya ke sisi itu.
+56|Gandingkan dengan {name}
+57|Kod gandingan {code}
+58|Tiada komputer ditemui
+59|Komputer ini
+60|Komputer lain
+61|CUBA LAGI
+62|Disambungkan
+63|Papan kekunci mengikut tetikus
+64|Flow dimatikan
+65|Baharu
+66|Utama
+67|Smart Actions
+68|Actions Ring
+69|KEMBALI
+70|Matikan peranti, kemudian hidupkan semula
+71|Menggandingkan {name}…
+72|Sahkan {name}
+73|{name} telah digandingkan
+74|SELESAI
+75|TAMBAH LAGI
+76|Penerima tidak mengesan peranti baharu
+77|Tiada peranti digandingkan
+78|{name} sudah digandingkan
+79|Gandingan gagal
+80|Kiri
+81|Kanan
+82|{name} disambungkan
+83|Buka tetapan Bluetooth sendiri
+84|Menunggu peranti anda…
+85|Versi {version}
+86|Bahasa
+87|Guna bahasa sistem
+88|Bateri rendah
+89|Kunci Caps/Num/Scroll/Fn
+90|Redam/nyahredam mikrofon
+91|Pintasan
+92|Kembali ke Smart Actions
+93|Jika…
+94|Pencetus
+95|Kemudian…
+96|Alih keluar langkah {n}
+97|Tambah label
+98|Label
+99|Pintasan pencetus
+100|Abaikan
+101|Tutup gelang
+102|Sistem
+103|Kembali
+104|Pilih aplikasi
+105|Tiada aplikasi disokong ditemui
+106|Aplikasi
+107|Profil umum
+108|Pilih profil untuk {name}
+109|Batal
+110|Padam profil
+111|Global
+112|Padam {name}
+113|Profil {name}
+114|Pilihan untuk {name}
+115|Namakan semula
+116|Duplikasi
+117|Eksport
+118|Padam
+119|Tambah Profil
+120|Nama profil
+121|Gelang {name}
+122|Tambah tindakan
+123|Slot {n}
+124|Klik untuk buka folder
+125|Kembali ke {name}
+126|Selesai
+127|Alih keluar tindakan
+128|Buat asal
+129|Buat semula
+130|Pilihan gelang
+131|Sesuaikan dengan Aplikasi
+132|Saiz
+133|Pintasan papan kekunci gelang
+134|Tambah Ctrl, Alt atau Super pada kekunci.
+135|{n} saat
+136|1 minit
+137|{n} minit
+138|Dilumpuhkan
+139|Corak
+140|Tempoh Masa
+141|Kecerahan
+142|Auto
+143|{control} pada {device}, dalam {app}
+144|{control} pada {device}, dalam semua aplikasi
+145|Kekunci {name}
+146|Butang roda
+147|Butang tengah
+148|Tukar mod roda
+149|Paparan tugas
+150|Tunjuk/sembunyi desktop
+151|Gerak isyarat
+152|Kesan Spotlight
+153|Tunjuk Actions Ring
+154|Pemberitahuan
+155|Tambah desktop
+156|Klik lanjutan
+157|Kurangkan kecerahan
+158|Tambahkan kecerahan
+159|Kalkulator
+160|Tukar kelajuan penunjuk
+161|Tutup desktop
+162|Salin
+163|Potong
+164|Desktop kiri
+165|Desktop kanan
+166|Dikte
+167|Tiada tindakan
+168|Emoji
+169|Menu emoji
+170|Maju
+171|Bahasa input
+172|Kunci
+173|Besarkan tetingkap
+174|Redam/nyahredam pembesar suara
+175|Tab pelayar baharu
+176|Seterusnya
+177|Buka aplikasi
+178|Buka fail
+179|Buka folder
+180|Buka halaman web
+181|Tampal
+182|Main/Jeda
+183|Sebelumnya
+184|Cetak skrin
+185|Ctrl Kanan
+186|Tangkap skrin
+187|Kawasan tangkapan skrin
+188|Tetapkan kecerahan skrin
+189|Henti
+190|Tukar aplikasi
+191|Folder utama
+192|Kurangkan kelantangan
+193|Tambahkan kelantangan
+194|Zum masuk
+195|Zum keluar
+196|Butang atas
+197|Butang maju
+198|Butang kembali
+199|Butang ibu jari
+200|Roda ibu jari
+201|Zum masuk/keluar
+202|Tatal mendatar
+203|Kelantangan naik/turun
+204|Navigasi antara tab
+205|Kecerahan naik/turun
+206|Kurangkan lampu latar
+207|Tambahkan lampu latar
+208|Menu konteks
+209|Redam/nyahredam mikrofon
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|TAHAN + GERAK KIRI
+216|TAHAN + GERAK KANAN
+217|TAHAN + GERAK ATAS
+218|TAHAN + GERAK BAWAH
+219|KLIK
+220|Desktop maya
+221|Kawalan media
+222|Pengurusan tetingkap
+223|Navigasi aplikasi
+224|Zum / Putar
+225|Sorot
+226|Susun tetingkap
+227|Tersuai
+228|Menu Mula
+229|Rapat kiri
+230|Rapat kanan
+231|Putar
+232|Tetap semula zum
+233|Kunci Num
+234|Kunci Caps
+235|Kunci Scroll
+236|Kekunci Super (Meta)
+237|MEDIA & KELANTANGAN
+238|Kelantangan Sistem
+239|Togol Redam
+240|Kelantangan Naik
+241|Kelantangan Turun
+242|Trek Seterusnya
+243|Trek Sebelumnya
+244|Main Bunyi
+245|BUKA
+246|Pengurus Fail
+247|Logi Clone
+248|NAVIGASI
+249|Tunjuk desktop
+250|UTILITI
+251|Nota Baharu
+252|Tangkapan Skrin
+253|Terokai AI
+254|SISTEM
+255|Kunci Skrin
+256|Tidur
+257|TETIKUS
+258|Klik kiri
+259|Klik tengah
+260|Klik kanan
+261|PAPAN KEKUNCI
+262|TARIKH DAN MASA
+263|Jam
+264|Tarikh
+265|WIDGET
+266|Penggunaan CPU
+267|LANJUTAN
+268|Jalankan arahan
+269|NAVIGASI PERANTI
+270|Tukar Profil
+271|FOLDER
+272|Folder
+273|SESUAIKAN DENGAN APLIKASI
+274|Sesuaikan dengan Aplikasi Hidup/Mati
+275|Tambah Peranti
+276|Aktif semasa Logi Clone sedang berjalan.
+277|Tiada pintasan ditetapkan.
+278|Pintasan lain sudah menggunakan kekunci ini. Pilih kekunci yang berbeza.
+279|Kekunci ini tidak boleh digunakan. Guna huruf, digit, F1-F12 atau kekunci navigasi.
+280|Pintasan seluruh sistem hanya berfungsi pada KDE Plasma.
+281|Peranti
+282|Tekanan kekunci
+283|Teks
+284|Lengah
+285|Mulakan hari bekerja
+286|Buka e-mel, kalendar dan nota anda serentak.
+287|Sertai mesyuarat
+288|Buka aplikasi mesyuarat dan redamkan mikrofon.
+289|Tandatangan e-mel
+290|Taip tandatangan anda dengan satu tekanan.
+291|Masa fokus
+292|Senyapkan pemberitahuan selepas jeda singkat.
+293|Statik
+294|Kontras
+295|Pernafasan
+296|Ombak
+297|Reaksi
+298|Rawak
+299|Tetapan Bluetooth tidak dapat dibuka dari sini
+300|Tetapan Bluetooth tidak dapat dibuka
+301|Lampu latar: tidak dapat dibaca daripada papan kekunci
+302|Tetapan semula sedang berjalan
+303|Tetikus tidak disambungkan
+304|Papan kekunci tidak disambungkan
+305|Tetapan tidak dapat disimpan
+306|Perubahan tidak dapat dihantar
+307|Permintaan tidak dapat dihantar
+308|Pembantu peranti tidak berjalan
+309|Fail tidak dapat dibuka.
+310|Hidup
+311|Mati
+312|Tiada
+313|Songsang
+314|Standard
+315|Lalai
+316|Pusingan bebas
+317|Berdetik
+318|Kecil
+319|Besar
+320|Penerima USB
+321|Kabel USB
+322|Kritikal
+323|Rendah
+324|Baik
+325|Tetap semula
+326|Lebih sedikit
+327|Semua tindakan
+328|Juga pada {controls}
+329|Tukar tindakan
+330|Edit gelang
+331|{name} dialih keluar
+332|Lain-lain…
+333|Matikan selepas
+334|Kesan
+335|Butang
+336|Kekunci
+337|Kekunci F standard
+338|Susun atur {os}
+339|Lumpuhkan
+340|Nombor siri
+341|Disalin
+342|Roda
+343|Arah
+344|Kepekaan
+345|Mod
+346|Penunjuk
+347|Gandingan
+348|Alih keluar
+349|Anda perlu menggandingkannya semula.
+350|Mengalih keluar…
+351|Alih keluar dalam tetapan sistem
+352|Tetapan Bluetooth
+353|Tetapan semula selesai
+354|Lalai
+355|Menetapkan semula…
+356|Tetap semula {name}?
+357|Tetapan
+358|Seret {name} untuk meletakkannya
+359|{name} di luar talian
+360|Kod sama di sana?
+361|Ya
+362|Tidak
+363|Mencari…
+364|Gandingkan
+365|Cuba lagi
+366|Tambah komputer
+367|Buka Logi Clone pada komputer lain, dalam rangkaian yang sama.
+368|Tekan Easy-Switch ke komputer itu sekali
+369|Cuba sekarang
+370|Henti mencari
+371|Alih keluar komputer ini di sana juga.
+372|Peranti
+373|Dipasang
+374|Tiada kebenaran
+375|Tetapan sistem
+376|Pasang semula peraturan udev, kemudian cabut dan pasang semula penerima.
+377|Tiada penerima dipasang
+378|Tahan Easy-Switch sehingga berkelip
+379|Taip ini, kemudian tekan Enter
+380|Klik ini, kemudian kedua-dua butang serentak
+381|Aplikasi
+382|Dikemas kini dengan membina semula pakej
+383|Terkini
+384|Semak
+385|Pilih pencetus dan tindakan
+386|Simpan
+387|Ditambah
+388|Tambah
+389|Gelang baharu
+390|Umum
+391|Import
+392|Mula kosong
+393|Gelang dipadam
+394|Tidak dapat disimpan.
+395|Nama sudah digunakan.
+396|Sederhana
+397|Cuba gelang
+398|Tidak disimpan. Tekan Selesai untuk cuba lagi.
+399|Tatal
+400|Flow
+401|Cahaya
+402|Easy-Switch
+403|Penyuntingan
+404|Media
+405|Tetingkap
+406|Navigasi
+407|Aplikasi
+408|Lagi
+409|Pulihkan lalai
+410|Alih keluar peranti
+411|Saluran {n}
+412|F1–F12 tanpa menahan Fn

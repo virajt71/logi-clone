@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ToastHost } from './components/Toast';
 import { refreshApps } from './store/apps';
 import { useRingShortcut } from './store/ringShortcut';
 import { SectionScreen } from './screens/device/SectionScreen';
@@ -13,6 +14,10 @@ export function App() {
   const home = useNav((s) => s.route.screen === 'home');
   // A pairing request can arrive while the user is elsewhere; it must not go unseen.
   const pairing = useFlow((s) => s.snapshot.pairing !== null && s.snapshot.pairing !== undefined);
-  if (pairing) return <FlowScreen />;
-  return home ? <HomeScreen /> : <SectionScreen />;
+  return (
+    <>
+      {pairing ? <FlowScreen /> : home ? <HomeScreen /> : <SectionScreen />}
+      <ToastHost />
+    </>
+  );
 }

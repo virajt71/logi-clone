@@ -1,6 +1,6 @@
 /** The connected keyboard, as the helper reports it. The keyboard is the source of truth for its backlight. */
 import { create } from 'zustand';
-import type { BacklightPatch, ConnectedDevice, KeyboardBacklight, KeyboardState } from '../../shared/devices';
+import type { BacklightPatch, ConnectedDevice, KeyboardBacklight, KeyboardOption, KeyboardState } from '../../shared/devices';
 import { DURATIONS, update, useBacklight, type Backlight, type Pattern } from './backlight';
 import { setRemoved, update as updateSettings } from './deviceSettings';
 
@@ -9,9 +9,9 @@ export const EFFECT_IDS: Record<Exclude<Pattern, 'None'>, number> = {
   Static: 0, Breathing: 2, Contrast: 3, Reaction: 4, Random: 5, Waves: 6
 };
 
-/** `error` and `keysError` are why the last change failed; `wantedKeys` is a disabled-keys change on its way. */
-export const useKeyboardDevice = create<{ device: ConnectedDevice | null; keyboard: KeyboardState | null; error: string | null; wantedKeys: string[] | null; keysError: string | null }>()(
-  () => ({ device: null, keyboard: null, error: null, wantedKeys: null, keysError: null }));
+/** `error` and `keysError` are why the last change failed; `wanted…` is a change still on its way. */
+export const useKeyboardDevice = create<{ device: ConnectedDevice | null; keyboard: KeyboardState | null; error: string | null; wantedKeys: string[] | null; keysError: string | null; wantedOption: KeyboardOption | null }>()(
+  () => ({ device: null, keyboard: null, error: null, wantedKeys: null, keysError: null, wantedOption: null }));
 
 /** The device's values in the screen's terms. */
 export function fromDevice(b: KeyboardBacklight): Backlight {
@@ -76,6 +76,13 @@ export async function changeDisabledKeys(names: string[]): Promise<void> {
   if (turn !== keysTurn) return;
   if (!error) updateSettings({ disabledKeys: names });
   useKeyboardDevice.setState({ wantedKeys: null, keysError: error });
+}
+
+/** The keyboard keeps these itself, so nothing is saved here. A failure shows where the disabled keys' does. */
+export async function changeKeyboardOption(option: KeyboardOption): Promise<void> {
+  useKeyboardDevice.setState((s) => ({ wantedOption: { ...s.wantedOption, ...option }, keysError: null }));
+  const error = (await window.deviceBridge?.setKeyboardOption(option).catch(() => 'The change could not be sent')) ?? null;
+  useKeyboardDevice.setState({ wantedOption: null, keysError: error });
 }
 
 export function receive(devices: ConnectedDevice[]): void {

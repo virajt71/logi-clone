@@ -13,12 +13,12 @@ describe('navigation', () => {
     expect(nav().route).toEqual({ screen: 'home' });
   });
 
-  it('defaults to the first section and remembers the last one per screen', () => {
+  it('defaults to the first section and forgets it for a device on the way Home', () => {
     expect(currentSection(nav().sections, 'mouse')).toBe('BUTTONS');
     expect(currentSection(nav().sections, 'keyboard')).toBe('KEYS');
     nav().selectSection('mouse', 'FLOW');
     nav().back();
-    expect(currentSection(nav().sections, 'mouse')).toBe('FLOW');
+    expect(currentSection(nav().sections, 'mouse')).toBe('BUTTONS');
     expect(currentSection(nav().sections, 'keyboard')).toBe('KEYS');
   });
 });

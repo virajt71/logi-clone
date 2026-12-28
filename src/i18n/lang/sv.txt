@@ -1,0 +1,412 @@
+1|{charge}, laddar
+2|Laddar
+3|Fulladdat
+4|Inte ansluten till den här datorn
+5|Offline
+6|Batteri
+7|Otillgänglig
+8|Anslutning
+9|Något gick fel
+10|Ett oväntat fel uppstod.
+11|Ladda om
+12|Minimera fönster
+13|Minimera
+14|Stäng fönster
+15|Stäng
+16|Det här är inte ett fullständigt profilpaket: {entry} saknas.
+17|Det här profilpaketet är skadat: {entry} kan inte läsas.
+18|Den här filen är tom.
+19|Den här filen är för stor för att vara ett profilpaket.
+20|Det här är inte ett giltigt profilpaket.
+21|Den här profilen är för en annan enhetstyp ({type}).
+22|Den här profilen exporterades inte av Logi Clone. Ringlayouten i Logi Options+-filer kan inte läsas ännu.
+23|Det här profilpaketet är skadat: dess ringplatser kan inte läsas.
+24|Gestförinställning
+25|Kortkommando
+26|Tryck på tangenter
+27|Rensa kortkommando
+28|Sök åtgärder
+29|Sök
+30|Inga resultat
+31|Profiler
+32|Globala inställningar
+33|Ta bort {name}
+34|Lägg till app
+35|AVBRYT
+36|Sök appar
+37|BEKRÄFTA
+38|Tangentbordet är inte anslutet
+39|Bakgrundsbelysning
+40|Automatisk ljusstyrka
+41|Nivå {n}
+42|Batterisparläge
+43|Åtgärder
+44|Växla vänster/höger knapp
+45|Inaktiverade tangenter
+46|Inte parkopplad
+47|Parkopplad, namn ej tillgängligt
+48|Mjuk rullning
+49|Hastighet
+50|Ta bort {name}?
+51|ÖPPNA BLUETOOTH-INSTÄLLNINGAR
+52|Tillbaka till hem
+53|Bildskärm {n}
+54|Skärmordning
+55|{name}: dra eller använd piltangenterna för att placera. Skift och en pil flyttar den till den sidan.
+56|Parkoppla med {name}
+57|Parkopplingskod {code}
+58|Inga datorer hittades
+59|Den här datorn
+60|En annan dator
+61|FÖRSÖK IGEN
+62|Ansluten
+63|Tangentbordet följer musen
+64|Flow är av
+65|Ny
+66|Huvudsida
+67|Smart Actions
+68|Actions Ring
+69|TILLBAKA
+70|Stäng av enheten och slå på den igen
+71|Parkopplar {name}…
+72|Bekräfta {name}
+73|{name} är parkopplad
+74|KLAR
+75|LÄGG TILL EN TILL
+76|Mottagaren hittade ingen ny enhet
+77|Ingen enhet parkopplades
+78|{name} är redan parkopplad
+79|Parkopplingen misslyckades
+80|Vänster
+81|Höger
+82|{name} är ansluten
+83|Öppna Bluetooth-inställningar manuellt
+84|Väntar på din enhet…
+85|Version {version}
+86|Språk
+87|Använd systemspråk
+88|Låg batterinivå
+89|Caps/Num/Scroll/Fn-lås
+90|Ljud av/på för mikrofon
+91|Kortkommando
+92|Tillbaka till Smart Actions
+93|Om…
+94|Utlösare
+95|Gör då…
+96|Ta bort steg {n}
+97|Lägg till etikett
+98|Etikett
+99|Utlösarkortkommando
+100|Avfärda
+101|Stäng ringen
+102|System
+103|Tillbaka
+104|Välj app
+105|Inga appar som stöds hittades
+106|App
+107|Allmän profil
+108|Välj en profil för {name}
+109|Avbryt
+110|Ta bort profil
+111|Global
+112|Ta bort {name}
+113|{name}-profiler
+114|Alternativ för {name}
+115|Byt namn
+116|Duplicera
+117|Exportera
+118|Ta bort
+119|Lägg till profil
+120|Profilnamn
+121|Ring för {name}
+122|Lägg till en åtgärd
+123|Plats {n}
+124|Klicka för att öppna mappen
+125|Tillbaka till {name}
+126|Klar
+127|Ta bort åtgärd
+128|Ångra
+129|Gör om
+130|Ringalternativ
+131|Anpassa till app
+132|Storlek
+133|Kortkommando för ringen
+134|Lägg till Ctrl, Alt eller Super till tangenten.
+135|{n} sek
+136|1 min
+137|{n} min
+138|Inaktiverad
+139|Mönster
+140|Varaktighet
+141|Ljusstyrka
+142|Auto
+143|{control} på {device}, i {app}
+144|{control} på {device}, i alla appar
+145|{name}-tangent
+146|Hjulknapp
+147|Mittenknapp
+148|Växla hjulläge
+149|Aktivitetsvy
+150|Visa/dölj skrivbord
+151|Gester
+152|Spotlight-effekter
+153|Visa Actions Ring
+154|Aviseringar
+155|Lägg till skrivbord
+156|Avancerat klick
+157|Sänk ljusstyrka
+158|Höj ljusstyrka
+159|Kalkylator
+160|Ändra pekarhastighet
+161|Stäng skrivbord
+162|Kopiera
+163|Klipp ut
+164|Skrivbord åt vänster
+165|Skrivbord åt höger
+166|Diktering
+167|Gör ingenting
+168|Emoji
+169|Emojimeny
+170|Framåt
+171|Inmatningsspråk
+172|Lås
+173|Maximera fönster
+174|Ljud av/på för högtalare
+175|Ny webbläsarflik
+176|Nästa
+177|Öppna app
+178|Öppna fil
+179|Öppna mapp
+180|Öppna webbsida
+181|Klistra in
+182|Spela/Pausa
+183|Föregående
+184|Print Screen
+185|Höger Ctrl
+186|Skärmdump
+187|Skärmdump av område
+188|Ställ in skärmljusstyrka
+189|Stoppa
+190|Växla app
+191|Hemmapp
+192|Sänk volym
+193|Höj volym
+194|Zooma in
+195|Zooma ut
+196|Övre knapp
+197|Framåtknapp
+198|Bakåtknapp
+199|Tumknapp
+200|Tumhjul
+201|Zooma in/ut
+202|Horisontell rullning
+203|Höj/sänk volym
+204|Navigera mellan flikar
+205|Höj/sänk ljusstyrka
+206|Sänk bakgrundsbelysning
+207|Höj bakgrundsbelysning
+208|Snabbmeny
+209|Ljud av/på för mikrofon
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|HÅLL + FLYTTA VÄNSTER
+216|HÅLL + FLYTTA HÖGER
+217|HÅLL + FLYTTA UPP
+218|HÅLL + FLYTTA NER
+219|KLICK
+220|Virtuella skrivbord
+221|Mediekontroller
+222|Fönsterhantering
+223|Appnavigering
+224|Zooma / Rotera
+225|Panorera
+226|Ordna fönster
+227|Anpassad
+228|Startmeny
+229|Fäst till vänster
+230|Fäst till höger
+231|Rotera
+232|Återställ zoom
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Super-tangent (Meta)
+237|MEDIA & VOLYM
+238|Systemvolym
+239|Ljud av/på
+240|Höj volym
+241|Sänk volym
+242|Nästa spår
+243|Föregående spår
+244|Spela upp ljud
+245|ÖPPNA
+246|Filhanterare
+247|Logi Clone
+248|NAVIGERING
+249|Visa skrivbord
+250|VERKTYG
+251|Ny anteckning
+252|Skärmdump
+253|Utforska AI
+254|SYSTEM
+255|Lås skärm
+256|Viloläge
+257|MUS
+258|Vänsterklick
+259|Mittenklick
+260|Högerklick
+261|TANGENTBORD
+262|DATUM OCH TID
+263|Klocka
+264|Datum
+265|WIDGETAR
+266|CPU-användning
+267|AVANCERAT
+268|Kör kommando
+269|ENHETSNAVIGERING
+270|Byt profil
+271|MAPPAR
+272|Mapp
+273|ANPASSA TILL APP
+274|Anpassa till app på/av
+275|Lägg till enhet
+276|Aktiv medan Logi Clone körs.
+277|Inget kortkommando angivet.
+278|Ett annat kortkommando använder redan dessa tangenter. Välj andra.
+279|De här tangenterna kan inte användas. Använd bokstäver, siffror, F1-F12 eller navigeringstangenterna.
+280|Det systemomfattande kortkommandot fungerar endast i KDE Plasma.
+281|Enhet
+282|Tangenttryckning
+283|Text
+284|Fördröjning
+285|Starta arbetsdagen
+286|Öppna e-post, kalender och anteckningar tillsammans.
+287|Gå med i ett möte
+288|Öppna mötesappen och stäng av mikrofonen.
+289|E-postsignatur
+290|Skriv din signatur med en tryckning.
+291|Fokustid
+292|Tysta aviseringar efter en kort paus.
+293|Statisk
+294|Kontrast
+295|Andning
+296|Vågor
+297|Reaktion
+298|Slumpmässig
+299|Bluetooth-inställningar kan inte öppnas härifrån
+300|Bluetooth-inställningarna kunde inte öppnas
+301|Bakgrundsbelysning: kunde inte läsas från tangentbordet
+302|En återställning körs redan
+303|Musen är inte ansluten
+304|Tangentbordet är inte anslutet
+305|Inställningarna kunde inte sparas
+306|Ändringen kunde inte skickas
+307|Begäran kunde inte skickas
+308|Enhetshjälparen körs inte
+309|Filen kunde inte öppnas.
+310|På
+311|Av
+312|Ingen
+313|Omvänd
+314|Standard
+315|Standard
+316|Frihjul
+317|Stegläge
+318|Liten
+319|Stor
+320|USB-mottagare
+321|USB-kabel
+322|Kritisk
+323|Låg
+324|Bra
+325|Återställ
+326|Färre
+327|Alla åtgärder
+328|Även på {controls}
+329|Ändra åtgärd
+330|Redigera ring
+331|{name} togs bort
+332|Annat…
+333|Stäng av efter
+334|Effekt
+335|Knappar
+336|Tangenter
+337|Standard-F-tangenter
+338|{os}-layout
+339|Inaktivera
+340|Serienummer
+341|Kopierat
+342|Hjul
+343|Riktning
+344|Känslighet
+345|Läge
+346|Pekare
+347|Parkoppling
+348|Ta bort
+349|Du måste parkoppla den igen.
+350|Tar bort…
+351|Ta bort den i systeminställningarna
+352|Bluetooth-inställningar
+353|Återställning klar
+354|Standardvärden
+355|Återställer…
+356|Återställa {name}?
+357|Inställningar
+358|Dra {name} för att placera den
+359|{name} är offline
+360|Samma kod där?
+361|Ja
+362|Nej
+363|Söker…
+364|Parkoppla
+365|Försök igen
+366|Lägg till dator
+367|Öppna Logi Clone på den andra datorn, på samma nätverk.
+368|Tryck på Easy-Switch till den en gång
+369|Försök nu
+370|Sluta söka
+371|Ta bort den här datorn där också.
+372|Enheter
+373|Inkopplad
+374|Ingen behörighet
+375|Systeminställningar
+376|Installera om udev-regeln och koppla sedan in mottagaren igen.
+377|Ingen mottagare inkopplad
+378|Håll ned Easy-Switch tills den blinkar
+379|Skriv detta och tryck sedan på Enter
+380|Klicka på dessa och sedan på båda knapparna samtidigt
+381|App
+382|Uppdateras genom att bygga om paketet
+383|Uppdaterad
+384|Kontrollera
+385|Välj en utlösare och en åtgärd
+386|Spara
+387|Tillagd
+388|Lägg till
+389|Ny ring
+390|Allmänt
+391|Importera
+392|Börja tomt
+393|Ring borttagen
+394|Kunde inte spara.
+395|Namnet används redan.
+396|Medel
+397|Prova ringen
+398|Inte sparad. Tryck på Klar för att försöka igen.
+399|Rullning
+400|Flow
+401|Ljus
+402|Easy-Switch
+403|Redigering
+404|Media
+405|Fönster
+406|Navigera
+407|Appar
+408|Mer
+409|Återställ standard
+410|Ta bort enheten
+411|Kanal {n}
+412|F1–F12 utan att hålla ned Fn

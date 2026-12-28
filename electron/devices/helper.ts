@@ -3,7 +3,7 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
-import type { BacklightPatch, ConnectedDevice, Pairing, Receiver } from '../../shared/devices';
+import type { BacklightPatch, KeyboardOption, ConnectedDevice, Pairing, Receiver } from '../../shared/devices';
 import type { HelperConfig } from './config';
 
 const FIRST_DELAY = 1000;
@@ -116,6 +116,11 @@ export class DeviceHelper {
     return this.ask({ type: 'disabled-keys', keys });
   }
 
+  /** Standard F keys or the OS layout. Resolves like `setBacklight`. */
+  setKeyboardOption(option: KeyboardOption): Promise<string | null> {
+    return this.ask({ type: 'keyboard-option', ...option });
+  }
+
   /** Unpairs a device from its receiver. Resolves like `setBacklight`. */
   removeDevice(unit: string): Promise<string | null> {
     return this.ask({ type: 'remove', unit }, 'The receiver did not answer');
@@ -216,7 +221,7 @@ export class DeviceHelper {
     else if (message?.type === 'focus' && Array.isArray(message.ids)) {
       this.onFocus(message.ids.filter((i): i is string => typeof i === 'string'));
     }
-    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'remove' || message?.type === 'reset-mouse' || message?.type === 'switch-host' || message?.type === 'warp') && typeof message.id === 'number') {
+    else if ((message?.type === 'backlight' || message?.type === 'disabled-keys' || message?.type === 'keyboard-option' || message?.type === 'remove' || message?.type === 'reset-mouse' || message?.type === 'switch-host' || message?.type === 'warp') && typeof message.id === 'number') {
       this.waiting.get(message.id)?.(typeof message.error === 'string' ? message.error : null, message.moved);
     }
     else if (message?.type === 'receivers' && Array.isArray(message.receivers)) {

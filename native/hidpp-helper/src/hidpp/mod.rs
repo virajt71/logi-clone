@@ -80,6 +80,9 @@ pub struct HidppClient {
     /// Which computer it is on, for a device that can be sent to another.
     pub host: Option<change_host::Host>,
     pub(crate) disable_idx: Option<u8>,
+    /// The Fn swap this keyboard has, by feature id and index, and its platform switch.
+    pub(crate) fn_swap: Option<(u16, u8)>,
+    pub(crate) platform_idx: Option<u8>,
     /// Keyboard controls that can be diverted, those that are, and those held down.
     pub(crate) divertible: Vec<u16>,
     pub(crate) diverted: Vec<u16>,
@@ -135,6 +138,8 @@ impl HidppClient {
             change_host_idx: None,
             host: None,
             disable_idx: None,
+            fn_swap: None,
+            platform_idx: None,
             divertible: Vec::new(),
             diverted: Vec::new(),
             held: Vec::new(),

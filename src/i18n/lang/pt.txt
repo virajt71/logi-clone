@@ -1,0 +1,412 @@
+1|{charge}, a carregar
+2|A carregar
+3|Completa
+4|Não está ligado a este computador
+5|Sem ligação
+6|Bateria
+7|Indisponível
+8|Ligação
+9|Ocorreu um erro
+10|Ocorreu um erro inesperado.
+11|Recarregar
+12|Minimizar janela
+13|Minimizar
+14|Fechar janela
+15|Fechar
+16|Este não é um pacote de perfil completo: falta {entry}.
+17|Este pacote de perfil está danificado: não é possível ler {entry}.
+18|Este ficheiro está vazio.
+19|Este ficheiro é demasiado grande para ser um pacote de perfil.
+20|Este não é um pacote de perfil válido.
+21|Este perfil destina-se a outro tipo de dispositivo ({type}).
+22|Este perfil não foi exportado pelo Logi Clone. Ainda não é possível ler a disposição do anel de ficheiros do Logi Options+.
+23|Este pacote de perfil está danificado: não é possível ler as posições do anel.
+24|Predefinição de gestos
+25|Atalho de teclado
+26|Prima as teclas
+27|Limpar atalho
+28|Procurar ações
+29|Procurar
+30|Sem resultados
+31|Perfis
+32|Definições globais
+33|Remover {name}
+34|Adicionar aplicação
+35|CANCELAR
+36|Procurar aplicações
+37|CONFIRMAR
+38|Teclado não ligado
+39|Retroiluminação
+40|Brilho automático
+41|Nível {n}
+42|Modo de poupança de bateria
+43|Ações
+44|Trocar botões esquerdo/direito
+45|Teclas desativadas
+46|Não emparelhado
+47|Emparelhado, nome indisponível
+48|Deslocamento suave
+49|Velocidade
+50|Remover {name}?
+51|ABRIR DEFINIÇÕES DE BLUETOOTH
+52|Voltar ao início
+53|Ecrã {n}
+54|Disposição de ecrãs
+55|{name}: arraste ou utilize as teclas de seta para o posicionar. Shift e uma seta movem-no para esse lado.
+56|Emparelhar com {name}
+57|Código de emparelhamento {code}
+58|Nenhum computador encontrado
+59|Este computador
+60|Outro computador
+61|TENTAR NOVAMENTE
+62|Ligado
+63|O teclado segue o rato
+64|O Flow está desligado
+65|Novo
+66|Principal
+67|Smart Actions
+68|Actions Ring
+69|VOLTAR
+70|Desligue o dispositivo e volte a ligá-lo
+71|A emparelhar {name}…
+72|Confirmar {name}
+73|{name} está emparelhado
+74|CONCLUÍDO
+75|ADICIONAR OUTRO
+76|O recetor não detetou nenhum novo dispositivo
+77|Nenhum dispositivo foi emparelhado
+78|{name} já está emparelhado
+79|Falha ao emparelhar
+80|Esquerda
+81|Direita
+82|{name} está ligado
+83|Abra as definições de Bluetooth manualmente
+84|A aguardar o seu dispositivo…
+85|Versão {version}
+86|Idioma
+87|Usar idioma do sistema
+88|Bateria fraca
+89|Bloqueio Caps/Num/Scroll/Fn
+90|Ativar/desativar microfone
+91|Atalho
+92|Voltar a Smart Actions
+93|Se…
+94|Acionador
+95|Então…
+96|Remover passo {n}
+97|Adicionar etiqueta
+98|Etiqueta
+99|Atalho acionador
+100|Dispensar
+101|Fechar o anel
+102|Sistema
+103|Voltar
+104|Selecionar aplicação
+105|Nenhuma aplicação suportada encontrada
+106|Aplicação
+107|Perfil geral
+108|Escolher um perfil para {name}
+109|Cancelar
+110|Eliminar perfil
+111|Global
+112|Eliminar {name}
+113|Perfis de {name}
+114|Opções de {name}
+115|Mudar o nome
+116|Duplicar
+117|Exportar
+118|Eliminar
+119|Adicionar perfil
+120|Nome do perfil
+121|Anel de {name}
+122|Adicionar uma ação
+123|Posição {n}
+124|Clique para abrir a pasta
+125|Voltar a {name}
+126|Concluído
+127|Remover ação
+128|Anular
+129|Refazer
+130|Opções do anel
+131|Adaptar à aplicação
+132|Tamanho
+133|Atalho de teclado do anel
+134|Adicione Ctrl, Alt ou Super à tecla.
+135|{n} seg
+136|1 min
+137|{n} min
+138|Desativado
+139|Padrão
+140|Duração
+141|Brilho
+142|Automático
+143|{control} em {device}, em {app}
+144|{control} em {device}, em todas as aplicações
+145|Tecla {name}
+146|Botão da roda
+147|Botão do meio
+148|Alternar modo da roda
+149|Vista de tarefas
+150|Mostrar/ocultar ambiente de trabalho
+151|Gestos
+152|Efeitos de destaque
+153|Mostrar Actions Ring
+154|Notificações
+155|Adicionar ambiente de trabalho
+156|Clique avançado
+157|Diminuir brilho
+158|Aumentar brilho
+159|Calculadora
+160|Alterar velocidade do ponteiro
+161|Fechar ambiente de trabalho
+162|Copiar
+163|Cortar
+164|Ambiente de trabalho à esquerda
+165|Ambiente de trabalho à direita
+166|Ditado
+167|Não fazer nada
+168|Emoji
+169|Menu de emojis
+170|Avançar
+171|Idioma de entrada
+172|Bloquear
+173|Maximizar janela
+174|Ativar/desativar altifalante
+175|Novo separador do navegador
+176|Seguinte
+177|Abrir aplicação
+178|Abrir ficheiro
+179|Abrir pasta
+180|Abrir página web
+181|Colar
+182|Reproduzir/Pausa
+183|Anterior
+184|Print Screen
+185|Ctrl direito
+186|Captura de ecrã
+187|Capturar área do ecrã
+188|Definir brilho do ecrã
+189|Parar
+190|Alternar aplicação
+191|Pasta pessoal
+192|Diminuir volume
+193|Aumentar volume
+194|Aumentar zoom
+195|Diminuir zoom
+196|Botão superior
+197|Botão avançar
+198|Botão retroceder
+199|Botão do polegar
+200|Roda do polegar
+201|Aumentar/diminuir zoom
+202|Deslocamento horizontal
+203|Aumentar/diminuir volume
+204|Navegar entre separadores
+205|Aumentar/diminuir brilho
+206|Diminuir retroiluminação
+207|Aumentar retroiluminação
+208|Menu de contexto
+209|Ativar/desativar microfone
+210|Insert
+211|Home
+212|Page Up
+213|End
+214|Page Down
+215|MANTER PREMIDO + MOVER PARA A ESQUERDA
+216|MANTER PREMIDO + MOVER PARA A DIREITA
+217|MANTER PREMIDO + MOVER PARA CIMA
+218|MANTER PREMIDO + MOVER PARA BAIXO
+219|CLIQUE
+220|Ambientes de trabalho virtuais
+221|Controlos multimédia
+222|Gestão de janelas
+223|Navegação entre aplicações
+224|Zoom / Rodar
+225|Deslocar vista
+226|Organizar janelas
+227|Personalizado
+228|Menu Iniciar
+229|Ajustar à esquerda
+230|Ajustar à direita
+231|Rodar
+232|Repor zoom
+233|Num Lock
+234|Caps Lock
+235|Scroll Lock
+236|Tecla Super (Meta)
+237|MULTIMÉDIA E VOLUME
+238|Volume do sistema
+239|Alternar sem som
+240|Aumentar volume
+241|Diminuir volume
+242|Faixa seguinte
+243|Faixa anterior
+244|Reproduzir som
+245|ABRIR
+246|Gestor de ficheiros
+247|Logi Clone
+248|NAVEGAÇÃO
+249|Mostrar ambiente de trabalho
+250|UTILITÁRIOS
+251|Nova nota
+252|Captura de ecrã
+253|Explorar IA
+254|SISTEMA
+255|Bloquear ecrã
+256|Suspender
+257|RATO
+258|Clique esquerdo
+259|Clique do meio
+260|Clique direito
+261|TECLADO
+262|DATA E HORA
+263|Relógio
+264|Data
+265|WIDGETS
+266|Utilização da CPU
+267|AVANÇADO
+268|Executar comando
+269|NAVEGAÇÃO DO DISPOSITIVO
+270|Mudar perfil
+271|PASTAS
+272|Pasta
+273|ADAPTAR À APLICAÇÃO
+274|Adaptar à aplicação ligado/desligado
+275|Adicionar dispositivo
+276|Ativo enquanto o Logi Clone estiver em execução.
+277|Nenhum atalho definido.
+278|Outro atalho já utiliza estas teclas. Escolha outras.
+279|Não é possível utilizar estas teclas. Utilize letras, dígitos, F1-F12 ou as teclas de navegação.
+280|O atalho para todo o sistema funciona apenas no KDE Plasma.
+281|Dispositivo
+282|Sequência de teclas
+283|Texto
+284|Atraso
+285|Iniciar o dia de trabalho
+286|Abra o e-mail, o calendário e as notas em conjunto.
+287|Entrar numa reunião
+288|Abra a aplicação de reuniões e silencie o microfone.
+289|Assinatura de e-mail
+290|Escreva a sua assinatura com uma única tecla.
+291|Tempo de concentração
+292|Silencie as notificações após uma breve pausa.
+293|Estático
+294|Contraste
+295|Respiração
+296|Ondas
+297|Reação
+298|Aleatório
+299|Não é possível abrir as definições de Bluetooth a partir daqui
+300|Não foi possível abrir as definições de Bluetooth
+301|Retroiluminação: não foi possível ler a partir do teclado
+302|Já está a decorrer uma reposição
+303|O rato não está ligado
+304|O teclado não está ligado
+305|Não foi possível guardar as definições
+306|Não foi possível enviar a alteração
+307|Não foi possível enviar o pedido
+308|O auxiliar de dispositivos não está em execução
+309|Não foi possível abrir o ficheiro.
+310|Ligado
+311|Desligado
+312|Nenhum
+313|Invertido
+314|Normal
+315|Predefinido
+316|Rotação livre
+317|Catraca
+318|Pequeno
+319|Grande
+320|Recetor USB
+321|Cabo USB
+322|Crítica
+323|Fraca
+324|Boa
+325|Repor
+326|Menos
+327|Todas as ações
+328|Também em {controls}
+329|Alterar ação
+330|Editar anel
+331|{name} removido
+332|Outro…
+333|Desligar após
+334|Efeito
+335|Botões
+336|Teclas
+337|Teclas F padrão
+338|Esquema {os}
+339|Desativar
+340|Número de série
+341|Copiado
+342|Roda
+343|Direção
+344|Sensibilidade
+345|Modo
+346|Ponteiro
+347|Emparelhamento
+348|Remover
+349|Terá de o emparelhar novamente.
+350|A remover…
+351|Remova-o nas definições do sistema
+352|Definições de Bluetooth
+353|Reposição concluída
+354|Predefinições
+355|A repor…
+356|Repor {name}?
+357|Definições
+358|Arraste {name} para o posicionar
+359|{name} está sem ligação
+360|O mesmo código lá?
+361|Sim
+362|Não
+363|A procurar…
+364|Emparelhar
+365|Tentar novamente
+366|Adicionar computador
+367|Abra o Logi Clone no outro computador, na mesma rede.
+368|Prima Easy-Switch uma vez para mudar para lá
+369|Tentar agora
+370|Parar procura
+371|Remova este computador lá também.
+372|Dispositivos
+373|Ligado
+374|Sem permissão
+375|Definições do sistema
+376|Reinstale a regra udev e volte a ligar o recetor.
+377|Nenhum recetor ligado
+378|Mantenha premido o Easy-Switch até piscar
+379|Escreva isto e prima Enter
+380|Clique nestes e depois nos dois botões ao mesmo tempo
+381|Aplicação
+382|Atualizado ao recompilar o pacote
+383|Atualizado
+384|Verificar
+385|Escolha um acionador e uma ação
+386|Guardar
+387|Adicionado
+388|Adicionar
+389|Novo anel
+390|Geral
+391|Importar
+392|Começar em branco
+393|Anel eliminado
+394|Não foi possível guardar.
+395|Nome já utilizado.
+396|Médio
+397|Experimentar o anel
+398|Não guardado. Prima Concluído para tentar novamente.
+399|Deslocamento
+400|Flow
+401|Luz
+402|Easy-Switch
+403|Edição
+404|Multimédia
+405|Janela
+406|Navegar
+407|Aplicações
+408|Mais
+409|Repor predefinições
+410|Remover dispositivo
+411|Canal {n}
+412|F1–F12 sem manter Fn premida

@@ -6,5 +6,6 @@ export { GLOBAL };
 export interface AppStore {
   useApps(): string[];
   addApps(names: string[]): void;
-  removeApp(app: string): void;
+  /** Drops the application and its settings. Returns how to put them back. */
+  removeApp(app: string): () => void;
 }

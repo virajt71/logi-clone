@@ -1,0 +1,412 @@
+1|{charge}, duke u karikuar
+2|Duke u karikuar
+3|Plot
+4|Jo e lidhur me këtë kompjuter
+5|Jashtë linje
+6|Bateria
+7|E padisponueshme
+8|Lidhja
+9|Diçka shkoi keq
+10|Ndodhi një gabim i papritur.
+11|Ringarko
+12|Minimizo dritaren
+13|Minimizo
+14|Mbyll dritaren
+15|Mbyll
+16|Kjo nuk është një paketë e plotë profili: mungon {entry}.
+17|Kjo paketë profili është e dëmtuar: {entry} nuk mund të lexohet.
+18|Ky skedar është bosh.
+19|Ky skedar është shumë i madh për të qenë paketë profili.
+20|Kjo nuk është një paketë e vlefshme profili.
+21|Ky profil është për një lloj tjetër pajisjeje ({type}).
+22|Ky profil nuk u eksportua nga Logi Clone. Struktura e unazës e skedarëve Logi Options+ nuk mund të lexohet ende.
+23|Kjo paketë profili është e dëmtuar: vendet e unazës nuk mund të lexohen.
+24|Paracaktim gjestesh
+25|Shkurtore tastiere
+26|Shtyp tastet
+27|Pastro shkurtoren
+28|Kërko veprime
+29|Kërko
+30|Nuk ka rezultate
+31|Profile
+32|Cilësime globale
+33|Hiq {name}
+34|Shto aplikacion
+35|ANULO
+36|Kërko aplikacione
+37|KONFIRMO
+38|Tastiera nuk është e lidhur
+39|Ndriçim i pasmë
+40|Ndriçim automatik
+41|Niveli {n}
+42|Modaliteti i kursimit të baterisë
+43|Veprime
+44|Këmbe butonat majtas/djathtas
+45|Tasta të çaktivizuar
+46|Jo i çiftuar
+47|Çiftuar, emri i padisponueshëm
+48|Rrëshqitje e lëmuar
+49|Shpejtësia
+50|Të hiqet {name}?
+51|HAP CILËSIMET E BLUETOOTH
+52|Mbrapa te Kreu
+53|Ekrani {n}
+54|Rregullimi i ekraneve
+55|{name}: tërhiqe, ose përdor tastet me shigjeta, për ta vendosur. Shift dhe një shigjetë e lëvizin në atë anë.
+56|Çifto me {name}
+57|Kodi i çiftimit {code}
+58|Nuk u gjet asnjë kompjuter
+59|Ky kompjuter
+60|Kompjuter tjetër
+61|PROVO PËRSËRI
+62|E lidhur
+63|Tastiera ndjek miun
+64|Flow është joaktiv
+65|E re
+66|Kryesore
+67|Veprime inteligjente
+68|Unaza e veprimeve
+69|MBRAPA
+70|Fike pajisjen, pastaj ndize
+71|Duke çiftuar {name}…
+72|Konfirmo {name}
+73|{name} është çiftuar
+74|U KRYE
+75|SHTO TJETËR
+76|Marrësi nuk zbuloi asnjë pajisje të re
+77|Asnjë pajisje nuk u çiftua
+78|{name} është çiftuar tashmë
+79|Çiftimi dështoi
+80|Majtas
+81|Djathtas
+82|{name} është e lidhur
+83|Hap vetë cilësimet e Bluetooth
+84|Duke pritur pajisjen tënde…
+85|Versioni {version}
+86|Gjuha
+87|Përdor gjuhën e sistemit
+88|Bateri e ulët
+89|Kyçje Caps/Num/Scroll/Fn
+90|Mbyll/hap mikrofonin
+91|Shkurtore
+92|Mbrapa te Veprime inteligjente
+93|Nëse…
+94|Aktivizues
+95|Atëherë…
+96|Hiq hapin {n}
+97|Shto etiketë
+98|Etiketë
+99|Shkurtore aktivizuese
+100|Largo
+101|Mbyll unazën
+102|Sistemi
+103|Mbrapa
+104|Zgjidh aplikacionin
+105|Nuk u gjetën aplikacione të mbështetura
+106|Aplikacion
+107|Profil i përgjithshëm
+108|Zgjidh një profil për {name}
+109|Anulo
+110|Fshi profilin
+111|Globale
+112|Fshi {name}
+113|Profilet e {name}
+114|Opsione për {name}
+115|Riemërto
+116|Dubliko
+117|Eksporto
+118|Fshi
+119|Shto profil
+120|Emri i profilit
+121|Unaza e {name}
+122|Shto një veprim
+123|Vendi {n}
+124|Kliko për të hapur dosjen
+125|Mbrapa te {name}
+126|U krye
+127|Hiq veprimin
+128|Zhbëj
+129|Ribëj
+130|Opsionet e unazës
+131|Përshtat me aplikacionin
+132|Madhësia
+133|Shkurtore tastiere e unazës
+134|Shto Ctrl, Alt ose Super te tasti.
+135|{n} sek
+136|1 min
+137|{n} min
+138|Çaktivizuar
+139|Modeli
+140|Kohëzgjatja
+141|Ndriçim
+142|Auto
+143|{control} në {device}, në {app}
+144|{control} në {device}, në të gjitha aplikacionet
+145|Tasti {name}
+146|Butoni i rrotës
+147|Butoni i mesëm
+148|Ndërro modalitetin e rrotës
+149|Pamja e detyrave
+150|Shfaq/fshih desktopin
+151|Gjeste
+152|Efektet Spotlight
+153|Shfaq Unazën e veprimeve
+154|Njoftimet
+155|Shto desktop
+156|Klikim i avancuar
+157|Ul ndriçimin
+158|Rrit ndriçimin
+159|Llogaritës
+160|Ndrysho shpejtësinë e treguesit
+161|Mbyll desktopin
+162|Kopjo
+163|Prit
+164|Desktopi majtas
+165|Desktopi djathtas
+166|Diktim
+167|Mos bëj asgjë
+168|Emoji
+169|Menyja e emoji-ve
+170|Përpara
+171|Gjuha e hyrjes
+172|Kyç
+173|Maksimizo dritaren
+174|Hesht/çhesht altoparlantin
+175|Skedë e re shfletuesi
+176|Tjetri
+177|Hap aplikacion
+178|Hap skedar
+179|Hap dosje
+180|Hap faqe uebi
+181|Ngjit
+182|Luaj/Ndalo
+183|I mëparshmi
+184|Printo ekranin
+185|Ctrl i djathtë
+186|Kapje ekrani
+187|Pamje e zonës së ekranit
+188|Cakto ndriçimin e ekranit
+189|Ndalo
+190|Ndërro aplikacionin
+191|Dosja kryesore
+192|Ul volumin
+193|Rrit volumin
+194|Zmadho
+195|Zvogëlo
+196|Butoni i sipërm
+197|Butoni përpara
+198|Butoni mbrapa
+199|Butoni i gishtit të madh
+200|Rrota e gishtit të madh
+201|Zmadho/zvogëlo
+202|Rrëshqitje horizontale
+203|Rrit/ul volumin
+204|Navigo ndërmjet skedave
+205|Rrit/ul ndriçimin
+206|Ul ndriçimin e tastierës
+207|Rrit ndriçimin e tastierës
+208|Menyja e kontekstit
+209|Mbyll/hap mikrofonin
+210|Insert
+211|Home
+212|Page up
+213|End
+214|Page down
+215|MBAJ + LËVIZ MAJTAS
+216|MBAJ + LËVIZ DJATHTAS
+217|MBAJ + LËVIZ LART
+218|MBAJ + LËVIZ POSHTË
+219|KLIKO
+220|Desktopë virtualë
+221|Kontrollet e medias
+222|Menaxhimi i dritareve
+223|Navigimi i aplikacioneve
+224|Zmadho / Rrotullo
+225|Lëvizje e pamjes
+226|Rregullo dritaret
+227|Personalizuar
+228|Menyja Start
+229|Ngjit majtas
+230|Ngjit djathtas
+231|Rrotullo
+232|Rivendos zmadhimin
+233|Num lock
+234|Caps lock
+235|Scroll lock
+236|Tasti Super (Meta)
+237|MEDIA & VOLUMI
+238|Volumi i sistemit
+239|Ndërro heshtjen
+240|Rrit volumin
+241|Ul volumin
+242|Pjesa tjetër
+243|Pjesa e mëparshme
+244|Luaj tingull
+245|HAP
+246|Menaxhuesi i skedarëve
+247|Logi Clone
+248|NAVIGIMI
+249|Shfaq desktopin
+250|MJETE
+251|Shënim i ri
+252|Pamje ekrani
+253|Eksploro AI
+254|SISTEMI
+255|Kyç ekranin
+256|Gjumi
+257|MIU
+258|Klikim majtas
+259|Klikim i mesëm
+260|Klikim djathtas
+261|TASTIERA
+262|DATA DHE ORA
+263|Ora
+264|Data
+265|WIDGETE
+266|Përdorimi i CPU
+267|TË AVANCUARA
+268|Ekzekuto komandë
+269|NAVIGIMI I PAJISJES
+270|Ndërro profilin
+271|DOSJE
+272|Dosje
+273|PËRSHTAT ME APLIKACIONIN
+274|Përshtat me aplikacionin Aktiv/Joaktiv
+275|Shto pajisje
+276|Aktiv ndërsa Logi Clone është në ekzekutim.
+277|Asnjë shkurtore e caktuar.
+278|Një shkurtore tjetër po i përdor tashmë këta tasta. Zgjidh të tjerë.
+279|Këta tasta nuk mund të përdoren. Përdor shkronja, shifra, F1-F12 ose tastet e navigimit.
+280|Shkurtorja në nivel sistemi funksionon vetëm në KDE Plasma.
+281|Pajisje
+282|Shtypje tasti
+283|Tekst
+284|Vonesë
+285|Fillo ditën e punës
+286|Hap postën, kalendarin dhe shënimet së bashku.
+287|Hyr në takim
+288|Hap aplikacionin e takimit dhe mbyll mikrofonin.
+289|Nënshkrimi i email-it
+290|Shkruaj nënshkrimin me një shtypje.
+291|Kohë përqendrimi
+292|Hesht njoftimet pas një pauze të shkurtër.
+293|Statik
+294|Kontrast
+295|Frymëmarrje
+296|Valë
+297|Reagim
+298|I rastësishëm
+299|Cilësimet e Bluetooth nuk mund të hapen prej këtu
+300|Cilësimet e Bluetooth nuk u hapën dot
+301|Ndriçimi i pasmë: nuk u lexua dot nga tastiera
+302|Një rivendosje është tashmë duke u kryer
+303|Miu nuk është i lidhur
+304|Tastiera nuk është e lidhur
+305|Cilësimet nuk u ruajtën dot
+306|Ndryshimi nuk u dërgua dot
+307|Kërkesa nuk u dërgua dot
+308|Ndihmësi i pajisjes nuk është në punë
+309|Skedari nuk u hap dot.
+310|Aktiv
+311|Joaktiv
+312|Asnjë
+313|I përmbysur
+314|Standard
+315|Parazgjedhur
+316|Rrotullim i lirë
+317|Me shkallë
+318|E vogël
+319|E madhe
+320|Marrës USB
+321|Kabllo USB
+322|Kritike
+323|E ulët
+324|E mirë
+325|Rivendos
+326|Më pak
+327|Të gjitha veprimet
+328|Gjithashtu në {controls}
+329|Ndrysho veprimin
+330|Ndrysho unazën
+331|{name} u hoq
+332|Tjetër…
+333|Fik pas
+334|Efekti
+335|Butonat
+336|Tastet
+337|Tasta F standardë
+338|Paraqitja {os}
+339|Çaktivizo
+340|Numri serial
+341|U kopjua
+342|Rrota
+343|Drejtimi
+344|Ndjeshmëria
+345|Modaliteti
+346|Treguesi
+347|Çiftimi
+348|Hiq
+349|Do të duhet ta çiftosh përsëri.
+350|Duke hequr…
+351|Hiqe në cilësimet e sistemit
+352|Cilësimet e Bluetooth
+353|Rivendosja u krye
+354|Parazgjedhjet
+355|Duke rivendosur…
+356|Të rivendoset {name}?
+357|Cilësimet
+358|Tërhiq {name} për ta vendosur
+359|{name} është jashtë linje
+360|I njëjti kod atje?
+361|Po
+362|Jo
+363|Duke kërkuar…
+364|Çifto
+365|Provo përsëri
+366|Shto kompjuter
+367|Hap Logi Clone në kompjuterin tjetër, në të njëjtin rrjet.
+368|Shtyp Easy-Switch drejt tij një herë
+369|Provo tani
+370|Ndalo kërkimin
+371|Hiqe këtë kompjuter edhe atje.
+372|Pajisjet
+373|I futur
+374|Pa leje
+375|Cilësimet e sistemit
+376|Riinstalo rregullin udev, pastaj rilidh marrësin.
+377|Asnjë marrës i lidhur
+378|Mbaj Easy-Switch derisa të pulsojë
+379|Shkruaj këtë, pastaj shtyp Enter
+380|Kliko këta, pastaj të dy butonat bashkë
+381|Aplikacion
+382|Përditësohet duke rindërtuar paketën
+383|E përditësuar
+384|Kontrollo
+385|Zgjidh një aktivizues dhe një veprim
+386|Ruaj
+387|U shtua
+388|Shto
+389|Unazë e re
+390|E përgjithshme
+391|Importo
+392|Fillo bosh
+393|Unaza u fshi
+394|Nuk u ruajt dot.
+395|Emri është përdorur tashmë.
+396|E mesme
+397|Provo unazën
+398|Nuk u ruajt. Shtyp U krye për të provuar përsëri.
+399|Rrëshqitje
+400|Flow
+401|Drita
+402|Easy-Switch
+403|Redaktimi
+404|Media
+405|Dritare
+406|Navigo
+407|Aplikacione
+408|Më shumë
+409|Rikthe parazgjedhjet
+410|Hiq pajisjen
+411|Kanali {n}
+412|F1–F12 pa mbajtur shtypur Fn

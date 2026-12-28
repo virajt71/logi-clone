@@ -61,11 +61,13 @@ export function createAssignments(controls: readonly Control[], name: string) {
     addApps(names: string[]): void {
       use.setState((s) => ({ apps: [...s.apps, ...names.filter((n) => !s.apps.includes(n))] }));
     },
-    removeApp(app: string): void {
+    removeApp(app: string): () => void {
+      const before = use.getState();
       use.setState((s) => {
         const { [app]: _removed, ...profiles } = s.profiles;
         return { apps: s.apps.filter((a) => a !== app), profiles };
       });
+      return () => use.setState({ apps: before.apps, profiles: before.profiles });
     }
   };
 }

@@ -8,6 +8,30 @@ use serde::{Deserialize, Serialize};
 
 pub const FEAT_HOSTS: u16 = 0x1815;
 pub const FEAT_DISABLE_KEYS: u16 = 0x4521;
+pub const FEAT_PLATFORMS: u16 = 0x4531;
+/// The forms of the Fn swap, newest first. The first one also names the computer it is set for.
+pub const FEAT_FN_HOSTS: u16 = 0x40A3;
+pub const FEAT_FN_NEW: u16 = 0x40A2;
+pub const FEAT_FN: u16 = 0x40A0;
+
+/// "The computer in use now", where a feature asks which one is meant.
+const THIS_HOST: u8 = 0xFF;
+
+/// The systems a platform can be for, as bits of its descriptor.
+const OS_WINDOWS: u16 = 0x0100;
+const OS_LINUX: u16 = 0x0400;
+const OS_MAC: u16 = 0x2000;
+
+/// The platforms that stand for this computer's system and for a Mac, from the descriptors'
+/// `[platform, descriptor, systems, ...]`. Linux takes the Windows one where there is none of its own.
+pub fn layouts_of(descriptors: &[Vec<u8>], linux: bool) -> Option<(u8, u8)> {
+    let find = |os: u16| {
+        let fits = |d: &&Vec<u8>| d.len() >= 4 && u16::from_be_bytes([d[2], d[3]]) & os != 0;
+        descriptors.iter().find(fits).map(|d| d[0])
+    };
+    let own = if linux { find(OS_LINUX).or_else(|| find(OS_WINDOWS)) } else { find(OS_WINDOWS) };
+    Some((own?, find(OS_MAC)?))
+}
 
 /// The keys that feature can switch off, with their bits.
 pub const DISABLE_KEYS: [(&str, u8); 5] =
@@ -185,6 +209,15 @@ pub struct KeyboardState {
     /// Keys this keyboard can switch off, and those it has off now.
     pub disableable: Vec<&'static str>,
     pub disabled: Option<Vec<&'static str>>,
+    /// Whether F1 to F12 type themselves without Fn; absent when the keyboard does not say.
+    #[serde(rename = "standardFKeys")]
+    pub standard_f_keys: Option<bool>,
+    /// Whether it is laid out for this computer's system rather than a Mac.
+    #[serde(rename = "osLayout")]
+    pub os_layout: Option<bool>,
+    /// The platforms for this system and for a Mac, read once.
+    #[serde(skip)]
+    pub layouts: Option<(u8, u8)>,
 }
 
 /// Keys without a HID++ control, remapped by taking over the keyboard's input device.
@@ -281,6 +314,67 @@ impl HidppClient {
         Ok(disable_ids(off))
     }
 
+    pub fn read_standard_f_keys(&self) -> Option<bool> {
+        let (feature, idx) = self.fn_swap?;
+        // Set means the printed actions come first, so standard F keys are the cleared state.
+        let (params, at): (&[u8], usize) = if feature == FEAT_FN_HOSTS { (&[THIS_HOST], 1) } else { (&[], 0) };
+        let reply = self.request(idx, 0, params, 1000).ok()??;
+        reply.get(at).map(|state| state & 1 == 0)
+    }
+
+    pub fn set_standard_f_keys(&self, on: bool) -> Result<bool> {
+        let (feature, idx) = self.fn_swap.ok_or_else(|| anyhow!("This keyboard cannot swap its F keys"))?;
+        let asleep = || anyhow!("The keyboard did not answer. It may be asleep: press a key on it and try again");
+        let state = u8::from(!on);
+        let params: &[u8] = if feature == FEAT_FN_HOSTS { &[THIS_HOST, state] } else { &[state] };
+        self.request_waking(idx, 1, params)
+            .map_err(|_| asleep())?
+            .ok_or_else(|| anyhow!("The keyboard refused to change its F keys"))?;
+        match self.read_standard_f_keys() {
+            Some(now) if now == on => Ok(now),
+            Some(_) => Err(anyhow!("The keyboard did not change its F keys")),
+            None => Err(asleep()),
+        }
+    }
+
+    /// The platforms for this system and for a Mac, and the one in use.
+    fn platform_state(&self, known: Option<(u8, u8)>) -> Option<((u8, u8), u8)> {
+        let idx = self.platform_idx?;
+        // getFeatureInfos: the first byte says it can be set, the fourth how many descriptors there
+        // are, the seventh the platform of the computer in use.
+        let info = self.request(idx, 0, &[], 1000).ok()??;
+        if info.len() < 7 || info[0] & 0x02 == 0 {
+            return None;
+        }
+        let layouts = match known {
+            Some(layouts) => layouts,
+            None => {
+                let descriptors: Vec<_> =
+                    (0..info[3].min(16)).filter_map(|n| self.request(idx, 1, &[n], 1000).ok().flatten()).collect();
+                layouts_of(&descriptors, cfg!(target_os = "linux"))?
+            }
+        };
+        Some((layouts, info[6]))
+    }
+
+    /// Lays the keyboard out for this system, or for a Mac, and reads it back.
+    pub fn set_os_layout(&self, on: bool) -> Result<bool> {
+        let idx = self.platform_idx.ok_or_else(|| anyhow!("This keyboard cannot change its layout"))?;
+        let asleep = || anyhow!("The keyboard did not answer. It may be asleep: press a key on it and try again");
+        self.request_waking(idx, 0, &[]).map_err(|_| asleep())?;
+        let known = self.keyboard.as_ref().and_then(|k| k.layouts);
+        let (layouts, _) = self.platform_state(known).ok_or_else(asleep)?;
+        let wanted = if on { layouts.0 } else { layouts.1 };
+        self.request(idx, 3, &[THIS_HOST, wanted], 1000)
+            .map_err(|_| asleep())?
+            .ok_or_else(|| anyhow!("The keyboard refused to change its layout"))?;
+        let (_, now) = self.platform_state(Some(layouts)).ok_or_else(asleep)?;
+        if now != wanted {
+            return Err(anyhow!("The keyboard did not change its layout"));
+        }
+        Ok(on)
+    }
+
     /// The Easy-Switch channels, in order.
     pub fn read_hosts(&self) -> Option<Vec<Host>> {
         let idx = self.hosts_idx?;
@@ -335,7 +429,12 @@ impl HidppClient {
         } else {
             None
         };
+        let fn_keys = if awake { self.read_standard_f_keys() } else { None };
+        let platform = if awake { self.platform_state(old.layouts) } else { None };
         self.keyboard = Some(KeyboardState {
+            standard_f_keys: fn_keys.or(old.standard_f_keys),
+            os_layout: platform.map(|((own, _), now)| now == own).or(old.os_layout),
+            layouts: platform.map(|(layouts, _)| layouts).or(old.layouts),
             disableable: keys.map_or(old.disableable, |(can, _)| disable_ids(can)),
             disabled: keys.and_then(|(_, off)| off).map(disable_ids).or(old.disabled),
             serial: old.serial.or_else(|| self.read_serial()),
@@ -431,6 +530,19 @@ mod tests {
         let ids = ["insert".to_string(), "caps-lock".to_string(), "f1".to_string()];
         assert_eq!(disable_mask(&ids), 0x09);
         assert_eq!(disable_ids(0x12), ["num-lock", "super"]);
+    }
+
+    #[test]
+    fn picks_the_platforms_for_this_system_and_a_mac() {
+        // The first two are as the MX Mechanical lists them; it has no Linux platform.
+        let windows = vec![0, 0, 0x01, 0x00];
+        let mac = vec![1, 1, 0x20, 0x00];
+        let linux = vec![2, 2, 0x04, 0x00];
+        let all = [windows.clone(), mac.clone(), linux];
+        assert_eq!(layouts_of(&all, true), Some((2, 1)));
+        assert_eq!(layouts_of(&all, false), Some((0, 1)));
+        assert_eq!(layouts_of(&[windows.clone(), mac], true), Some((0, 1)));
+        assert_eq!(layouts_of(&[windows], true), None);
     }
 
     #[test]
