@@ -252,6 +252,7 @@ fn unplugging_and_refusal_are_reported() {
     assert!(error.contains("refused"), "{error}");
 }
 
+#[cfg(target_os = "linux")]
 #[test]
 fn only_logitech_receivers_with_a_command_page_count() {
     assert_eq!(kind_of("HID_ID=0003:0000046D:0000C548\n"), Some(Kind::Bolt));
@@ -267,7 +268,7 @@ fn only_logitech_receivers_with_a_command_page_count() {
 fn real_receivers_open_and_close_pairing() {
     let api = hidapi::HidApi::new().unwrap();
     for receiver in receivers() {
-        let device = api.open_path(&std::ffi::CString::new(receiver.id.clone()).unwrap()).unwrap();
+        let device = crate::transport::open(&api, &std::ffi::CString::new(receiver.id.clone()).unwrap()).unwrap();
         for cancel in [true, false] {
             if !cancel && std::env::var_os("PAIRING_TIMEOUT").is_none() {
                 continue;

@@ -1,28 +1,18 @@
 /** The tray icon that keeps the app reachable while its window is closed. */
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { Menu, Tray, nativeImage } from 'electron';
 import { stopChild } from './devices/helper';
 
 export const APP_NAME = 'Logi Clone';
 
-const SIZE = 32;
+/** The app's icon, drawn in assets/icon.svg. Windows takes the .ico, which holds a sharp image for every size. */
+export const APP_ICON = path.join(__dirname, '../../assets', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 
-/** A plain mouse outline, drawn here so that there is no image file to ship. White on a dark edge reads on any panel. */
 function icon() {
-  const pixels = Buffer.alloc(SIZE * SIZE * 4);
-  // Distance from the edge of an upright capsule in the middle of the square; negative inside.
-  const capsule = (x: number, y: number) => Math.hypot(x - 16, y - Math.min(Math.max(y, 12), 20)) - 9;
-  for (let y = 0; y < SIZE; y++) {
-    for (let x = 0; x < SIZE; x++) {
-      const d = capsule(x + 0.5, y + 0.5);
-      if (d > 1.5) continue;
-      const wheel = Math.abs(x + 0.5 - 16) < 1.5 && y >= 7 && y < 15;
-      const shade = d > -0.5 || wheel ? 40 : 255;
-      pixels.set([shade, shade, shade, 255], (y * SIZE + x) * 4);
-    }
-  }
-  return nativeImage.createFromBitmap(pixels, { width: SIZE, height: SIZE });
+  // Elsewhere the PNG is 512 px, too large for a panel.
+  return process.platform === 'win32' ? APP_ICON : nativeImage.createFromPath(APP_ICON).resize({ width: 32, height: 32 });
 }
 
 /** Electron's own tray, for when the helper cannot show one. Its menu opens on right click only under KDE. */
@@ -33,6 +23,8 @@ function electronTray(onOpen: () => void, onExit: () => void): Tray {
     { label: `Open ${APP_NAME}`, click: onOpen },
     { label: 'Exit', click: onExit }
   ]));
+  // Either click opens the menu, as on Linux.
+  if (process.platform === 'win32') tray.on('click', () => tray.popUpContextMenu());
   return tray;
 }
 

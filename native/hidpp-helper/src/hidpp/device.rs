@@ -1,3 +1,4 @@
+use super::mouse::{FEAT_HIRES_WHEEL, FEAT_THUMBWHEEL};
 use super::protocol::*;
 use super::receiver::RECEIVERS;
 use super::HidppClient;
@@ -5,102 +6,135 @@ use anyhow::Result;
 use hidapi::{DeviceInfo, HidApi};
 use std::ffi::CStr;
 
-/// Whether this node is one the kernel added under a receiver for a paired device.
-pub fn behind_a_receiver(info: &DeviceInfo) -> bool {
-    hid_names(&sysfs_of(info)) > 1
-}
+#[cfg(target_os = "linux")]
+mod nodes {
+    use super::*;
 
-/// The hidraw nodes worth asking: Logitech vendor pages and receivers, without the ones known never to answer.
-pub fn hidpp_nodes(api: &HidApi) -> Vec<DeviceInfo> {
-    let mut nodes: Vec<DeviceInfo> = api
-        .device_list()
-        .filter(|d| d.vendor_id() == LOGI_VID && (d.usage_page() >= 0xFF00 || is_receiver(d)))
-        .cloned()
-        .collect();
-    // hidapi lists a node once per usage.
-    nodes.sort_by(|a, b| a.path().cmp(b.path()));
-    let facts: Vec<Node> = nodes
-        .chunk_by(|a, b| a.path() == b.path())
-        .map(|usages| Node {
-            receiver: is_receiver(&usages[0]),
-            vendor: usages.iter().any(|u| u.usage_page() >= 0xFF00),
-            sysfs: sysfs_of(&usages[0]),
-        })
-        .collect();
-    nodes.dedup_by(|a, b| a.path() == b.path());
-    let mut keep = worth_asking(&facts).into_iter();
-    nodes.retain(|_| keep.next() == Some(true));
-    nodes
-}
+    /// Whether this node is one the kernel added under a receiver for a paired device.
+    pub fn behind_a_receiver(info: &DeviceInfo) -> bool {
+        hid_names(&sysfs_of(info)) > 1
+    }
 
-fn is_receiver(info: &DeviceInfo) -> bool {
-    RECEIVERS.contains(&info.product_id())
-}
+    /// The hidraw nodes worth asking: Logitech vendor pages and receivers, without the ones known never to answer.
+    pub fn hidpp_nodes(api: &HidApi) -> Vec<DeviceInfo> {
+        let mut nodes: Vec<DeviceInfo> = api
+            .device_list()
+            .filter(|d| d.vendor_id() == LOGI_VID && (d.usage_page() >= 0xFF00 || is_receiver(d)))
+            .cloned()
+            .collect();
+        // hidapi lists a node once per usage.
+        nodes.sort_by(|a, b| a.path().cmp(b.path()));
+        let facts: Vec<Node> = nodes
+            .chunk_by(|a, b| a.path() == b.path())
+            .map(|usages| Node {
+                receiver: is_receiver(&usages[0]),
+                vendor: usages.iter().any(|u| u.usage_page() >= 0xFF00),
+                sysfs: sysfs_of(&usages[0]),
+            })
+            .collect();
+        nodes.dedup_by(|a, b| a.path() == b.path());
+        let mut keep = worth_asking(&facts).into_iter();
+        nodes.retain(|_| keep.next() == Some(true));
+        nodes
+    }
 
-struct Node {
-    receiver: bool,
-    vendor: bool,
-    /// Where the node's HID device sits in sysfs.
-    sysfs: String,
-}
+    pub(super) struct Node {
+        pub(super) receiver: bool,
+        pub(super) vendor: bool,
+        /// Where the node's HID device sits in sysfs.
+        pub(super) sysfs: String,
+    }
 
-/// Which nodes to probe. A receiver answers on one of its USB interfaces only, the one with a vendor page,
-/// and the node the kernel adds under it for a paired device stays silent: that device is reached through
-/// the receiver. Each silent slot costs a timeout, so these are left out.
-fn worth_asking(nodes: &[Node]) -> Vec<bool> {
-    nodes
-        .iter()
-        .map(|node| {
-            let behind_receiver = hid_names(&node.sysfs) > 1
-                && nodes.iter().any(|r| r.receiver && interface(&r.sysfs) == interface(&node.sysfs));
-            // An interface of the receiver that has no vendor page, where another one has.
-            let other_interface = node.receiver
-                && !node.vendor
-                && nodes.iter().any(|r| r.receiver && r.vendor && usb_device(&r.sysfs) == usb_device(&node.sysfs));
-            !behind_receiver && !other_interface
-        })
-        .collect()
-}
+    /// Which nodes to probe. A receiver answers on one of its USB interfaces only, the one with a vendor page,
+    /// and the node the kernel adds under it for a paired device stays silent: that device is reached through
+    /// the receiver. Each silent slot costs a timeout, so these are left out.
+    pub(super) fn worth_asking(nodes: &[Node]) -> Vec<bool> {
+        nodes
+            .iter()
+            .map(|node| {
+                let behind_receiver = hid_names(&node.sysfs) > 1
+                    && nodes.iter().any(|r| r.receiver && interface(&r.sysfs) == interface(&node.sysfs));
+                // An interface of the receiver that has no vendor page, where another one has.
+                let other_interface = node.receiver
+                    && !node.vendor
+                    && nodes.iter().any(|r| r.receiver && r.vendor && usb_device(&r.sysfs) == usb_device(&node.sysfs));
+                !behind_receiver && !other_interface
+            })
+            .collect()
+    }
 
-fn sysfs_of(info: &DeviceInfo) -> String {
-    let path = info.path().to_string_lossy();
-    let node = path.rsplit('/').next().unwrap_or_default();
-    match std::fs::canonicalize(format!("/sys/class/hidraw/{node}/device")) {
-        Ok(real) => real.to_string_lossy().into_owned(),
-        Err(_) => path.into_owned(),
+    fn sysfs_of(info: &DeviceInfo) -> String {
+        let path = info.path().to_string_lossy();
+        let node = path.rsplit('/').next().unwrap_or_default();
+        match std::fs::canonicalize(format!("/sys/class/hidraw/{node}/device")) {
+            Ok(real) => real.to_string_lossy().into_owned(),
+            Err(_) => path.into_owned(),
+        }
+    }
+
+    /// The part of a sysfs path above its HID devices.
+    fn interface(sysfs: &str) -> String {
+        sysfs.split('/').take_while(|p| !is_hid_name(p)).collect::<Vec<_>>().join("/")
+    }
+
+    fn usb_device(sysfs: &str) -> String {
+        let interface = interface(sysfs);
+        interface.rsplit_once('/').map(|(device, _)| device.to_string()).unwrap_or(interface)
+    }
+
+    fn hid_names(sysfs: &str) -> usize {
+        sysfs.split('/').filter(|p| is_hid_name(p)).count()
+    }
+
+    /// The USB interface a node hangs off. A Unifying receiver and the node it adds for a paired device share
+    /// one, so these lead to the same hardware and are not to be probed at once.
+    pub fn interface_of(info: &DeviceInfo) -> String {
+        interface(&sysfs_of(info))
+    }
+
+    /// HID devices are named bus:vendor:product.n (hex fields); the first in a path sits right under the interface.
+    pub(super) fn is_hid_name(part: &str) -> bool {
+        let mut sections = part.split(':');
+        let (Some(bus), Some(vid), Some(rest), None) =
+            (sections.next(), sections.next(), sections.next(), sections.next())
+        else {
+            return false;
+        };
+        let Some((pid, inst)) = rest.split_once('.') else { return false };
+        let is_hex = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_hexdigit());
+        bus.len() == 4 && is_hex(bus) && vid.len() == 4 && is_hex(vid) && pid.len() == 4 && is_hex(pid) && is_hex(inst)
     }
 }
 
-/// The part of a sysfs path above its HID devices.
-fn interface(sysfs: &str) -> String {
-    sysfs.split('/').take_while(|p| !is_hid_name(p)).collect::<Vec<_>>().join("/")
+#[cfg(windows)]
+mod nodes {
+    use super::*;
+
+    /// Windows adds no node under a receiver for a paired device.
+    pub fn behind_a_receiver(_: &DeviceInfo) -> bool {
+        false
+    }
+
+    /// The collections that take long HID++ reports: USB receivers and devices, and Bluetooth devices.
+    pub fn hidpp_nodes(api: &HidApi) -> Vec<DeviceInfo> {
+        api.device_list()
+            .filter(|d| {
+                d.vendor_id() == LOGI_VID && matches!((d.usage_page(), d.usage()), (0xFF00, 2) | (0xFF43, 0x0202))
+            })
+            .cloned()
+            .collect()
+    }
+
+    /// Nodes that lead to the same hardware, and are not to be probed at once.
+    pub fn interface_of(info: &DeviceInfo) -> String {
+        crate::transport::collection_group(&info.path().to_string_lossy())
+    }
 }
 
-fn usb_device(sysfs: &str) -> String {
-    let interface = interface(sysfs);
-    interface.rsplit_once('/').map(|(device, _)| device.to_string()).unwrap_or(interface)
-}
+pub use nodes::{behind_a_receiver, hidpp_nodes, interface_of};
 
-fn hid_names(sysfs: &str) -> usize {
-    sysfs.split('/').filter(|p| is_hid_name(p)).count()
-}
-
-/// The USB interface a node hangs off. A Unifying receiver and the node it adds for a paired device share
-/// one, so these lead to the same hardware and are not to be probed at once.
-pub fn interface_of(info: &DeviceInfo) -> String {
-    interface(&sysfs_of(info))
-}
-
-/// HID devices are named bus:vendor:product.n (hex fields); the first in a path sits right under the interface.
-fn is_hid_name(part: &str) -> bool {
-    let mut sections = part.split(':');
-    let (Some(bus), Some(vid), Some(rest), None) = (sections.next(), sections.next(), sections.next(), sections.next())
-    else {
-        return false;
-    };
-    let Some((pid, inst)) = rest.split_once('.') else { return false };
-    let is_hex = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_hexdigit());
-    bus.len() == 4 && is_hex(bus) && vid.len() == 4 && is_hex(vid) && pid.len() == 4 && is_hex(pid) && is_hex(inst)
+fn is_receiver(info: &DeviceInfo) -> bool {
+    RECEIVERS.contains(&info.product_id())
 }
 
 /// Every device answering behind one node: the node itself (direct or Bluetooth) or a receiver's paired slots.
@@ -116,7 +150,7 @@ pub fn open_node(api: &HidApi, info: &DeviceInfo, skip: &[u8], mut found: impl F
             }
             continue;
         }
-        let Ok(dev) = api.open_path(path) else { break };
+        let Ok(dev) = crate::transport::open(api, path) else { break };
         let mut client = HidppClient::new(dev, dev_idx, info);
         // A device that stops answering part way is left for the next scan rather than half known.
         let usable = client.probe().unwrap_or_else(|e| {
@@ -154,6 +188,12 @@ impl HidppClient {
             }
         }
         self.wireless_idx = self.find_feature(FEAT_WIRELESS_STATUS)?;
+        // Only Windows has the mouse do this itself.
+        if cfg!(windows) && self.dpi_idx.is_some() {
+            self.wheel_idx = self.find_feature(FEAT_HIRES_WHEEL)?;
+            self.thumb_idx = self.find_feature(FEAT_THUMBWHEEL)?;
+            self.divertible = self.read_divertible()?;
+        }
         // Mice have DPI; what is left is asked what a keyboard can do.
         if self.dpi_idx.is_none() {
             self.hosts_idx = self.find_feature(super::keyboard::FEAT_HOSTS)?;
@@ -200,9 +240,9 @@ impl HidppClient {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 mod tests {
-    use super::*;
+    use super::nodes::{is_hid_name, worth_asking, Node};
 
     const UNIFYING: &str = "/sys/devices/usb1/1-1/1-1:1.2/0003:046D:C52B.0003";
     const PAIRED: &str = "/sys/devices/usb1/1-1/1-1:1.2/0003:046D:C52B.0003/0003:046D:4082.0007";

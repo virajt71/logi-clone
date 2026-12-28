@@ -7,7 +7,6 @@ use anyhow::{anyhow, bail, Result};
 use serde::Serialize;
 use std::cell::RefCell;
 use std::collections::VecDeque;
-use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
@@ -43,6 +42,7 @@ pub struct Receiver {
     pub accessible: bool,
 }
 
+#[cfg(target_os = "linux")]
 fn kind_of(uevent: &str) -> Option<Kind> {
     let id = uevent.lines().find_map(|l| l.strip_prefix("HID_ID="))?;
     let mut parts = id.split(':').skip(1).map(|p| u32::from_str_radix(p, 16).ok());
@@ -57,11 +57,32 @@ fn kind_of(uevent: &str) -> Option<Kind> {
     }
 }
 
+#[cfg(target_os = "linux")]
 /// Whether a report descriptor has the vendor page HID++ travels on (`06 00 FF`).
 fn takes_commands(descriptor: &[u8]) -> bool {
     descriptor.windows(3).any(|w| w == [0x06, 0x00, 0xFF])
 }
 
+#[cfg(windows)]
+pub fn receivers() -> Vec<Receiver> {
+    let Ok(api) = hidapi::HidApi::new() else { return Vec::new() };
+    let mut found: Vec<Receiver> = crate::hidpp::device::hidpp_nodes(&api)
+        .iter()
+        .filter_map(|info| {
+            let kind = match info.product_id() {
+                BOLT => Kind::Bolt,
+                UNIFYING | UNIFYING_OLD => Kind::Unifying,
+                _ => return None,
+            };
+            let accessible = crate::transport::open(&api, info.path()).is_ok();
+            Some(Receiver { id: info.path().to_string_lossy().into_owned(), kind, accessible })
+        })
+        .collect();
+    found.sort_by(|a, b| a.id.cmp(&b.id));
+    found
+}
+
+#[cfg(target_os = "linux")]
 /// The receivers plugged in now, with or without anything paired. Reads only sysfs, and opens each node
 /// just to learn whether it may.
 pub fn receivers() -> Vec<Receiver> {
@@ -75,7 +96,7 @@ pub fn receivers() -> Vec<Receiver> {
             if !takes_commands(&std::fs::read(device.join("report_descriptor")).ok()?) {
                 return None;
             }
-            let id = Path::new("/dev").join(entry.file_name()).to_string_lossy().into_owned();
+            let id = std::path::Path::new("/dev").join(entry.file_name()).to_string_lossy().into_owned();
             let open = std::fs::OpenOptions::new().read(true).write(true).open(&id);
             let accessible = !matches!(open, Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied);
             Some(Receiver { id, kind, accessible })
@@ -119,9 +140,9 @@ pub trait Port {
     fn read(&self, timeout_ms: i32) -> Result<Option<Vec<u8>>>;
 }
 
-impl Port for hidapi::HidDevice {
+impl Port for crate::transport::Device {
     fn write(&self, message: &[u8]) -> Result<()> {
-        hidapi::HidDevice::write(self, message)?;
+        crate::transport::Device::write(self, message)?;
         Ok(())
     }
 

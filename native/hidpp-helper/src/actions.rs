@@ -1,6 +1,6 @@
-//! Action ids and the input they produce. Window shortcuts follow KDE Plasma's defaults.
+//! Action ids and the input they produce. Window shortcuts follow the defaults of KDE Plasma, or of Windows.
 
-use evdev::Key;
+use crate::keys::Key;
 
 #[derive(Debug, PartialEq)]
 pub enum Output {
@@ -45,21 +45,21 @@ pub fn output(id: &str) -> Option<Output> {
             "tab_prev" => vec![ctrl, K::KEY_PAGEUP],
             "tab_next" => vec![ctrl, K::KEY_PAGEDOWN],
             "switch_application" => vec![alt, K::KEY_TAB],
-            "task_view" => vec![meta, K::KEY_W],
+            "task_view" => vec![meta, if cfg!(windows) { K::KEY_TAB } else { K::KEY_W }],
             "show_desktop" => vec![meta, K::KEY_D],
             "start_menu" => vec![meta],
             "desktop_left" => vec![meta, ctrl, K::KEY_LEFT],
             "desktop_right" => vec![meta, ctrl, K::KEY_RIGHT],
             "snap_left" => vec![meta, K::KEY_LEFT],
             "snap_right" => vec![meta, K::KEY_RIGHT],
-            "maximize_window" => vec![meta, K::KEY_PAGEUP],
-            "minimize_window" => vec![meta, K::KEY_PAGEDOWN],
+            "maximize_window" => vec![meta, if cfg!(windows) { K::KEY_UP } else { K::KEY_PAGEUP }],
+            "minimize_window" => vec![meta, if cfg!(windows) { K::KEY_DOWN } else { K::KEY_PAGEDOWN }],
             "close_window" => vec![alt, K::KEY_F4],
             "lock" => vec![meta, K::KEY_L],
             "emoji" => vec![meta, K::KEY_DOT],
             "home_folder" => vec![meta, K::KEY_E],
             "print_screen" => vec![K::KEY_SYSRQ],
-            "screenshot_area" => vec![meta, shift, K::KEY_SYSRQ],
+            "screenshot_area" => vec![meta, shift, if cfg!(windows) { K::KEY_S } else { K::KEY_SYSRQ }],
             "calculator" => vec![K::KEY_CALC],
             "volume_up" => vec![K::KEY_VOLUMEUP],
             "volume_down" => vec![K::KEY_VOLUMEDOWN],

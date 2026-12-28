@@ -1,6 +1,6 @@
 pkgname=logi-clone
 pkgver=0.1.0
-pkgrel=32
+pkgrel=33
 pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
 arch=('x86_64')
 url="file://$startdir"
@@ -19,7 +19,7 @@ prepare() {
   rm -rf "$srcdir/app"
   mkdir "$srcdir/app"
   tar -C "$startdir/../.." --exclude=./.git --exclude=./node_modules --exclude=./dist \
-    --exclude=./dist-electron --exclude=./packaging --exclude=./graft --exclude=./native/hidpp-helper/target -cf - . |
+    --exclude=./dist-electron --exclude=./release --exclude=./packaging --exclude=./graft --exclude=./native/hidpp-helper/target -cf - . |
     tar -C "$srcdir/app" -xf -
 }
 
@@ -45,7 +45,8 @@ package() {
   npm prune --omit=dev --offline
   find node_modules -type d -empty -delete
   install -d "$appdir"
-  cp -r --no-preserve=ownership "$srcdir"/app/{package.json,dist,dist-electron,node_modules} "$appdir/"
+  cp -r --no-preserve=ownership "$srcdir"/app/{package.json,assets,dist,dist-electron,node_modules} "$appdir/"
+  install -Dm644 "$srcdir/app/assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/logi-clone.svg"
   install -Dm755 "$srcdir/cargo-target/release/hidpp-helper" "$appdir/hidpp-helper"
   install -Dm644 "$srcdir/app/native/hidpp-helper/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.mouser-rs"
   install -Dm644 "$startdir/../69-logi-clone.rules" "$pkgdir/usr/lib/udev/rules.d/69-logi-clone.rules"

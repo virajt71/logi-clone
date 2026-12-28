@@ -7,6 +7,7 @@ import { update, useDeviceSettings } from '../../store/deviceSettings';
 import { changeDisabledKeys, refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
 import { RemoveDevice } from './RemoveDevice';
 import { ResetDevice } from './ResetDevice';
+import { isWindows } from '../../platform';
 
 /** One scrolling page per device: GENERAL and OTHER, with ABOUT for the keyboard's serial number. */
 export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
@@ -49,7 +50,7 @@ export function DeviceSettingsScreen({ id }: { id: DeviceId }) {
           <Toggle label="Swap left/right buttons" checked={s.swapButtons} onChange={(swapButtons) => update({ swapButtons })} />
         ) : (
           <>
-            <Toggle label="Always keep the keyboard in Linux layout" checked={s.windowsLayout}
+            <Toggle label={`Always keep the keyboard in ${isWindows ? 'Windows' : 'Linux'} layout`} checked={s.windowsLayout}
               onChange={(windowsLayout) => update({ windowsLayout })} />
             <Toggle label="Use F1, F2, etc. keys as standard function keys" checked={s.standardFKeys}
               onChange={(standardFKeys) => update({ standardFKeys })} />

@@ -45,7 +45,13 @@ export interface Desktop {
 const OWN: Record<string, (desktop: Desktop) => void> = {
   'File Manager': (d) => d.open(d.home),
   'Logi Clone': (d) => d.showApp(),
-  Sleep: () => execFile('systemctl', ['suspend'], (e) => { if (e) console.warn(`[ring] could not suspend: ${e.message}`); }),
+  Sleep: () => {
+    const [program, args]: [string, string[]] = process.platform === 'win32'
+      ? ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+        "Add-Type -AssemblyName System.Windows.Forms; [void][System.Windows.Forms.Application]::SetSuspendState('Suspend', $false, $false)"]]
+      : ['systemctl', ['suspend']];
+    execFile(program, args, (e) => { if (e) console.warn(`[ring] could not suspend: ${e.message}`); });
+  },
   'New Note': (d) => {
     const dir = path.join(d.documents, 'Notes');
     const stamp = new Date().toLocaleString('sv').replace(/:/g, '.');

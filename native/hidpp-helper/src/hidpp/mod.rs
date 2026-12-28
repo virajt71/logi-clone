@@ -1,13 +1,16 @@
 pub mod device;
 pub mod diversion;
 pub mod keyboard;
+pub mod mouse;
 pub mod pairing;
 pub mod protocol;
 pub mod receiver;
 pub mod status;
 
 use anyhow::{anyhow, Result};
-use hidapi::{DeviceInfo, HidDevice};
+use hidapi::DeviceInfo;
+
+use crate::transport::Device;
 use std::collections::VecDeque;
 use std::sync::Mutex;
 
@@ -23,7 +26,14 @@ pub enum HidppEvent {
         dy: i16,
     },
     ModeShiftDown,
-    /// A diverted keyboard key, by the app's id for it.
+    /// Movement while a diverted middle, back or forward button gestures.
+    ButtonMove {
+        dx: i16,
+        dy: i16,
+    },
+    /// Notches of a diverted thumb wheel, positive to the right.
+    Thumb(i32),
+    /// A diverted keyboard key or mouse button, by the app's id for it.
     Key {
         id: &'static str,
         down: bool,
@@ -45,7 +55,7 @@ pub struct BatteryReading {
 }
 
 pub struct HidppClient {
-    pub(crate) device: Option<HidDevice>,
+    pub(crate) device: Option<Device>,
     pub dev_idx: u8,
     pub(crate) reprog_idx: Option<u8>,
     pub(crate) dpi_idx: Option<u8>,
@@ -56,6 +66,9 @@ pub struct HidppClient {
     pub(crate) battery_legacy_idx: Option<u8>,
     pub(crate) battery_voltage_idx: Option<u8>,
     pub(crate) wireless_idx: Option<u8>,
+    pub(crate) wheel_idx: Option<u8>,
+    pub(crate) thumb_idx: Option<u8>,
+    pub(crate) mouse: mouse::MouseState,
     pub(crate) gesture_diverted: bool,
     pub(crate) mode_shift_diverted: bool,
     pub(crate) gesture_held: bool,
@@ -89,7 +102,7 @@ pub struct HidppClient {
 }
 
 impl HidppClient {
-    fn new(device: HidDevice, dev_idx: u8, info: &DeviceInfo) -> Self {
+    fn new(device: Device, dev_idx: u8, info: &DeviceInfo) -> Self {
         HidppClient {
             device: Some(device),
             dev_idx,
@@ -102,6 +115,9 @@ impl HidppClient {
             battery_legacy_idx: None,
             battery_voltage_idx: None,
             wireless_idx: None,
+            wheel_idx: None,
+            thumb_idx: None,
+            mouse: mouse::MouseState::default(),
             gesture_diverted: false,
             mode_shift_diverted: false,
             gesture_held: false,
@@ -155,7 +171,7 @@ impl HidppClient {
     /// Gives the buttons back and closes the node. Offline devices are skipped so shutdown does not stall.
     pub fn close(&mut self) {
         if self.device.is_some() && self.online {
-            if let Err(e) = self.set_diversion(false, false) {
+            if let Err(e) = self.set_diversion(false, false).and_then(|()| self.release_mouse()) {
                 log::warn!("[HID++] could not release buttons on {}: {e}", self.name);
             } else if let Err(e) = self.set_key_diversion(&[]) {
                 log::warn!("[HID++] could not release keys on {}: {e}", self.name);
@@ -258,16 +274,23 @@ impl HidppClient {
         if Some(feat) == self.backlight_idx {
             events.push(HidppEvent::BacklightChanged);
         }
+        if Some(feat) == self.thumb_idx && func == 0 {
+            events.extend(self.thumb_turned(params));
+        }
         if Some(feat) != self.reprog_idx {
             return events;
         }
-        if func == 1 && self.gesture_held && params.len() >= 4 {
+        if func == 1 && params.len() >= 4 {
             let dx = i16::from_be_bytes([params[0], params[1]]);
             let dy = i16::from_be_bytes([params[2], params[3]]);
-            events.push(HidppEvent::GestureMove { dx, dy });
+            if self.gesture_held {
+                events.push(HidppEvent::GestureMove { dx, dy });
+            } else if self.gesturing_button_held() {
+                events.push(HidppEvent::ButtonMove { dx, dy });
+            }
         } else if func == 0 {
             let held: Vec<u16> =
-                params.chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).take_while(|&c| c != 0).collect();
+                params.as_chunks::<2>().0.iter().map(|&c| u16::from_be_bytes(c)).take_while(|&c| c != 0).collect();
             let gesture = held.contains(&CID_GESTURE);
             if gesture != self.gesture_held {
                 self.gesture_held = gesture;
@@ -284,6 +307,7 @@ impl HidppClient {
                     events.push(HidppEvent::Key { id, down: now });
                 }
             }
+            events.extend(self.mouse_button_events(&held));
             self.held = held;
         }
         events

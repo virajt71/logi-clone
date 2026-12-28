@@ -1,6 +1,6 @@
 # Logi Clone
 
-A recreation of Logi Options+ for Linux (UI spec: `docs/reference/ui-reference.md`). It controls a Logitech MX mouse and
+A recreation of Logi Options+ for Linux and Windows (UI spec: `docs/reference/ui-reference.md`). It controls a Logitech MX mouse and
 MX keyboard over HID++, and includes a LAN Flow engine in the manner of TwinDesk.
 
 ## Layout
@@ -12,7 +12,7 @@ MX keyboard over HID++, and includes a LAN Flow engine in the manner of TwinDesk
 | `shared/` | What both processes use: IPC types, and the lists of buttons, keys and actions (`catalog/`) |
 | `native/hidpp-helper/` | Rust process that talks to the devices; see its README |
 | `packaging/` | udev rules and the Arch package |
-| `docs/` | Flow protocol, UI reference with screenshots, research notes |
+| `docs/` | Windows port, Flow protocol, UI reference with screenshots, research notes |
 
 ## Development
 
@@ -29,6 +29,35 @@ changing it would leave saved profiles behind.
 
 Raise `pkgrel` in `packaging/arch/PKGBUILD` (and `pkgver` with the versions in `package.json` and `Cargo.toml`), run
 `npm run check`, then build the package below. The package build runs the type checks and tests again.
+
+## Windows
+
+Needs Node 22, Rust (MSVC toolchain) and the Visual Studio C++ build tools. In PowerShell, from the checkout:
+
+```powershell
+npm ci
+```
+
+```powershell
+cargo build --release --locked --manifest-path native/hidpp-helper/Cargo.toml
+```
+
+```powershell
+npm start
+```
+
+To build an installer and a portable exe into `release/`:
+
+```powershell
+npm run dist:win
+```
+
+`LogiClone-Setup-0.1.0.exe` installs for the current user and adds Start menu and desktop shortcuts;
+`LogiClone-Portable-0.1.0.exe` runs without installing. Neither is signed, so SmartScreen asks first
+(More info, then Run anyway).
+
+If `npm ci` did not fetch Electron, run `node node_modules/electron/install.js`. What differs from Linux, and what
+Logi Options+ has to do with it, is in [docs/windows.md](docs/windows.md).
 
 ## Arch Linux
 

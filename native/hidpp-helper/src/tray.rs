@@ -25,7 +25,9 @@ impl ksni::Tray for AppTray {
     }
 
     fn icon_name(&self) -> String {
-        "input-mouse".into()
+        // The package installs the app's icon; a run from the checkout has only the theme's mouse.
+        let installed = "/usr/share/icons/hicolor/scalable/apps/logi-clone.svg";
+        if std::path::Path::new(installed).exists() { "logi-clone" } else { "input-mouse" }.into()
     }
 
     fn menu(&self) -> Vec<MenuItem<Self>> {
