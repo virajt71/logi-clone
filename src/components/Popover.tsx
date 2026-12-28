@@ -34,7 +34,7 @@ export function Popover({ anchor, label, onClose, below = false, alone = false, 
         // Over the anchor when it does not fit under it; with room for neither, the clamp below has the last word.
         if (top + h > window.innerHeight - 8) top = a.top - h - 10;
       }
-      setAt({ left, top: clamp(top, 92, Math.max(92, window.innerHeight - h - 8)) });
+      setAt({ left, top: clamp(top, 100, Math.max(100, window.innerHeight - h - 8)) });
     };
     place();
     const observer = new ResizeObserver(place);

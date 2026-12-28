@@ -48,6 +48,7 @@ body { margin: 0; background: var(--bg-app); color: var(--text-primary); font-fa
 * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
 h1 { margin: 0; font-size: 18px; white-space: nowrap; }
 h1.large { font-size: 24px; }
+h1.brand { font-size: 32px; }
 h2 { margin: 0; font-size: 15px; }
 h3 { margin: 0; }
 button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; cursor: pointer; border: 0; border-radius: 18px; min-height: 36px; padding: 0 16px; background: var(--raised); color: var(--text-primary); }
@@ -75,16 +76,19 @@ input[type='radio'] { accent-color: var(--accent); }
 .chip-warning { display: inline-flex; align-self: center; margin: 0; padding: 8px 14px; border-radius: 14px; background: #3a2f17; color: var(--warning); }
 
 /* The bar on every screen. The window's own buttons sit at its right end. */
-.topbar { position: relative; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 64px; padding: 30px 144px 0 28px; }
+.topbar { position: relative; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 68px; padding: 32px 28px 0; }
 .topbar-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .section-screen, .home, .ring-editor { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 .content { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
 .tabs { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--panel); }
 .tabs button { background: transparent; color: var(--text-secondary); }
 .tabs button[aria-current] { background: var(--accent); color: var(--bg-surface); font-weight: 700; }
-.drag-strip { position: fixed; top: 0; left: 0; right: 0; height: 36px; z-index: 5; -webkit-app-region: drag; }
-.window-controls { position: fixed; top: 42px; right: 28px; z-index: 6; display: flex; gap: 8px; -webkit-app-region: no-drag; }
-.window-controls button { width: 40px; height: 40px; padding: 0; border-radius: 50%; background: var(--card); }
+.drag-strip { position: fixed; top: 0; left: 0; right: 0; height: 32px; z-index: 5; -webkit-app-region: drag; }
+/* Minimise and close sit flush in the corner, on a strip of their own above every screen's bar. */
+.window-controls { position: fixed; top: 0; right: 0; z-index: 6; display: flex; -webkit-app-region: no-drag; }
+.window-controls button { width: 46px; min-height: 32px; height: 32px; padding: 0; border-radius: 0; background: transparent; }
+.window-controls button:hover { background: var(--raised); }
+.window-controls button.close:hover { background: var(--danger); color: var(--bg-surface); }
 .device-badge { display: inline-flex; align-items: center; gap: 10px; color: var(--text-secondary); font-weight: 700; }
 .device-badge svg { width: 16px; height: 16px; }
 .device-badge span { display: inline-flex; align-items: center; gap: 4px; }
@@ -123,7 +127,7 @@ button.profile[aria-current='true'] small { color: var(--text-primary); }
 .app-tile { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--device-key); color: var(--bg-surface); font-weight: 700; }
 button.callout.two-line { flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 16px; }
 button.callout.two-line small { font-size: 12px; opacity: 0.75; }
-.stage { position: relative; width: min(600px, 100%, calc((100vh - 180px) * 460 / 420)); aspect-ratio: 460 / 420; }
+.stage { position: relative; width: min(600px, 100%, calc((100vh - 186px) * 460 / 420)); aspect-ratio: 460 / 420; }
 .stage .art.mouse { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dot { position: absolute; width: 10px; height: 10px; margin: -7px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg-app); }
 button.callout { position: absolute; white-space: nowrap; min-height: 40px; background: var(--card); border: 1px solid var(--raised); }
@@ -131,7 +135,7 @@ button.callout[aria-expanded='true'] { background: var(--accent); color: var(--b
 .keyboard-stage { width: 100%; max-width: 1100px; }
 
 /* The pop-up every choice is made in */
-.popover { position: fixed; z-index: 4; box-sizing: border-box; width: 290px; max-height: calc(100vh - 100px); overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--raised); box-shadow: 0 18px 50px var(--backdrop); }
+.popover { position: fixed; z-index: 4; box-sizing: border-box; width: 290px; max-height: calc(100vh - 108px); overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--raised); box-shadow: 0 18px 50px var(--backdrop); }
 .popover header { display: flex; align-items: center; gap: 4px; }
 .popover header h2 { margin-right: auto; }
 .popover > * { flex: none; }
@@ -202,29 +206,30 @@ fieldset label:has(:focus-visible) { outline: 2px solid var(--accent); outline-o
 .slider.disabled { opacity: 0.4; }
 /* Light: the keyboard, with one panel of settings under it. */
 .keyboard-stage.compact { position: relative; max-width: 940px; }
-.light-panel { display: grid; grid-template-columns: minmax(0, 14fr) minmax(0, 17fr) minmax(0, 15fr); width: min(940px, 100%); min-height: 220px; border-radius: 20px; background: var(--panel); }
-.light-panel > div { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 20px 24px; }
-.light-panel > div + div { border-left: 1px solid var(--hairline); }
-.light-panel button.more { align-self: flex-start; padding: 0; }
+/* The Light tab: the keys that work the backlight are marked, each with a label above that opens the same pop-up. */
+.keyboard-stage.light-stage { position: relative; max-width: 1002px; margin-top: 90px; }
+.light-chip { position: absolute; top: -80px; transform: translateX(-50%); flex-direction: column; gap: 2px; min-width: 150px; min-height: 52px; white-space: nowrap; background: var(--card); border: 1px solid var(--raised); }
+.light-chip small { font-size: 12px; opacity: 0.8; }
+.light-chip[aria-expanded='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }
+.light-lead { position: absolute; top: -28px; border-left: 2px dashed var(--accent); pointer-events: none; }
+button.cap.key.hot { border: 2px solid var(--accent); }
+button.light-led { position: absolute; left: 93%; top: 1%; width: 3.8%; min-height: 0; height: 6%; padding: 0; border-radius: 8px; border: 2px solid var(--accent); background: transparent; }
+button.light-led[aria-expanded='true'] { background: var(--accent); }
 
 /* Easy-Switch: only the channel in use is lit, named above its key. */
-.device-stage.easy-switch { gap: 40px; }
-.easy-switch .keyboard-stage.compact { margin-top: 76px; }
 .easy-switch .cap.on { z-index: 1; background: var(--accent); border-color: var(--accent); color: var(--bg-surface); box-shadow: 0 0 0 3px rgb(0 229 207 / 30%), 0 0 18px var(--accent); }
 .easy-switch .cap.on::before { background: none; }
 .easy-switch .cap.on .legend.sub { opacity: 1; }
-.host-tag { position: absolute; bottom: calc(100% + 36px); transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 220px; height: 60px; box-sizing: border-box; padding: 0 20px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--panel); white-space: nowrap; }
-.host-tag > svg { width: 22px; height: 22px; color: var(--accent); }
-.host-tag span { display: flex; flex-direction: column; }
-.host-tag small { color: var(--text-secondary); }
-.host-lead { position: absolute; top: -36px; width: 2px; margin-left: -1px; background: var(--accent); }
-.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(940px, 100%); margin: 0; padding: 0; list-style: none; }
-.channels li { display: flex; align-items: center; gap: 14px; min-height: 72px; box-sizing: border-box; padding: 8px 20px; border-radius: 16px; border: 1.5px solid transparent; background: var(--panel); }
-.channels li[aria-current='true'] { border-color: var(--accent); }
-.channels strong { font-size: 24px; }
-.channels li[aria-current='true'] strong { color: var(--accent); }
-.channels span { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
-.channels small { color: var(--text-secondary); }
+/* Easy-Switch: the three channels in one bar under the tabs, the keyboard in the middle. */
+.channels { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; max-width: calc(100% - 32px); margin: 0; padding: 4px; border-radius: 22px; background: var(--panel); list-style: none; white-space: nowrap; }
+.channels li { display: flex; align-items: center; gap: 8px; min-width: 0; height: 36px; padding: 0 16px 0 7px; border-radius: 18px; }
+.channels li > span:not(.link) { overflow: hidden; text-overflow: ellipsis; }
+.channels li.free { color: var(--text-secondary); }
+.channels li[aria-current='true'] { background: var(--accent); color: var(--bg-surface); font-weight: 700; }
+.channels strong { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--raised); color: var(--text-primary); font-size: 12px; }
+.channels li[aria-current='true'] strong { background: var(--bg-surface); color: var(--accent); }
+.channels .link { flex: none; display: flex; }
+.channels svg { width: 15px; height: 15px; }
 
 /* Dialogs: a title, at most a line, two answers. */
 dialog { box-sizing: border-box; width: 300px; max-width: 90vw; padding: 20px; border-radius: 18px; border: 1px solid var(--raised); background: var(--card); color: var(--text-primary); }
@@ -275,7 +280,7 @@ button.wizard-tile .tile-icon svg { width: 40px; height: 40px; }
 /* Flow */
 .flow { flex: 1; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 8px 40px 28px; }
 /* Asked about pairing from any screen, it has the window to itself. */
-#root > .flow { height: 100vh; padding-top: 94px; }
+#root > .flow { height: 100vh; padding-top: 100px; }
 .flow-bar { display: flex; justify-content: flex-end; }
 button.power { width: 44px; min-height: 26px; height: 26px; padding: 0; border-radius: 13px; position: relative; }
 button.power span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--text-primary); }

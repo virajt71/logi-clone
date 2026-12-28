@@ -15,7 +15,7 @@ export function HomeScreen() {
   return (
     <main className="home">
       <header className="topbar">
-        <h1>Logi Clone</h1>
+        <h1 className="brand">Logi Clone</h1>
         <nav className="topbar-end" aria-label={t('Main')}>
           {page('smart-actions', 'Smart Actions', Icons.smartActions)}
           {page('actions-ring', 'Actions Ring', Icons.actionsRing)}

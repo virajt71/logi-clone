@@ -50,7 +50,7 @@ export function SectionScreen() {
   const title = device ? device.name : t(route.screen === 'page' && route.id === 'settings' ? 'Settings' : PAGES[route.id as keyof typeof PAGES].title);
   return (
     <main className="section-screen">
-      <TopBar title={title} large={device?.id === 'mouse'} onBack={back}>
+      <TopBar title={title} large={!!device} onBack={back}>
         {device && (
           <>
             <nav className="tabs" aria-label={device.name}>

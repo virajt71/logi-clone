@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { KeyboardHost } from '../../../shared/devices';
 import { Icons } from '../../components/art';
-import { Keyboard, keySpot } from '../../components/Keyboard';
+import { Keyboard } from '../../components/Keyboard';
 import { t } from '../../i18n';
 import { refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
 
@@ -21,42 +21,29 @@ export function EasySwitchScreen() {
   const hosts = useKeyboardDevice((s) => s.keyboard?.hosts);
   useEffect(() => refreshKeyboard(true), []);
   const channel = hosts ? hosts.findIndex((h) => h.active) : -1;
-  const host = hosts?.[channel];
   const key = `switch${channel + 1}`;
-  const spot = host ? keySpot(key) : null;
-  const link = host?.connection ? LINKS[host.connection] : undefined;
   return (
     <div className="device-stage easy-switch">
       {!hosts && <p className="chip-warning" role="status">{t('Keyboard not connected')}</p>}
-      <div className="keyboard-stage compact">
-        {host && spot && (
-          <>
-            <div className="host-tag" style={{ left: `${spot.x}%` }}>
-              {link && Icons[link.icon]}
-              <span>
-                <strong>{hostLabel(host)}</strong>
-                <small>{[t('Channel {n}', { n: channel + 1 }), link?.name].filter(Boolean).join(' · ')}</small>
-              </span>
-            </div>
-            <div className="host-lead" aria-hidden="true" style={{ left: `${spot.x}%`, height: `calc(36px + ${spot.top}%)` }} />
-          </>
-        )}
-        <Keyboard render={(id, style, legend, shade) => spot && id === key
-          ? <span key={id} className={`${shade} on`} style={style}>{legend}</span> : null} />
-      </div>
       {hosts && (
-        <ol className="channels">
-          {hosts.map((h, i) => (
-            <li key={i} aria-current={h.active}>
-              <strong>{i + 1}</strong>
-              <span>
-                {hostLabel(h)}
-                <small>{h.active ? t('Connected') : h.connection && LINKS[h.connection]?.name}</small>
-              </span>
-            </li>
-          ))}
+        <ol className="channels" aria-label="Easy-Switch">
+          {hosts.map((h, i) => {
+            const link = h.connection ? LINKS[h.connection] : undefined;
+            const about = [t('Channel {n}', { n: i + 1 }), link?.name, h.active && t('Connected')].filter(Boolean).join(' · ');
+            return (
+              <li key={i} aria-current={h.active} className={h.paired ? undefined : 'free'} title={about}>
+                <strong>{i + 1}</strong>
+                <span>{hostLabel(h)}</span>
+                {link && <span className="link" role="img" aria-label={link.name}>{Icons[link.icon]}</span>}
+              </li>
+            );
+          })}
         </ol>
       )}
+      <div className="keyboard-stage">
+        <Keyboard render={(id, style, legend, shade) => channel >= 0 && id === key
+          ? <span key={id} className={`${shade} on`} style={style}>{legend}</span> : null} />
+      </div>
     </div>
   );
 }
