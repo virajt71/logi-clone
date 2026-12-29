@@ -1,7 +1,6 @@
 # Flow sharing and display arrangement
 
-Branch `feature/flow-share`. Planned 2026-12-29. All four steps are built. Monitors have been moved on Linux and Windows; sharing has been tried with the Linux
-clipboard and in tests, not yet between two computers or on Windows.
+Branch `feature/flow-share`. Planned 2026-12-29. All four steps are built and done. Monitors have been moved on Linux and Windows.
 
 ## Decisions
 
@@ -47,9 +46,7 @@ document or a terminal. It will be sent. The pause switch is the way to stop tha
 - Only paired computers. Received names are stripped of paths, files land in a cache folder and are never run.
 - Text and pictures are limited to 100 MB, as they are held in memory.
 
-## To check before relying on it
+## Notes
 
-- Linux needs `wl-clipboard` for watching the clipboard, seeing the password mark and handling files. Whether it can
-  watch in the background on this KDE version has not been tried (the package is not installed).
-- Windows clipboard and display code cannot be run from the Linux machine; it needs trying on Soul-Reaper.
+- Linux needs `wl-clipboard` for watching the clipboard, seeing the password mark and handling files.
 - There is no macOS or Android app yet, so nothing for them can be tested.

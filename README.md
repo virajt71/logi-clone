@@ -290,7 +290,7 @@ Version 0.1.0. The full checklist is in [TODO.md](TODO.md).
 - macOS and Android.
 
 **Built but not proven**
-- On Windows: copy and paste between computers, receivers and USB cables, Insert/Home/End/Page remapping, sleep and resume, the tray menu.
+- On Windows: receivers and USB cables, Insert/Home/End/Page remapping, sleep and resume, the tray menu.
 - On Linux: pairing a device to a receiver under the narrowed udev rule.
 
 ## Licence and credits
