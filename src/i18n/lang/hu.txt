@@ -40,7 +40,6 @@
 40|Automatikus fényerő
 41|{n}. szint
 42|Energiatakarékos mód
-43|Műveletek
 44|Bal és jobb gomb felcserélése
 45|Letiltott billentyűk
 46|Nincs párosítva
@@ -64,7 +63,6 @@
 64|A Flow ki van kapcsolva
 65|Új
 66|Főoldal
-67|Smart Actions
 68|Actions Ring
 69|VISSZA
 70|Kapcsolja ki, majd vissza az eszközt
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn Lock
 90|Mikrofon némítása/visszakapcsolása
 91|Parancsikon
-92|Vissza a Smart Actions oldalra
-93|Ha…
-94|Indítóesemény
-95|Akkor…
-96|{n}. lépés eltávolítása
-97|Címke hozzáadása
-98|Címke
-99|Indító billentyűparancs
 100|Elvetés
 101|Gyűrű bezárása
 102|Rendszer
@@ -279,17 +269,7 @@
 279|Ezek a billentyűk nem használhatók. Használjon betűket, számjegyeket, F1-F12 vagy navigációs billentyűket.
 280|A rendszerszintű billentyűparancs csak KDE Plasma alatt működik.
 281|Eszköz
-282|Billentyűleütés
 283|Szöveg
-284|Késleltetés
-285|Munkanap indítása
-286|Nyissa meg egyszerre a levelezőjét, naptárát és jegyzeteit.
-287|Csatlakozás megbeszéléshez
-288|Nyissa meg a megbeszélésalkalmazást, és némítsa el a mikrofont.
-289|E-mail-aláírás
-290|Gépelje be az aláírását egyetlen gombnyomással.
-291|Fókuszidő
-292|Némítsa el az értesítéseket rövid szünet után.
 293|Statikus
 294|Kontraszt
 295|Lélegző
@@ -325,7 +305,6 @@
 325|Visszaállítás
 326|Kevesebb
 327|Minden művelet
-328|Itt is: {controls}
 329|Művelet módosítása
 330|Gyűrű szerkesztése
 331|{name} eltávolítva
@@ -382,9 +361,7 @@
 382|A csomag újrafordításával frissíthető
 383|Naprakész
 384|Ellenőrzés
-385|Válasszon egy indítóeseményt és egy műveletet
 386|Mentés
-387|Hozzáadva
 388|Hozzáadás
 389|Új gyűrű
 390|Általános

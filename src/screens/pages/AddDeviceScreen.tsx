@@ -90,7 +90,7 @@ function ReceiverPairing({ receiver, onBack }: { receiver: Receiver; onBack(): v
       );
     case 'success':
       return (
-        <Stage icon={Icons.smartActions} title={t('{name} is paired', { name: pairing.name })}
+        <Stage icon={Icons.check} title={t('{name} is paired', { name: pairing.name })}
           actions={<><button className="primary" onClick={home}>{t('DONE')}</button><button onClick={onBack}>{t('ADD ANOTHER')}</button></>}>
         </Stage>
       );
@@ -149,7 +149,7 @@ function Bluetooth({ onBack }: { onBack(): void }) {
 
   if (added) {
     return (
-      <Stage icon={Icons.smartActions} title={t('{name} is connected', { name: added.name })}
+      <Stage icon={Icons.check} title={t('{name} is connected', { name: added.name })}
         actions={<><button className="primary" onClick={home}>{t('DONE')}</button><button onClick={onBack}>{t('ADD ANOTHER')}</button></>}>
       </Stage>
     );

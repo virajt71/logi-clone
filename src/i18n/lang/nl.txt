@@ -40,7 +40,6 @@
 40|Automatische helderheid
 41|Niveau {n}
 42|Batterijbesparingsmodus
-43|Acties
 44|Linker- en rechterknop omwisselen
 45|Uitgeschakelde toetsen
 46|Niet gekoppeld
@@ -64,7 +63,6 @@
 64|Flow is uit
 65|Nieuw
 66|Hoofd
-67|Smart Actions
 68|Actions Ring
 69|TERUG
 70|Schakel het apparaat uit en weer in
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn lock
 90|Microfoon dempen/dempen opheffen
 91|Sneltoets
-92|Terug naar Smart Actions
-93|Als…
-94|Trigger
-95|Dan…
-96|Stap {n} verwijderen
-97|Label toevoegen
-98|Label
-99|Triggersneltoets
 100|Negeren
 101|De ring sluiten
 102|Systeem
@@ -279,17 +269,7 @@
 279|Deze toetsen kunnen niet worden gebruikt. Gebruik letters, cijfers, F1-F12 of de navigatietoetsen.
 280|De systeembrede sneltoets werkt alleen op KDE Plasma.
 281|Apparaat
-282|Toetsaanslag
 283|Tekst
-284|Vertraging
-285|De werkdag starten
-286|Open je e-mail, agenda en notities tegelijk.
-287|Deelnemen aan een vergadering
-288|Open de vergaderapp en demp de microfoon.
-289|E-mailhandtekening
-290|Typ je handtekening met één druk op de knop.
-291|Focustijd
-292|Zet meldingen stil na een korte pauze.
 293|Statisch
 294|Contrast
 295|Ademend
@@ -325,7 +305,6 @@
 325|Resetten
 326|Minder
 327|Alle acties
-328|Ook op {controls}
 329|Actie wijzigen
 330|Ring bewerken
 331|{name} verwijderd
@@ -382,9 +361,7 @@
 382|Bijgewerkt door het pakket opnieuw te bouwen
 383|Up-to-date
 384|Controleren
-385|Kies een trigger en een actie
 386|Opslaan
-387|Toegevoegd
 388|Toevoegen
 389|Nieuwe ring
 390|Algemeen

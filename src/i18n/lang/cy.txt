@@ -40,7 +40,6 @@
 40|Disgleirdeb awtomatig
 41|Lefel {n}
 42|Modd arbed batri
-43|Gweithredoedd
 44|Cyfnewid botymau chwith/de
 45|Bysellau wedi’u hanalluogi
 46|Heb ei baru
@@ -64,7 +63,6 @@
 64|Mae Flow i ffwrdd
 65|Newydd
 66|Prif
-67|Smart Actions
 68|Actions Ring
 69|YN ÔL
 70|Diffoddwch y ddyfais, yna ei throi ymlaen
@@ -89,14 +87,6 @@
 89|Clo Caps/Num/Scroll/Fn
 90|Tewi/dad-dewi meicroffon
 91|Llwybr byr
-92|Yn ôl i Smart Actions
-93|Os…
-94|Sbardun
-95|Yna…
-96|Tynnu cam {n}
-97|Ychwanegu label
-98|Label
-99|Llwybr byr sbardun
 100|Diystyru
 101|Cau’r cylch
 102|System
@@ -279,17 +269,7 @@
 279|Ni ellir defnyddio’r bysellau hyn. Defnyddiwch lythrennau, digidau, F1-F12 neu’r bysellau llywio.
 280|Mae’r llwybr byr ledled y system yn gweithio ar KDE Plasma yn unig.
 281|Dyfais
-282|Cipiad bysell
 283|Testun
-284|Oedi
-285|Dechrau’r diwrnod gwaith
-286|Agorwch eich e-bost, calendr a nodiadau gyda’i gilydd.
-287|Ymuno â chyfarfod
-288|Agorwch yr ap cyfarfod a thewch y meicroffon.
-289|Llofnod e-bost
-290|Teipiwch eich llofnod mewn un pwys.
-291|Amser ffocws
-292|Tawelwch hysbysiadau ar ôl saib byr.
 293|Statig
 294|Cyferbyniad
 295|Anadlu
@@ -325,7 +305,6 @@
 325|Ailosod
 326|Llai
 327|Pob gweithred
-328|Hefyd ar {controls}
 329|Newid gweithred
 330|Golygu cylch
 331|Tynnwyd {name}
@@ -382,9 +361,7 @@
 382|Wedi'i ddiweddaru trwy ailadeiladu'r pecyn
 383|Yn gyfredol
 384|Gwirio
-385|Dewiswch sbardun a gweithred
 386|Cadw
-387|Ychwanegwyd
 388|Ychwanegu
 389|Cylch newydd
 390|Cyffredinol

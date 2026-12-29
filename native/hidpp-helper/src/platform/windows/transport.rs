@@ -42,6 +42,11 @@ pub fn open(api: &HidApi, path: &CStr) -> HidResult<Device> {
     Ok(Device { long, short })
 }
 
+/// The handles that can be read on their own.
+pub fn nodes(device: Device) -> Vec<HidDevice> {
+    std::iter::once(device.long).chain(device.short).collect()
+}
+
 impl Device {
     pub fn write(&self, message: &[u8]) -> HidResult<usize> {
         match (&self.short, message.first()) {

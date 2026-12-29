@@ -15,7 +15,6 @@ export const DEVICES: Record<DeviceId, Device> = {
 /** Screens reached from the top bar, with their menus or tabs (spec section 1). */
 export const PAGES = {
   'add-device': { title: 'Add Device', sections: [] },
-  'smart-actions': { title: 'Smart Actions', sections: ['TEMPLATES', 'MANAGE'] },
   'actions-ring': { title: 'Actions Ring', sections: ['LAYOUT', 'SETTINGS'] },
 } as const satisfies Record<string, { title: string; sections: readonly string[] }>;
 

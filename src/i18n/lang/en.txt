@@ -40,7 +40,6 @@
 40|Automatic Brightness
 41|Level {n}
 42|Battery saving mode
-43|Actions
 44|Swap left/right buttons
 45|Disabled keys
 46|Not paired
@@ -64,7 +63,6 @@
 64|Flow is off
 65|New
 66|Main
-67|Smart Actions
 68|Actions Ring
 69|BACK
 70|Switch the device off, then on
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn lock
 90|Mic mute/unmute
 91|Shortcut
-92|Back to Smart Actions
-93|If…
-94|Trigger
-95|Then…
-96|Remove step {n}
-97|Add label
-98|Label
-99|Trigger shortcut
 100|Dismiss
 101|Close the ring
 102|System
@@ -279,17 +269,7 @@
 279|These keys cannot be used. Use letters, digits, F1-F12 or the navigation keys.
 280|The system-wide shortcut works on KDE Plasma only.
 281|Device
-282|Keystroke
 283|Text
-284|Delay
-285|Start the workday
-286|Open your mail, calendar and notes together.
-287|Join a meeting
-288|Open the meeting app and mute the microphone.
-289|Email signature
-290|Type your signature in one press.
-291|Focus time
-292|Silence notifications after a short pause.
 293|Static
 294|Contrast
 295|Breathing
@@ -325,7 +305,6 @@
 325|Reset
 326|Fewer
 327|All actions
-328|Also on {controls}
 329|Change action
 330|Edit ring
 331|{name} removed
@@ -382,9 +361,7 @@
 382|Updated by rebuilding the package
 383|Up to date
 384|Check
-385|Pick a trigger and an action
 386|Save
-387|Added
 388|Add
 389|New ring
 390|General

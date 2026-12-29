@@ -20,6 +20,9 @@ use std::sync::Mutex;
 use self::diversion::{CID_GESTURE, CID_MODE_SHIFT};
 use self::protocol::*;
 
+/// The most reports taken from one device in one turn of the loop.
+const MOST_READS: usize = 256;
+
 #[derive(Debug, PartialEq)]
 pub enum HidppEvent {
     GestureDown,
@@ -245,28 +248,30 @@ impl HidppClient {
             .ok_or_else(|| self.refused("SmartShift"))
     }
 
-    pub fn poll_events(&mut self, timeout_ms: i32) -> Vec<HidppEvent> {
+    /// Everything that has arrived. Never waits.
+    pub fn poll_events(&mut self) -> Vec<HidppEvent> {
         let pending: Vec<Vec<u8>> = {
             let mut queue = self.pending_reports.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             queue.drain(..).collect()
         };
-        if !pending.is_empty() {
-            let mut events = Vec::new();
-            for raw in pending {
-                events.extend(self.decode(&raw));
-            }
-            return events;
+        let mut events = Vec::new();
+        for raw in pending {
+            events.extend(self.decode(&raw));
         }
-        match self.rx(timeout_ms) {
-            Ok(Some(raw)) => self.decode(&raw),
-            Ok(None) => Vec::new(),
-            Err(e) => {
-                log::info!("[HID++] {} disconnected: {e}", self.name);
-                // The node is gone, so there is nothing to release.
-                self.device = None;
-                Vec::new()
+        // All of it, as the loop may not be back for a while; bounded, as a mouse also sends its movement.
+        for _ in 0..MOST_READS {
+            match self.rx(0) {
+                Ok(Some(raw)) => events.extend(self.decode(&raw)),
+                Ok(None) => break,
+                Err(e) => {
+                    log::info!("[HID++] {} disconnected: {e}", self.name);
+                    // The node is gone, so there is nothing to release.
+                    self.device = None;
+                    break;
+                }
             }
         }
+        events
     }
 
     fn decode(&mut self, raw: &[u8]) -> Vec<HidppEvent> {

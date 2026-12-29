@@ -40,7 +40,6 @@
 40|Ndriçim automatik
 41|Niveli {n}
 42|Modaliteti i kursimit të baterisë
-43|Veprime
 44|Këmbe butonat majtas/djathtas
 45|Tasta të çaktivizuar
 46|Jo i çiftuar
@@ -64,7 +63,6 @@
 64|Flow është joaktiv
 65|E re
 66|Kryesore
-67|Veprime inteligjente
 68|Unaza e veprimeve
 69|MBRAPA
 70|Fike pajisjen, pastaj ndize
@@ -89,14 +87,6 @@
 89|Kyçje Caps/Num/Scroll/Fn
 90|Mbyll/hap mikrofonin
 91|Shkurtore
-92|Mbrapa te Veprime inteligjente
-93|Nëse…
-94|Aktivizues
-95|Atëherë…
-96|Hiq hapin {n}
-97|Shto etiketë
-98|Etiketë
-99|Shkurtore aktivizuese
 100|Largo
 101|Mbyll unazën
 102|Sistemi
@@ -279,17 +269,7 @@
 279|Këta tasta nuk mund të përdoren. Përdor shkronja, shifra, F1-F12 ose tastet e navigimit.
 280|Shkurtorja në nivel sistemi funksionon vetëm në KDE Plasma.
 281|Pajisje
-282|Shtypje tasti
 283|Tekst
-284|Vonesë
-285|Fillo ditën e punës
-286|Hap postën, kalendarin dhe shënimet së bashku.
-287|Hyr në takim
-288|Hap aplikacionin e takimit dhe mbyll mikrofonin.
-289|Nënshkrimi i email-it
-290|Shkruaj nënshkrimin me një shtypje.
-291|Kohë përqendrimi
-292|Hesht njoftimet pas një pauze të shkurtër.
 293|Statik
 294|Kontrast
 295|Frymëmarrje
@@ -325,7 +305,6 @@
 325|Rivendos
 326|Më pak
 327|Të gjitha veprimet
-328|Gjithashtu në {controls}
 329|Ndrysho veprimin
 330|Ndrysho unazën
 331|{name} u hoq
@@ -382,9 +361,7 @@
 382|Përditësohet duke rindërtuar paketën
 383|E përditësuar
 384|Kontrollo
-385|Zgjidh një aktivizues dhe një veprim
 386|Ruaj
-387|U shtua
 388|Shto
 389|Unazë e re
 390|E përgjithshme

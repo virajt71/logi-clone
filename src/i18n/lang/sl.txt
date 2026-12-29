@@ -40,7 +40,6 @@
 40|Samodejna svetlost
 41|Raven {n}
 42|Način varčevanja z baterijo
-43|Dejanja
 44|Zamenjaj levi in desni gumb
 45|Onemogočene tipke
 46|Ni seznanjeno
@@ -64,7 +63,6 @@
 64|Flow je izklopljen
 65|Novo
 66|Glavno
-67|Pametna dejanja
 68|Obroč dejanj
 69|NAZAJ
 70|Izklopite napravo in jo znova vklopite
@@ -89,14 +87,6 @@
 89|Zaklep Caps/Num/Scroll/Fn
 90|Izklop/vklop mikrofona
 91|Bližnjica
-92|Nazaj na Pametna dejanja
-93|Če…
-94|Sprožilec
-95|Nato…
-96|Odstrani korak {n}
-97|Dodaj oznako
-98|Oznaka
-99|Sprožilna bližnjica
 100|Opusti
 101|Zapri obroč
 102|Sistem
@@ -279,17 +269,7 @@
 279|Teh tipk ni mogoče uporabiti. Uporabite črke, številke, F1-F12 ali navigacijske tipke.
 280|Sistemska bližnjica deluje samo v KDE Plasma.
 281|Naprava
-282|Pritisk tipke
 283|Besedilo
-284|Zakasnitev
-285|Začni delovni dan
-286|Skupaj odpre e-pošto, koledar in beležke.
-287|Pridruži se sestanku
-288|Odpre aplikacijo za sestanke in utiša mikrofon.
-289|E-poštni podpis
-290|Z enim pritiskom vpiše vaš podpis.
-291|Čas za zbranost
-292|Po kratkem premoru utiša obvestila.
 293|Statično
 294|Kontrast
 295|Dihanje
@@ -325,7 +305,6 @@
 325|Ponastavi
 326|Manj
 327|Vsa dejanja
-328|Tudi na {controls}
 329|Spremeni dejanje
 330|Uredi obroč
 331|Odstranjeno: {name}
@@ -382,9 +361,7 @@
 382|Posodobi se s ponovno izgradnjo paketa
 383|Posodobljeno
 384|Preveri
-385|Izberite sprožilec in dejanje
 386|Shrani
-387|Dodano
 388|Dodaj
 389|Nov obroč
 390|Splošno

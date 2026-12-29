@@ -40,7 +40,6 @@
 40|Sjálfvirk birta
 41|Stig {n}
 42|Orkusparnaðarhamur
-43|Aðgerðir
 44|Víxla vinstri/hægri hnöppum
 45|Óvirkir lyklar
 46|Ekki parað
@@ -64,7 +63,6 @@
 64|Slökkt er á Flow
 65|Nýtt
 66|Aðal
-67|Snjallaðgerðir
 68|Aðgerðahringur
 69|TIL BAKA
 70|Slökktu á tækinu og kveiktu svo aftur
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn-lás
 90|Þagga/afþagga hljóðnema
 91|Flýtilykill
-92|Til baka í Snjallaðgerðir
-93|Ef…
-94|Kveikja
-95|Þá…
-96|Fjarlægja skref {n}
-97|Bæta við merki
-98|Merki
-99|Flýtilykill kveikju
 100|Loka
 101|Loka hringnum
 102|Kerfi
@@ -279,17 +269,7 @@
 279|Ekki er hægt að nota þessa lykla. Notaðu bókstafi, tölustafi, F1-F12 eða leiðsagnarlykla.
 280|Víðværi flýtilykillinn virkar aðeins á KDE Plasma.
 281|Tæki
-282|Lykilásláttur
 283|Texti
-284|Töf
-285|Byrja vinnudaginn
-286|Opnaðu póstinn, dagatalið og minnismiðana saman.
-287|Taka þátt í fundi
-288|Opnaðu fundarforritið og þaggaðu hljóðnemann.
-289|Undirskrift tölvupósts
-290|Sláðu inn undirskriftina þína með einni ýtingu.
-291|Einbeitingartími
-292|Þagga tilkynningar eftir stutt hlé.
 293|Stöðugt
 294|Birtuskil
 295|Öndun
@@ -325,7 +305,6 @@
 325|Endurstilla
 326|Færri
 327|Allar aðgerðir
-328|Einnig á {controls}
 329|Breyta aðgerð
 330|Breyta hring
 331|{name} fjarlægt
@@ -382,9 +361,7 @@
 382|Uppfært með því að endurbyggja pakkann
 383|Nýjasta útgáfa
 384|Athuga
-385|Veldu kveikju og aðgerð
 386|Vista
-387|Bætt við
 388|Bæta við
 389|Nýr hringur
 390|Almennt

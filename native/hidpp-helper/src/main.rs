@@ -10,6 +10,7 @@ mod pairing_session;
 mod platform;
 mod rules;
 mod timing;
+mod watch;
 
 #[cfg(windows)]
 use platform::focus;
@@ -51,6 +52,8 @@ pub enum Message {
     Found(Box<hidpp::HidppClient>),
     /// A scan has looked everywhere.
     Scanned,
+    /// A device has sent something; the next turn of the loop reads it.
+    Wake,
     /// The app has gone.
     Quit,
 }
@@ -316,6 +319,7 @@ fn main() -> anyhow::Result<()> {
                 Message::Refresh(hosts) => pending.refresh = Some(hosts || pending.refresh == Some(true)),
                 Message::Found(device) => engine.add(*device),
                 Message::Scanned => engine.scan_finished(),
+                Message::Wake => engine.woken(),
                 Message::Quit => return Ok(()),
             }
             next = rx.try_recv().ok();

@@ -40,7 +40,6 @@
 40|Luminożità awtomatika
 41|Livell {n}
 42|Modalità li tiffranka l-batterija
-43|Azzjonijiet
 44|Biddel il-buttuni xellug/lemin
 45|Tasti diżattivati
 46|Mhux imqabbad
@@ -64,7 +63,6 @@
 64|Flow huwa mitfi
 65|Ġdid
 66|Ewlieni
-67|Azzjonijiet Intelliġenti
 68|Ċirku tal-Azzjonijiet
 69|LURA
 70|Itfi t-tagħmir, imbagħad ixgħlu
@@ -89,14 +87,6 @@
 89|Lokk Caps/Num/Scroll/Fn
 90|Aqta'/ixgħel il-mikrofonu
 91|Shortcut
-92|Lura għal Azzjonijiet Intelliġenti
-93|Jekk…
-94|Attivatur
-95|Imbagħad…
-96|Neħħi l-pass {n}
-97|Żid tikketta
-98|Tikketta
-99|Shortcut tal-attivatur
 100|Warrab
 101|Agħlaq iċ-ċirku
 102|Sistema
@@ -279,17 +269,7 @@
 279|Dawn it-tasti ma jistgħux jintużaw. Uża ittri, ċifri, F1-F12 jew it-tasti tan-navigazzjoni.
 280|Is-shortcut għas-sistema kollha jaħdem fuq KDE Plasma biss.
 281|Tagħmir
-282|Għafsa ta' tast
 283|Test
-284|Dewmien
-285|Ibda l-ġurnata tax-xogħol
-286|Iftaħ il-posta, il-kalendarju u n-noti tiegħek flimkien.
-287|Ingħaqad ma' laqgħa
-288|Iftaħ l-app tal-laqgħat u aqta' l-ħoss tal-mikrofonu.
-289|Firma tal-email
-290|Ittajpja l-firma tiegħek b'għafsa waħda.
-291|Ħin ta' fokus
-292|Sikket in-notifiki wara waqfa qasira.
 293|Statiku
 294|Kuntrast
 295|Nifs
@@ -325,7 +305,6 @@
 325|Irrisettja
 326|Inqas
 327|L-azzjonijiet kollha
-328|Ukoll fuq {controls}
 329|Biddel l-azzjoni
 330|Editja ċ-ċirku
 331|{name} imneħħi
@@ -382,9 +361,7 @@
 382|Jiġi aġġornat billi jerġa' jinbena l-pakkett
 383|Aġġornat
 384|Iċċekkja
-385|Agħżel attivatur u azzjoni
 386|Salva
-387|Miżjud
 388|Żid
 389|Ċirku ġdid
 390|Ġenerali

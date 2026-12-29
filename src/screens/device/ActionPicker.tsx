@@ -60,26 +60,37 @@ export function ActionGrid({ suggested, all, selected, onPick, group = groupOf }
   );
 }
 
+/** Takes the next combination pressed. */
+function Recorder({ value, onRecord }: { value: string | undefined; onRecord(keys: string): void }) {
+  return (
+    <input className="recorder" aria-label={t('Keyboard shortcut')} readOnly autoFocus value={value ?? ''} placeholder={t('Press keys')}
+      onKeyDown={(e) => {
+        // Tab still moves focus and Escape still closes the pop-up.
+        if (e.key === 'Tab' || e.key === 'Escape') return;
+        e.preventDefault();
+        const keys = shortcutFrom(e);
+        if (keys) onRecord(keys);
+      }} />
+  );
+}
+
 /** The pop-up for one button or key. Changes apply at once, with no notice. */
 export function ActionPicker({ store, control, profile, onClose }:
   { store: Assignments; control: Control; profile: string; onClose(): void }) {
-  const { assign, assignmentOf, conflicts } = store;
+  const { assign, assignmentOf } = store;
   const state = store.use();
   const current = assignmentOf(state, profile, control.id);
   const detailed = current.action === 'Gestures' || current.action === 'Keyboard shortcut';
-  const [view, setView] = useState<'tiles' | 'detail' | number>(detailed ? 'detail' : 'tiles');
-  const [picked, setPicked] = useState(false);
-  const clashes = picked ? conflicts(state, profile, control.id) : [];
+  // A number is one direction of a custom gesture: its list of actions, or the keys it sends.
+  const [view, setView] = useState<'tiles' | 'detail' | number | { keys: number }>(detailed ? 'detail' : 'tiles');
 
   const change = (patch: Partial<Assignment>) => assign(profile, control.id, patch);
   const pick = (action: string) => {
-    setPicked(true);
     change({ action, shortcut: undefined });
     setView(action === 'Gestures' || action === 'Keyboard shortcut' ? 'detail' : 'tiles');
   };
   const reset = () => {
-    change({ action: control.defaultAction, preset: undefined, custom: undefined, shortcut: undefined });
-    setPicked(false);
+    change({ action: control.defaultAction, preset: undefined, custom: undefined, customShortcuts: undefined, shortcut: undefined });
     setView('tiles');
   };
 
@@ -87,42 +98,48 @@ export function ActionPicker({ store, control, profile, onClose }:
   const suggested = all.slice(0, 6);
   if (!suggested.includes(current.action) && all.includes(current.action)) suggested[suggested.length - 1] = current.action;
 
+  const keysOf = (way: number) => current.customShortcuts?.[way] ?? undefined;
+  const withKeys = (way: number, keys: string | null) => DIRECTIONS.map((_, i) => (i === way ? keys : keysOf(i) ?? null));
+
   return (
     <>
       <PickerHeader title={t(control.name)} onReset={current.action === control.defaultAction ? undefined : reset} onClose={onClose} />
-      {clashes.length > 0 && <p className="chip-warning" role="alert">{t('Also on {controls}', { controls: clashes.map((c) => t(c)).join(', ') })}</p>}
       {typeof view === 'number' ? (
         <ActionGrid suggested={GESTURE_ACTIONS.slice(0, 6)} all={GESTURE_ACTIONS} selected={gestureActions(current)[view]!}
           onPick={(a) => {
             const custom = [...gestureActions(current)];
             custom[view] = a;
-            change({ custom });
-            setView('detail');
+            // Keys belong to the shortcut they were pressed for.
+            change({ custom, ...(a === 'Keyboard shortcut' ? {} : { customShortcuts: withKeys(view, null) }) });
+            setView(a === 'Keyboard shortcut' ? { keys: view } : 'detail');
           }} />
+      ) : typeof view === 'object' ? (
+        <>
+          <h3>{t(DIRECTIONS[view.keys]!.label)}</h3>
+          <Recorder value={keysOf(view.keys)} onRecord={(keys) => change({ customShortcuts: withKeys(view.keys, keys) })} />
+          <button className="more" onClick={() => setView(view.keys)}>{t('Change action')}</button>
+          <button className="primary" onClick={() => setView('detail')}>{t('Done')}</button>
+        </>
       ) : view === 'detail' && current.action === 'Gestures' ? (
         <>
           <Menu label={t('Gesture preset')} options={[...Object.keys(PRESETS), 'Custom']} value={presetOf(current)}
             onPick={(preset) => change({ preset })} />
           <div className="pad">
-            {gestureActions(current).map((a, i) => (
-              <button key={DIRECTIONS[i]!.label} className={`way-${i}`} disabled={presetOf(current) !== 'Custom'}
-                title={`${t(DIRECTIONS[i]!.label)}: ${t(a)}`} onClick={() => setView(i)}>
-                <ActionIcon name={a} /><span>{t(a)}</span>
-              </button>
-            ))}
+            {gestureActions(current).map((a, i) => {
+              const shown = (a === 'Keyboard shortcut' && keysOf(i)) || t(a);
+              return (
+                <button key={DIRECTIONS[i]!.label} className={`way-${i}`} disabled={presetOf(current) !== 'Custom'}
+                  title={`${t(DIRECTIONS[i]!.label)}: ${shown}`} onClick={() => setView(a === 'Keyboard shortcut' ? { keys: i } : i)}>
+                  <ActionIcon name={a} /><span>{shown}</span>
+                </button>
+              );
+            })}
           </div>
           <button className="more" onClick={() => setView('tiles')}>{t('Change action')}</button>
         </>
       ) : view === 'detail' && current.action === 'Keyboard shortcut' ? (
         <>
-          <input className="recorder" aria-label={t('Keyboard shortcut')} readOnly autoFocus value={current.shortcut ?? ''} placeholder={t('Press keys')}
-            onKeyDown={(e) => {
-              // Tab still moves focus and Escape still closes the pop-up.
-              if (e.key === 'Tab' || e.key === 'Escape') return;
-              e.preventDefault();
-              const shortcut = shortcutFrom(e);
-              if (shortcut) { setPicked(true); change({ shortcut }); }
-            }} />
+          <Recorder value={current.shortcut} onRecord={(shortcut) => change({ shortcut })} />
           <button className="more" onClick={() => setView('tiles')}>{t('Change action')}</button>
         </>
       ) : (

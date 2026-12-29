@@ -40,7 +40,6 @@
 40|Brillo automático
 41|Nivel {n}
 42|Modo de aforro de batería
-43|Accións
 44|Intercambiar botóns esquerdo/dereito
 45|Teclas desactivadas
 46|Non emparellado
@@ -64,7 +63,6 @@
 64|Flow está desactivado
 65|Novo
 66|Principal
-67|Smart Actions
 68|Actions Ring
 69|VOLVER
 70|Apaga o dispositivo e volve acendelo
@@ -89,14 +87,6 @@
 89|Bloq Maiús/Num/Despr/Fn
 90|Silenciar/activar micrófono
 91|Atallo
-92|Volver a Smart Actions
-93|Se…
-94|Disparador
-95|Entón…
-96|Retirar o paso {n}
-97|Engadir etiqueta
-98|Etiqueta
-99|Atallo disparador
 100|Descartar
 101|Pechar o anel
 102|Sistema
@@ -279,17 +269,7 @@
 279|Non se poden usar estas teclas. Usa letras, díxitos, F1-F12 ou as teclas de navegación.
 280|O atallo global do sistema só funciona en KDE Plasma.
 281|Dispositivo
-282|Pulsación de tecla
 283|Texto
-284|Atraso
-285|Comezar a xornada
-286|Abre o correo, o calendario e as notas á vez.
-287|Unirse a unha reunión
-288|Abre a aplicación de reunións e silencia o micrófono.
-289|Sinatura de correo
-290|Escribe a túa sinatura cunha soa pulsación.
-291|Tempo de concentración
-292|Silencia as notificacións tras unha breve pausa.
 293|Estático
 294|Contraste
 295|Respiración
@@ -325,7 +305,6 @@
 325|Restablecer
 326|Menos
 327|Todas as accións
-328|Tamén en {controls}
 329|Cambiar acción
 330|Editar anel
 331|{name} retirado
@@ -382,9 +361,7 @@
 382|Actualízase recompilando o paquete
 383|Actualizado
 384|Comprobar
-385|Escolle un disparador e unha acción
 386|Gardar
-387|Engadido
 388|Engadir
 389|Novo anel
 390|Xeral

@@ -40,7 +40,6 @@
 40|Automatische Helligkeit
 41|Stufe {n}
 42|Energiesparmodus
-43|Aktionen
 44|Linke/rechte Taste vertauschen
 45|Deaktivierte Tasten
 46|Nicht gekoppelt
@@ -64,7 +63,6 @@
 64|Flow ist aus
 65|Neu
 66|Hauptbereich
-67|Smart Actions
 68|Actions Ring
 69|ZURÜCK
 70|Gerät aus- und wieder einschalten
@@ -89,14 +87,6 @@
 89|Feststell-/Num-/Rollen-/Fn-Sperre
 90|Mikrofon stummschalten/aktivieren
 91|Tastenkürzel
-92|Zurück zu Smart Actions
-93|Wenn…
-94|Auslöser
-95|Dann…
-96|Schritt {n} entfernen
-97|Beschriftung hinzufügen
-98|Beschriftung
-99|Auslöser-Tastenkürzel
 100|Ausblenden
 101|Ring schließen
 102|System
@@ -279,17 +269,7 @@
 279|Diese Tasten können nicht verwendet werden. Verwenden Sie Buchstaben, Ziffern, F1-F12 oder die Navigationstasten.
 280|Das systemweite Tastenkürzel funktioniert nur unter KDE Plasma.
 281|Gerät
-282|Tastendruck
 283|Text
-284|Verzögerung
-285|Arbeitstag starten
-286|Öffnen Sie Ihre E-Mails, Ihren Kalender und Ihre Notizen gleichzeitig.
-287|An einem Meeting teilnehmen
-288|Öffnen Sie die Meeting-App und schalten Sie das Mikrofon stumm.
-289|E-Mail-Signatur
-290|Fügen Sie Ihre Signatur mit einem Tastendruck ein.
-291|Fokuszeit
-292|Schalten Sie Benachrichtigungen nach einer kurzen Pause stumm.
 293|Statisch
 294|Kontrast
 295|Atmend
@@ -325,7 +305,6 @@
 325|Zurücksetzen
 326|Weniger
 327|Alle Aktionen
-328|Auch auf {controls}
 329|Aktion ändern
 330|Ring bearbeiten
 331|{name} entfernt
@@ -382,9 +361,7 @@
 382|Durch Neuerstellen des Pakets aktualisiert
 383|Auf dem neuesten Stand
 384|Prüfen
-385|Auslöser und Aktion wählen
 386|Speichern
-387|Hinzugefügt
 388|Hinzufügen
 389|Neuer Ring
 390|Allgemein

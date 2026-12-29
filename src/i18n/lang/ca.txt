@@ -40,7 +40,6 @@
 40|Brillantor automàtica
 41|Nivell {n}
 42|Mode d'estalvi de bateria
-43|Accions
 44|Intercanvia els botons esquerre i dret
 45|Tecles desactivades
 46|No emparellat
@@ -64,7 +63,6 @@
 64|Flow està desactivat
 65|Nou
 66|Principal
-67|Smart Actions
 68|Actions Ring
 69|ENRERE
 70|Apaga el dispositiu i torna'l a encendre
@@ -89,14 +87,6 @@
 89|Bloqueig de majúscules/numèric/desplaçament/Fn
 90|Silenci/Activació del micròfon
 91|Drecera
-92|Torna a Smart Actions
-93|Si…
-94|Activador
-95|Aleshores…
-96|Elimina el pas {n}
-97|Afegeix una etiqueta
-98|Etiqueta
-99|Drecera activadora
 100|Descarta
 101|Tanca l'anell
 102|Sistema
@@ -279,17 +269,7 @@
 279|Aquestes tecles no es poden utilitzar. Utilitza lletres, dígits, F1-F12 o les tecles de navegació.
 280|La drecera global del sistema només funciona al KDE Plasma.
 281|Dispositiu
-282|Pulsació de tecla
 283|Text
-284|Retard
-285|Comença la jornada laboral
-286|Obre el correu, el calendari i les notes alhora.
-287|Uneix-te a una reunió
-288|Obre l'aplicació de reunions i silencia el micròfon.
-289|Signatura de correu electrònic
-290|Escriu la teva signatura amb una sola pulsació.
-291|Temps de concentració
-292|Silencia les notificacions després d'una breu pausa.
 293|Estàtic
 294|Contrast
 295|Respiració
@@ -325,7 +305,6 @@
 325|Restableix
 326|Menys
 327|Totes les accions
-328|També a {controls}
 329|Canvia l'acció
 330|Edita l'anell
 331|S'ha eliminat {name}
@@ -382,9 +361,7 @@
 382|S'actualitza reconstruint el paquet
 383|Actualitzada
 384|Comprova
-385|Tria un activador i una acció
 386|Desa
-387|Afegit
 388|Afegeix
 389|Anell nou
 390|General

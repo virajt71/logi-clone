@@ -16,6 +16,16 @@ describe('helperConfig', () => {
     expect(helperConfig({ buttons: { middle: { action: 'Gestures', preset: 'Custom' } } }).mouse).toEqual({});
   });
 
+  it('gives each custom gesture direction its own keys', () => {
+    const gesture = {
+      action: 'Gestures', preset: 'Custom', custom: ['Keyboard shortcut', 'Keyboard shortcut', 'Keyboard shortcut', 'Do nothing', 'Copy'],
+      customShortcuts: ['Ctrl + T', 'Ctrl + W', null, null, null]
+    };
+    expect(helperConfig({ buttons: { gesture } }).mouse.buttons).toEqual({
+      gesture: { gestures: { left: 'custom:ctrl+t', right: 'custom:ctrl+w', up: 'none', down: 'none', click: 'copy' } }
+    });
+  });
+
   it('maps actions, shortcuts and gesture presets', () => {
     const { mouse } = helperConfig({
       buttons: {

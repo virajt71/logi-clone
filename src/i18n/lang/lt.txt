@@ -40,7 +40,6 @@
 40|Automatinis ryškumas
 41|{n} lygis
 42|Baterijos taupymo režimas
-43|Veiksmai
 44|Sukeisti kairįjį ir dešinįjį mygtukus
 45|Išjungti klavišai
 46|Nesuporuota
@@ -64,7 +63,6 @@
 64|Flow išjungtas
 65|Naujas
 66|Pagrindinis
-67|Išmanieji veiksmai
 68|Veiksmų žiedas
 69|ATGAL
 70|Išjunkite įrenginį, tada vėl įjunkite
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn užraktas
 90|Mikrofono nutildymas / įjungimas
 91|Spartusis klavišas
-92|Atgal į Išmaniuosius veiksmus
-93|Jei…
-94|Paleidiklis
-95|Tada…
-96|Pašalinti {n} žingsnį
-97|Pridėti etiketę
-98|Etiketė
-99|Paleidimo spartusis klavišas
 100|Atmesti
 101|Uždaryti žiedą
 102|Sistema
@@ -279,17 +269,7 @@
 279|Šių klavišų negalima naudoti. Naudokite raides, skaitmenis, F1-F12 arba naršymo klavišus.
 280|Visuotinis sistemos spartusis klavišas veikia tik KDE Plasma aplinkoje.
 281|Įrenginys
-282|Klavišo paspaudimas
 283|Tekstas
-284|Delsa
-285|Pradėti darbo dieną
-286|Atidarykite el. paštą, kalendorių ir užrašus vienu metu.
-287|Prisijungti prie susitikimo
-288|Atidarykite susitikimų programą ir nutildykite mikrofoną.
-289|El. pašto parašas
-290|Įveskite savo parašą vienu paspaudimu.
-291|Susikaupimo laikas
-292|Nutildykite pranešimus po trumpos pauzės.
 293|Statinis
 294|Kontrastas
 295|Kvėpavimas
@@ -325,7 +305,6 @@
 325|Atstatyti
 326|Mažiau
 327|Visi veiksmai
-328|Taip pat: {controls}
 329|Keisti veiksmą
 330|Redaguoti žiedą
 331|{name} pašalintas
@@ -382,9 +361,7 @@
 382|Atnaujinama iš naujo sukuriant paketą
 383|Naujausia versija
 384|Tikrinti
-385|Pasirinkite paleidiklį ir veiksmą
 386|Išsaugoti
-387|Pridėta
 388|Pridėti
 389|Naujas žiedas
 390|Bendra

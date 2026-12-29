@@ -40,7 +40,6 @@
 40|Automatisk ljusstyrka
 41|Nivå {n}
 42|Batterisparläge
-43|Åtgärder
 44|Växla vänster/höger knapp
 45|Inaktiverade tangenter
 46|Inte parkopplad
@@ -64,7 +63,6 @@
 64|Flow är av
 65|Ny
 66|Huvudsida
-67|Smart Actions
 68|Actions Ring
 69|TILLBAKA
 70|Stäng av enheten och slå på den igen
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn-lås
 90|Ljud av/på för mikrofon
 91|Kortkommando
-92|Tillbaka till Smart Actions
-93|Om…
-94|Utlösare
-95|Gör då…
-96|Ta bort steg {n}
-97|Lägg till etikett
-98|Etikett
-99|Utlösarkortkommando
 100|Avfärda
 101|Stäng ringen
 102|System
@@ -279,17 +269,7 @@
 279|De här tangenterna kan inte användas. Använd bokstäver, siffror, F1-F12 eller navigeringstangenterna.
 280|Det systemomfattande kortkommandot fungerar endast i KDE Plasma.
 281|Enhet
-282|Tangenttryckning
 283|Text
-284|Fördröjning
-285|Starta arbetsdagen
-286|Öppna e-post, kalender och anteckningar tillsammans.
-287|Gå med i ett möte
-288|Öppna mötesappen och stäng av mikrofonen.
-289|E-postsignatur
-290|Skriv din signatur med en tryckning.
-291|Fokustid
-292|Tysta aviseringar efter en kort paus.
 293|Statisk
 294|Kontrast
 295|Andning
@@ -325,7 +305,6 @@
 325|Återställ
 326|Färre
 327|Alla åtgärder
-328|Även på {controls}
 329|Ändra åtgärd
 330|Redigera ring
 331|{name} togs bort
@@ -382,9 +361,7 @@
 382|Uppdateras genom att bygga om paketet
 383|Uppdaterad
 384|Kontrollera
-385|Välj en utlösare och en åtgärd
 386|Spara
-387|Tillagd
 388|Lägg till
 389|Ny ring
 390|Allmänt

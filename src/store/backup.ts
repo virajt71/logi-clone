@@ -22,10 +22,9 @@ import { GLOBAL } from './profiles';
 import { INITIAL as NO_RING, profileOf, tabOf, useRing, type RingProfile, type RingState } from './ring';
 import { describeLink, tryDescribeLink } from './ringLinks';
 import { useShare } from './share';
-import { useSmartActions, type SmartAction } from './smartActions';
 import { isColour, type Theme } from './theme';
 
-export const PARTS = ['mouse', 'keyboard', 'actionsRing', 'smartActions', 'appSettings'] as const;
+export const PARTS = ['mouse', 'keyboard', 'actionsRing', 'appSettings'] as const;
 export type Part = (typeof PARTS)[number];
 
 interface PointerState { apps: string[]; profiles: Record<string, Partial<PointScrollSettings>> }
@@ -34,7 +33,6 @@ export interface Backup {
   mouse?: { buttons: AssignmentState; pointer: PointerState; swapButtons: boolean };
   keyboard?: { keys: AssignmentState; backlight: Backlight; disabledKeys: string[]; options: KeyboardOption };
   actionsRing?: Pick<RingState, 'size' | 'shortcut' | 'adaptToApp' | 'profiles' | 'active'>;
-  smartActions?: SmartAction[];
   appSettings?: {
     language: string;
     layout: { id: string; shape: Shape };
@@ -62,6 +60,8 @@ function describeAssignment(control: Control, set: Assignment | undefined) {
     action: a.action,
     ...(a.shortcut ? { shortcut: a.shortcut } : {}),
     ...(a.action === 'Gestures' ? { preset: presetOf(a), gestures: Object.fromEntries(WAYS.map((w, i) => [w, gestureActions(a)[i] ?? 'Do nothing'])) } : {}),
+    ...(a.action === 'Gestures' && a.customShortcuts?.some(Boolean)
+      ? { gestureShortcuts: Object.fromEntries(WAYS.flatMap((w, i) => (a.customShortcuts![i] ? [[w, a.customShortcuts![i]]] : []))) } : {}),
     // Marks what was chosen by hand, even where it matches what the control does anyway.
     ...(set ? { set: true } : {})
   };
@@ -98,7 +98,7 @@ const describeRing = (ring: NonNullable<Backup['actionsRing']>) => ({
 });
 
 export function writeFile(backup: Backup, when: Date): string {
-  const { mouse, keyboard, actionsRing, smartActions, appSettings } = backup;
+  const { mouse, keyboard, actionsRing, appSettings } = backup;
   return JSON.stringify({
     app: 'logi-clone',
     version: 2,
@@ -113,7 +113,6 @@ export function writeFile(backup: Backup, when: Date): string {
       }
     } : {}),
     ...(actionsRing ? { actionsRing: describeRing(actionsRing) } : {}),
-    ...(smartActions ? { smartActions: smartActions.map(({ name, trigger, steps, label }) => ({ name, trigger, steps, label })) } : {}),
     ...(appSettings ? {
       appSettings: {
         language: appSettings.language,
@@ -141,7 +140,6 @@ export function currentSettings(options: KeyboardOption): Backup {
     mouse: { buttons: { apps, profiles }, pointer: { apps: pointer.apps, profiles: pointer.profiles }, swapButtons: device.swapButtons },
     keyboard: { keys: { apps: keys.apps, profiles: keys.profiles }, backlight: useBacklight.getState(), disabledKeys: device.disabledKeys, options },
     actionsRing: { size: ring.size, shortcut: ring.shortcut, adaptToApp: ring.adaptToApp, profiles: ring.profiles, active: ring.active },
-    smartActions: useSmartActions.getState().saved,
     appSettings: {
       language: useLanguage.getState().choice,
       layout: { id: useKeyboardLayout.getState().id, shape: useKeyboardLayout.getState().shape },
@@ -182,6 +180,9 @@ function readAssignment(control: Control, value: unknown): Assignment | null {
     const own = Object.keys(written).length > 0 && ways.some((a, i) => a !== PRESETS[preset]?.[i]);
     if (own || preset === 'Custom') Object.assign(found, { preset: 'Custom', custom: ways });
     else if (preset !== 'Virtual desktops') found.preset = preset;
+    const keys = object(v.gestureShortcuts);
+    const shortcuts = WAYS.map((w) => (text(keys[w]) ? (keys[w] as string) : null));
+    if (shortcuts.some(Boolean)) found.customShortcuts = shortcuts;
   }
   // What only restates the control's own function is left out, unless it was chosen by hand.
   const plain = action === control.defaultAction && Object.keys(found).length === 1;
@@ -270,12 +271,6 @@ function readRing(value: unknown): Backup['actionsRing'] {
   };
 }
 
-const readSmartActions = (value: unknown): SmartAction[] => (Array.isArray(value) ? value.slice(0, 200) : []).flatMap((entry) => {
-  const a = object(entry);
-  if (!text(a.name) || !text(a.trigger) || !Array.isArray(a.steps) || !a.steps.length) return [];
-  return [{ id: crypto.randomUUID(), name: a.name, trigger: a.trigger, steps: a.steps.slice(0, 50).filter((s) => text(s)) as string[], label: text(a.label) ? a.label : '' }];
-});
-
 function readAppSettings(value: unknown): Backup['appSettings'] {
   const v = object(value);
   const layout = object(v.keyboardLayout);
@@ -321,7 +316,6 @@ function readVersion2(file: Loose): Backup {
     };
   }
   if (file.actionsRing) found.actionsRing = readRing(file.actionsRing);
-  if (file.smartActions) found.smartActions = readSmartActions(file.smartActions);
   if (file.appSettings) found.appSettings = readAppSettings(file.appSettings);
   return found;
 }
@@ -329,7 +323,7 @@ function readVersion2(file: Loose): Backup {
 /** The first form of the file held each store's saved text. It is brought to today's form and read like any other. */
 function fromVersion1(stores: Loose): Backup {
   const states: [string, { persist: { getOptions(): { version?: number; migrate?: (state: unknown, version: number) => unknown } } }][] = [
-    ['buttons', mouseButtons.use], ['keys', keyboardKeys.use], ['point-scroll', usePointScroll], ['actions-ring', useRing], ['smart-actions', useSmartActions],
+    ['buttons', mouseButtons.use], ['keys', keyboardKeys.use], ['point-scroll', usePointScroll], ['actions-ring', useRing],
     ['backlight', useBacklight], ['device-settings', useDeviceSettings], ['app-settings', useAppSettings], ['language', useLanguage],
     ['custom-apps', useCustomApps], ['keyboard-layout', useKeyboardLayout], ['appearance', useAppearance]
   ];
@@ -350,7 +344,6 @@ function fromVersion1(stores: Loose): Backup {
     ...(has('buttons', 'point-scroll') ? { mouse: { buttons: of('buttons', NO_ASSIGNMENTS), pointer: of('point-scroll', NO_POINTER), swapButtons: device.swapButtons } } : {}),
     ...(has('keys', 'backlight') ? { keyboard: { keys: of('keys', NO_ASSIGNMENTS), backlight: of('backlight', BACKLIGHT), disabledKeys: device.disabledKeys, options: {} } } : {}),
     ...(has('actions-ring') ? { actionsRing: of('actions-ring', NO_RING) } : {}),
-    ...(has('smart-actions') ? { smartActions: of('smart-actions', { saved: [] as SmartAction[] }).saved } : {}),
     ...(has('app-settings', 'language', 'custom-apps', 'keyboard-layout', 'appearance') ? {
       appSettings: {
         language: of('language', { choice: 'system' }).choice,
@@ -380,8 +373,6 @@ export function restoreBackup(backup: Backup, parts: readonly Part[]): void {
   // Rings first: assigning "Show Actions Ring" makes a ring for any that has none yet.
   const ring = chosen('actionsRing');
   if (ring) useRing.setState(ring);
-  const smart = chosen('smartActions');
-  if (smart) useSmartActions.setState({ saved: smart });
   const app = chosen('appSettings');
   if (app) {
     // Applications added by hand are joined to those here, which the other parts may name.

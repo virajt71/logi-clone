@@ -40,7 +40,6 @@
 40|Gile Uathoibríoch
 41|Leibhéal {n}
 42|Mód coigilt ceallra
-43|Gníomhartha
 44|Malartaigh cnaipí clé/deas
 45|Eochracha díchumasaithe
 46|Gan péireáil
@@ -64,7 +63,6 @@
 64|Tá Flow múchta
 65|Nua
 66|Príomh
-67|Gníomhartha Cliste
 68|Fáinne Gníomhartha
 69|SIAR
 70|Múch an gléas, ansin cas air arís
@@ -89,14 +87,6 @@
 89|Glas Caps/Num/Scroll/Fn
 90|Balbhaigh/díbhalbhaigh mic
 91|Aicearra
-92|Ar ais go Gníomhartha Cliste
-93|Más…
-94|Truicear
-95|Ansin…
-96|Bain céim {n}
-97|Cuir lipéad leis
-98|Lipéad
-99|Aicearra truicir
 100|Díbir
 101|Dún an fáinne
 102|Córas
@@ -279,17 +269,7 @@
 279|Ní féidir na heochracha seo a úsáid. Úsáid litreacha, digití, F1-F12 nó na heochracha nascleanúna.
 280|Ní oibríonn an t-aicearra ar fud an chórais ach ar KDE Plasma.
 281|Gléas
-282|Buille eochrach
 283|Téacs
-284|Moill
-285|Tosaigh an lá oibre
-286|Oscail do phost, féilire agus nótaí le chéile.
-287|Glac páirt i gcruinniú
-288|Oscail aip an chruinnithe agus balbhaigh an micreafón.
-289|Síniú ríomhphoist
-290|Clóscríobh do shíniú le haon bhrú amháin.
-291|Am fócais
-292|Cuir fógraí ina dtost tar éis sosa gairid.
 293|Statach
 294|Codarsnacht
 295|Análú
@@ -325,7 +305,6 @@
 325|Athshocraigh
 326|Níos lú
 327|Gach gníomh
-328|Freisin ar {controls}
 329|Athraigh gníomh
 330|Cuir fáinne in eagar
 331|Baineadh {name}
@@ -382,9 +361,7 @@
 382|Nuashonraithe trí atógáil an phacáiste
 383|Cothrom le dáta
 384|Seiceáil
-385|Roghnaigh truicear agus gníomh
 386|Sábháil
-387|Curtha leis
 388|Cuir leis
 389|Fáinne nua
 390|Ginearálta

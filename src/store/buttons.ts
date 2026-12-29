@@ -14,6 +14,8 @@ export interface Assignment {
   preset?: string;
   /** Actions for the custom preset, in DIRECTIONS order. */
   custom?: string[];
+  /** The keys of each custom direction set to Keyboard shortcut, in the same order. */
+  customShortcuts?: (string | null)[];
   /** Keyboard shortcut only. */
   shortcut?: string;
 }
@@ -46,17 +48,6 @@ export function createAssignments(controls: readonly Control[], name: string) {
           [profile]: { ...s.profiles[profile], [id]: { ...assignmentOf(s, profile, id), ...patch } }
         }
       }));
-    },
-    /** Other controls already using this action (spec 7.2 row 2). Shortcuts only clash when the keys match. */
-    conflicts(state: AssignmentState, profile: string, id: string): string[] {
-      const mine = assignmentOf(state, profile, id);
-      if (mine.action === 'Do nothing' || (mine.action === 'Keyboard shortcut' && !mine.shortcut)) return [];
-      return controls
-        .filter((c) => {
-          const other = assignmentOf(state, profile, c.id);
-          return c.id !== id && other.action === mine.action && other.shortcut === mine.shortcut;
-        })
-        .map((c) => c.name);
     },
     addApps(names: string[]): void {
       use.setState((s) => ({ apps: [...s.apps, ...names.filter((n) => !s.apps.includes(n))] }));

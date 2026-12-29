@@ -40,7 +40,6 @@
 40|Độ sáng tự động
 41|Mức {n}
 42|Chế độ tiết kiệm pin
-43|Thao tác
 44|Hoán đổi nút trái/phải
 45|Phím đã tắt
 46|Chưa ghép nối
@@ -64,7 +63,6 @@
 64|Flow đang tắt
 65|Mới
 66|Chính
-67|Smart Actions
 68|Actions Ring
 69|QUAY LẠI
 70|Tắt thiết bị rồi bật lại
@@ -89,14 +87,6 @@
 89|Khóa Caps/Num/Scroll/Fn
 90|Tắt/bật mic
 91|Phím tắt
-92|Về Smart Actions
-93|Nếu…
-94|Kích hoạt
-95|Thì…
-96|Xóa bước {n}
-97|Thêm nhãn
-98|Nhãn
-99|Phím tắt kích hoạt
 100|Bỏ qua
 101|Đóng vòng
 102|Hệ thống
@@ -279,17 +269,7 @@
 279|Không thể dùng các phím này. Hãy dùng chữ cái, chữ số, F1-F12 hoặc phím điều hướng.
 280|Phím tắt toàn hệ thống chỉ hoạt động trên KDE Plasma.
 281|Thiết bị
-282|Tổ hợp phím
 283|Văn bản
-284|Độ trễ
-285|Bắt đầu ngày làm việc
-286|Mở cùng lúc email, lịch và ghi chú.
-287|Tham gia cuộc họp
-288|Mở ứng dụng họp và tắt micro.
-289|Chữ ký email
-290|Nhập chữ ký chỉ với một lần nhấn.
-291|Giờ tập trung
-292|Tắt tiếng thông báo sau một khoảng nghỉ ngắn.
 293|Tĩnh
 294|Tương phản
 295|Nhịp thở
@@ -325,7 +305,6 @@
 325|Đặt lại
 326|Ít hơn
 327|Tất cả thao tác
-328|Cũng trên {controls}
 329|Đổi thao tác
 330|Sửa vòng
 331|Đã gỡ bỏ {name}
@@ -382,9 +361,7 @@
 382|Cập nhật bằng cách xây dựng lại gói
 383|Đã cập nhật
 384|Kiểm tra
-385|Chọn một điều kiện kích hoạt và một thao tác
 386|Lưu
-387|Đã thêm
 388|Thêm
 389|Vòng mới
 390|Chung

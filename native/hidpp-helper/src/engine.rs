@@ -12,9 +12,11 @@ use crate::hidpp::{device, BatteryReading, HidppClient, HidppEvent};
 use crate::hook::{self, Hook, HookEvent, Rules};
 use crate::inject;
 use crate::keys::Key;
+use crate::watch::Watcher;
 use crate::Message;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -30,6 +32,9 @@ const STATUS_EVERY: Duration = Duration::from_secs(10);
 /// Windows says nothing when a Bluetooth device comes back from another computer, so one that is away is
 /// looked for this often.
 const AWAY_EVERY: Duration = Duration::from_secs(1);
+/// How long the loop rests with devices whose reports wake it, and with one that cannot be watched.
+const WATCHED_WAIT: Duration = Duration::from_millis(100);
+const POLL_WAIT: Duration = Duration::from_millis(8);
 /// How long a tapped key combination stays pressed before its scheduled release.
 const TAP_HOLD: Duration = Duration::from_millis(30);
 
@@ -155,6 +160,9 @@ pub struct Engine {
     receivers: Option<Vec<Receiver>>,
     last_receivers: Option<Instant>,
     listeners: Vec<Listener>,
+    /// One per device node, by path.
+    watchers: HashMap<String, Watcher>,
+    woken: Arc<AtomicBool>,
     /// A device has come into reach that no scan has seen yet.
     scan_wanted: bool,
     /// The unit ids of the devices found so far, to tell when one of them is away.
@@ -241,6 +249,8 @@ impl Engine {
             receivers: None,
             last_receivers: None,
             listeners: Vec::new(),
+            watchers: HashMap::new(),
+            woken: Arc::default(),
             scan_wanted: false,
             seen: HashSet::new(),
             last_away_ask: Instant::now(),
@@ -323,7 +333,14 @@ impl Engine {
 
     /// How long the main loop should wait before its next tick.
     pub fn next_wait(&self) -> Duration {
-        let base = Duration::from_millis(if self.has_devices() { 8 } else { 250 });
+        let watched = |c: &HidppClient| self.watchers.get(&c.path).is_some_and(Watcher::alive);
+        let base = if !self.has_devices() {
+            Duration::from_millis(250)
+        } else if self.clients.iter().all(watched) {
+            WATCHED_WAIT
+        } else {
+            POLL_WAIT
+        };
         self.scheduled_releases
             .iter()
             .map(|(at, _)| at.saturating_duration_since(Instant::now()))
@@ -404,6 +421,32 @@ impl Engine {
         !self.clients.is_empty()
     }
 
+    /// A wake has arrived; what comes from now on is to send another.
+    pub fn woken(&mut self) {
+        self.woken.store(false, Ordering::SeqCst);
+    }
+
+    /// Starts and stops watching as devices and receivers come and go.
+    fn watch(&mut self) {
+        let wanted: HashSet<&str> = (self.clients.iter().map(|c| c.path.as_str()))
+            .chain(self.listeners.iter().map(|l| l.path.as_str()))
+            .collect();
+        self.watchers.retain(|path, watcher| wanted.contains(path.as_str()) && watcher.alive());
+        let new: Vec<&str> = wanted.into_iter().filter(|p| !self.watchers.contains_key(*p)).collect();
+        if new.is_empty() {
+            return;
+        }
+        let Ok(api) = hidapi::HidApi::new() else { return };
+        for path in new {
+            match Watcher::start(&api, path, &self.events, &self.woken) {
+                Ok(watcher) => {
+                    self.watchers.insert(path.to_string(), watcher);
+                }
+                Err(e) => log::debug!("[engine] cannot watch {path}: {e}"),
+            }
+        }
+    }
+
     /// One turn of the loop. Returns true when Actions Ring should open.
     pub fn tick(&mut self) -> bool {
         // A known device sees to itself; one that was away when last scanned is looked for at once.
@@ -429,7 +472,7 @@ impl Engine {
         self.read_restored();
         let mut ring = false;
         for i in 0..self.clients.len() {
-            for event in self.clients[i].poll_events(0) {
+            for event in self.clients[i].poll_events() {
                 ring |= self.on_hidpp(i, event);
             }
         }
@@ -467,6 +510,7 @@ impl Engine {
         }
         if self.last_hooks.is_none_or(|t| t.elapsed() >= Duration::from_secs(2)) {
             self.manage_hooks();
+            self.watch();
         }
         if self.last_status.elapsed() >= STATUS_EVERY {
             self.last_status = Instant::now();
@@ -984,6 +1028,7 @@ impl Engine {
         self.listeners.clear();
         let Ok(api) = hidapi::HidApi::new() else { return };
         for receiver in receivers.iter().filter(|r| r.accessible) {
+            self.last_hooks = None;
             match Listener::open(&api, &receiver.id) {
                 Ok(listener) => self.listeners.push(listener),
                 Err(e) => log::warn!("[engine] cannot listen to {}: {e}", receiver.id),

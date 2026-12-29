@@ -40,7 +40,6 @@
 40|Kecerahan Otomatis
 41|Level {n}
 42|Mode hemat baterai
-43|Tindakan
 44|Tukar tombol kiri/kanan
 45|Tombol nonaktif
 46|Tidak disandingkan
@@ -64,7 +63,6 @@
 64|Flow nonaktif
 65|Baru
 66|Utama
-67|Smart Actions
 68|Actions Ring
 69|KEMBALI
 70|Matikan perangkat, lalu nyalakan lagi
@@ -89,14 +87,6 @@
 89|Kunci Caps/Num/Scroll/Fn
 90|Bisukan/bunyikan mikrofon
 91|Pintasan
-92|Kembali ke Smart Actions
-93|Jika…
-94|Pemicu
-95|Lalu…
-96|Hapus langkah {n}
-97|Tambah label
-98|Label
-99|Pintasan pemicu
 100|Abaikan
 101|Tutup ring
 102|Sistem
@@ -279,17 +269,7 @@
 279|Tombol ini tidak dapat digunakan. Gunakan huruf, angka, F1-F12, atau tombol navigasi.
 280|Pintasan seluruh sistem hanya berfungsi di KDE Plasma.
 281|Perangkat
-282|Penekanan tombol
 283|Teks
-284|Jeda
-285|Mulai hari kerja
-286|Buka email, kalender, dan catatan Anda bersamaan.
-287|Gabung rapat
-288|Buka aplikasi rapat dan bisukan mikrofon.
-289|Tanda tangan email
-290|Ketik tanda tangan Anda dalam satu tekanan.
-291|Waktu fokus
-292|Bisukan notifikasi setelah jeda singkat.
 293|Statis
 294|Kontras
 295|Bernapas
@@ -325,7 +305,6 @@
 325|Atur ulang
 326|Lebih sedikit
 327|Semua tindakan
-328|Juga di {controls}
 329|Ubah tindakan
 330|Edit ring
 331|{name} dihapus
@@ -382,9 +361,7 @@
 382|Diperbarui dengan membangun ulang paket
 383|Sudah terbaru
 384|Periksa
-385|Pilih pemicu dan tindakan
 386|Simpan
-387|Ditambahkan
 388|Tambah
 389|Ring baru
 390|Umum

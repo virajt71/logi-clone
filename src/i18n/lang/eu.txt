@@ -40,7 +40,6 @@
 40|Distira automatikoa
 41|{n}. maila
 42|Bateria aurrezteko modua
-43|Ekintzak
 44|Trukatu ezkerreko/eskuineko botoiak
 45|Desgaitutako teklak
 46|Parekatu gabe
@@ -64,7 +63,6 @@
 64|Flow desaktibatuta dago
 65|Berria
 66|Nagusia
-67|Smart Actions
 68|Actions Ring
 69|ATZERA
 70|Itzali gailua eta piztu berriro
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn blokeoa
 90|Mikrofonoa isilarazi/aktibatu
 91|Lasterbidea
-92|Itzuli Smart Actions-era
-93|Baldin…
-94|Abiarazlea
-95|Orduan…
-96|Kendu {n}. urratsa
-97|Gehitu etiketa
-98|Etiketa
-99|Abiarazlearen lasterbidea
 100|Itxi
 101|Itxi eraztuna
 102|Sistema
@@ -279,17 +269,7 @@
 279|Tekla hauek ezin dira erabili. Erabili letrak, zifrak, F1-F12 edo nabigazio-teklak.
 280|Sistema osoko lasterbideak KDE Plasma-n bakarrik funtzionatzen du.
 281|Gailua
-282|Tekla-sakapena
 283|Testua
-284|Atzerapena
-285|Hasi lanaldia
-286|Ireki posta, egutegia eta oharrak batera.
-287|Sartu bilera batera
-288|Ireki bilera-aplikazioa eta isilarazi mikrofonoa.
-289|Posta elektronikoko sinadura
-290|Idatzi zure sinadura sakatu batean.
-291|Kontzentrazio-denbora
-292|Isilarazi jakinarazpenak etenaldi labur baten ondoren.
 293|Estatikoa
 294|Kontrastea
 295|Arnasketa
@@ -325,7 +305,6 @@
 325|Berrezarri
 326|Gutxiago
 327|Ekintza guztiak
-328|Hemen ere: {controls}
 329|Aldatu ekintza
 330|Editatu eraztuna
 331|{name} kendu da
@@ -382,9 +361,7 @@
 382|Paketea berreraikiz eguneratzen da
 383|Eguneratuta
 384|Egiaztatu
-385|Aukeratu abiarazle bat eta ekintza bat
 386|Gorde
-387|Gehituta
 388|Gehitu
 389|Eraztun berria
 390|Orokorra

@@ -40,7 +40,6 @@
 40|Otomatik Parlaklık
 41|Seviye {n}
 42|Pil tasarruf modu
-43|Eylemler
 44|Sol/sağ düğmeleri değiştir
 45|Devre dışı tuşlar
 46|Eşleştirilmedi
@@ -64,7 +63,6 @@
 64|Flow kapalı
 65|Yeni
 66|Ana
-67|Akıllı Eylemler
 68|Eylem Halkası
 69|GERİ
 70|Cihazı kapatıp yeniden açın
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn kilidi
 90|Mikrofonu sessize al/aç
 91|Kısayol
-92|Akıllı Eylemlere Dön
-93|Eğer…
-94|Tetikleyici
-95|O zaman…
-96|{n}. adımı kaldır
-97|Etiket ekle
-98|Etiket
-99|Tetikleme kısayolu
 100|Kapat
 101|Halkayı kapat
 102|Sistem
@@ -279,17 +269,7 @@
 279|Bu tuşlar kullanılamaz. Harf, rakam, F1-F12 veya yön tuşlarını kullanın.
 280|Sistem genelindeki kısayol yalnızca KDE Plasma'da çalışır.
 281|Cihaz
-282|Tuş vuruşu
 283|Metin
-284|Gecikme
-285|İş gününe başla
-286|E-posta, takvim ve notlarınızı birlikte açın.
-287|Toplantıya katıl
-288|Toplantı uygulamasını açın ve mikrofonu sessize alın.
-289|E-posta imzası
-290|İmzanızı tek tuşla yazın.
-291|Odaklanma zamanı
-292|Kısa bir aradan sonra bildirimleri sessize alın.
 293|Sabit
 294|Kontrast
 295|Nefes
@@ -325,7 +305,6 @@
 325|Sıfırla
 326|Daha az
 327|Tüm eylemler
-328|Şunlarda da var: {controls}
 329|Eylemi değiştir
 330|Halkayı düzenle
 331|{name} kaldırıldı
@@ -382,9 +361,7 @@
 382|Paket yeniden derlenerek güncellenir
 383|Güncel
 384|Kontrol et
-385|Bir tetikleyici ve bir eylem seçin
 386|Kaydet
-387|Eklendi
 388|Ekle
 389|Yeni halka
 390|Genel

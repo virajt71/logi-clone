@@ -26,7 +26,6 @@ export function HomeScreen() {
       <header className="topbar">
         <h1 className="brand">Logi Clone</h1>
         <nav className="topbar-end" aria-label={t('Main')}>
-          {page('smart-actions', 'Smart Actions', Icons.smartActions)}
           {page('actions-ring', 'Actions Ring', Icons.actionsRing)}
           {page('add-device', 'Add Device', Icons.plus)}
           <button className="round" data-anchor="app-settings" aria-label={t('Settings')} title={t('Settings')}

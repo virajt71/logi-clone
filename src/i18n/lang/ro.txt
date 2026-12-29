@@ -40,7 +40,6 @@
 40|Luminozitate automată
 41|Nivel {n}
 42|Mod economisire baterie
-43|Acțiuni
 44|Inversează butoanele stânga/dreapta
 45|Taste dezactivate
 46|Neasociat
@@ -64,7 +63,6 @@
 64|Flow este dezactivat
 65|Nou
 66|Principal
-67|Acțiuni inteligente
 68|Inel de acțiuni
 69|ÎNAPOI
 70|Oprește dispozitivul, apoi pornește-l
@@ -89,14 +87,6 @@
 89|Blocare Caps/Num/Scroll/Fn
 90|Dezactivare/activare microfon
 91|Scurtătură
-92|Înapoi la Acțiuni inteligente
-93|Dacă…
-94|Declanșator
-95|Atunci…
-96|Elimină pasul {n}
-97|Adaugă etichetă
-98|Etichetă
-99|Scurtătură declanșator
 100|Închide
 101|Închide inelul
 102|Sistem
@@ -279,17 +269,7 @@
 279|Aceste taste nu pot fi folosite. Folosește litere, cifre, F1-F12 sau tastele de navigare.
 280|Scurtătura la nivel de sistem funcționează doar pe KDE Plasma.
 281|Dispozitiv
-282|Combinație de taste
 283|Text
-284|Întârziere
-285|Începe ziua de lucru
-286|Deschide împreună e-mailul, calendarul și notele.
-287|Intră într-o ședință
-288|Deschide aplicația de ședințe și dezactivează microfonul.
-289|Semnătură e-mail
-290|Tastează semnătura cu o singură apăsare.
-291|Timp de concentrare
-292|Dezactivează notificările după o scurtă pauză.
 293|Static
 294|Contrast
 295|Respirație
@@ -325,7 +305,6 @@
 325|Resetează
 326|Mai puține
 327|Toate acțiunile
-328|De asemenea pe {controls}
 329|Schimbă acțiunea
 330|Editează inelul
 331|{name} a fost eliminat
@@ -382,9 +361,7 @@
 382|Actualizat prin reconstruirea pachetului
 383|Actualizat
 384|Verifică
-385|Alege un declanșator și o acțiune
 386|Salvează
-387|Adăugat
 388|Adaugă
 389|Inel nou
 390|General

@@ -8,7 +8,6 @@ import { t } from '../../i18n';
 import { currentSection, useNav } from '../../store/nav';
 import { FlowScreen } from '../flow/FlowScreen';
 import { AddDeviceScreen } from '../pages/AddDeviceScreen';
-import { SmartActionsScreen } from '../pages/SmartActionsScreen';
 import { RingPage } from '../ring/RingPage';
 import { BacklightingScreen } from './BacklightingScreen';
 import { ButtonsScreen } from './ButtonsScreen';
@@ -35,10 +34,8 @@ export function SectionScreen() {
   const current = currentSection(sections, route.id);
 
   const content: ReactNode =
-    route.screen === 'page' ? (
-      route.id === 'smart-actions' ? <SmartActionsScreen />
-        : <AddDeviceScreen />
-    ) : current === 'BUTTONS' ? <ButtonsScreen />
+    route.screen === 'page' ? <AddDeviceScreen />
+      : current === 'BUTTONS' ? <ButtonsScreen />
       : current === 'POINT AND SCROLL' ? <PointScrollScreen />
       : current === 'FLOW' ? <FlowScreen />
       : current === 'KEYS' ? <KeysScreen />

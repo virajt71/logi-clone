@@ -9,7 +9,6 @@
 
 ## Build
 
-- [ ] Run Smart Actions; today they are only saved.
 - [ ] A working "Check for update".
 - [ ] Ring shortcut, application profiles and monitor moving on desktops other than KDE.
 - [ ] Sign the Windows executables; optionally start with Windows.

@@ -40,7 +40,6 @@
 40|Automaattinen kirkkaus
 41|Taso {n}
 42|Virransäästötila
-43|Toiminnot
 44|Vaihda vasen ja oikea painike
 45|Pois käytöstä olevat näppäimet
 46|Ei paritettu
@@ -64,7 +63,6 @@
 64|Flow ei ole käytössä
 65|Uusi
 66|Pääsivu
-67|Smart Actions
 68|Actions Ring
 69|TAKAISIN
 70|Sammuta laite ja kytke se sitten päälle
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn-lukitus
 90|Mikrofonin mykistys / poisto
 91|Pikanäppäin
-92|Takaisin Smart Actionsiin
-93|Jos…
-94|Käynnistin
-95|Sitten…
-96|Poista vaihe {n}
-97|Lisää tunniste
-98|Tunniste
-99|Käynnistimen pikanäppäin
 100|Ohita
 101|Sulje kehä
 102|Järjestelmä
@@ -279,17 +269,7 @@
 279|Näitä näppäimiä ei voi käyttää. Käytä kirjaimia, numeroita, näppäimiä F1-F12 tai navigointinäppäimiä.
 280|Järjestelmänlaajuinen pikanäppäin toimii vain KDE Plasmassa.
 281|Laite
-282|Näppäinpainallus
 283|Teksti
-284|Viive
-285|Aloita työpäivä
-286|Avaa sähköposti, kalenteri ja muistiinpanot yhdessä.
-287|Liity kokoukseen
-288|Avaa kokoussovellus ja mykistä mikrofoni.
-289|Sähköpostiallekirjoitus
-290|Kirjoita allekirjoituksesi yhdellä painalluksella.
-291|Keskittymisaika
-292|Hiljennä ilmoitukset lyhyen tauon jälkeen.
 293|Kiinteä
 294|Kontrasti
 295|Hengittävä
@@ -325,7 +305,6 @@
 325|Nollaa
 326|Vähemmän
 327|Kaikki toiminnot
-328|Myös: {controls}
 329|Vaihda toiminto
 330|Muokkaa rengasta
 331|{name} poistettu
@@ -382,9 +361,7 @@
 382|Päivitetään rakentamalla paketti uudelleen
 383|Ajan tasalla
 384|Tarkista
-385|Valitse laukaisin ja toiminto
 386|Tallenna
-387|Lisätty
 388|Lisää
 389|Uusi rengas
 390|Yleiset

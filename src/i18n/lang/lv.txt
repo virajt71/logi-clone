@@ -40,7 +40,6 @@
 40|Automātiskais spilgtums
 41|Līmenis {n}
 42|Enerģijas taupīšanas režīms
-43|Darbības
 44|Apmainīt kreiso/labo pogu
 45|Atspējotie taustiņi
 46|Nav sapārots
@@ -64,7 +63,6 @@
 64|Flow ir izslēgts
 65|Jauns
 66|Galvenais
-67|Viedās darbības
 68|Darbību gredzens
 69|ATPAKAĻ
 70|Izslēdziet ierīci un pēc tam ieslēdziet
@@ -89,14 +87,6 @@
 89|Caps/Num/Scroll/Fn bloķēšana
 90|Mikrofona izslēgšana/ieslēgšana
 91|Saīsne
-92|Atpakaļ uz Viedajām darbībām
-93|Ja…
-94|Palaidējs
-95|Tad…
-96|Noņemt soli {n}
-97|Pievienot etiķeti
-98|Etiķete
-99|Palaidēja saīsne
 100|Noraidīt
 101|Aizvērt gredzenu
 102|Sistēma
@@ -279,17 +269,7 @@
 279|Šos taustiņus nevar izmantot. Izmantojiet burtus, ciparus, F1-F12 vai navigācijas taustiņus.
 280|Vispārējā sistēmas saīsne darbojas tikai KDE Plasma.
 281|Ierīce
-282|Taustiņsitiens
 283|Teksts
-284|Aizkave
-285|Sākt darba dienu
-286|Vienlaikus atveriet pastu, kalendāru un piezīmes.
-287|Pievienoties sapulcei
-288|Atveriet sapulču lietotni un izslēdziet mikrofonu.
-289|E-pasta paraksts
-290|Ievadiet parakstu ar vienu nospiedienu.
-291|Koncentrēšanās laiks
-292|Apklusiniet paziņojumus pēc īsas pauzes.
 293|Statisks
 294|Kontrasts
 295|Elpošana
@@ -325,7 +305,6 @@
 325|Atiestatīt
 326|Mazāk
 327|Visas darbības
-328|Arī uz {controls}
 329|Mainīt darbību
 330|Rediģēt gredzenu
 331|{name} noņemts
@@ -382,9 +361,7 @@
 382|Tiek atjaunināts, pārbūvējot pakotni
 383|Jaunākā versija
 384|Pārbaudīt
-385|Izvēlieties palaidēju un darbību
 386|Saglabāt
-387|Pievienots
 388|Pievienot
 389|Jauns gredzens
 390|Vispārīgi

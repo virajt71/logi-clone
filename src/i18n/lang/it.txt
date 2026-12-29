@@ -40,7 +40,6 @@
 40|Luminosità automatica
 41|Livello {n}
 42|Modalità risparmio energetico
-43|Azioni
 44|Scambia pulsanti sinistro/destro
 45|Tasti disattivati
 46|Non associato
@@ -64,7 +63,6 @@
 64|Flow è disattivato
 65|Nuovo
 66|Principale
-67|Smart Actions
 68|Actions Ring
 69|INDIETRO
 70|Spegni e riaccendi il dispositivo
@@ -89,14 +87,6 @@
 89|Blocco Maiusc/Num/Scorr/Fn
 90|Attiva/disattiva microfono
 91|Scorciatoia
-92|Torna a Smart Actions
-93|Se…
-94|Attivatore
-95|Allora…
-96|Rimuovi passaggio {n}
-97|Aggiungi etichetta
-98|Etichetta
-99|Scorciatoia di attivazione
 100|Ignora
 101|Chiudi l'anello
 102|Sistema
@@ -279,17 +269,7 @@
 279|Questi tasti non possono essere usati. Usa lettere, cifre, F1-F12 o i tasti di navigazione.
 280|La scorciatoia globale di sistema funziona solo su KDE Plasma.
 281|Dispositivo
-282|Sequenza di tasti
 283|Testo
-284|Ritardo
-285|Inizia la giornata lavorativa
-286|Apri insieme posta, calendario e note.
-287|Partecipa a una riunione
-288|Apri l'app per le riunioni e disattiva il microfono.
-289|Firma email
-290|Inserisci la firma con una sola pressione.
-291|Tempo di concentrazione
-292|Silenzia le notifiche dopo una breve pausa.
 293|Statico
 294|Contrasto
 295|Respiro
@@ -325,7 +305,6 @@
 325|Ripristina
 326|Meno
 327|Tutte le azioni
-328|Anche su {controls}
 329|Cambia azione
 330|Modifica anello
 331|{name} rimosso
@@ -382,9 +361,7 @@
 382|Aggiornato ricompilando il pacchetto
 383|Aggiornato
 384|Verifica
-385|Scegli un attivatore e un'azione
 386|Salva
-387|Aggiunto
 388|Aggiungi
 389|Nuovo anello
 390|Generale

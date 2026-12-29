@@ -6,7 +6,7 @@ import { PARTS, readBackup, restoreBackup, writeBackup, type Backup, type Part }
 import { changeBacklight, changeKeyboardOption, useKeyboardDevice } from '../../store/keyboardDevice';
 
 const NAMES: Record<Part, string> = {
-  mouse: 'Mouse', keyboard: 'Keyboard', actionsRing: 'Actions Ring', smartActions: 'Smart Actions', appSettings: 'App settings'
+  mouse: 'Mouse', keyboard: 'Keyboard', actionsRing: 'Actions Ring', appSettings: 'App settings'
 };
 
 function save() {

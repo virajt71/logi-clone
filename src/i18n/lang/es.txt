@@ -40,7 +40,6 @@
 40|Brillo automático
 41|Nivel {n}
 42|Modo de ahorro de batería
-43|Acciones
 44|Intercambiar botones izquierdo/derecho
 45|Teclas desactivadas
 46|No emparejado
@@ -64,7 +63,6 @@
 64|Flow está desactivado
 65|Nuevo
 66|Principal
-67|Smart Actions
 68|Actions Ring
 69|ATRÁS
 70|Apaga el dispositivo y luego enciéndelo
@@ -89,14 +87,6 @@
 89|Bloqueo de Mayús/Num/Despl/Fn
 90|Silenciar/activar micrófono
 91|Atajo
-92|Volver a Smart Actions
-93|Si…
-94|Activador
-95|Entonces…
-96|Quitar paso {n}
-97|Añadir etiqueta
-98|Etiqueta
-99|Atajo activador
 100|Descartar
 101|Cerrar el anillo
 102|Sistema
@@ -279,17 +269,7 @@
 279|Estas teclas no se pueden usar. Usa letras, dígitos, F1-F12 o las teclas de navegación.
 280|El atajo global del sistema solo funciona en KDE Plasma.
 281|Dispositivo
-282|Pulsación de tecla
 283|Texto
-284|Retraso
-285|Empezar la jornada
-286|Abre tu correo, calendario y notas a la vez.
-287|Unirse a una reunión
-288|Abre la aplicación de reuniones y silencia el micrófono.
-289|Firma de correo
-290|Escribe tu firma con una sola pulsación.
-291|Tiempo de concentración
-292|Silencia las notificaciones tras una breve pausa.
 293|Estático
 294|Contraste
 295|Respiración
@@ -325,7 +305,6 @@
 325|Restablecer
 326|Menos
 327|Todas las acciones
-328|También en {controls}
 329|Cambiar acción
 330|Editar anillo
 331|{name} eliminado
@@ -382,9 +361,7 @@
 382|Se actualiza al recompilar el paquete
 383|Actualizado
 384|Comprobar
-385|Elige un activador y una acción
 386|Guardar
-387|Añadido
 388|Añadir
 389|Nuevo anillo
 390|General

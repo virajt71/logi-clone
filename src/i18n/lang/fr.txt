@@ -40,7 +40,6 @@
 40|Luminosité automatique
 41|Niveau {n}
 42|Mode d'économie d'énergie
-43|Actions
 44|Inverser les boutons gauche/droite
 45|Touches désactivées
 46|Non associé
@@ -64,7 +63,6 @@
 64|Flow est désactivé
 65|Nouveau
 66|Principal
-67|Smart Actions
 68|Actions Ring
 69|RETOUR
 70|Éteignez l'appareil, puis rallumez-le
@@ -89,14 +87,6 @@
 89|Verr. maj./num./défil./Fn
 90|Micro activé/désactivé
 91|Raccourci
-92|Retour aux Smart Actions
-93|Si…
-94|Déclencheur
-95|Alors…
-96|Supprimer l'étape {n}
-97|Ajouter un libellé
-98|Libellé
-99|Raccourci déclencheur
 100|Ignorer
 101|Fermer l'anneau
 102|Système
@@ -279,17 +269,7 @@
 279|Ces touches ne peuvent pas être utilisées. Utilisez des lettres, des chiffres, F1-F12 ou les touches de navigation.
 280|Le raccourci système fonctionne uniquement sous KDE Plasma.
 281|Appareil
-282|Frappe de touche
 283|Texte
-284|Délai
-285|Commencer la journée de travail
-286|Ouvrez votre messagerie, votre agenda et vos notes ensemble.
-287|Rejoindre une réunion
-288|Ouvrez l'application de réunion et coupez le micro.
-289|Signature d'e-mail
-290|Saisissez votre signature en une pression.
-291|Temps de concentration
-292|Désactivez les notifications après une courte pause.
 293|Statique
 294|Contraste
 295|Respiration
@@ -325,7 +305,6 @@
 325|Réinitialiser
 326|Moins
 327|Toutes les actions
-328|Aussi sur {controls}
 329|Changer l'action
 330|Modifier l'anneau
 331|{name} retiré
@@ -382,9 +361,7 @@
 382|Mis à jour en recompilant le paquet
 383|À jour
 384|Vérifier
-385|Choisissez un déclencheur et une action
 386|Enregistrer
-387|Ajouté
 388|Ajouter
 389|Nouvel anneau
 390|Général

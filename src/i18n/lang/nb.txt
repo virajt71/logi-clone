@@ -40,7 +40,6 @@
 40|Automatisk lysstyrke
 41|Nivå {n}
 42|Batterisparemodus
-43|Handlinger
 44|Bytt venstre/høyre knapp
 45|Deaktiverte taster
 46|Ikke paret
@@ -64,7 +63,6 @@
 64|Flow er av
 65|Ny
 66|Hoved
-67|Smarte handlinger
 68|Handlingsring
 69|TILBAKE
 70|Slå enheten av og deretter på
@@ -89,14 +87,6 @@
 89|Caps-/Num-/Scroll-/Fn-lås
 90|Mikrofon av/på
 91|Snarvei
-92|Tilbake til Smarte handlinger
-93|Hvis…
-94|Utløser
-95|Så…
-96|Fjern trinn {n}
-97|Legg til etikett
-98|Etikett
-99|Utløsersnarvei
 100|Avvis
 101|Lukk ringen
 102|System
@@ -279,17 +269,7 @@
 279|Disse tastene kan ikke brukes. Bruk bokstaver, sifre, F1-F12 eller navigasjonstastene.
 280|Den systemomfattende snarveien fungerer bare på KDE Plasma.
 281|Enhet
-282|Tastetrykk
 283|Tekst
-284|Forsinkelse
-285|Start arbeidsdagen
-286|Åpne e-post, kalender og notater samtidig.
-287|Bli med i et møte
-288|Åpne møteappen og demp mikrofonen.
-289|E-postsignatur
-290|Skriv inn signaturen din med ett trykk.
-291|Fokustid
-292|Demp varsler etter en kort pause.
 293|Statisk
 294|Kontrast
 295|Pustende
@@ -325,7 +305,6 @@
 325|Tilbakestill
 326|Færre
 327|Alle handlinger
-328|Også på {controls}
 329|Endre handling
 330|Rediger ring
 331|{name} fjernet
@@ -382,9 +361,7 @@
 382|Oppdateres ved å bygge pakken på nytt
 383|Oppdatert
 384|Sjekk
-385|Velg en utløser og en handling
 386|Lagre
-387|Lagt til
 388|Legg til
 389|Ny ring
 390|Generelt

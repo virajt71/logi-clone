@@ -40,7 +40,6 @@
 40|Automatyczna jasność
 41|Poziom {n}
 42|Tryb oszczędzania baterii
-43|Akcje
 44|Zamień lewy i prawy przycisk
 45|Wyłączone klawisze
 46|Nie sparowano
@@ -64,7 +63,6 @@
 64|Flow jest wyłączony
 65|Nowość
 66|Główne
-67|Smart Actions
 68|Actions Ring
 69|WSTECZ
 70|Wyłącz urządzenie, a następnie je włącz
@@ -89,14 +87,6 @@
 89|Blokada Caps/Num/Scroll/Fn
 90|Wyciszenie mikrofonu
 91|Skrót
-92|Powrót do Smart Actions
-93|Jeśli…
-94|Wyzwalacz
-95|Wtedy…
-96|Usuń krok {n}
-97|Dodaj etykietę
-98|Etykieta
-99|Skrót wyzwalający
 100|Odrzuć
 101|Zamknij pierścień
 102|System
@@ -279,17 +269,7 @@
 279|Nie można użyć tych klawiszy. Użyj liter, cyfr, klawiszy F1-F12 lub nawigacyjnych.
 280|Skrót systemowy działa tylko w środowisku KDE Plasma.
 281|Urządzenie
-282|Naciśnięcie klawisza
 283|Tekst
-284|Opóźnienie
-285|Rozpocznij dzień pracy
-286|Otwórz jednocześnie pocztę, kalendarz i notatki.
-287|Dołącz do spotkania
-288|Otwórz aplikację do spotkań i wycisz mikrofon.
-289|Podpis e-mail
-290|Wpisz swój podpis jednym naciśnięciem.
-291|Czas skupienia
-292|Wycisz powiadomienia po krótkiej przerwie.
 293|Stałe
 294|Kontrast
 295|Oddychanie
@@ -325,7 +305,6 @@
 325|Resetuj
 326|Mniej
 327|Wszystkie akcje
-328|Także w: {controls}
 329|Zmień akcję
 330|Edytuj pierścień
 331|Usunięto: {name}
@@ -382,9 +361,7 @@
 382|Aktualizowane przez ponowne zbudowanie pakietu
 383|Aktualna wersja
 384|Sprawdź
-385|Wybierz wyzwalacz i akcję
 386|Zapisz
-387|Dodano
 388|Dodaj
 389|Nowy pierścień
 390|Ogólne

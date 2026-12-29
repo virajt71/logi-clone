@@ -21,6 +21,7 @@ export interface SavedAssignment {
   action: string;
   preset?: string;
   custom?: string[];
+  customShortcuts?: (string | null)[];
   shortcut?: string;
 }
 

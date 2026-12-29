@@ -40,7 +40,6 @@
 40|Automatska svjetlina
 41|Razina {n}
 42|Način uštede baterije
-43|Radnje
 44|Zamijeni lijevu i desnu tipku
 45|Onemogućene tipke
 46|Nije upareno
@@ -64,7 +63,6 @@
 64|Flow je isključen
 65|Novo
 66|Glavno
-67|Pametne radnje
 68|Prsten radnji
 69|NATRAG
 70|Isključite pa ponovno uključite uređaj
@@ -89,14 +87,6 @@
 89|Zaključavanje Caps/Num/Scroll/Fn
 90|Isključi/uključi mikrofon
 91|Prečac
-92|Natrag na Pametne radnje
-93|Ako…
-94|Okidač
-95|Onda…
-96|Ukloni korak {n}
-97|Dodaj oznaku
-98|Oznaka
-99|Prečac okidača
 100|Odbaci
 101|Zatvori prsten
 102|Sustav
@@ -279,17 +269,7 @@
 279|Ove tipke se ne mogu koristiti. Koristite slova, znamenke, F1-F12 ili navigacijske tipke.
 280|Prečac na razini sustava radi samo u okruženju KDE Plasma.
 281|Uređaj
-282|Pritisak tipke
 283|Tekst
-284|Odgoda
-285|Započni radni dan
-286|Otvorite poštu, kalendar i bilješke odjednom.
-287|Pridruži se sastanku
-288|Otvorite aplikaciju za sastanke i isključite mikrofon.
-289|Potpis e-pošte
-290|Upišite svoj potpis jednim pritiskom.
-291|Vrijeme fokusa
-292|Utišajte obavijesti nakon kratke stanke.
 293|Statično
 294|Kontrast
 295|Disanje
@@ -325,7 +305,6 @@
 325|Ponovno postavi
 326|Manje
 327|Sve radnje
-328|Također na {controls}
 329|Promijeni radnju
 330|Uredi prsten
 331|{name} uklonjen
@@ -382,9 +361,7 @@
 382|Ažurira se ponovnom izgradnjom paketa
 383|Ažurno
 384|Provjeri
-385|Odaberite okidač i radnju
 386|Spremi
-387|Dodano
 388|Dodaj
 389|Novi prsten
 390|Opće

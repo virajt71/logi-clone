@@ -40,7 +40,6 @@
 40|Kecerahan Automatik
 41|Tahap {n}
 42|Mod jimat bateri
-43|Tindakan
 44|Tukar butang kiri/kanan
 45|Kekunci dilumpuhkan
 46|Tidak digandingkan
@@ -64,7 +63,6 @@
 64|Flow dimatikan
 65|Baharu
 66|Utama
-67|Smart Actions
 68|Actions Ring
 69|KEMBALI
 70|Matikan peranti, kemudian hidupkan semula
@@ -89,14 +87,6 @@
 89|Kunci Caps/Num/Scroll/Fn
 90|Redam/nyahredam mikrofon
 91|Pintasan
-92|Kembali ke Smart Actions
-93|Jika…
-94|Pencetus
-95|Kemudian…
-96|Alih keluar langkah {n}
-97|Tambah label
-98|Label
-99|Pintasan pencetus
 100|Abaikan
 101|Tutup gelang
 102|Sistem
@@ -279,17 +269,7 @@
 279|Kekunci ini tidak boleh digunakan. Guna huruf, digit, F1-F12 atau kekunci navigasi.
 280|Pintasan seluruh sistem hanya berfungsi pada KDE Plasma.
 281|Peranti
-282|Tekanan kekunci
 283|Teks
-284|Lengah
-285|Mulakan hari bekerja
-286|Buka e-mel, kalendar dan nota anda serentak.
-287|Sertai mesyuarat
-288|Buka aplikasi mesyuarat dan redamkan mikrofon.
-289|Tandatangan e-mel
-290|Taip tandatangan anda dengan satu tekanan.
-291|Masa fokus
-292|Senyapkan pemberitahuan selepas jeda singkat.
 293|Statik
 294|Kontras
 295|Pernafasan
@@ -325,7 +305,6 @@
 325|Tetap semula
 326|Lebih sedikit
 327|Semua tindakan
-328|Juga pada {controls}
 329|Tukar tindakan
 330|Edit gelang
 331|{name} dialih keluar
@@ -382,9 +361,7 @@
 382|Dikemas kini dengan membina semula pakej
 383|Terkini
 384|Semak
-385|Pilih pencetus dan tindakan
 386|Simpan
-387|Ditambah
 388|Tambah
 389|Gelang baharu
 390|Umum

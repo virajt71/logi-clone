@@ -305,22 +305,6 @@ button.wizard-tile .tile-icon svg { width: 40px; height: 40px; }
 .clicks li { padding: 8px 12px; border: 1px solid var(--raised); border-radius: 10px; }
 .clicks li.right { border-color: var(--accent); }
 
-/* Smart Actions */
-.smart-list, .smart-editor { box-sizing: border-box; width: min(1040px, 100%); margin: 0 auto; padding: 24px; }
-.template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.template-grid .card { align-items: flex-start; }
-.template-icons { display: flex; gap: 8px; color: var(--accent); }
-.new-action { margin-top: 20px; }
-.saved { list-style: none; padding: 0; }
-.saved li { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 10px 16px; background: var(--panel); border-radius: 14px; }
-.saved li span { display: flex; flex-direction: column; }
-.saved small { color: var(--text-secondary); }
-.smart-editor { max-width: 560px; }
-.smart-editor:focus { outline: none; }
-.smart-editor section { margin: 16px 0; padding: 16px; background: var(--panel); border-radius: 14px; }
-.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.choices button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
-
 /* Flow */
 .flow { flex: 1; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 8px 40px 28px; }
 /* Asked about pairing from any screen, it has the window to itself. */

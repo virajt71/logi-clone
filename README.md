@@ -285,7 +285,6 @@ Small differences between systems stay where they are used, chosen by `cfg` or `
 Version 0.1.0. The full checklist is in [TODO.md](TODO.md).
 
 **Not built**
-- Running Smart Actions: they can be created and saved, but nothing triggers them yet.
 - Updating from inside the app; "Check for update" only says to rebuild.
 - macOS and Android.
 

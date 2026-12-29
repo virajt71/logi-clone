@@ -40,7 +40,6 @@
 40|Automatický jas
 41|Úroveň {n}
 42|Úsporný režim baterie
-43|Akce
 44|Prohodit levé a pravé tlačítko
 45|Zakázané klávesy
 46|Nespárováno
@@ -64,7 +63,6 @@
 64|Flow je vypnutý
 65|Nové
 66|Hlavní
-67|Smart Actions
 68|Actions Ring
 69|ZPĚT
 70|Vypněte zařízení a poté jej znovu zapněte
@@ -89,14 +87,6 @@
 89|Zámek Caps/Num/Scroll/Fn
 90|Ztlumení/zapnutí mikrofonu
 91|Zkratka
-92|Zpět na Smart Actions
-93|Když…
-94|Spouštěč
-95|Potom…
-96|Odebrat krok {n}
-97|Přidat štítek
-98|Štítek
-99|Zkratka spouštěče
 100|Zavřít
 101|Zavřít kruh
 102|Systém
@@ -279,17 +269,7 @@
 279|Tyto klávesy nelze použít. Použijte písmena, číslice, F1-F12 nebo navigační klávesy.
 280|Celosystémová zkratka funguje pouze na KDE Plasma.
 281|Zařízení
-282|Stisk klávesy
 283|Text
-284|Zpoždění
-285|Začít pracovní den
-286|Otevřít poštu, kalendář a poznámky najednou.
-287|Připojit se ke schůzce
-288|Otevřít aplikaci pro schůzky a ztlumit mikrofon.
-289|E-mailový podpis
-290|Napsat podpis jedním stisknutím.
-291|Čas na soustředění
-292|Po krátké pauze ztišit oznámení.
 293|Statické
 294|Kontrast
 295|Dýchání
@@ -325,7 +305,6 @@
 325|Resetovat
 326|Méně
 327|Všechny akce
-328|Také na {controls}
 329|Změnit akci
 330|Upravit kruh
 331|{name} odebráno
@@ -382,9 +361,7 @@
 382|Aktualizuje se opětovným sestavením balíčku
 383|Aktuální
 384|Zkontrolovat
-385|Vyberte spouštěč a akci
 386|Uložit
-387|Přidáno
 388|Přidat
 389|Nový kruh
 390|Obecné

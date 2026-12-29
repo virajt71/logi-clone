@@ -55,6 +55,15 @@ describe('backup', () => {
     expect(useAppearance.getState()).toMatchObject({ theme: 'mist', view: 'list' });
   });
 
+  it('keeps the keys of a custom gesture', () => {
+    const gesture = { action: 'Gestures', preset: 'Custom', custom: ['Keyboard shortcut', 'Do nothing', 'Do nothing', 'Do nothing', 'Copy'], customShortcuts: ['Ctrl + T', null, null, null, null] };
+    mouseButtons.assign(GLOBAL, 'gesture', gesture);
+    const text = writeBackup({}, new Date(0));
+    reset();
+    restoreBackup(readBackup(text), ['mouse']);
+    expect(mouseButtons.assignmentOf(mouseButtons.use.getState(), GLOBAL, 'gesture')).toEqual(gesture);
+  });
+
   it('replaces only the parts chosen', () => {
     mouseButtons.assign(GLOBAL, 'back', { action: 'Copy' });
     keyboardKeys.assign(GLOBAL, 'f1', { action: 'Calculator' });
