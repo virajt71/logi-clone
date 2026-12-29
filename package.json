@@ -47,6 +47,11 @@
     },
     "electronDist": "node_modules/electron/dist",
     "npmRebuild": false,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false
+    },
     "files": [
       "dist/**",
       "dist-electron/**",

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -429,7 +429,13 @@ if (!app.requestSingleInstanceLock()) {
     ring.reload();
     reloadFocus();
   };
-  void app.whenReady().then(() => start(helper, onResume)).catch((err) => {
+  void app.whenReady().then(() => {
+    // The pages are the app's own and need no camera, location or the like: only putting text on the clipboard.
+    const allowed = (permission: string) => permission === 'clipboard-sanitized-write';
+    session.defaultSession.setPermissionRequestHandler((_contents, permission, answer) => answer(allowed(permission)));
+    session.defaultSession.setPermissionCheckHandler((_contents, permission) => allowed(permission));
+    return start(helper, onResume);
+  }).catch((err) => {
     console.error('[app] failed to start:', err);
     void helper.dispose().finally(() => app.exit(1));
   });
