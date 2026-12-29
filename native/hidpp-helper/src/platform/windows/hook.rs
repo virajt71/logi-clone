@@ -16,6 +16,13 @@ use windows_sys::Win32::System::Threading::GetCurrentThreadId;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::*;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
+/// Nothing to compare here: listing is cheap, so it is done every time.
+pub type NodesStamp = ();
+
+pub fn nodes_stamp() -> Option<NodesStamp> {
+    None
+}
+
 pub fn mice(_: &HashSet<u16>) -> Vec<String> {
     Vec::new()
 }

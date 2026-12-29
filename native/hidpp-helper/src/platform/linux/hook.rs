@@ -87,6 +87,28 @@ pub struct Hook {
     thread: Option<JoinHandle<()>>,
 }
 
+/// What tells one set of input nodes from another: each name, when it was made or had its permissions
+/// changed, and its device number. Cheap beside listing them, which opens every one.
+pub type NodesStamp = Vec<(std::ffi::OsString, i64, i64, u64)>;
+
+pub fn nodes_stamp() -> Option<NodesStamp> {
+    stamp_of(std::path::Path::new("/dev/input"))
+}
+
+fn stamp_of(dir: &std::path::Path) -> Option<NodesStamp> {
+    use std::os::unix::fs::MetadataExt;
+    let mut nodes: NodesStamp = std::fs::read_dir(dir)
+        .ok()?
+        .filter_map(|entry| {
+            let entry = entry.ok()?;
+            let node = entry.metadata().ok()?;
+            Some((entry.file_name(), node.ctime(), node.ctime_nsec(), node.rdev()))
+        })
+        .collect();
+    nodes.sort();
+    Some(nodes)
+}
+
 /// Event nodes of Logitech keyboards whose product id is one of `products`.
 pub fn keyboards(products: &HashSet<u16>) -> Vec<String> {
     evdev::enumerate()
@@ -264,6 +286,19 @@ mod tests {
     }
     fn rel(a: RelativeAxisType, value: i32) -> InputEvent {
         InputEvent::new(EventType::RELATIVE, a.0, value)
+    }
+
+    #[test]
+    fn the_stamp_changes_when_a_node_comes_or_goes() {
+        let dir = std::env::temp_dir().join(format!("logi-nodes-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let empty = stamp_of(&dir).unwrap();
+        std::fs::write(dir.join("event0"), "").unwrap();
+        let one = stamp_of(&dir).unwrap();
+        assert_ne!(empty, one);
+        assert_eq!(one, stamp_of(&dir).unwrap());
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(stamp_of(&dir), None);
     }
 
     #[test]

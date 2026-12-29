@@ -154,6 +154,8 @@ pub struct Engine {
     scan_ended: Option<Instant>,
     started: Instant,
     last_hooks: Option<Instant>,
+    /// The input nodes as they were when every wanted hook was last in place.
+    hooked: Option<hook::NodesStamp>,
     last_status: Instant,
     last_retry: Instant,
     reported: Option<Vec<DeviceReport>>,
@@ -243,6 +245,7 @@ impl Engine {
             scan_ended: None,
             started: Instant::now(),
             last_hooks: None,
+            hooked: None,
             last_status: Instant::now(),
             last_retry: Instant::now(),
             reported: None,
@@ -479,7 +482,11 @@ impl Engine {
         self.clients.iter_mut().for_each(HidppClient::settle_link);
         let had_mouse = self.clients.iter().any(HidppClient::is_mouse);
         let had_keyboard = self.clients.iter().any(|c| !c.is_mouse());
+        let before = self.clients.len();
         self.clients.retain(HidppClient::is_connected);
+        if self.clients.len() != before {
+            self.last_hooks = None;
+        }
         let has_mouse = self.clients.iter().any(HidppClient::is_mouse);
         let has_keyboard = self.clients.iter().any(|c| !c.is_mouse());
         if (had_mouse && !has_mouse) || (had_keyboard && !has_keyboard) {
@@ -697,7 +704,15 @@ impl Engine {
     }
 
     fn manage_hooks(&mut self) {
-        self.last_hooks = Some(Instant::now());
+        // Cleared when the settings or the devices change, which asks for a fresh look.
+        let asked = self.last_hooks.replace(Instant::now()).is_none();
+        // Listing opens every input device, so it is done only when something could have changed.
+        let stamp = hook::nodes_stamp();
+        if !asked && stamp.is_some() && self.hooked == stamp && self.hooks.iter().all(Hook::is_running) {
+            return;
+        }
+        self.hooked = None;
+        let mut complete = true;
         let mut wanted = Vec::new();
         for (rules, mouse) in [(&self.rules, true), (&self.key_rules, false)] {
             let needed = rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner).needs_grab();
@@ -709,6 +724,7 @@ impl Engine {
                 .collect();
             if needed && !products.is_empty() {
                 let paths = if mouse { hook::mice(&products) } else { hook::keyboards(&products) };
+                complete &= !paths.is_empty();
                 wanted.extend(paths.into_iter().map(|path| (path, rules.clone())));
             }
         }
@@ -725,11 +741,16 @@ impl Engine {
                     self.hooks.push(h);
                 }
                 Err(e) => {
+                    complete = false;
                     if self.refused.insert(path.clone()) {
                         log::warn!("[engine] {path} not remapped, will keep trying: {e:#}");
                     }
                 }
             }
+        }
+        // Anything missing is looked for again next time.
+        if complete {
+            self.hooked = stamp;
         }
     }
 
