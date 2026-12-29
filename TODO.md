@@ -1,35 +1,27 @@
 # To do
 
-## Before merging to main
+## Try on real hardware
 
-- [x] On Arch: `npm run check` and `cd packaging/linux/arch && makepkg` pass with the Windows port and the
-      per-system folders (2026-12-28).
-- [ ] On Arch: install that package (0.1.0-34).
-- [ ] On Arch: try remapping, the ring shortcut, application profiles and the tray.
+- [ ] Linux: pair a device to a receiver under the narrowed udev rule.
+- [ ] Windows: check the installer's shortcuts and uninstalling.
+- [ ] Windows: thumb button, opening the ring from a mouse button, thumb wheel direction.
+- [ ] Windows: Bolt and Unifying receivers, USB cables, Insert/Home/End/Page remapping, sleep and resume, tray menu.
 
-## Windows
+## Build
 
-- [ ] Run the installer; check the shortcuts and uninstalling.
-- [ ] Check the thumb (gesture) button, opening the ring from a mouse button and the thumb wheel's direction.
-- [ ] Try Bolt and Unifying receivers (pairing, unpairing) and USB cables.
-- [ ] Try Insert, Home, End and Page up/down remapping, sleep and resume, and the tray menu.
-- [ ] Sign the executables.
-- [ ] Optionally start with Windows.
+- [ ] Flow sharing: text, pictures and files (`docs/flow-share-plan.md`, steps 2 to 4).
+- [ ] Run Smart Actions; today they are only saved.
+- [ ] A working "Check for update".
+- [ ] Ring shortcut, application profiles and monitor moving on desktops other than KDE.
+- [ ] Sign the Windows executables; optionally start with Windows.
 
-## Linux
+## Before publishing
 
-- [ ] Ring shortcut and application profiles on desktops other than KDE.
+- [ ] Choose a licence for the application.
+- [ ] Say how to report security problems (a `SECURITY.md` with a private contact).
+- [ ] CI that runs `npm run check` on Linux and Windows.
 
-## Flow
+## Not started
 
-- [ ] Cursor handoff with Easy-Switch: follow the phases in `docs/flow-handoff-plan.md`.
-
-## macOS (not started)
-
-- [ ] Helper: `native/hidpp-helper/src/platform/macos/`.
-- [ ] App: `electron/platform/macos/`.
-- [ ] Permissions (Input Monitoring, Accessibility), packaging and signing.
-
-## Android (not started)
-
-- [ ] Find out whether HID++ and remapping are possible from an Android app before writing any code.
+- [ ] macOS: helper, app, permissions, packaging and signing.
+- [ ] Android: find out whether HID++ and remapping are possible from an app before writing code.

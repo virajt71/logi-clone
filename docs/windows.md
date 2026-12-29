@@ -62,7 +62,10 @@ Not confirmed by the helper's log: the thumb (gesture) button, which no run reco
 mouse button. The thumb wheel reports both ways, but which way is "right" has not been checked against a log.
 
 Not tried: Bolt and Unifying receivers (pairing, unpairing), USB cables, Insert/Home/End/Page remapping by hand,
-sleep and resume, Flow between two computers, the tray menu.
+sleep and resume, the tray menu.
+
+Since then: the build installs and starts, and Flow has been paired with a Linux computer from scratch and has moved
+the Windows computer's monitors (2026-12-29).
 
 ## Checks
 
