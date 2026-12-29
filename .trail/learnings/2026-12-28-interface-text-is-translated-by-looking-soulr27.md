@@ -3,7 +3,7 @@ title: "Interface text is translated by looking up the English sentence, so save
 author: Soulr27
 date: 2026-12-28
 branch: feature/flow
-cost: { minutes: 24, tokens: 419987 }
+cost: { minutes: 25, tokens: 424440 }
 id: l-6e786df1
 scope: repo
 status: active
@@ -25,6 +25,10 @@ touches:
 The English text stays in the code and is what gets saved and compared; it is translated only where it is shown. Each language is a numbered list matching the English one, and a language appears in the picker only once its file exists.
 In the code: src/i18n/index.ts, src/i18n/lang/*.txt, t().
 The user asked for much less text and warnings. Choices are made in one pop-up beside the button, key or ring slot and apply at once with an Undo notice. A dialog is kept only for what cannot be undone (reset, remove device, forget a computer): a title, at most one short line, two buttons.
+The layout picker lives only in the settings pop-up of the main screen. Soulr27 said they did not want it on the keyboard page. It changes the printed keys in the drawing, never what the keyboard types, which the OS decides.
+Layout names and legends are generated once from the Linux XKB data and committed, so Windows uses the same data without libxkbcommon.
+A backup holds what the app stores itself. Flow pairing and settings stored on the keyboard are left out on purpose.
+In the code: scripts/gen-layouts.py writes src/data/layouts.json; BACKED_UP in src/store/backup.ts lists the stores.
 
 ## Watch out
 Action, section and ring names double as identifiers, so never pass them through t() before storing or comparing. Messages built in the main process (tray menu, Flow and helper errors) are still English.
@@ -33,3 +37,4 @@ Do not add explanatory paragraphs, warning boxes or success dialogs back; say it
 In the code: src/components/{Popover,Toast,Confirm}.tsx, src/screens/device/ActionPicker.tsx.
 
 Remapping a mouse button or keyboard key shows no notice at all, by the user's request; the reset arrow in its pop-up is the way back.
+A new persisted store is not backed up until it is added to that list.

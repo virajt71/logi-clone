@@ -170,6 +170,16 @@ button.menu-button { border: 1px solid var(--raised); background: var(--bg-app);
 .app-settings section { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--raised); padding-top: 10px; }
 .app-settings section h3 { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
 .menu-list { max-height: 240px; overflow: auto; }
+.app-settings > header { display: flex; align-items: center; gap: 4px; }
+.app-settings > header h2 { margin-right: auto; }
+.layout-choice { max-width: 190px; }
+.layout-choice span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-settings button.layout-row { justify-content: space-between; }
+.layout-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layout-row small { flex: none; opacity: 0.65; }
+.app-settings .segmented button { white-space: nowrap; padding: 0 6px; }
+.backup-buttons { display: flex; gap: 8px; }
+.backup-buttons button { flex: 1; }
 .menu-list button { flex: none; }
 .toast { position: fixed; z-index: 7; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 48px); padding: 8px 8px 8px 18px; border-radius: 24px; background: var(--text-primary); color: var(--bg-surface); font-weight: 500; }
 .toast span { padding-right: 8px; }

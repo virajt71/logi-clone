@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
+import { isIso, legendsOf, useKeyboardLayout } from '../store/keyboardLayout';
 
 /**
  * The MX Mechanical's full-size layout in key units, measured from a top-view photo: its spacing, two key
@@ -16,6 +17,8 @@ export interface Key {
   /** A second, dimmer legend under the first. */
   sub?: string;
   kind: Kind;
+  /** A character of the typing layout, never the name of a symbol. */
+  printed?: boolean;
 }
 
 /** Line icons for keys whose legend is a symbol, on a 24 x 24 grid. */
@@ -92,7 +95,7 @@ const tall = (x: number, y: number, legend: string): Key => ({ x, y, w: 1, h: 2,
 const NAV_X = 15.2;
 const PAD_X = 18.4;
 
-export const LAYOUT: readonly Key[] = [
+const US: readonly Key[] = [
   ...row(0, 0, [['esc¦:fnlock'], ...F_ICONS.map((icon, i): Cell => [`:${icon}¦F${i + 1}`, 1, `f${i + 1}`]), [':voldown¦:light', 1, 'light'], [':volup', 1, 'volume-up']]),
   ...row(0, NAV_X, [['1¦:devices', 1, 'switch1'], ['2¦:devices', 1, 'switch2'], ['3¦:devices', 1, 'switch3']]),
   ...row(0, PAD_X, [[':calc', 1, 'top1'], [':shot¦:sclock', 1, 'top2'], [':search¦:menu', 1, 'top3'], [':lock', 1, 'top4']]),
@@ -112,11 +115,39 @@ export const LAYOUT: readonly Key[] = [
   ...row(5, PAD_X, [['0¦ins', 2], ['.¦del']])
 ];
 
+/** The US drawing, or the same board showing another layout's characters, with the taller Enter where it has one. */
+export function layoutKeys(legends: string[] | null, iso: boolean): Key[] {
+  // The printing keys of the US drawing, row by row; the last is backslash at the end of the second row.
+  const printing = (y: number) => US.filter((k) => k.y === y && k.x < 15 && !k.id && (k.kind === 'letter' && !k.legend.startsWith(':')));
+  const rows = [printing(1), printing(2), printing(3), printing(4)];
+  const counts = [13, 13, 11, 11];
+  const keys = US.filter((k) => !rows.some((r) => r.includes(k)));
+  const text = legends ?? [...rows[0]!, ...rows[1]!, ...rows[2]!].map((k) => k.legend).concat('< >', rows[3]!.map((k) => k.legend));
+  let next = 0;
+  rows.forEach((row, r) => {
+    const own = text.slice(next, next + counts[r]!);
+    next += counts[r]!;
+    // The last row's first character is the extra key's, which only the taller shape has.
+    const chars = r === 3 ? own.slice(1) : own;
+    row.forEach((k, n) => {
+      if (iso && r === 1 && n === 12) return;
+      keys.push({ ...k, legend: chars[n] ?? k.legend, printed: true });
+    });
+    if (iso && r === 1) keys.push({ x: 1.75 + 11, y: 3, w: 1, h: 1, legend: own[12]!, kind: 'letter', printed: true });
+    if (iso && r === 3) keys.push({ x: 1.25, y: 4, w: 1, h: 1, legend: own[0]!, kind: 'letter', printed: true });
+  });
+  if (!iso) return keys;
+  return keys.filter((k) => !(k.legend === ':enter' && k.y === 3)).map((k) => (k.x === 0 && k.y === 4 ? { ...k, w: 1.25 } : k))
+    .concat({ x: 13.75, y: 2, w: 1.25, h: 2, legend: ':enter', kind: 'mod' });
+}
+
+export const LAYOUT: readonly Key[] = layoutKeys(null, false);
+
 /** The lighter keys of the two-tone board: F1-F4, F9-F12, the typing block and the number pad's digits. */
-function shadeOf({ x, y, id, legend }: Key): 'cap' | 'cap dark' {
+function shadeOf({ x, y, h, id, legend, printed }: Key): 'cap' | 'cap dark' {
   const mid = y === 0
     ? /^f([1-4]|9|1[0-2])$/.test(id ?? '')
-    : x < 15 ? y < 5 && !/^[:`]/.test(legend) : x >= PAD_X && /^[0-9.]$/.test(legend);
+    : x < 15 ? y < 5 && h === 1 && (printed ? !(x === 0 && y === 1) : !/^[:`]/.test(legend)) : x >= PAD_X && /^[0-9.]$/.test(legend);
   return mid ? 'cap' : 'cap dark';
 }
 
@@ -137,8 +168,8 @@ export function keySpot(id: string): { x: number; top: number } | null {
   return key ? { x: ((key.x + 0.2 + (key.w - 0.07) / 2) / W) * 100, top: ((key.y + TOP + 0.1) / H) * 100 } : null;
 }
 
-function legendPart(text: string, className: string): ReactNode {
-  if (!text.startsWith(':')) return <span className={className}>{text}</span>;
+function legendPart(text: string, className: string, printed?: boolean): ReactNode {
+  if (printed || !text.startsWith(':')) return <span className={className}>{text}</span>;
   const name = text.slice(1);
   return (
     <svg className={[className, FILLED.has(name) && 'filled', WIDE.has(name) && 'wide'].filter(Boolean).join(' ')} viewBox="0 0 24 24" aria-hidden="true">
@@ -152,7 +183,7 @@ function legendOf(key: Key): ReactNode {
   if (!key.legend) return <span className="dash" />;
   const parts = (
     <>
-      {legendPart(key.legend, `legend ${key.kind}`)}
+      {legendPart(key.legend, `legend ${key.kind}`, key.printed)}
       {key.sub && legendPart(key.sub, 'legend sub')}
     </>
   );
@@ -166,10 +197,13 @@ function legendOf(key: Key): ReactNode {
 /** `render` turns a named key into something interactive (return null to leave it as drawn). */
 export function Keyboard({ render, outlined = [], children }:
   { render?(id: string, style: object, legend: ReactNode, shade: string): ReactNode; outlined?: string[]; children?: ReactNode }) {
+  const id = useKeyboardLayout((s) => s.id);
+  const shape = useKeyboardLayout((s) => s.shape);
+  const layout = useMemo(() => layoutKeys(legendsOf(id), isIso(id, shape)), [id, shape]);
   return (
     <span className="keyboard-board art keyboard">
       <span className="board-bar" aria-hidden="true" />
-      {LAYOUT.map((key, i) => {
+      {layout.map((key, i) => {
         const shade = shadeOf(key);
         const custom = key.id && render ? render(key.id, place(key), legendOf(key), shade) : null;
         if (custom) return custom;

@@ -426,3 +426,15 @@
 426|For an application
 427|Import from a file
 428|Ring name
+429|Keyboard layout
+430|Search layouts
+431|Keyboard shape
+432|US shape
+433|Europe shape
+434|Backup
+435|Save backup
+436|Restore backup
+437|Restore backup?
+438|Your present settings will be replaced.
+439|Restore
+440|That file is not a backup.

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { DeviceArt, Icons } from '../../components/art';
 import { Popover } from '../../components/Popover';
-import { PickerHeader } from '../device/ActionPicker';
 import { AppSettings } from '../pages/AppSettings';
 import { Badge } from '../../components/Badge';
 import { DEVICES, type PageId } from '../../devices';
@@ -44,8 +43,7 @@ export function HomeScreen() {
       </ul>
       {settings && (
         <Popover anchor="[data-anchor=app-settings]" label={t('Settings')} below alone onClose={() => setSettings(false)}>
-          <PickerHeader title={t('Settings')} onClose={() => setSettings(false)} />
-          <AppSettings />
+          <AppSettings onClose={() => setSettings(false)} />
         </Popover>
       )}
     </main>
