@@ -14,6 +14,7 @@ use hidapi::DeviceInfo;
 
 use crate::transport::Device;
 use std::collections::VecDeque;
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::Mutex;
 
 use self::diversion::{CID_GESTURE, CID_MODE_SHIFT};
@@ -105,6 +106,8 @@ pub struct HidppClient {
     pub online: bool,
     /// A drop of the radio link that has not lasted long enough to count.
     pub(crate) link: link::Link,
+    /// The code of the last refusal, for the log.
+    pub(crate) last_error: AtomicU8,
     /// Status questions sent since the last answer.
     pub(crate) unanswered: u8,
     /// How many more times to try writing the settings, after a write that failed.
@@ -155,6 +158,7 @@ impl HidppClient {
             online: true,
             link: link::Link::default(),
             unanswered: 0,
+            last_error: AtomicU8::new(0),
             retries: 0,
             pending_reports: Mutex::new(VecDeque::new()),
         }
@@ -170,6 +174,15 @@ impl HidppClient {
 
     pub fn is_connected(&self) -> bool {
         self.device.is_some()
+    }
+
+    /// Whether a setting written now would arrive.
+    pub fn reachable(&self) -> bool {
+        self.online && !self.link.is_down()
+    }
+
+    fn refused(&self, what: &str) -> anyhow::Error {
+        anyhow!("Failed to set {what} (error 0x{:02X})", self.last_error.load(Ordering::Relaxed))
     }
 
     pub fn is_mouse(&self) -> bool {
@@ -214,7 +227,7 @@ impl HidppClient {
     pub fn set_dpi(&self, dpi: u16) -> Result<()> {
         let idx = self.dpi_idx.ok_or_else(|| anyhow!("DPI not supported"))?;
         let [hi, lo] = dpi.to_be_bytes();
-        self.request(idx, 3, &[0x00, hi, lo], 1000)?.map(|_| ()).ok_or_else(|| anyhow!("Failed to set DPI"))
+        self.request(idx, 3, &[0x00, hi, lo], 1000)?.map(|_| ()).ok_or_else(|| self.refused("DPI"))
     }
 
     /// [wheel mode (1 free spin, 2 ratchet), auto-disengage threshold].
@@ -229,7 +242,7 @@ impl HidppClient {
         let write_fn = if self.smart_shift_enhanced { 2 } else { 1 };
         self.request(idx, write_fn, &[mode, threshold, 0x00], 1000)?
             .map(|_| ())
-            .ok_or_else(|| anyhow!("Failed to set SmartShift"))
+            .ok_or_else(|| self.refused("SmartShift"))
     }
 
     pub fn poll_events(&mut self, timeout_ms: i32) -> Vec<HidppEvent> {

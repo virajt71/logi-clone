@@ -94,3 +94,17 @@ fn error_replies_and_link_notices_are_told_apart() {
     assert_eq!(slot_come_back(&[0x10, 0x01, 0x41, 0x10, 0x01, 0x66, 0xB3]), Some(1));
     assert_eq!(slot_come_back(&[0x10, 0x01, 0x41, 0x10, 0x41, 0x66, 0xB3]), None);
 }
+
+#[test]
+fn reports_cut_short_are_passed_over() {
+    for length in 0..7 {
+        let cut = vec![0x10; length];
+        assert_eq!(super::slot_come_back(&cut), None);
+        // Under four bytes it cannot say what it answers.
+        if length < 4 {
+            assert!(matches!(super::protocol::classify_reply(&cut, 0x10, 0x10, 0x10), super::protocol::Reply::Other));
+        }
+        assert!(super::keyboard::parse_backlight(&cut, &cut).is_none());
+        assert_eq!(super::keyboard::layouts_of(&[cut], true), None);
+    }
+}

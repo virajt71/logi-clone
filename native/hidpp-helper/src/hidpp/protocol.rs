@@ -96,6 +96,7 @@ impl HidppClient {
                         return Ok(Some(data));
                     }
                     Reply::Error(code) => {
+                        self.last_error.store(code, Ordering::Relaxed);
                         log::debug!("[HID++] error 0x{code:02X} from slot {}", self.dev_idx);
                         return Ok(None);
                     }

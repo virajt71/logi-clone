@@ -335,6 +335,12 @@ impl Engine {
     fn apply(&mut self, i: usize, old: Option<&Config>) {
         let retrying = old.is_none() && self.clients[i].retries > 0;
         let client = &mut self.clients[i];
+        // One that is asleep or on another computer refuses every write. All of it is written again when the
+        // device is heard from, so nothing is lost by waiting for that.
+        if !client.reachable() {
+            client.retries = 0;
+            return;
+        }
         let mut failed = false;
         let mut report = |what: &str, result: anyhow::Result<()>| {
             if let Err(e) = result {
