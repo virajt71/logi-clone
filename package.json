@@ -2,6 +2,7 @@
   "name": "logi-options-recreation",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Logi Options+ UI recreation with a TwinDesk-style Flow engine",
   "main": "dist-electron/electron/main.js",
   "scripts": {
@@ -56,6 +57,7 @@
       "dist/**",
       "dist-electron/**",
       "assets/**",
+      "LICENSE",
       "package.json"
     ],
     "extraResources": [

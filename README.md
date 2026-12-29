@@ -288,8 +288,10 @@ Version 0.1.0. The full checklist is in [TODO.md](TODO.md).
 
 ## Licence and credits
 
-The application has **no licence yet**: without one, no permission to copy or redistribute it is granted.
+Logi Clone is released under the [MIT License](LICENSE). The licence covers this project's code and drawings; it grants
+no rights to Logitech's trademarks.
 
-The device helper in `native/hidpp-helper` is MIT licensed, adapted from **mouser-rs**; see its
-[LICENSE](native/hidpp-helper/LICENSE). The interface font is Outfit (SIL Open Font License). Flow follows the shape of
+The device helper in `native/hidpp-helper` is adapted from **mouser-rs** and keeps its authors' MIT notice; see its
+[LICENSE](native/hidpp-helper/LICENSE). The keyboard layout data is generated from the XKB data of xkeyboard-config,
+and the interface font is Outfit (SIL Open Font License). Flow follows the shape of
 TwinDesk's published architecture with its own, incompatible protocol.

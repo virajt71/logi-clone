@@ -17,7 +17,6 @@
 
 ## Before publishing
 
-- [ ] Choose a licence for the application.
 - [ ] Say how to report security problems (a `SECURITY.md` with a private contact).
 - [ ] CI that runs `npm run check` on Linux and Windows.
 
