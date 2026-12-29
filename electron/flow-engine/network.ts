@@ -44,6 +44,10 @@ export interface NetworkEngineOptions {
   arrivalTimeoutMs?: number;
   /** Puts this computer's pointer somewhere; resolves to why it could not, or null. */
   placePointer?: (at: Point) => Promise<string | null>;
+  /** Takes over a second connection to a paired computer, for what is copied; left out, nothing is shared. */
+  onShareChannel?: (peer: { id: string; name: string }, ws: WebSocket) => void;
+  /** Told when the person has moved on to another computer. */
+  onCrossed?: (peerId: string) => void;
   /** Told when another computer has handed the pointer over to this one. */
   onArrival?: () => void;
   /** How long a connection has to say who it is. */
@@ -88,6 +92,10 @@ interface Link {
   committed?: boolean;
   /** Where an incoming connection came from. */
   address?: string;
+  /** Where we dialled it, host and port. */
+  target?: string;
+  /** The second connection, for what is copied. */
+  share?: WebSocket;
   mode?: 'known' | 'pair';
   peerReady?: boolean;
   myDecision?: boolean;
@@ -132,6 +140,8 @@ const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 const REDIAL_MS = 5000;
 /** What this version can do, told to the other computer. */
 const CAPS = ['keyboard', 'arrange'];
+/** Where on the same port the second connection goes. */
+const SHARE_PATH = '/share';
 const KEEP_MS = 15_000;
 const DEFAULT_ARRIVAL_MS = 6000;
 /** How long after handing the devices over the other computer may ask for the keyboard back. */
@@ -184,6 +194,10 @@ export class NetworkFlowEngine implements FlowEngine {
     this.layouts = opts.store.loadLayouts();
     this.enabled = opts.store.loadEnabled();
     this.publish();
+  }
+
+  private caps(): string[] {
+    return this.opts.onShareChannel ? [...CAPS, 'share'] : CAPS;
   }
 
   /** The port the session server listens on (after startDiscovery or listen). */
@@ -403,6 +417,7 @@ export class NetworkFlowEngine implements FlowEngine {
     this.publish();
     // Only a version that can answer is asked whether they arrived.
     if (link.caps?.includes('keyboard')) this.expect(link, moved);
+    this.opts.onCrossed?.(peerId);
     if (keyboard && moves.length === 2 && !moved.includes(keyboard.id)) return 'The keyboard could not be reached, so typing stays where it is.';
     return error;
   }
@@ -571,6 +586,7 @@ export class NetworkFlowEngine implements FlowEngine {
     const raw = (ws as unknown as { _socket: TLSSocket })._socket.getPeerCertificate().raw;
     const link = this.addLink(ws, 'guest', raw);
     if (!link) throw new Error('The other computer did not present a certificate.');
+    link.target = `${host}:${port}`;
     if (expected && expected.fp !== link.peerFp) {
       this.closeLink(link, 'certificate-mismatch');
       throw new Error(REASON_TEXT['certificate-mismatch']);
@@ -580,7 +596,7 @@ export class NetworkFlowEngine implements FlowEngine {
     // neither side, nor one in between, can choose a nonce to make the codes come out as it likes.
     link.committed = !expected;
     const nonce = expected ? { nonce: link.nonce } : { commit: commitmentTo(link.nonce) };
-    this.send(link, { t: 'hello', v: 2, id: this.identity.id, name: this.identity.name, ...nonce, known: Boolean(expected), caps: CAPS });
+    this.send(link, { t: 'hello', v: 2, id: this.identity.id, name: this.identity.name, ...nonce, known: Boolean(expected), caps: this.caps() });
     return done;
   }
 
@@ -612,6 +628,7 @@ export class NetworkFlowEngine implements FlowEngine {
     this.pairingLink = null;
     for (const l of [...this.links]) {
       if (l.killTimer) clearTimeout(l.killTimer);
+      l.share?.terminate();
       l.ws.terminate();
     }
     this.wss?.close();
@@ -645,6 +662,7 @@ export class NetworkFlowEngine implements FlowEngine {
       const wss = new WebSocketServer({ server, maxPayload: 64 * 1024 });
       wss.on('connection', (ws, req) => {
         const raw = (req.socket as TLSSocket).getPeerCertificate().raw;
+        if (req.url === SHARE_PATH) return this.acceptShare(ws, raw);
         const address = req.socket.remoteAddress;
         const incoming = [...this.links].filter((l) => l.role === 'host');
         if (incoming.length >= MAX_INCOMING || incoming.filter((l) => l.address === address).length >= MAX_FROM_ONE) return ws.terminate();
@@ -763,6 +781,9 @@ export class NetworkFlowEngine implements FlowEngine {
       case 'welcome':
         if (link.role === 'guest' && !link.peerId) this.onHandshake(link, msg, false);
         break;
+      case 'share-ready':
+        if (link.connected && link.role === 'guest') this.dialShare(link);
+        break;
       case 'reveal':
         this.onReveal(link, msg.nonce);
         break;
@@ -855,7 +876,7 @@ export class NetworkFlowEngine implements FlowEngine {
     link.peerCommit = commit;
     if ([...this.links].some((l) => l !== link && l.peerId === link.peerId)) return this.closeLink(link, 'busy');
     link.caps = Array.isArray(msg.caps) ? msg.caps.slice(0, 8).filter((c): c is string => typeof c === 'string') : [];
-    if (replyWelcome) this.send(link, { t: 'welcome', v: 2, id: this.identity.id, name: this.identity.name, nonce: link.nonce, caps: CAPS });
+    if (replyWelcome) this.send(link, { t: 'welcome', v: 2, id: this.identity.id, name: this.identity.name, nonce: link.nonce, caps: this.caps() });
 
     const pin = this.pinned.get(link.peerId);
     if (pin) {
@@ -921,9 +942,43 @@ export class NetworkFlowEngine implements FlowEngine {
     this.send(link, { t: 'screens', screens: this.screens });
     this.sendMonitors(link);
     this.sendLayout(link);
+    // The one that dialled opens the second connection, once the other says it is ready for it.
+    if (link.role === 'host' && link.caps?.includes('share') && this.opts.onShareChannel) this.send(link, { t: 'share-ready' });
     // A computer paired just now is to be found again after a restart or a dropped link.
     this.start();
     this.publish();
+  }
+
+  private dialShare(link: Link): void {
+    if (!this.opts.onShareChannel || !link.target || link.share || !this.links.has(link)) return;
+    const ws = new WebSocket(`wss://${link.target}${SHARE_PATH}`, {
+      cert: this.identity.cert, key: this.identity.key, rejectUnauthorized: false, minVersion: 'TLSv1.3', maxPayload: 64 * 1024
+    });
+    link.share = ws;
+    ws.on('error', () => {});
+    ws.on('close', () => {
+      if (link.share !== ws) return;
+      link.share = undefined;
+      // Dropped on its own: open it again while the computers are still connected.
+      if (link.connected && this.links.has(link)) setTimeout(() => this.dialShare(link), REDIAL_MS).unref();
+    });
+    ws.once('open', () => {
+      const raw = (ws as unknown as { _socket: TLSSocket })._socket.getPeerCertificate().raw;
+      if (!raw || fingerprintOfDer(raw) !== link.peerFp) return ws.terminate();
+      this.opts.onShareChannel!({ id: link.peerId!, name: link.peerName ?? '' }, ws);
+    });
+  }
+
+  /** Only a computer that is paired and connected gets a second connection. */
+  private acceptShare(ws: WebSocket, raw: Buffer | undefined): void {
+    const fp = raw?.length ? fingerprintOfDer(raw) : null;
+    const link = [...this.links].find((l) => l.connected && l.peerFp === fp && l.peerId && this.pinned.get(l.peerId)?.fp === fp);
+    if (!link || !this.opts.onShareChannel) return ws.terminate();
+    link.share?.terminate();
+    link.share = ws;
+    ws.on('error', () => {});
+    ws.on('close', () => { if (link.share === ws) link.share = undefined; });
+    this.opts.onShareChannel({ id: link.peerId!, name: link.peerName ?? '' }, ws);
   }
 
   private sendMice(link: Link): void {
@@ -954,6 +1009,7 @@ export class NetworkFlowEngine implements FlowEngine {
     // An older version cannot read a promise of a nonce, and calls it unexpected.
     if (link.committed && !link.peerId && link.closeReason === 'protocol') link.closeReason = 'outdated';
     link.timers.forEach(clearInterval);
+    link.share?.terminate();
     link.arranged?.('The other computer disconnected.');
     // It can no longer keep or undo; what it changed here goes back when the time is up.
     if (link.peerId && this.arranging?.owners.includes(link.peerId)) this.revertArrangement();
