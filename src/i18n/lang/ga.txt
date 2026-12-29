@@ -410,3 +410,14 @@
 410|Bain an gléas
 411|Cainéal {n}
 412|F1–F12 gan Fn a choinneáil síos
+457|Cuir i bhfeidhm
+458|Coinnigh
+459|Athraigh ar ais
+460|An gcoinneofar an leagan amach seo?
+461|Tírdhreach
+462|Portráid
+463|Iompaigh
+464|Athraíonn sé socruithe taispeána {name}
+465|Ní athraíonn sé ach an áit a dtrasnaíonn an pointeoir
+466|Tarraing scáileán chun é a bhogadh, nó cliceáil chun é a chasadh
+467|Rachaidh na scáileáin ar ais astu féin i gceann {n} soicind.

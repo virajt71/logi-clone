@@ -410,3 +410,14 @@
 410|Retirer l’appareil
 411|Canal {n}
 412|F1–F12 sans maintenir Fn
+457|Appliquer
+458|Conserver
+459|Rétablir
+460|Conserver cette disposition ?
+461|Paysage
+462|Portrait
+463|Retourner
+464|Modifie les réglages d'affichage de {name}
+465|Change seulement l'endroit où passe le pointeur
+466|Faites glisser un écran, ou cliquez pour le tourner
+467|Les écrans reviendront d'eux-mêmes dans {n} secondes.

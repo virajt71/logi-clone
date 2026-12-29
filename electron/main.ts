@@ -3,12 +3,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
 import { MockFlowEngine } from '../shared/flow/mock';
-import type { FlowEngine } from '../shared/flow/types';
+import type { Arrangement, FlowEngine } from '../shared/flow/types';
+import { parseChanges } from '../shared/flow/arrange';
 import { NetworkFlowEngine, type NetworkEngineOptions } from './flow-engine/network';
 import { EdgeTrigger } from './flow-engine/edge';
 import { watchPointer } from './flow-engine/pointer';
 import { zones } from '../shared/flow/edges';
 import { FileStore } from './flow-engine/store';
+import { Arranger } from './flow-engine/arranger';
+import { monitorSystem } from './flow-engine/monitors';
 import { RING_CHANNELS, ringLink } from '../shared/ring/bridge';
 import { CONTROLS } from '../shared/catalog/buttons';
 import { GLOBAL } from '../shared/catalog/profiles';
@@ -64,6 +67,7 @@ async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptio
   return NetworkFlowEngine.create({
     name: os.hostname(),
     switchHosts: (moves) => helper.switchHosts(moves),
+    arranger: new Arranger(monitorSystem()),
     ...hooks,
     store: new FileStore(path.join(app.getPath('userData'), 'flow'))
   });
@@ -331,6 +335,14 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
   ipcMain.handle(FLOW_CHANNELS.setLayout, (_e, peerId: unknown, at: unknown) => {
     if (typeof peerId === 'string' && at && typeof at === 'object') engine.setLayout(peerId, at as { x: number; y: number });
   });
+  ipcMain.handle(FLOW_CHANNELS.arrange, (_e, plan: unknown) => {
+    const p = plan as Arrangement | null;
+    if (!p || typeof p.changes !== 'object' || typeof p.offsets !== 'object') return 'That arrangement cannot be read.';
+    const changes = Object.fromEntries(Object.entries(p.changes).map(([owner, list]) => [owner, parseChanges(list)]));
+    return engine.arrange({ changes, offsets: p.offsets });
+  });
+  ipcMain.handle(FLOW_CHANNELS.keep, () => engine.keepArrangement());
+  ipcMain.handle(FLOW_CHANNELS.revert, () => engine.revertArrangement());
   ipcMain.handle(FLOW_CHANNELS.setEnabled, (_e, on: unknown) => engine.setEnabled(on === true));
   ipcMain.handle(FLOW_CHANNELS.getSnapshot, () => engine.getSnapshot());
   ipcMain.handle(FLOW_CHANNELS.start, () => engine.startDiscovery());

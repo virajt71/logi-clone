@@ -44,6 +44,12 @@ export class MockFlowEngine implements FlowEngine {
   setDevices(): void {}
   setScreens(): void {}
   setLayout(): void {}
+  arrange(): Promise<string | null> { return Promise.resolve(null); }
+
+  keepArrangement(): void {}
+
+  revertArrangement(): void {}
+
   setEnabled(on: boolean): void {
     this.set({ ...this.snapshot, enabled: on });
   }

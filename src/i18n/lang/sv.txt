@@ -410,3 +410,14 @@
 410|Ta bort enheten
 411|Kanal {n}
 412|F1–F12 utan att hålla ned Fn
+457|Verkställ
+458|Behåll
+459|Ändra tillbaka
+460|Behålla den här uppställningen?
+461|Liggande
+462|Stående
+463|Vänd
+464|Ändrar bildskärmsinställningarna på {name}
+465|Ändrar bara var pekaren korsar
+466|Dra en skärm för att flytta den, eller klicka för att rotera
+467|Skärmarna går tillbaka av sig själva om {n} sekunder.

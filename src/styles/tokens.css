@@ -382,6 +382,10 @@ button.slot.selected { background: var(--accent); border-color: var(--accent); c
 .flow .flow-stage .status::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); }
 .flow .flow-stage .status.warn::before { background: var(--warning); }
 .flow .status.warn { color: var(--warning); }
+.flow .flow-stage .picked rect { stroke: var(--accent); }
+.turn-bar, .apply-bar { position: absolute; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 26px; background: var(--card); border: 1px solid var(--raised); white-space: nowrap; }
+.turn-bar { top: 12px; left: 50%; transform: translateX(-50%); }
+.apply-bar { right: 14px; bottom: 12px; }
 
 /* Keyboard drawing */
 .keyboard-board { display: block; container-type: inline-size; position: relative; isolation: isolate; width: 100%; aspect-ratio: 22.66 / 6.9; background: var(--key-bar); border-radius: 1.2% / 4%; box-shadow: 0 10px 24px var(--backdrop); }

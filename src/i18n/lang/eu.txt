@@ -410,3 +410,14 @@
 410|Kendu gailua
 411|{n}. kanala
 412|F1–F12 Fn sakatuta eduki gabe
+457|Aplikatu
+458|Mantendu
+459|Itzuli lehengora
+460|Antolaera hau mantendu?
+461|Horizontala
+462|Bertikala
+463|Irauli
+464|{name} ordenagailuaren pantaila-ezarpenak aldatzen ditu
+465|Erakuslea non igarotzen den baino ez da aldatzen
+466|Arrastatu pantaila bat, edo egin klik biratzeko
+467|Pantailak berez itzuliko dira {n} segundotan.

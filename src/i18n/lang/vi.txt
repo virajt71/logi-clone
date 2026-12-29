@@ -410,3 +410,14 @@
 410|Gỡ bỏ thiết bị
 411|Kênh {n}
 412|F1–F12 mà không cần giữ Fn
+457|Áp dụng
+458|Giữ lại
+459|Đổi lại
+460|Giữ cách sắp xếp này?
+461|Ngang
+462|Dọc
+463|Lật
+464|Thay đổi cài đặt màn hình của {name}
+465|Chỉ thay đổi nơi con trỏ đi qua
+466|Kéo màn hình để di chuyển, hoặc bấm để xoay
+467|Màn hình sẽ tự trở lại sau {n} giây.

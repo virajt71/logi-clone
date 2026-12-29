@@ -17,6 +17,9 @@ const CH = {
   forget: 'flow:forget',
   setEnabled: 'flow:set-enabled',
   setLayout: 'flow:set-layout',
+  arrange: 'flow:arrange',
+  keep: 'flow:keep-arrangement',
+  revert: 'flow:revert-arrangement',
   snapshot: 'flow:snapshot',
   ringShortcut: 'ring:set-shortcut',
   ringOpen: 'ring:open',
@@ -55,6 +58,9 @@ const bridge: FlowBridge = {
   forget: (peerId) => ipcRenderer.invoke(CH.forget, peerId),
   setEnabled: (on) => ipcRenderer.invoke(CH.setEnabled, on),
   setLayout: (peerId, at) => ipcRenderer.invoke(CH.setLayout, peerId, at),
+  arrange: (plan) => ipcRenderer.invoke(CH.arrange, plan),
+  keepArrangement: () => ipcRenderer.invoke(CH.keep),
+  revertArrangement: () => ipcRenderer.invoke(CH.revert),
   onSnapshot: (listener) => {
     const handler = (_e: unknown, s: FlowSnapshot) => listener(s);
     ipcRenderer.on(CH.snapshot, handler);

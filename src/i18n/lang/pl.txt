@@ -410,3 +410,14 @@
 410|Usuń urządzenie
 411|Kanał {n}
 412|F1–F12 bez przytrzymywania Fn
+457|Zastosuj
+458|Zachowaj
+459|Przywróć
+460|Zachować ten układ?
+461|Poziomo
+462|Pionowo
+463|Odwróć
+464|Zmienia ustawienia ekranu komputera {name}
+465|Zmienia tylko miejsce przejścia wskaźnika
+466|Przeciągnij ekran lub kliknij, aby go obrócić
+467|Ekrany same wrócą za {n} s.

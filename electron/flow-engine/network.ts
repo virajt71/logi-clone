@@ -12,12 +12,15 @@ import {
   type FlowMouse,
   type Switched,
   type FlowPeer,
-  type FlowSnapshot
+  type FlowSnapshot,
+  type Arrangement
 } from '../../shared/flow/types';
 import { parseDisplays, type Display, type Point } from '../../shared/flow/layout';
 import { Discovery, type Sighting } from './discovery';
 import { computeSas, createIdentity, fingerprintOfDer, type Identity } from './identity';
 import type { FlowStore, Layout, PinnedPeer } from './store';
+import type { Arranger } from './arranger';
+import { parseChanges, parseMonitors, type Monitor } from '../../shared/flow/arrange';
 
 export interface NetworkEngineOptions {
   name: string;
@@ -45,6 +48,10 @@ export interface NetworkEngineOptions {
   onArrival?: () => void;
   /** How long the other computer has to say it is ready. */
   enterTimeoutMs?: number;
+  /** Moves this computer's monitors; left out where it cannot. */
+  arranger?: Arranger;
+  /** How long a change of monitors waits to be kept. */
+  keepMs?: number;
 }
 
 type Reason = 'certificate-mismatch' | 'pairing-declined' | 'pairing-timeout' | 'pairing-mismatch' | 'timeout' | 'busy' | 'protocol';
@@ -81,6 +88,12 @@ interface Link {
   caps?: string[];
   /** The host that computer is, by mouse, as it says. */
   mice?: Map<string, number>;
+  /** Its monitors, if it lets them be moved from here. */
+  monitors?: Monitor[];
+  /** Waiting for it to say it has moved them. */
+  arranged?: (error: string | null) => void;
+  /** It asked for the change now waiting here. */
+  arrangedHere?: boolean;
   /** Waiting for it to say the pointer is in place. */
   entering?: { id: number; done: (error: string | null) => void };
   /** Devices sent to it and not yet reported as there. */
@@ -100,7 +113,8 @@ const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 /** How long to wait before dialling a paired computer again. */
 const REDIAL_MS = 5000;
 /** What this version can do, told to the other computer. */
-const CAPS = ['keyboard'];
+const CAPS = ['keyboard', 'arrange'];
+const KEEP_MS = 15_000;
 const DEFAULT_ARRIVAL_MS = 6000;
 /** How long after handing the devices over the other computer may ask for the keyboard back. */
 const RETURN_MS = 10_000;
@@ -137,6 +151,8 @@ export class NetworkFlowEngine implements FlowEngine {
   private channels: Record<string, number>;
   private screens: Display[] = [];
   private handoffs = 0;
+  private monitors: Monitor[] | null = null;
+  private arranging: { until: number; owners: string[]; offsets: Record<string, Point>; timer: ReturnType<typeof setTimeout> } | null = null;
   private layouts: Record<string, Layout>;
   private enabled: boolean;
   private readonly dialled = new Map<string, number>();
@@ -230,6 +246,95 @@ export class NetworkFlowEngine implements FlowEngine {
     this.screens = parseDisplays(screens);
     for (const l of this.links) if (l.connected) this.send(l, { t: 'screens', screens: this.screens });
     this.publish();
+    void this.readMonitors();
+  }
+
+  private async readMonitors(): Promise<void> {
+    if (!this.opts.arranger) return;
+    this.monitors = await this.opts.arranger.read();
+    for (const l of this.links) if (l.connected) this.sendMonitors(l);
+    this.publish();
+  }
+
+  private sendMonitors(link: Link): void {
+    if (link.caps?.includes('arrange')) this.send(link, { t: 'monitors', monitors: this.monitors ?? [] });
+  }
+
+  async arrange({ changes, offsets }: Arrangement): Promise<string | null> {
+    if (this.arranging) return 'Another change of the monitors is waiting.';
+    const owners = Object.keys(changes).filter((o) => changes[o]!.length);
+    const links = owners.filter((o) => o !== '').map((o) => [...this.links].find((l) => l.connected && l.peerId === o));
+    if (links.some((l) => !l)) return 'That computer is not connected.';
+    if (!owners.length) {
+      for (const [peerId, at] of Object.entries(offsets)) this.setLayout(peerId, at);
+      return null;
+    }
+    const done: string[] = [];
+    for (const owner of owners) {
+      const error = owner === ''
+        ? (this.opts.arranger ? await this.opts.arranger.apply(changes[owner]!) : 'This desktop does not let its monitors be moved.')
+        : await this.askArrange(links[owners.filter((o) => o !== '').indexOf(owner)]!, changes[owner]!);
+      if (error) {
+        this.undo(done);
+        return error;
+      }
+      done.push(owner);
+    }
+    const keepMs = this.opts.keepMs ?? KEEP_MS;
+    this.arranging = { until: Date.now() + keepMs, owners, offsets, timer: setTimeout(() => this.revertArrangement(), keepMs) };
+    await this.readMonitors();
+    return null;
+  }
+
+  private askArrange(link: Link, changes: unknown): Promise<string | null> {
+    return new Promise((resolve) => {
+      const late = setTimeout(() => done('The other computer did not answer.'), this.opts.timeoutMs ?? 15_000);
+      const done = (error: string | null) => {
+        clearTimeout(late);
+        link.arranged = undefined;
+        resolve(error);
+      };
+      link.arranged = done;
+      this.send(link, { t: 'arrange', changes });
+    });
+  }
+
+  /** Puts back the monitors of these computers. */
+  private undo(owners: string[]): void {
+    for (const owner of owners) {
+      if (owner === '') void this.opts.arranger?.revert().then(() => this.readMonitors());
+      else for (const l of this.links) if (l.connected && l.peerId === owner) this.send(l, { t: 'revert' });
+    }
+  }
+
+  keepArrangement(): void {
+    const pending = this.arranging;
+    if (!pending) return;
+    clearTimeout(pending.timer);
+    this.arranging = null;
+    for (const owner of pending.owners) {
+      if (owner === '') this.opts.arranger?.keep();
+      else for (const l of this.links) if (l.connected && l.peerId === owner) this.send(l, { t: 'keep' });
+    }
+    for (const [peerId, at] of Object.entries(pending.offsets)) this.setLayout(peerId, at);
+    this.publish();
+  }
+
+  revertArrangement(): void {
+    const pending = this.arranging;
+    if (!pending) return;
+    clearTimeout(pending.timer);
+    this.arranging = null;
+    this.undo(pending.owners);
+    this.publish();
+  }
+
+  /** Another computer asks for this one's monitors to be moved. It keeps or undoes it, else they go back. */
+  private async onArrange(link: Link, changes: unknown): Promise<void> {
+    const error = this.opts.arranger ? await this.opts.arranger.apply(parseChanges(changes)) : 'This desktop does not let its monitors be moved.';
+    if (!error) link.arrangedHere = true;
+    this.send(link, { t: 'arranged', error });
+    if (!error) await this.readMonitors();
   }
 
   setLayout(peerId: string, at: Point): void {
@@ -474,6 +579,9 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   dispose(): void {
+    // Quitting with a change unconfirmed puts the monitors back.
+    if (this.arranging) clearTimeout(this.arranging.timer);
+    void this.opts.arranger?.revert();
     this.stopDiscovery();
     if (this.pairingTimer) clearTimeout(this.pairingTimer);
     this.pairingTimer = null;
@@ -655,6 +763,26 @@ export class NetworkFlowEngine implements FlowEngine {
           this.publish();
         }
         break;
+      case 'monitors':
+        if (link.connected) {
+          link.monitors = parseMonitors(msg.monitors);
+          this.publish();
+        }
+        break;
+      case 'arrange':
+        if (link.connected) void this.onArrange(link, msg.changes);
+        break;
+      case 'arranged':
+        link.arranged?.(typeof msg.error === 'string' ? msg.error.slice(0, 200) : null);
+        break;
+      case 'keep':
+      case 'revert':
+        // Only the computer that asked may settle it.
+        if (!link.arrangedHere) break;
+        link.arrangedHere = false;
+        if (msg.t === 'keep') this.opts.arranger?.keep();
+        else void this.opts.arranger?.revert().then(() => this.readMonitors());
+        break;
       case 'screens':
         if (link.connected) this.keepLayout(link.peerId!, { screens: parseDisplays(msg.screens) });
         break;
@@ -732,6 +860,7 @@ export class NetworkFlowEngine implements FlowEngine {
     this.error = null;
     this.sendMice(link);
     this.send(link, { t: 'screens', screens: this.screens });
+    this.sendMonitors(link);
     this.sendLayout(link);
     // A computer paired just now is to be found again after a restart or a dropped link.
     this.start();
@@ -764,6 +893,9 @@ export class NetworkFlowEngine implements FlowEngine {
     // A close code sent by the peer tells us why it hung up.
     link.closeReason ??= (Object.keys(CLOSE_CODE) as Reason[]).find((r) => CLOSE_CODE[r] === code);
     link.timers.forEach(clearInterval);
+    link.arranged?.('The other computer disconnected.');
+    // It can no longer keep or undo; what it changed here goes back when the time is up.
+    if (link.peerId && this.arranging?.owners.includes(link.peerId)) this.revertArrangement();
     this.links.delete(link);
     const relevant = Boolean(link.settle || link.connected || link.mode === 'pair' || link === this.pairingLink);
     this.clearPairingPrompt(link);
@@ -786,9 +918,9 @@ export class NetworkFlowEngine implements FlowEngine {
 
   private publish(): void {
     const peers = new Map<string, FlowPeer>();
-    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false, host: null, screens: null, offset: null, keyboard: null });
+    for (const p of this.pinned.values()) peers.set(p.id, { id: p.id, name: p.name, paired: true, connected: false, host: null, screens: null, monitors: null, offset: null, keyboard: null });
     for (const s of this.sightings.values()) {
-      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false, host: null, screens: null, offset: null, keyboard: null });
+      peers.set(s.id, { id: s.id, name: s.name, paired: this.pinned.has(s.id), connected: false, host: null, screens: null, monitors: null, offset: null, keyboard: null });
     }
     for (const l of this.links) {
       if (!l.connected || !l.peerId) continue;
@@ -796,7 +928,8 @@ export class NetworkFlowEngine implements FlowEngine {
       const host = (mouse && l.mice?.get(mouse.id)) ?? null;
       const keys = this.keyboardFor(l);
       const keyboard = !keys ? null : this.keyboardChannel(l, keys) === undefined ? 'stays' : 'follows';
-      peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host, screens: null, offset: null, keyboard });
+      const monitors = l.monitors?.length ? l.monitors : null;
+      peers.set(l.peerId, { id: l.peerId, name: l.peerName ?? '', paired: true, connected: true, host, screens: null, monitors, offset: null, keyboard });
     }
     const list = [...peers.values()].map((p) => {
       const layout = p.paired ? this.layouts[p.id] : undefined;
@@ -808,6 +941,7 @@ export class NetworkFlowEngine implements FlowEngine {
       : anyOnline ? 'found' : this.searchExpired ? 'not-found' : 'searching';
     const pl = this.pairingLink;
     this.snapshot = {
+      name: this.identity.name,
       state,
       peers: list,
       mouse: this.mouseFor() ?? null,
@@ -815,6 +949,8 @@ export class NetworkFlowEngine implements FlowEngine {
       away: Object.fromEntries([...this.away.values()].map((a) => [a.kind, a.name])),
       enabled: this.enabled,
       screens: this.screens,
+      monitors: this.monitors,
+      arranging: this.arranging && { until: this.arranging.until },
       pairing: pl && pl.sas && pl.peerId && pl.myDecision === undefined
         ? { peerId: pl.peerId, peerName: pl.peerName ?? '', sas: pl.sas }
         : null,

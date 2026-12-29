@@ -410,3 +410,14 @@
 410|Remover dispositivo
 411|Canal {n}
 412|F1–F12 sem manter Fn premida
+457|Aplicar
+458|Manter
+459|Reverter
+460|Manter esta disposição?
+461|Horizontal
+462|Vertical
+463|Inverter
+464|Altera as definições de ecrã de {name}
+465|Altera apenas por onde o ponteiro atravessa
+466|Arraste um ecrã para o mover, ou clique para o rodar
+467|Os ecrãs voltam sozinhos dentro de {n} segundos.

@@ -410,3 +410,14 @@
 410|Eemalda seade
 411|Kanal {n}
 412|F1–F12 ilma Fn-klahvi all hoidmata
+457|Rakenda
+458|Säilita
+459|Muuda tagasi
+460|Kas säilitada see paigutus?
+461|Rõhtpaigutus
+462|Püstpaigutus
+463|Pööra ümber
+464|Muudab arvuti {name} kuvaseadeid
+465|Muutub ainult kursori ülemineku koht
+466|Liigutamiseks lohista ekraani, pööramiseks klõpsa
+467|Ekraanid taastuvad ise {n} sekundi pärast.

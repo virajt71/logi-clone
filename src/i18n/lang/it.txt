@@ -410,3 +410,14 @@
 410|Rimuovi dispositivo
 411|Canale {n}
 412|F1–F12 senza tenere premuto Fn
+457|Applica
+458|Mantieni
+459|Ripristina
+460|Mantenere questa disposizione?
+461|Orizzontale
+462|Verticale
+463|Capovolgi
+464|Modifica le impostazioni dello schermo di {name}
+465|Cambia solo dove passa il puntatore
+466|Trascina uno schermo, o fai clic per ruotarlo
+467|Gli schermi torneranno da soli tra {n} secondi.

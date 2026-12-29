@@ -410,3 +410,14 @@
 410|Ukloni uređaj
 411|Kanal {n}
 412|F1–F12 bez držanja tipke Fn
+457|Primijeni
+458|Zadrži
+459|Vrati
+460|Zadržati ovaj raspored?
+461|Pejzaž
+462|Portret
+463|Obrni
+464|Mijenja postavke ekrana računara {name}
+465|Mijenja samo gdje pokazivač prelazi
+466|Povucite ekran ili kliknite da ga okrenete
+467|Ekrani će se sami vratiti za {n} s.

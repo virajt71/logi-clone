@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { NetworkFlowEngine } from './network';
+import { Arranger } from './arranger';
 import { MemoryStore } from './store';
 import { computeSas } from './identity';
 import type { FlowSnapshot } from '../../shared/flow/types';
@@ -329,5 +330,53 @@ describe('NetworkFlowEngine on and off', () => {
     const again = await make('A', store);
     expect(again.e.getSnapshot().enabled).toBe(false);
     expect(await again.e.handoff('anyone', { x: 0, y: 0 })).toBe('Flow is off.');
+  });
+});
+
+describe('NetworkFlowEngine monitor arrangement', () => {
+  const screenAt = (x: number) => ({ id: 'S', label: 'S', x, y: 0, width: 1920, height: 1080, rot: 0 as const });
+  /** A computer with one monitor, which records where it was told to put it. */
+  function desk() {
+    let at = 0;
+    const system = { read: async () => [screenAt(at)], write: async (c: { x: number }[]) => { at = c[0]!.x; return null; } };
+    return { arranger: new Arranger(system, 600), where: () => at };
+  }
+
+  async function paired() {
+    const da = desk(), db = desk();
+    const a = await make('A', new MemoryStore(), { arranger: da.arranger, keepMs: 400 });
+    const b = await make('B', new MemoryStore(), { arranger: db.arranger });
+    a.e.setScreens([{ x: 0, y: 0, width: 1920, height: 1080, label: '' }]);
+    b.e.setScreens([{ x: 0, y: 0, width: 1920, height: 1080, label: '' }]);
+    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await connected;
+    await waitFor(a.e, (s) => !!s.peers[0]?.monitors);
+    return { a, b, da, db, id: b.e.identity.id };
+  }
+
+  it('moves the other computer\'s monitor, and keeps it when told to', async () => {
+    const { a, da, db, id } = await paired();
+    expect(await a.e.arrange({ changes: { '': [{ id: 'S', x: 10, y: 0, rot: 0 }], [id]: [{ id: 'S', x: 20, y: 0, rot: 0 }] }, offsets: {} })).toBeNull();
+    expect([da.where(), db.where()]).toEqual([10, 20]);
+    expect(a.e.getSnapshot().arranging).not.toBeNull();
+    a.e.keepArrangement();
+    await new Promise((r) => setTimeout(r, 900));
+    expect([da.where(), db.where()]).toEqual([10, 20]);
+  });
+
+  it('puts both back when nobody keeps the change, and when the other side goes away', async () => {
+    const { a, b, da, db, id } = await paired();
+    await a.e.arrange({ changes: { '': [{ id: 'S', x: 10, y: 0, rot: 0 }], [id]: [{ id: 'S', x: 20, y: 0, rot: 0 }] }, offsets: {} });
+    await new Promise((r) => setTimeout(r, 900));
+    expect([da.where(), db.where()]).toEqual([0, 0]);
+
+    await a.e.arrange({ changes: { [id]: [{ id: 'S', x: 30, y: 0, rot: 0 }] }, offsets: {} });
+    a.e.dispose();
+    await new Promise((r) => setTimeout(r, 900));
+    expect(db.where()).toBe(0);
+    expect(b.e.getSnapshot().arranging).toBeNull();
   });
 });

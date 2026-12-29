@@ -410,3 +410,14 @@
 410|Eszköz eltávolítása
 411|{n}. csatorna
 412|F1–F12 az Fn nyomva tartása nélkül
+457|Alkalmaz
+458|Megtartás
+459|Visszaállítás
+460|Megtartja ezt az elrendezést?
+461|Fekvő
+462|Álló
+463|Átfordítás
+464|A(z) {name} kijelzőbeállításai módosulnak
+465|Csak a mutató átlépési helye változik
+466|Húzza a képernyőt, vagy kattintson rá az elforgatáshoz
+467|A képernyők {n} másodperc múlva maguktól visszaállnak.

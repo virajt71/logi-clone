@@ -410,3 +410,14 @@
 410|Apparaat verwijderen
 411|Kanaal {n}
 412|F1–F12 zonder Fn ingedrukt te houden
+457|Toepassen
+458|Behouden
+459|Terugzetten
+460|Deze opstelling behouden?
+461|Liggend
+462|Staand
+463|Omkeren
+464|Wijzigt de beeldscherminstellingen van {name}
+465|Wijzigt alleen waar de aanwijzer oversteekt
+466|Sleep een scherm, of klik om het te draaien
+467|De schermen gaan over {n} seconden vanzelf terug.

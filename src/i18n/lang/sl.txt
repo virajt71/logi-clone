@@ -410,3 +410,14 @@
 410|Odstrani napravo
 411|Kanal {n}
 412|F1–F12 brez držanja tipke Fn
+457|Uporabi
+458|Obdrži
+459|Povrni
+460|Želite obdržati to postavitev?
+461|Ležeče
+462|Pokončno
+463|Obrni
+464|Spremeni nastavitve zaslona računalnika {name}
+465|Spremeni le, kje prehaja kazalec
+466|Povlecite zaslon ali ga kliknite, da ga zasukate
+467|Zasloni se sami povrnejo čez {n} s.

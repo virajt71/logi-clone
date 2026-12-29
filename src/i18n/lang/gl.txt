@@ -410,3 +410,14 @@
 410|Retirar o dispositivo
 411|Canle {n}
 412|F1–F12 sen manter Fn
+457|Aplicar
+458|Conservar
+459|Reverter
+460|Conservar esta disposición?
+461|Horizontal
+462|Vertical
+463|Voltear
+464|Cambia a configuración de pantalla de {name}
+465|Só cambia por onde cruza o punteiro
+466|Arrastra unha pantalla ou preme nela para xirala
+467|As pantallas volverán soas en {n} segundos.

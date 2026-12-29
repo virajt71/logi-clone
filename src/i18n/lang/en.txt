@@ -454,3 +454,14 @@
 454|Strength
 455|Color code
 456|Theme name
+457|Apply
+458|Keep
+459|Change back
+460|Keep this arrangement?
+461|Landscape
+462|Portrait
+463|Flip
+464|Changes the display settings of {name}
+465|Changes only where the pointer crosses
+466|Drag a screen to move it, or click it to turn it
+467|The screens go back by themselves in {n} seconds.

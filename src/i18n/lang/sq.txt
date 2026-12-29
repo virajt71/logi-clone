@@ -410,3 +410,14 @@
 410|Hiq pajisjen
 411|Kanali {n}
 412|F1–F12 pa mbajtur shtypur Fn
+457|Zbato
+458|Mbaje
+459|Ktheje
+460|Të mbahet ky rregullim?
+461|Horizontale
+462|Vertikale
+463|Përmbys
+464|Ndryshon cilësimet e ekranit të {name}
+465|Ndryshon vetëm ku kalon treguesi
+466|Tërhiq një ekran për ta lëvizur, ose kliko për ta rrotulluar
+467|Ekranet kthehen vetë pas {n} sekondash.

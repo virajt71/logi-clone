@@ -410,3 +410,14 @@
 410|Pašalinti įrenginį
 411|{n} kanalas
 412|F1–F12 nelaikant Fn
+457|Taikyti
+458|Palikti
+459|Grąžinti
+460|Palikti šį išdėstymą?
+461|Gulsčias
+462|Stačias
+463|Apversti
+464|Pakeis kompiuterio {name} ekrano nuostatas
+465|Keičiasi tik žymeklio perėjimo vieta
+466|Vilkite ekraną arba spustelėkite, kad pasuktumėte
+467|Ekranai patys grįš po {n} s.

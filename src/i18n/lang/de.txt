@@ -410,3 +410,14 @@
 410|Gerät entfernen
 411|Kanal {n}
 412|F1–F12 ohne gedrückte Fn-Taste
+457|Anwenden
+458|Behalten
+459|Zurücksetzen
+460|Diese Anordnung behalten?
+461|Querformat
+462|Hochformat
+463|Umdrehen
+464|Ändert die Anzeigeeinstellungen von {name}
+465|Ändert nur, wo der Zeiger wechselt
+466|Bildschirm zum Verschieben ziehen, zum Drehen anklicken
+467|Die Bildschirme springen in {n} Sekunden von selbst zurück.

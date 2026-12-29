@@ -12,7 +12,7 @@ const KEYS = (
 
 export function FlowScreen() {
   const {
-    step, snapshot, connectError, search, cancel, connectPeer, confirmPairing, forget, placePeer, setEnabled
+    step, snapshot, connectError, search, cancel, connectPeer, confirmPairing, forget, setEnabled, arrange, keepArrangement, revertArrangement
   } = useFlow();
   const error = connectError ?? snapshot.error;
   // What was dismissed stays so until there is no error any more.
@@ -73,7 +73,8 @@ export function FlowScreen() {
       <div className="flow-bar">
         <button className="power" role="switch" aria-checked={enabled} aria-label="Flow" onClick={() => setEnabled(!enabled)}><span /></button>
       </div>
-      <ArrangeScreens screens={snapshot.screens} peers={paired} onPlace={placePeer} enabled={enabled}
+      <ArrangeScreens name={snapshot.name} screens={snapshot.screens} monitors={snapshot.monitors} peers={paired} enabled={enabled} arranging={snapshot.arranging}
+        onArrange={arrange} onKeep={keepArrangement} onRevert={revertArrangement}
         notice={shown ? (
           <div className="status warn" role="alert">
             {t(shown)}

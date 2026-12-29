@@ -410,3 +410,14 @@
 410|Odstrániť zariadenie
 411|Kanál {n}
 412|F1–F12 bez držania Fn
+457|Použiť
+458|Ponechať
+459|Vrátiť
+460|Ponechať toto usporiadanie?
+461|Na šírku
+462|Na výšku
+463|Prevrátiť
+464|Zmení nastavenia displeja počítača {name}
+465|Zmení sa len miesto prechodu kurzora
+466|Potiahnite obrazovku alebo na ňu kliknite a otočte ju
+467|Obrazovky sa samy vrátia o {n} s.

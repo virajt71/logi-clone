@@ -410,3 +410,14 @@
 410|Elimină dispozitivul
 411|Canal {n}
 412|F1–F12 fără a ține apăsat Fn
+457|Aplică
+458|Păstrează
+459|Revino
+460|Păstrați această aranjare?
+461|Peisaj
+462|Portret
+463|Răstoarnă
+464|Schimbă setările de afișare ale {name}
+465|Schimbă doar locul pe unde trece cursorul
+466|Trageți un ecran sau faceți clic pentru a-l roti
+467|Ecranele revin singure în {n} secunde.

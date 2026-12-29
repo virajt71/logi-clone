@@ -1,3 +1,4 @@
+import type { Change, Monitor } from './arrange';
 import type { Display, Point } from './layout';
 
 /** Flow engine contract. Screens depend only on this; engines are swappable (mock, network). */
@@ -15,6 +16,8 @@ export interface FlowPeer {
   host: number | null;
   /** That computer's monitors, as last heard; null until it has said. */
   screens: Display[] | null;
+  /** The same, where that computer lets them be moved and turned from here. */
+  monitors: Monitor[] | null;
   /** Where its desktop sits in this computer's coordinates; null until someone places it. */
   offset: Point | null;
   /** Whether the keyboard goes with the mouse to that computer; null when there is no keyboard here. */
@@ -58,6 +61,8 @@ export interface PairingPrompt {
 }
 
 export interface FlowSnapshot {
+  /** What this computer calls itself. */
+  name: string;
   state: DiscoveryState;
   peers: FlowPeer[];
   mouse: FlowMouse | null;
@@ -69,9 +74,19 @@ export interface FlowSnapshot {
   enabled: boolean;
   /** This computer's monitors. */
   screens: Display[];
+  /** The same, where they can be moved and turned. */
+  monitors: Monitor[] | null;
+  /** A change of monitors waiting to be kept, and until when (ms since 1970). */
+  arranging: { until: number } | null;
   pairing: PairingPrompt | null;
   /** Last user-visible error, e.g. certificate mismatch; cleared on the next action. */
   error: string | null;
+}
+
+/** What to change: monitors by computer ("" is this one), and where the other computers then sit. */
+export interface Arrangement {
+  changes: Record<string, Change[]>;
+  offsets: Record<string, Point>;
 }
 
 export type FlowListener = (snapshot: FlowSnapshot) => void;
@@ -96,6 +111,11 @@ export interface FlowEngine {
   setScreens(screens: Display[]): void;
   /** Put a paired computer's desktop here, relative to this one's. */
   setLayout(peerId: string, at: Point): void;
+  /** Applies an arrangement; resolves to why it could not, or null. */
+  arrange(plan: Arrangement): Promise<string | null>;
+  /** Keeps the change of monitors, or puts them back. */
+  keepArrangement(): void;
+  revertArrangement(): void;
   /** Turn crossing on or off. */
   setEnabled(on: boolean): void;
   /** Remove a pinned peer and close its session. */
@@ -106,4 +126,4 @@ export interface FlowEngine {
 /** Spec 3.11: the original app searches for about a minute before showing "not found". */
 export const DEFAULT_SEARCH_TIMEOUT_MS = 60_000;
 
-export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, keyboard: null, away: {}, enabled: true, screens: [], pairing: null, error: null };
+export const EMPTY_SNAPSHOT: FlowSnapshot = { name: '', state: 'idle', peers: [], mouse: null, keyboard: null, away: {}, enabled: true, screens: [], monitors: null, arranging: null, pairing: null, error: null };

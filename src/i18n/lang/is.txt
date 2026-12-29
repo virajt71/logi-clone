@@ -410,3 +410,14 @@
 410|Fjarlægja tæki
 411|Rás {n}
 412|F1–F12 án þess að halda Fn niðri
+457|Virkja
+458|Halda
+459|Breyta til baka
+460|Halda þessari uppröðun?
+461|Langsnið
+462|Skammsnið
+463|Snúa við
+464|Breytir skjástillingum á {name}
+465|Breytir aðeins hvar bendillinn fer yfir
+466|Dragðu skjá til að færa hann eða smelltu til að snúa
+467|Skjáirnir fara sjálfir til baka eftir {n} sekúndur.

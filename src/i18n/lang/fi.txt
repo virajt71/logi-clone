@@ -410,3 +410,14 @@
 410|Poista laite
 411|Kanava {n}
 412|F1–F12 ilman Fn-näppäintä
+457|Käytä
+458|Säilytä
+459|Palauta
+460|Säilytetäänkö tämä asettelu?
+461|Vaaka
+462|Pysty
+463|Käännä ylösalaisin
+464|Muuttaa tietokoneen {name} näyttöasetuksia
+465|Muuttaa vain, mistä osoitin siirtyy
+466|Siirrä näyttöä vetämällä tai käännä napsauttamalla
+467|Näytöt palautuvat itsestään {n} sekunnin kuluttua.

@@ -410,3 +410,14 @@
 410|Aygıtı kaldır
 411|Kanal {n}
 412|Fn tuşunu basılı tutmadan F1–F12
+457|Uygula
+458|Koru
+459|Geri al
+460|Bu yerleşim korunsun mu?
+461|Yatay
+462|Dikey
+463|Ters çevir
+464|{name} bilgisayarının ekran ayarlarını değiştirir
+465|Yalnızca imlecin geçtiği yer değişir
+466|Taşımak için ekranı sürükleyin, döndürmek için tıklayın
+467|Ekranlar {n} saniye içinde kendiliğinden eski haline döner.

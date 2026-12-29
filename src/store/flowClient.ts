@@ -31,6 +31,9 @@ export function createFlowClient(): FlowEngine {
     setDevices: () => {},
     setScreens: () => {},
     setLayout: (id, at) => void bridge.setLayout(id, at),
+    arrange: (plan) => bridge.arrange(plan),
+    keepArrangement: () => void bridge.keepArrangement(),
+    revertArrangement: () => void bridge.revertArrangement(),
     setEnabled: (on) => void bridge.setEnabled(on),
     dispose: () => {
       off();

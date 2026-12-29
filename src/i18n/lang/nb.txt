@@ -410,3 +410,14 @@
 410|Fjern enhet
 411|Kanal {n}
 412|F1–F12 uten å holde Fn
+457|Bruk
+458|Behold
+459|Endre tilbake
+460|Beholde dette oppsettet?
+461|Liggende
+462|Stående
+463|Snu
+464|Endrer skjerminnstillingene på {name}
+465|Endrer bare hvor pekeren krysser
+466|Dra en skjerm for å flytte den, eller klikk for å rotere
+467|Skjermene går tilbake av seg selv om {n} sekunder.

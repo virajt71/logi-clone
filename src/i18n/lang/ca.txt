@@ -410,3 +410,14 @@
 410|Elimina el dispositiu
 411|Canal {n}
 412|F1–F12 sense mantenir Fn
+457|Aplica
+458|Conserva
+459|Desfés el canvi
+460|Voleu conservar aquesta disposició?
+461|Horitzontal
+462|Vertical
+463|Capgira
+464|Canvia la configuració de pantalla de {name}
+465|Només canvia per on travessa el punter
+466|Arrossegueu una pantalla o feu-hi clic per girar-la
+467|Les pantalles tornaran soles d'aquí a {n} s.

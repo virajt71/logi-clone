@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { EMPTY_SNAPSHOT, type FlowSnapshot } from '../../shared/flow/types';
+import { EMPTY_SNAPSHOT, type Arrangement, type FlowSnapshot } from '../../shared/flow/types';
 import { createFlowClient } from './flowClient';
 
 export type FlowStep = 'welcome' | 'searching' | 'not-found';
@@ -16,6 +16,9 @@ interface FlowStore {
   confirmPairing(accept: boolean): void;
   forget(id: string): void;
   placePeer(id: string, at: { x: number; y: number }): void;
+  arrange(plan: Arrangement): Promise<string | null>;
+  keepArrangement(): void;
+  revertArrangement(): void;
 }
 
 const engine = createFlowClient();
@@ -48,6 +51,9 @@ export const useFlow = create<FlowStore>((set) => {
     },
     confirmPairing: (accept) => engine.confirmPairing(accept),
     forget: (id) => engine.forget(id),
-    placePeer: (id, at) => engine.setLayout(id, at)
+    placePeer: (id, at) => engine.setLayout(id, at),
+    arrange: (plan) => engine.arrange(plan).catch(() => 'The change could not be sent'),
+    keepArrangement: () => engine.keepArrangement(),
+    revertArrangement: () => engine.revertArrangement()
   };
 });

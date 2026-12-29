@@ -410,3 +410,14 @@
 410|Tynnu’r ddyfais
 411|Sianel {n}
 412|F1–F12 heb ddal Fn
+457|Gosod
+458|Cadw
+459|Newid yn ôl
+460|Cadw'r trefniant hwn?
+461|Tirwedd
+462|Portread
+463|Troi drosodd
+464|Yn newid gosodiadau sgrin {name}
+465|Yn newid dim ond lle mae'r pwyntydd yn croesi
+466|Llusgwch sgrin i'w symud, neu cliciwch i'w throi
+467|Bydd y sgriniau'n mynd yn ôl eu hunain mewn {n} eiliad.

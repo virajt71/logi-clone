@@ -410,3 +410,14 @@
 410|Alih keluar peranti
 411|Saluran {n}
 412|F1–F12 tanpa menahan Fn
+457|Guna
+458|Kekalkan
+459|Tukar semula
+460|Kekalkan susunan ini?
+461|Landskap
+462|Potret
+463|Terbalikkan
+464|Mengubah tetapan paparan {name}
+465|Hanya mengubah tempat penuding melintas
+466|Seret skrin untuk mengalihnya, atau klik untuk memutarnya
+467|Skrin akan kembali sendiri dalam {n} saat.

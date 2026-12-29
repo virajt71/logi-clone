@@ -410,3 +410,14 @@
 410|Hapus perangkat
 411|Saluran {n}
 412|F1–F12 tanpa menahan Fn
+457|Terapkan
+458|Pertahankan
+459|Kembalikan
+460|Pertahankan susunan ini?
+461|Lanskap
+462|Potret
+463|Balik
+464|Mengubah setelan layar {name}
+465|Hanya mengubah tempat penunjuk menyeberang
+466|Seret layar untuk memindahkan, atau klik untuk memutar
+467|Layar akan kembali sendiri dalam {n} detik.

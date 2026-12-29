@@ -410,3 +410,14 @@
 410|Neħħi l-apparat
 411|Kanal {n}
 412|F1–F12 mingħajr ma żżomm Fn
+457|Applika
+458|Żomm
+459|Reġġa' lura
+460|Iżżomm din l-arranġament?
+461|Orizzontali
+462|Vertikali
+463|Aqleb
+464|Jibdel is-settings tal-iskrin ta' {name}
+465|Jibdel biss fejn jaqsam il-pointer
+466|Kaxkar skrin biex iċċaqalqu, jew ikklikkja biex iddawru
+467|L-iskrins imorru lura waħedhom fi {n} sekondi.

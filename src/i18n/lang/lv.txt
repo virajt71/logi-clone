@@ -410,3 +410,14 @@
 410|Noņemt ierīci
 411|{n}. kanāls
 412|F1–F12, neturot Fn
+457|Lietot
+458|Paturēt
+459|Atgriezt
+460|Paturēt šo izkārtojumu?
+461|Ainava
+462|Portrets
+463|Apgriezt
+464|Maina datora {name} displeja iestatījumus
+465|Mainās tikai rādītāja pārejas vieta
+466|Velciet ekrānu vai noklikšķiniet, lai to pagrieztu
+467|Ekrāni paši atgriezīsies pēc {n} s.
