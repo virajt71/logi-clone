@@ -3,3 +3,10 @@
 KERNEL=="hidraw*", ATTRS{idVendor}=="046d", TAG+="uaccess"
 KERNEL=="hidraw*", KERNELS=="*:046D:*", TAG+="uaccess"
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+
+# A receiver's other interfaces carry what is typed and clicked, so a program with them could record it. Only
+# interface 2, where HID++ is spoken, stays open. The tag is taken away here, after the rules above and after
+# other packages that open every Logitech node (OpenRGB does), and before systemd turns it into access.
+# The nodes the kernel adds for each paired device go too: they are reached through the receiver.
+SUBSYSTEM=="hidraw", KERNELS=="*:046D:C548.*|*:046D:C52B.*|*:046D:C532.*", TAG-="uaccess"
+SUBSYSTEM=="hidraw", DEVPATH=="*:1.2/0003:046D:C548.????/hidraw/*|*:1.2/0003:046D:C52B.????/hidraw/*|*:1.2/0003:046D:C532.????/hidraw/*", TAG+="uaccess"
