@@ -424,3 +424,9 @@
 468|Quitter Logi Options+
 469|Logi Options+ remplace les réglages de vos boutons.
 470|Impossible de quitter Logi Options+.
+471|Souris
+472|Clavier
+473|Réglages de l'application
+474|Sauvegarde restaurée.
+475|Clavier non connecté : les réglages qu'il conserve n'ont pas été enregistrés.
+476|Clavier non connecté : les réglages qu'il conserve n'ont pas été restaurés.

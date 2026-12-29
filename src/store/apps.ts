@@ -4,7 +4,7 @@ import type { AppInfo } from '../../shared/apps';
 import { localSettings } from './storage';
 
 /** Programs the user added by hand; kept so their names and icons survive a restart. */
-const useCustomApps = create<{ custom: AppInfo[] }>()(
+export const useCustomApps = create<{ custom: AppInfo[] }>()(
   persist(() => ({ custom: [] as AppInfo[] }), { name: 'custom-apps', storage: localSettings<{ custom: AppInfo[] }>() })
 );
 

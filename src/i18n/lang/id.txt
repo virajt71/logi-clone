@@ -424,3 +424,9 @@
 468|Tutup Logi Options+
 469|Logi Options+ menimpa tombol Anda.
 470|Tidak dapat menutup Logi Options+.
+471|Mouse
+472|Keyboard
+473|Setelan aplikasi
+474|Cadangan dipulihkan.
+475|Keyboard tidak tersambung: setelan yang disimpannya sendiri tidak ikut disimpan.
+476|Keyboard tidak tersambung: setelan yang disimpannya sendiri tidak dipulihkan.

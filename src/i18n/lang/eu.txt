@@ -424,3 +424,9 @@
 468|Itxi Logi Options+
 469|Logi Options+ zure botoiak gainidazten ari da.
 470|Ezin izan da Logi Options+ itxi.
+471|Sagua
+472|Teklatua
+473|Aplikazioaren ezarpenak
+474|Babeskopia leheneratu da.
+475|Teklatua ez dago konektatuta: berak gordetzen dituen ezarpenak ez dira gorde.
+476|Teklatua ez dago konektatuta: berak gordetzen dituen ezarpenak ez dira leheneratu.

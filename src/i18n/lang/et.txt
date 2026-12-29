@@ -424,3 +424,9 @@
 468|Sule Logi Options+
 469|Logi Options+ kirjutab teie nupud üle.
 470|Logi Options+ sulgemine ebaõnnestus.
+471|Hiir
+472|Klaviatuur
+473|Rakenduse seaded
+474|Varukoopia on taastatud.
+475|Klaviatuur pole ühendatud: selle enda seadeid ei salvestatud.
+476|Klaviatuur pole ühendatud: selle enda seadeid ei taastatud.

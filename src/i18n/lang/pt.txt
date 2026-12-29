@@ -424,3 +424,9 @@
 468|Fechar o Logi Options+
 469|O Logi Options+ está substituindo seus botões.
 470|Não foi possível fechar o Logi Options+.
+471|Rato
+472|Teclado
+473|Definições da aplicação
+474|Cópia de segurança reposta.
+475|Teclado não ligado: as definições que ele próprio guarda não foram guardadas.
+476|Teclado não ligado: as definições que ele próprio guarda não foram repostas.

@@ -1,18 +1,17 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Icons } from '../../components/art';
 import { Line } from '../../components/Card';
-import { Confirm } from '../../components/Confirm';
 import { Toggle } from '../../components/controls';
 import { Menu } from '../../components/Menu';
 import { toast } from '../../components/Toast';
 import { LANGUAGES, t } from '../../i18n';
 import { useAppSettings } from '../../store/appSettings';
 import { themeOf, useAppearance } from '../../store/appearance';
-import { readBackup, restoreBackup, writeBackup, type Backup } from '../../store/backup';
 import { findLayouts, layoutName, useKeyboardLayout, type Shape } from '../../store/keyboardLayout';
 import { useLanguage } from '../../store/language';
 import { PickerHeader } from '../device/ActionPicker';
 import { Appearance, VIEWS } from './Appearance';
+import { BackupSection } from './BackupSection';
 
 const Switch = ({ id, label }: { id: string; label: string }) => {
   const on = useAppSettings((s) => s[id]!);
@@ -49,43 +48,6 @@ function Layouts({ onBack, onClose }: { onBack(): void; onClose(): void }) {
         ))}
       </div>
     </div>
-  );
-}
-
-/** Saving every setting to a file, and putting a saved file back. */
-function BackupSection() {
-  const file = useRef<HTMLInputElement>(null);
-  const [chosen, setChosen] = useState<Backup | null>(null);
-  const save = () => {
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([writeBackup(window.localStorage, new Date())], { type: 'application/json' }));
-    // The date where the user is, which "en-CA" writes as year-month-day.
-    link.download = `logi-clone-backup-${new Date().toLocaleDateString('en-CA')}.json`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-  };
-  const read = async (picked: File | undefined) => {
-    if (!picked) return;
-    try {
-      setChosen(readBackup(await picked.text()));
-    } catch {
-      toast(t('That file is not a backup.'));
-    }
-  };
-  return (
-    <section>
-      <h3>{t('Backup')}</h3>
-      <div className="backup-buttons">
-        <button className="pill" onClick={save}>{t('Save backup')}</button>
-        <button className="pill" onClick={() => file.current?.click()}>{t('Restore backup')}</button>
-      </div>
-      <input ref={file} type="file" accept=".json,application/json" hidden
-        onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ''; }} />
-      {chosen && (
-        <Confirm title={t('Restore backup?')} text={t('Your present settings will be replaced.')} action={t('Restore')}
-          onConfirm={() => { restoreBackup(chosen, window.localStorage); window.location.reload(); }} onCancel={() => setChosen(null)} />
-      )}
-    </section>
   );
 }
 

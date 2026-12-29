@@ -424,3 +424,9 @@
 468|Loka Logi Options+
 469|Logi Options+ yfirskrifar hnappana þína.
 470|Ekki tókst að loka Logi Options+.
+471|Mús
+472|Lyklaborð
+473|Stillingar forrits
+474|Öryggisafrit endurheimt.
+475|Lyklaborð ekki tengt: eigin stillingar þess voru ekki vistaðar.
+476|Lyklaborð ekki tengt: eigin stillingar þess voru ekki endurheimtar.

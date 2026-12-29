@@ -468,3 +468,9 @@
 468|Quit Logi Options+
 469|Logi Options+ is overriding your buttons.
 470|Could not quit Logi Options+.
+471|Mouse
+472|Keyboard
+473|App settings
+474|Backup restored.
+475|Keyboard not connected: the settings it keeps itself were not saved.
+476|Keyboard not connected: the settings it keeps itself were not restored.

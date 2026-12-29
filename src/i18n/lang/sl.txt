@@ -424,3 +424,9 @@
 468|Zapri Logi Options+
 469|Logi Options+ prepisuje vaše gumbe.
 470|Logi Options+ ni bilo mogoče zapreti.
+471|Miška
+472|Tipkovnica
+473|Nastavitve aplikacije
+474|Varnostna kopija je obnovljena.
+475|Tipkovnica ni povezana: njene lastne nastavitve niso bile shranjene.
+476|Tipkovnica ni povezana: njene lastne nastavitve niso bile obnovljene.

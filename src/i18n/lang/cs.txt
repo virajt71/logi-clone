@@ -424,3 +424,9 @@
 468|Ukončit Logi Options+
 469|Logi Options+ přepisuje vaše tlačítka.
 470|Logi Options+ se nepodařilo ukončit.
+471|Myš
+472|Klávesnice
+473|Nastavení aplikace
+474|Záloha byla obnovena.
+475|Klávesnice není připojena: nastavení uložená v ní se neuložila.
+476|Klávesnice není připojena: nastavení uložená v ní se neobnovila.

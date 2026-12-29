@@ -424,3 +424,9 @@
 468|Thoát Logi Options+
 469|Logi Options+ đang ghi đè các nút của bạn.
 470|Không thể thoát Logi Options+.
+471|Chuột
+472|Bàn phím
+473|Cài đặt ứng dụng
+474|Đã khôi phục bản sao lưu.
+475|Chưa kết nối bàn phím: các cài đặt lưu trên bàn phím chưa được lưu.
+476|Chưa kết nối bàn phím: các cài đặt lưu trên bàn phím chưa được khôi phục.

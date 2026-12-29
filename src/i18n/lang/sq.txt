@@ -424,3 +424,9 @@
 468|Mbyll Logi Options+
 469|Logi Options+ po mbishkruan butonat tuaj.
 470|Logi Options+ nuk mund të mbyllej.
+471|Miu
+472|Tastiera
+473|Cilësimet e aplikacionit
+474|Kopja rezervë u rikthye.
+475|Tastiera nuk është e lidhur: cilësimet që mban vetë nuk u ruajtën.
+476|Tastiera nuk është e lidhur: cilësimet që mban vetë nuk u rikthyen.

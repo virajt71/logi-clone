@@ -424,3 +424,9 @@
 468|Tutup Logi Options+
 469|Logi Options+ menulis ganti butang anda.
 470|Tidak dapat menutup Logi Options+.
+471|Tetikus
+472|Papan kekunci
+473|Tetapan aplikasi
+474|Sandaran dipulihkan.
+475|Papan kekunci tidak disambungkan: tetapan yang disimpannya sendiri tidak disimpan.
+476|Papan kekunci tidak disambungkan: tetapan yang disimpannya sendiri tidak dipulihkan.

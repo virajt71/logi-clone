@@ -1,30 +1,95 @@
-import { describe, expect, it } from 'vitest';
-import { readBackup, restoreBackup, writeBackup } from './backup';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { CONTROLS } from '../../shared/catalog/buttons';
+import { KEYS } from '../../shared/catalog/keyboard';
+import { useAppearance } from './appearance';
+import { PARTS, readBackup, restoreBackup, writeBackup } from './backup';
+import { DEFAULTS as BACKLIGHT, useBacklight } from './backlight';
+import { INITIAL, keyboardKeys, mouseButtons } from './buttons';
+import { usePointScroll, INITIAL as NO_POINTER } from './pointScroll';
+import { GLOBAL } from './profiles';
+import { INITIAL as NO_RING, useRing } from './ring';
 
-const storage = (items: Record<string, string>) => {
-  const map = new Map(Object.entries(items));
-  return {
-    map,
-    getItem: (k: string) => map.get(k) ?? null,
-    setItem: (k: string, v: string) => void map.set(k, v),
-    removeItem: (k: string) => void map.delete(k)
-  };
+const reset = () => {
+  mouseButtons.use.setState(INITIAL);
+  keyboardKeys.use.setState(INITIAL);
+  usePointScroll.setState(NO_POINTER);
+  useRing.setState(NO_RING);
+  useBacklight.setState(BACKLIGHT);
+  useAppearance.setState({ theme: 'graphite', mine: [], view: 'cards', draft: null });
 };
-const saved = (state: object) => JSON.stringify({ state, version: 1 });
+const saved = (options = {}) => JSON.parse(writeBackup(options, new Date(0)));
+
+beforeEach(reset);
 
 describe('backup', () => {
-  it('puts back what was saved, and nothing else', () => {
-    const from = storage({ buttons: saved({ apps: ['Brave'] }), secret: 'x' });
-    const file = writeBackup(from, new Date(0));
-    expect(file).not.toContain('secret');
-    const to = storage({ 'actions-ring': saved({}), other: 'kept' });
-    restoreBackup(readBackup(file), to);
-    expect([...to.map.keys()].sort()).toEqual(['buttons', 'other']);
+  it('lists every button, key and ring slot with what it does', () => {
+    keyboardKeys.assign(GLOBAL, 'f5', { action: 'Keyboard shortcut', shortcut: 'Ctrl + Shift + A' });
+    const file = saved();
+    expect(Object.keys(file.mouse.buttons.allApplications)).toEqual(CONTROLS.map((c) => c.id));
+    expect(Object.keys(file.keyboard.keys.allApplications)).toEqual(KEYS.map((k) => k.id));
+    expect(file.keyboard.keys.allApplications.f5).toEqual({ name: 'F5', action: 'Keyboard shortcut', shortcut: 'Ctrl + Shift + A', set: true });
+    expect(file.keyboard.keys.allApplications.f1).toEqual({ name: 'F1', action: 'Brightness down' });
+    expect(file.mouse.buttons.allApplications.gesture.gestures).toEqual({ left: 'Desktop left', right: 'Desktop right', up: 'Start menu', down: 'Show/hide desktop', click: 'Task view' });
+    expect(file.actionsRing.rings[0].slots.top).toBe('Play/Pause');
+    expect(file.keyboard).not.toHaveProperty('standardFKeys');
+    expect(saved({ standardFKeys: true, osLayout: false }).keyboard).toMatchObject({ standardFKeys: true, osLayout: false });
+  });
+
+  it('puts everything back, storing only what had been chosen', () => {
+    mouseButtons.addApps(['Brave']);
+    mouseButtons.assign('Brave', 'back', { action: 'Copy' });
+    mouseButtons.assign(GLOBAL, 'thumbwheel', { action: 'Zoom in/out' });
+    usePointScroll.setState({ apps: [], profiles: { [GLOBAL]: { pointerSpeed: 70 } } });
+    useRing.setState((s) => ({ profiles: [...s.profiles, { id: 'r2', name: 'Code ring', app: 'Code', slots: ['Copy', null, null, null, null, null, null, 'Paste'] }], active: { '': 'default', Code: 'r2' }, size: 'Large' }));
+    useBacklight.setState({ duration: 12, level: 6, auto: false });
+    useAppearance.setState({ theme: 'mist', view: 'list' });
+    const text = writeBackup({}, new Date(0));
+    const before = { mouse: mouseButtons.use.getState(), pointer: usePointScroll.getState(), ring: useRing.getState(), light: useBacklight.getState() };
+    reset();
+    restoreBackup(readBackup(text), PARTS);
+    expect(mouseButtons.use.getState()).toEqual(before.mouse);
+    expect(keyboardKeys.use.getState().profiles).toEqual({});
+    expect(usePointScroll.getState()).toEqual(before.pointer);
+    expect(useRing.getState()).toEqual(before.ring);
+    expect(useBacklight.getState()).toEqual(before.light);
+    expect(useAppearance.getState()).toMatchObject({ theme: 'mist', view: 'list' });
+  });
+
+  it('replaces only the parts chosen', () => {
+    mouseButtons.assign(GLOBAL, 'back', { action: 'Copy' });
+    keyboardKeys.assign(GLOBAL, 'f1', { action: 'Calculator' });
+    const text = writeBackup({}, new Date(0));
+    reset();
+    restoreBackup(readBackup(text), ['keyboard']);
+    expect(keyboardKeys.assignmentOf(keyboardKeys.use.getState(), GLOBAL, 'f1').action).toBe('Calculator');
+    expect(mouseButtons.use.getState().profiles).toEqual({});
+  });
+
+  it('takes an edit made by hand, and leaves out what it does not know', () => {
+    const file = saved();
+    file.mouse.buttons.allApplications.back.action = 'Paste';
+    file.mouse.buttons.allApplications.forward.action = 'Format the disk';
+    file.mouse.buttons.allApplications.gesture.gestures.click = 'Copy';
+    file.mouse.buttons.allApplications.nose = { action: 'Copy' };
+    file.mouse.pointAndScroll.allApplications.pointerSpeed = 900;
+    const { mouse } = readBackup(JSON.stringify(file));
+    expect(Object.keys(mouse!.buttons.profiles[GLOBAL]!)).toEqual(['back', 'gesture']);
+    expect(mouse!.buttons.profiles[GLOBAL]!.gesture).toMatchObject({ preset: 'Custom', custom: ['Desktop left', 'Desktop right', 'Start menu', 'Show/hide desktop', 'Copy'] });
+    expect(mouse!.pointer.profiles[GLOBAL]).toEqual({ pointerSpeed: 100 });
+  });
+
+  it('still reads a file of the first form', () => {
+    const store = (state: object, version = 1) => JSON.stringify({ state, version });
+    const old = JSON.stringify({ app: 'logi-clone', version: 1, stores: { buttons: store({ apps: [], profiles: { [GLOBAL]: { back: { action: 'Lock Workstation' }, forward: { action: 'Paste' } } } }, 0) } });
+    const backup = readBackup(old);
+    expect(Object.keys(backup)).toEqual(['mouse']);
+    expect(backup.mouse!.buttons.profiles[GLOBAL]).toEqual({ forward: { action: 'Paste' } });
   });
 
   it('refuses a file that is not one', () => {
     expect(() => readBackup('{}')).toThrow();
     expect(() => readBackup('nonsense')).toThrow();
+    expect(() => readBackup(JSON.stringify({ app: 'logi-clone', version: 9, mouse: {} }))).toThrow();
     expect(() => readBackup(JSON.stringify({ app: 'logi-clone', version: 1, stores: { buttons: '5' } }))).toThrow();
   });
 });

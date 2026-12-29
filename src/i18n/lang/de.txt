@@ -424,3 +424,9 @@
 468|Logi Options+ beenden
 469|Logi Options+ überschreibt deine Tasten.
 470|Logi Options+ konnte nicht beendet werden.
+471|Maus
+472|Tastatur
+473|App-Einstellungen
+474|Sicherung wiederhergestellt.
+475|Tastatur nicht verbunden: ihre eigenen Einstellungen wurden nicht gesichert.
+476|Tastatur nicht verbunden: ihre eigenen Einstellungen wurden nicht wiederhergestellt.

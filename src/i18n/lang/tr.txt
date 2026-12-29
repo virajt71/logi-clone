@@ -424,3 +424,9 @@
 468|Logi Options+ uygulamasını kapat
 469|Logi Options+ düğmelerinizin üzerine yazıyor.
 470|Logi Options+ kapatılamadı.
+471|Fare
+472|Klavye
+473|Uygulama ayarları
+474|Yedek geri yüklendi.
+475|Klavye bağlı değil: kendi sakladığı ayarlar kaydedilmedi.
+476|Klavye bağlı değil: kendi sakladığı ayarlar geri yüklenmedi.

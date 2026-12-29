@@ -424,3 +424,9 @@
 468|Cerrar Logi Options+
 469|Logi Options+ está anulando tus botones.
 470|No se ha podido cerrar Logi Options+.
+471|Ratón
+472|Teclado
+473|Ajustes de la aplicación
+474|Copia de seguridad restaurada.
+475|Teclado no conectado: no se guardaron los ajustes que conserva él mismo.
+476|Teclado no conectado: no se restauraron los ajustes que conserva él mismo.

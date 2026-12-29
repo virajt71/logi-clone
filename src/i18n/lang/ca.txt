@@ -424,3 +424,9 @@
 468|Tanca Logi Options+
 469|Logi Options+ està substituint els vostres botons.
 470|No s'ha pogut tancar Logi Options+.
+471|Ratolí
+472|Teclat
+473|Configuració de l'aplicació
+474|S'ha restaurat la còpia de seguretat.
+475|Teclat no connectat: no s'ha desat la configuració que guarda ell mateix.
+476|Teclat no connectat: no s'ha restaurat la configuració que guarda ell mateix.

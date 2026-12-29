@@ -424,3 +424,9 @@
 468|Sulje Logi Options+
 469|Logi Options+ korvaa painikkeesi.
 470|Logi Options+ -sovellusta ei voitu sulkea.
+471|Hiiri
+472|Näppäimistö
+473|Sovelluksen asetukset
+474|Varmuuskopio palautettu.
+475|Näppäimistö ei ole yhdistetty: sen omia asetuksia ei tallennettu.
+476|Näppäimistö ei ole yhdistetty: sen omia asetuksia ei palautettu.

@@ -424,3 +424,9 @@
 468|Cau Logi Options+
 469|Mae Logi Options+ yn diystyru eich botymau.
 470|Methwyd cau Logi Options+.
+471|Llygoden
+472|Bysellfwrdd
+473|Gosodiadau'r ap
+474|Adferwyd y copi wrth gefn.
+475|Bysellfwrdd heb ei gysylltu: ni chadwyd ei osodiadau ei hun.
+476|Bysellfwrdd heb ei gysylltu: ni adferwyd ei osodiadau ei hun.

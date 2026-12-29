@@ -424,3 +424,9 @@
 468|Kilépés a Logi Options+-ból
 469|A Logi Options+ felülírja a gombjait.
 470|Nem sikerült kilépni a Logi Options+-ból.
+471|Egér
+472|Billentyűzet
+473|Alkalmazásbeállítások
+474|A biztonsági mentés visszaállítva.
+475|A billentyűzet nincs csatlakoztatva: a benne tárolt beállítások nem lettek elmentve.
+476|A billentyűzet nincs csatlakoztatva: a benne tárolt beállítások nem lettek visszaállítva.

@@ -424,3 +424,9 @@
 468|Aizvērt Logi Options+
 469|Logi Options+ pārraksta jūsu pogas.
 470|Neizdevās aizvērt Logi Options+.
+471|Pele
+472|Tastatūra
+473|Lietotnes iestatījumi
+474|Dublējums atjaunots.
+475|Tastatūra nav pievienota: tajā glabātie iestatījumi netika saglabāti.
+476|Tastatūra nav pievienota: tajā glabātie iestatījumi netika atjaunoti.

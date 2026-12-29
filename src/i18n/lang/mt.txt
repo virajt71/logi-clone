@@ -424,3 +424,9 @@
 468|Agħlaq Logi Options+
 469|Logi Options+ qed jikteb fuq il-buttuni tiegħek.
 470|Logi Options+ ma setax jingħalaq.
+471|Maws
+472|Tastiera
+473|Settings tal-app
+474|Il-backup ġie rrestawrat.
+475|It-tastiera mhix imqabbda: is-settings li żżomm hi ma ġewx issejvjati.
+476|It-tastiera mhix imqabbda: is-settings li żżomm hi ma ġewx irrestawrati.

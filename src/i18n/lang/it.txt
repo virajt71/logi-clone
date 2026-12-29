@@ -424,3 +424,9 @@
 468|Chiudi Logi Options+
 469|Logi Options+ sta sovrascrivendo i tuoi pulsanti.
 470|Impossibile chiudere Logi Options+.
+471|Mouse
+472|Tastiera
+473|Impostazioni dell'app
+474|Backup ripristinato.
+475|Tastiera non collegata: le impostazioni che conserva non sono state salvate.
+476|Tastiera non collegata: le impostazioni che conserva non sono state ripristinate.

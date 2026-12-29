@@ -424,3 +424,9 @@
 468|Uždaryti „Logi Options+“
 469|„Logi Options+“ perrašo jūsų mygtukus.
 470|Nepavyko uždaryti „Logi Options+“.
+471|Pelė
+472|Klaviatūra
+473|Programos nuostatos
+474|Atsarginė kopija atkurta.
+475|Klaviatūra neprijungta: joje saugomos nuostatos neįrašytos.
+476|Klaviatūra neprijungta: joje saugomos nuostatos neatkurtos.

@@ -424,3 +424,9 @@
 468|Zamknij Logi Options+
 469|Logi Options+ zastępuje ustawienia przycisków.
 470|Nie udało się zamknąć Logi Options+.
+471|Mysz
+472|Klawiatura
+473|Ustawienia aplikacji
+474|Kopia zapasowa przywrócona.
+475|Klawiatura nie jest podłączona: jej własnych ustawień nie zapisano.
+476|Klawiatura nie jest podłączona: jej własnych ustawień nie przywrócono.

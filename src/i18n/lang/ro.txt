@@ -424,3 +424,9 @@
 468|Închide Logi Options+
 469|Logi Options+ vă suprascrie butoanele.
 470|Logi Options+ nu a putut fi închis.
+471|Mouse
+472|Tastatură
+473|Setările aplicației
+474|Copia de rezervă a fost restaurată.
+475|Tastatura nu este conectată: setările păstrate de ea nu au fost salvate.
+476|Tastatura nu este conectată: setările păstrate de ea nu au fost restaurate.

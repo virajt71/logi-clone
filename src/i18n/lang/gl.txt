@@ -424,3 +424,9 @@
 468|Saír de Logi Options+
 469|Logi Options+ está substituíndo os seus botóns.
 470|Non foi posible saír de Logi Options+.
+471|Rato
+472|Teclado
+473|Axustes da aplicación
+474|Restaurouse a copia de seguranza.
+475|Teclado non conectado: non se gardaron os axustes que conserva el mesmo.
+476|Teclado non conectado: non se restauraron os axustes que conserva el mesmo.

@@ -424,3 +424,9 @@
 468|Logi Options+ afsluiten
 469|Logi Options+ overschrijft je knoppen.
 470|Kan Logi Options+ niet afsluiten.
+471|Muis
+472|Toetsenbord
+473|App-instellingen
+474|Back-up teruggezet.
+475|Toetsenbord niet verbonden: de instellingen die het zelf bewaart zijn niet opgeslagen.
+476|Toetsenbord niet verbonden: de instellingen die het zelf bewaart zijn niet teruggezet.

@@ -424,3 +424,9 @@
 468|Afslut Logi Options+
 469|Logi Options+ tilsidesætter dine knapper.
 470|Logi Options+ kunne ikke afsluttes.
+471|Mus
+472|Tastatur
+473|Appindstillinger
+474|Sikkerhedskopien er gendannet.
+475|Tastaturet er ikke tilsluttet: dets egne indstillinger blev ikke gemt.
+476|Tastaturet er ikke tilsluttet: dets egne indstillinger blev ikke gendannet.

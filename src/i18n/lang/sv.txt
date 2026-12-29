@@ -424,3 +424,9 @@
 468|Avsluta Logi Options+
 469|Logi Options+ skriver över dina knappar.
 470|Det gick inte att avsluta Logi Options+.
+471|Mus
+472|Tangentbord
+473|Appinställningar
+474|Säkerhetskopian har återställts.
+475|Tangentbordet är inte anslutet: dess egna inställningar sparades inte.
+476|Tangentbordet är inte anslutet: dess egna inställningar återställdes inte.
