@@ -421,3 +421,6 @@
 465|Cambia solo dove passa il puntatore
 466|Trascina uno schermo, o fai clic per ruotarlo
 467|Gli schermi torneranno da soli tra {n} secondi.
+468|Chiudi Logi Options+
+469|Logi Options+ sta sovrascrivendo i tuoi pulsanti.
+470|Impossibile chiudere Logi Options+.

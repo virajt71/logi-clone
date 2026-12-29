@@ -421,3 +421,6 @@
 465|Yalnızca imlecin geçtiği yer değişir
 466|Taşımak için ekranı sürükleyin, döndürmek için tıklayın
 467|Ekranlar {n} saniye içinde kendiliğinden eski haline döner.
+468|Logi Options+ uygulamasını kapat
+469|Logi Options+ düğmelerinizin üzerine yazıyor.
+470|Logi Options+ kapatılamadı.

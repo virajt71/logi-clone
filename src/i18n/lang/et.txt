@@ -421,3 +421,6 @@
 465|Muutub ainult kursori ülemineku koht
 466|Liigutamiseks lohista ekraani, pööramiseks klõpsa
 467|Ekraanid taastuvad ise {n} sekundi pärast.
+468|Sule Logi Options+
+469|Logi Options+ kirjutab teie nupud üle.
+470|Logi Options+ sulgemine ebaõnnestus.

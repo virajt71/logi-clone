@@ -421,3 +421,6 @@
 465|Hanya mengubah tempat penuding melintas
 466|Seret skrin untuk mengalihnya, atau klik untuk memutarnya
 467|Skrin akan kembali sendiri dalam {n} saat.
+468|Tutup Logi Options+
+469|Logi Options+ menulis ganti butang anda.
+470|Tidak dapat menutup Logi Options+.

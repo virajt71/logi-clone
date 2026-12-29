@@ -421,3 +421,6 @@
 465|Muuttaa vain, mistä osoitin siirtyy
 466|Siirrä näyttöä vetämällä tai käännä napsauttamalla
 467|Näytöt palautuvat itsestään {n} sekunnin kuluttua.
+468|Sulje Logi Options+
+469|Logi Options+ korvaa painikkeesi.
+470|Logi Options+ -sovellusta ei voitu sulkea.

@@ -421,3 +421,6 @@
 465|Breytir aðeins hvar bendillinn fer yfir
 466|Dragðu skjá til að færa hann eða smelltu til að snúa
 467|Skjáirnir fara sjálfir til baka eftir {n} sekúndur.
+468|Loka Logi Options+
+469|Logi Options+ yfirskrifar hnappana þína.
+470|Ekki tókst að loka Logi Options+.

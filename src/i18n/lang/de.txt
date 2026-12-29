@@ -421,3 +421,6 @@
 465|Ändert nur, wo der Zeiger wechselt
 466|Bildschirm zum Verschieben ziehen, zum Drehen anklicken
 467|Die Bildschirme springen in {n} Sekunden von selbst zurück.
+468|Logi Options+ beenden
+469|Logi Options+ überschreibt deine Tasten.
+470|Logi Options+ konnte nicht beendet werden.

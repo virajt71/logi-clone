@@ -421,3 +421,6 @@
 465|Zmienia tylko miejsce przejścia wskaźnika
 466|Przeciągnij ekran lub kliknij, aby go obrócić
 467|Ekrany same wrócą za {n} s.
+468|Zamknij Logi Options+
+469|Logi Options+ zastępuje ustawienia przycisków.
+470|Nie udało się zamknąć Logi Options+.

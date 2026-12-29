@@ -421,3 +421,6 @@
 465|Change seulement l'endroit où passe le pointeur
 466|Faites glisser un écran, ou cliquez pour le tourner
 467|Les écrans reviendront d'eux-mêmes dans {n} secondes.
+468|Quitter Logi Options+
+469|Logi Options+ remplace les réglages de vos boutons.
+470|Impossible de quitter Logi Options+.

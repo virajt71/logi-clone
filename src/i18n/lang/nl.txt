@@ -421,3 +421,6 @@
 465|Wijzigt alleen waar de aanwijzer oversteekt
 466|Sleep een scherm, of klik om het te draaien
 467|De schermen gaan over {n} seconden vanzelf terug.
+468|Logi Options+ afsluiten
+469|Logi Options+ overschrijft je knoppen.
+470|Kan Logi Options+ niet afsluiten.

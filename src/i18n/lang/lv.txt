@@ -421,3 +421,6 @@
 465|Mainās tikai rādītāja pārejas vieta
 466|Velciet ekrānu vai noklikšķiniet, lai to pagrieztu
 467|Ekrāni paši atgriezīsies pēc {n} s.
+468|Aizvērt Logi Options+
+469|Logi Options+ pārraksta jūsu pogas.
+470|Neizdevās aizvērt Logi Options+.

@@ -32,6 +32,7 @@ import { WINDOW_CHANNELS, WINDOW_SIZE } from '../shared/window';
 import { APPS_CHANNELS } from '../shared/apps';
 import { appFromFile, listApps, windowNames } from './platform/linux/apps';
 import { programId, programNames, startEntries, startMenuDirs } from './platform/windows/apps';
+import { optionsPlusRunning, quitOptionsPlus } from './platform/windows/options-plus';
 import type { AppInfo } from '../shared/apps';
 import { APP_ICON, APP_NAME, createTray } from './tray';
 import { raiseWindows, unloadRaise } from './platform/linux/raise';
@@ -102,6 +103,7 @@ function createWindow(engine: FlowEngine): BrowserWindow {
   win.webContents.on('render-process-gone', (_e, details) => console.error(`[window] renderer gone: ${details.reason}`));
   ipcMain.handle(WINDOW_CHANNELS.minimize, () => win.minimize());
   ipcMain.handle(WINDOW_CHANNELS.close, () => win.close());
+  ipcMain.handle(WINDOW_CHANNELS.conflict, () => (isWindows ? optionsPlusRunning() : false));
 
   engine.subscribe((s) => {
     if (!win.isDestroyed()) win.webContents.send(FLOW_CHANNELS.snapshot, s);
@@ -170,6 +172,12 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
     if (!settings || typeof settings !== 'object') return;
     writeSaved(app.getPath('userData'), settings as SavedSettings);
     use(settings as SavedSettings);
+  });
+  ipcMain.handle(WINDOW_CHANNELS.quitConflict, async () => {
+    if (!isWindows || !(await quitOptionsPlus())) return false;
+    // Options+ wrote over the devices, and the helper only writes what changed: a new one writes it all.
+    helper.restart();
+    return true;
   });
   // Last run's settings, so that the mouse does not wait for the page to load.
   use(readSaved(app.getPath('userData')));

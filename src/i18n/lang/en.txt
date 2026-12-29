@@ -465,3 +465,6 @@
 465|Changes only where the pointer crosses
 466|Drag a screen to move it, or click it to turn it
 467|The screens go back by themselves in {n} seconds.
+468|Quit Logi Options+
+469|Logi Options+ is overriding your buttons.
+470|Could not quit Logi Options+.

@@ -32,6 +32,16 @@ describe('DeviceHelper', () => {
     await vi.waitFor(() => expect(ring.mock.calls.length).toBeGreaterThanOrEqual(2), { timeout: 8000, interval: 100 });
   }, 10_000);
 
+  it('starts afresh when asked to, and writes the configuration again', async () => {
+    const ring = vi.fn();
+    helper = new DeviceHelper(process.execPath, ring, ['-e', FAKE]);
+    helper.apply({ mouse: {}, keyboard: {} });
+    helper.start();
+    await vi.waitFor(() => expect(ring).toHaveBeenCalledTimes(1), { timeout: 5000 });
+    helper.restart();
+    await vi.waitFor(() => expect(ring).toHaveBeenCalledTimes(2), { timeout: 8000, interval: 100 });
+  }, 10_000);
+
   it('is gone once disposed, even one that ignores its closing input', async () => {
     const stubborn = `console.log('{"type":"ring"}'); setInterval(() => {}, 1000);`;
     const ring = vi.fn();

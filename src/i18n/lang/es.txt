@@ -421,3 +421,6 @@
 465|Solo cambia por dónde cruza el puntero
 466|Arrastra una pantalla o haz clic para girarla
 467|Las pantallas volverán solas en {n} segundos.
+468|Cerrar Logi Options+
+469|Logi Options+ está anulando tus botones.
+470|No se ha podido cerrar Logi Options+.

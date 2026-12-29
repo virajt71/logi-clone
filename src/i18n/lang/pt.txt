@@ -421,3 +421,6 @@
 465|Altera apenas por onde o ponteiro atravessa
 466|Arraste um ecrã para o mover, ou clique para o rodar
 467|Os ecrãs voltam sozinhos dentro de {n} segundos.
+468|Fechar o Logi Options+
+469|O Logi Options+ está substituindo seus botões.
+470|Não foi possível fechar o Logi Options+.

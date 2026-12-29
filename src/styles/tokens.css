@@ -195,6 +195,8 @@ button.menu-button { border: 1px solid var(--raised); background: var(--bg-app);
 .backup-buttons { display: flex; gap: 8px; }
 .backup-buttons button { flex: 1; }
 .menu-list button { flex: none; }
+/* Along the foot of the window, under a toast when both show. */
+.chip-warning.conflict { position: fixed; z-index: 6; left: 50%; bottom: 8px; transform: translateX(-50%); white-space: nowrap; align-items: center; gap: 12px; padding: 4px 4px 4px 14px; }
 .toast { position: fixed; z-index: 7; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 48px); padding: 8px 8px 8px 18px; border-radius: 24px; background: var(--text-primary); color: var(--bg-app); font-weight: 500; }
 .toast span { padding-right: 8px; }
 .toast button { min-height: 32px; background: var(--bg-app); }

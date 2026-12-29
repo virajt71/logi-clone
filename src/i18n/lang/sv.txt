@@ -421,3 +421,6 @@
 465|Ändrar bara var pekaren korsar
 466|Dra en skärm för att flytta den, eller klicka för att rotera
 467|Skärmarna går tillbaka av sig själva om {n} sekunder.
+468|Avsluta Logi Options+
+469|Logi Options+ skriver över dina knappar.
+470|Det gick inte att avsluta Logi Options+.

@@ -421,3 +421,6 @@
 465|Keičiasi tik žymeklio perėjimo vieta
 466|Vilkite ekraną arba spustelėkite, kad pasuktumėte
 467|Ekranai patys grįš po {n} s.
+468|Uždaryti „Logi Options+“
+469|„Logi Options+“ perrašo jūsų mygtukus.
+470|Nepavyko uždaryti „Logi Options+“.

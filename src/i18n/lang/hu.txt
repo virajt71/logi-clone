@@ -421,3 +421,6 @@
 465|Csak a mutató átlépési helye változik
 466|Húzza a képernyőt, vagy kattintson rá az elforgatáshoz
 467|A képernyők {n} másodperc múlva maguktól visszaállnak.
+468|Kilépés a Logi Options+-ból
+469|A Logi Options+ felülírja a gombjait.
+470|Nem sikerült kilépni a Logi Options+-ból.

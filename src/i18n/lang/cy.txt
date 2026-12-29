@@ -421,3 +421,6 @@
 465|Yn newid dim ond lle mae'r pwyntydd yn croesi
 466|Llusgwch sgrin i'w symud, neu cliciwch i'w throi
 467|Bydd y sgriniau'n mynd yn ôl eu hunain mewn {n} eiliad.
+468|Cau Logi Options+
+469|Mae Logi Options+ yn diystyru eich botymau.
+470|Methwyd cau Logi Options+.

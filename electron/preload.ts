@@ -29,6 +29,8 @@ const CH = {
   ringImport: 'ring:open-profile',
   minimize: 'window:minimize',
   close: 'window:close',
+  conflict: 'window:conflict',
+  quitConflict: 'window:quit-conflict',
   appsList: 'apps:list',
   appsPick: 'apps:pick',
   deviceApply: 'device:apply',
@@ -83,7 +85,9 @@ contextBridge.exposeInMainWorld('ringBridge', ring);
 
 const windowBridge: WindowBridge = {
   minimize: () => ipcRenderer.invoke(CH.minimize),
-  close: () => ipcRenderer.invoke(CH.close)
+  close: () => ipcRenderer.invoke(CH.close),
+  conflict: () => ipcRenderer.invoke(CH.conflict),
+  quitConflict: () => ipcRenderer.invoke(CH.quitConflict)
 };
 
 contextBridge.exposeInMainWorld('windowBridge', windowBridge);

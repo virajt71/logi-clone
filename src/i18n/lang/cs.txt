@@ -421,3 +421,6 @@
 465|Změní se jen místo přechodu ukazatele
 466|Přetáhněte obrazovku, nebo na ni klikněte a otočte ji
 467|Obrazovky se samy vrátí za {n} s.
+468|Ukončit Logi Options+
+469|Logi Options+ přepisuje vaše tlačítka.
+470|Logi Options+ se nepodařilo ukončit.

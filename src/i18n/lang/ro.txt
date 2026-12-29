@@ -421,3 +421,6 @@
 465|Schimbă doar locul pe unde trece cursorul
 466|Trageți un ecran sau faceți clic pentru a-l roti
 467|Ecranele revin singure în {n} secunde.
+468|Închide Logi Options+
+469|Logi Options+ vă suprascrie butoanele.
+470|Logi Options+ nu a putut fi închis.

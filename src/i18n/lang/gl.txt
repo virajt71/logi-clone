@@ -421,3 +421,6 @@
 465|Só cambia por onde cruza o punteiro
 466|Arrastra unha pantalla ou preme nela para xirala
 467|As pantallas volverán soas en {n} segundos.
+468|Saír de Logi Options+
+469|Logi Options+ está substituíndo os seus botóns.
+470|Non foi posible saír de Logi Options+.

@@ -421,3 +421,6 @@
 465|Chỉ thay đổi nơi con trỏ đi qua
 466|Kéo màn hình để di chuyển, hoặc bấm để xoay
 467|Màn hình sẽ tự trở lại sau {n} giây.
+468|Thoát Logi Options+
+469|Logi Options+ đang ghi đè các nút của bạn.
+470|Không thể thoát Logi Options+.

@@ -421,3 +421,6 @@
 465|Ændrer kun, hvor markøren krydser
 466|Træk en skærm for at flytte den, eller klik for at dreje den
 467|Skærmene går selv tilbage om {n} sekunder.
+468|Afslut Logi Options+
+469|Logi Options+ tilsidesætter dine knapper.
+470|Logi Options+ kunne ikke afsluttes.

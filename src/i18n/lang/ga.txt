@@ -421,3 +421,6 @@
 465|Ní athraíonn sé ach an áit a dtrasnaíonn an pointeoir
 466|Tarraing scáileán chun é a bhogadh, nó cliceáil chun é a chasadh
 467|Rachaidh na scáileáin ar ais astu féin i gceann {n} soicind.
+468|Scoir Logi Options+
+469|Tá Logi Options+ ag sárú do chnaipí.
+470|Níorbh fhéidir Logi Options+ a scor.

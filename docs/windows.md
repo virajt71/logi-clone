@@ -45,7 +45,8 @@ Options+ talks to the same devices over the same protocol and writes its own set
 a few seconds after the mouse reconnected, Options+ rewrote which buttons report movement and the wheel's direction,
 over what this app had set. With `logioptionsplus_agent.exe` closed, the settings stayed. Quit it while using this
 app (Task Manager, or `Stop-Process -Name logioptionsplus_agent`); it comes back at the next sign-in. Its
-`appbroker` and `updater` run with more rights and can stay. The app never stops another program itself.
+`appbroker` and `updater` run with more rights and can stay. While the agent runs, the app offers a button at the foot of its window that ends it and writes the settings again;
+it never does so by itself.
 
 ## Tried on hardware
 

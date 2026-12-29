@@ -421,3 +421,6 @@
 465|Jibdel biss fejn jaqsam il-pointer
 466|Kaxkar skrin biex iċċaqalqu, jew ikklikkja biex iddawru
 467|L-iskrins imorru lura waħedhom fi {n} sekondi.
+468|Agħlaq Logi Options+
+469|Logi Options+ qed jikteb fuq il-buttuni tiegħek.
+470|Logi Options+ ma setax jingħalaq.

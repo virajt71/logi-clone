@@ -421,3 +421,6 @@
 465|Ndryshon vetëm ku kalon treguesi
 466|Tërhiq një ekran për ta lëvizur, ose kliko për ta rrotulluar
 467|Ekranet kthehen vetë pas {n} sekondash.
+468|Mbyll Logi Options+
+469|Logi Options+ po mbishkruan butonat tuaj.
+470|Logi Options+ nuk mund të mbyllej.

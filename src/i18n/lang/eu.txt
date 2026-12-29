@@ -421,3 +421,6 @@
 465|Erakuslea non igarotzen den baino ez da aldatzen
 466|Arrastatu pantaila bat, edo egin klik biratzeko
 467|Pantailak berez itzuliko dira {n} segundotan.
+468|Itxi Logi Options+
+469|Logi Options+ zure botoiak gainidazten ari da.
+470|Ezin izan da Logi Options+ itxi.

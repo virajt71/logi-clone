@@ -92,6 +92,12 @@ export class DeviceHelper {
     this.send();
   }
 
+  /** Ends the helper; a new one starts shortly and writes every setting again. */
+  restart(): void {
+    this.delay = FIRST_DELAY;
+    void stopChild(this.child);
+  }
+
   apply(config: HelperConfig): void {
     this.config = config;
     this.send();

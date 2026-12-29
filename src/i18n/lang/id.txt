@@ -421,3 +421,6 @@
 465|Hanya mengubah tempat penunjuk menyeberang
 466|Seret layar untuk memindahkan, atau klik untuk memutar
 467|Layar akan kembali sendiri dalam {n} detik.
+468|Tutup Logi Options+
+469|Logi Options+ menimpa tombol Anda.
+470|Tidak dapat menutup Logi Options+.

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ConflictWarning } from './components/ConflictWarning';
 import { ToastHost } from './components/Toast';
 import { refreshApps } from './store/apps';
 import { useRingShortcut } from './store/ringShortcut';
@@ -17,6 +18,7 @@ export function App() {
   return (
     <>
       {pairing ? <FlowScreen /> : home ? <HomeScreen /> : <SectionScreen />}
+      <ConflictWarning />
       <ToastHost />
     </>
   );

@@ -421,3 +421,6 @@
 465|Mijenja samo gdje pokazivač prelazi
 466|Povucite zaslon ili kliknite da ga okrenete
 467|Zasloni će se sami vratiti za {n} s.
+468|Zatvori Logi Options+
+469|Logi Options+ preuzima vaše tipke.
+470|Nije moguće zatvoriti Logi Options+.
