@@ -61,3 +61,20 @@ also sends `{t:"return", units}`; the receiver switches those back to the sender
 announced by `moved`.
 
 Later feature messages (input crossing, clipboard, files) are added as new `t` values after `ready`.
+
+## Sharing what is copied
+`caps` includes `"share"`. Once connected, the host sends `{t:"share-ready"}` and the guest opens a second WebSocket to
+the same port at path `/share`, checking the certificate. It is accepted only from a paired, connected computer. Both
+sides use it in both directions.
+
+Control messages are JSON text, with `n` numbering the sender's transfers:
+
+- `{t:"offer", n, kind, total, count}`, `kind` one of `text` (UTF-8), `image` (PNG), `files`.
+- `{t:"entries", n, entries:[{path, size, dir}]}`, in batches. Paths are relative, with `/`, a folder before its content.
+- Binary messages: 4 bytes of `n` (big-endian), then a piece of the current file, in the order listed.
+- `{t:"end", n, i, sha256}` after each file, `{t:"done", n}` after the last.
+- `{t:"refuse", n, reason}` from the receiver; `{t:"cancel", n, incoming}` from either side.
+
+The receiver refuses names that could leave its folder or that some system cannot write, checks free space, and removes
+partial data.
+

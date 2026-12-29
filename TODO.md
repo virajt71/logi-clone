@@ -2,6 +2,7 @@
 
 ## Try on real hardware
 
+- [ ] Copy and paste between Linux and Windows: text, a picture, files and a folder, both ways.
 - [ ] Linux: pair a device to a receiver under the narrowed udev rule.
 - [ ] Windows: check the installer's shortcuts and uninstalling.
 - [ ] Windows: thumb button, opening the ring from a mouse button, thumb wheel direction.
@@ -9,7 +10,6 @@
 
 ## Build
 
-- [ ] Flow sharing: text, pictures and files (`docs/flow-share-plan.md`, steps 2 to 4).
 - [ ] Run Smart Actions; today they are only saved.
 - [ ] A working "Check for update".
 - [ ] Ring shortcut, application profiles and monitor moving on desktops other than KDE.

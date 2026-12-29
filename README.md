@@ -54,6 +54,7 @@ HID++ protocol and needs no Logitech software or account.
 **Flow**
 - Push the pointer over a screen edge to move the mouse, and the keyboard with it, to another computer.
 - Move monitors, or turn them to portrait, on either computer from one screen. The change reverts unless you keep it.
+- Copy on one computer and paste on the other: text and pictures at once, files and folders when you cross over.
 
 **App**
 - 58 interface languages, 12 themes and 3 of your own, and Cards, Grid or List on the home screen.
@@ -78,6 +79,8 @@ These need **KDE Plasma** on Linux:
 | Actions Ring keyboard shortcut | Not available; buttons and keys still open the ring |
 | Flow by screen edge | Wayland: not available. X11: the pointer is polled |
 | Moving monitors | Shown, but cannot be moved |
+
+Copy and paste between computers needs **Wayland** with `wl-clipboard` (tried on KDE), or Windows.
 
 **Devices.** The screens are drawn for the **MX Master 3** and the **MX Mechanical**, and those are the two it is
 tried with. Other Logitech devices are not supported.
@@ -104,6 +107,7 @@ Optional packages:
 | --- | --- |
 | `qt6-tools` | `qdbus6`, used by the KDE features |
 | `libkscreen` | Moving monitors |
+| `wl-clipboard` | Copy and paste between computers |
 | `libnotify` | Notices |
 | `noto-fonts`, `noto-fonts-cjk` | Non-Latin interface languages |
 
@@ -168,6 +172,7 @@ Both computers need the app, on the same local network, and the devices paired t
 | Set up one application | Add it in the column on the right, then remap with it selected |
 | Open the Actions Ring | Set a button or key to "Show Actions Ring", or set a shortcut under Actions Ring settings |
 | Move or turn a monitor | Flow tab: drag it, or click it for Landscape, Portrait and Flip, then Apply and Keep |
+| Copy to the other computer | Copy, move the pointer across, paste. Flow tab > Sharing chooses what, or pauses |
 | Change language, theme, layout | The gear on the home screen |
 | Save or restore settings | The gear on the home screen, under Backup |
 
@@ -182,6 +187,9 @@ apply on another computer only where the name is the same. Flow pairing and moni
   and only after both sides confirm the same code; the code cannot be forced to match by a machine in between. A
   paired computer is trusted: it can move your devices, pointer and monitors. Remove it on both sides to revoke it.
   Protocol: [docs/flow-protocol.md](docs/flow-protocol.md).
+- **Copied things.** Text and pictures go to every paired computer as you copy them; files when you cross over. A
+  password its program marks as secret is never read. **One without the mark, such as from a web page or a document,
+  cannot be told apart and is sent**: pause sharing first. Received files are kept for a day in the settings folder.
 - **Device access (Linux).** The udev rule grants your session the receivers' HID++ interface only, not the interfaces
   that carry typing and clicks, and also grants `/dev/uinput`, which is needed to send remapped input. Any program you
   run can use `uinput` too. Bluetooth and cabled Logitech devices expose a single node, which stays open.
@@ -277,13 +285,12 @@ Small differences between systems stay where they are used, chosen by `cfg` or `
 Version 0.1.0. The full checklist is in [TODO.md](TODO.md).
 
 **Not built**
-- Sharing the clipboard and files over Flow ([plan](docs/flow-share-plan.md)).
 - Running Smart Actions: they can be created and saved, but nothing triggers them yet.
 - Updating from inside the app; "Check for update" only says to rebuild.
 - macOS and Android.
 
 **Built but not proven**
-- On Windows: receivers and USB cables, Insert/Home/End/Page remapping, sleep and resume, the tray menu.
+- On Windows: copy and paste between computers, receivers and USB cables, Insert/Home/End/Page remapping, sleep and resume, the tray menu.
 - On Linux: pairing a device to a receiver under the narrowed udev rule.
 
 ## Licence and credits

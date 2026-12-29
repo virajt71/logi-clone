@@ -1,12 +1,12 @@
 pkgname=logi-clone
 pkgver=0.1.0
-pkgrel=62
+pkgrel=63
 pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
 arch=('x86_64')
 url="file://$startdir"
 license=('MIT')
 depends=('electron43' 'systemd-libs' 'gcc-libs' 'glibc' 'dbus')
-optdepends=('libkscreen: move and turn monitors from the Flow tab on KDE' 'libnotify: notifications' 'qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma'
+optdepends=('wl-clipboard: copy and paste between computers' 'libkscreen: move and turn monitors from the Flow tab on KDE' 'libnotify: notifications' 'qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma'
             'noto-fonts: letters for the Indian and other non-Latin interface languages'
             'noto-fonts-cjk: Chinese, Japanese and Korean interface text')
 makedepends=('nodejs' 'npm' 'cargo')
