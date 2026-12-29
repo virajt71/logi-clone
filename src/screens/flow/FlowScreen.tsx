@@ -2,6 +2,7 @@ import { useEffect, useState, } from 'react';
 import { useFlow } from '../../store/flow';
 import { ArrangeScreens } from './ArrangeScreens';
 import { RemovePeer } from './RemovePeer';
+import { Sharing } from './Sharing';
 import { t } from '../../i18n';
 
 const KEYS = (
@@ -71,6 +72,7 @@ export function FlowScreen() {
   return (
     <section className="flow" aria-label="Flow">
       <div className="flow-bar">
+        <Sharing />
         <button className="power" role="switch" aria-checked={enabled} aria-label="Flow" onClick={() => setEnabled(!enabled)}><span /></button>
       </div>
       <ArrangeScreens name={snapshot.name} screens={snapshot.screens} monitors={snapshot.monitors} peers={paired} enabled={enabled} arranging={snapshot.arranging}

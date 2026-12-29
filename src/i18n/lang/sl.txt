@@ -431,3 +431,15 @@
 475|Tipkovnica ni povezana: njene lastne nastavitve niso bile shranjene.
 476|Tipkovnica ni povezana: njene lastne nastavitve niso bile obnovljene.
 477|Tudi tam pritisnite Dodaj računalnik.
+478|Skupna raba
+479|Deli, kar kopiram
+480|Slike
+481|Datoteke
+482|Gesla, označena kot skrivna, se nikoli ne pošljejo; drugih ni mogoče prepoznati.
+483|Začasno ustavi za 10 minut
+484|Nadaljuj
+485|Prejemanje od {name}
+486|Pošiljanje na {name}
+487|Datoteke od {name} so pripravljene za lepljenje
+488|Deljenje z {name} ni uspelo
+489|Uporabi, kar je poslal {name}

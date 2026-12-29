@@ -431,3 +431,15 @@
 475|Tastaturet er ikke tilsluttet: dets egne indstillinger blev ikke gemt.
 476|Tastaturet er ikke tilsluttet: dets egne indstillinger blev ikke gendannet.
 477|Tryk også på Tilføj computer der.
+478|Deling
+479|Del det, jeg kopierer
+480|Billeder
+481|Filer
+482|Adgangskoder markeret som hemmelige sendes aldrig; andre kan ikke genkendes.
+483|Sæt på pause i 10 minutter
+484|Genoptag
+485|Modtager fra {name}
+486|Sender til {name}
+487|Filer fra {name} er klar til at blive indsat
+488|Deling med {name} mislykkedes
+489|Brug det, {name} sendte

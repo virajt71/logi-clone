@@ -6,6 +6,8 @@ import type { WindowBridge } from '../shared/window';
 import type { AppsBridge } from '../shared/apps';
 import type { DeviceBridge } from '../shared/devices';
 import type { NotifyBridge } from '../shared/notify';
+import type { ShareBridge } from '../shared/share/bridge';
+import type { ShareSnapshot } from '../shared/share/types';
 
 // Sandboxed preload cannot require local files, so channel names are inlined (keep in sync with shared/flow/bridge.ts).
 const CH = {
@@ -48,7 +50,12 @@ const CH = {
   devicePairing: 'device:pairing',
   deviceBluetooth: 'device:bluetooth',
   deviceChanged: 'device:changed',
-  notifyApply: 'notify:apply'
+  notifyApply: 'notify:apply',
+  shareApply: 'share:apply',
+  shareGet: 'share:get-snapshot',
+  shareCancel: 'share:cancel',
+  shareTake: 'share:take',
+  shareSnapshot: 'share:snapshot'
 } as const;
 
 const bridge: FlowBridge = {
@@ -132,3 +139,17 @@ contextBridge.exposeInMainWorld('deviceBridge', device);
 const notify: NotifyBridge = { apply: (config) => ipcRenderer.invoke(CH.notifyApply, config) };
 
 contextBridge.exposeInMainWorld('notifyBridge', notify);
+
+const share: ShareBridge = {
+  apply: (settings) => ipcRenderer.invoke(CH.shareApply, settings),
+  getSnapshot: () => ipcRenderer.invoke(CH.shareGet),
+  cancel: (id) => ipcRenderer.invoke(CH.shareCancel, id),
+  take: () => ipcRenderer.invoke(CH.shareTake),
+  onSnapshot: (listener) => {
+    const handler = (_e: unknown, s: ShareSnapshot) => listener(s);
+    ipcRenderer.on(CH.shareSnapshot, handler);
+    return () => ipcRenderer.removeListener(CH.shareSnapshot, handler);
+  }
+};
+
+contextBridge.exposeInMainWorld('shareBridge', share);

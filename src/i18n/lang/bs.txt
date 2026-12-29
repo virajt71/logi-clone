@@ -431,3 +431,15 @@
 475|Tastatura nije povezana: postavke koje sama čuva nisu spremljene.
 476|Tastatura nije povezana: postavke koje sama čuva nisu vraćene.
 477|I tamo pritisnite Dodaj računar.
+478|Dijeljenje
+479|Dijeli ono što kopiram
+480|Slike
+481|Datoteke
+482|Lozinke označene kao tajne nikad se ne šalju; ostale se ne mogu prepoznati.
+483|Pauziraj na 10 minuta
+484|Nastavi
+485|Primanje od {name}
+486|Slanje na {name}
+487|Datoteke od {name} spremne su za lijepljenje
+488|Dijeljenje s {name} nije uspjelo
+489|Koristi ono što je {name} poslao

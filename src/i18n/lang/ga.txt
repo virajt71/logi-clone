@@ -431,3 +431,15 @@
 475|Níl an méarchlár ceangailte: níor sábháladh a shocruithe féin.
 476|Níl an méarchlár ceangailte: níor aischuireadh a shocruithe féin.
 477|Brúigh Cuir ríomhaire leis ansin freisin.
+478|Comhroinnt
+479|Comhroinn a gcóipeálaim
+480|Pictiúir
+481|Comhaid
+482|Ní sheoltar pasfhocail atá marcáilte mar rún riamh; ní féidir na cinn eile a aithint.
+483|Cuir ar sos 10 nóiméad
+484|Lean ar aghaidh
+485|Ag fáil ó {name}
+486|Ag seoladh chuig {name}
+487|Tá comhaid ó {name} réidh le greamú
+488|Theip ar chomhroinnt le {name}
+489|Úsáid ar sheol {name}

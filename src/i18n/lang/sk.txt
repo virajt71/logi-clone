@@ -431,3 +431,15 @@
 475|Klávesnica nie je pripojená: nastavenia uložené v nej sa neuložili.
 476|Klávesnica nie je pripojená: nastavenia uložené v nej sa neobnovili.
 477|Aj tam stlačte Pridať počítač.
+478|Zdieľanie
+479|Zdieľať, čo skopírujem
+480|Obrázky
+481|Súbory
+482|Heslá označené ako tajné sa nikdy neposielajú; ostatné sa nedajú rozpoznať.
+483|Pozastaviť na 10 minút
+484|Pokračovať
+485|Prijíma sa z {name}
+486|Posiela sa do {name}
+487|Súbory z {name} sa dajú prilepiť
+488|Zdieľanie s {name} zlyhalo
+489|Použiť, čo poslal {name}

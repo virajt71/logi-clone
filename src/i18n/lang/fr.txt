@@ -431,3 +431,15 @@
 475|Clavier non connecté : les réglages qu'il conserve n'ont pas été enregistrés.
 476|Clavier non connecté : les réglages qu'il conserve n'ont pas été restaurés.
 477|Appuyez aussi sur « Ajouter un ordinateur » là-bas.
+478|Partage
+479|Partager ce que je copie
+480|Images
+481|Fichiers
+482|Les mots de passe marqués comme secrets ne sont jamais envoyés ; les autres sont impossibles à reconnaître.
+483|Suspendre 10 minutes
+484|Reprendre
+485|Réception depuis {name}
+486|Envoi vers {name}
+487|Les fichiers de {name} sont prêts à coller
+488|Échec du partage avec {name}
+489|Utiliser l'envoi de {name}

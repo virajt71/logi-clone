@@ -431,3 +431,15 @@
 475|Tastatura nu este conectată: setările păstrate de ea nu au fost salvate.
 476|Tastatura nu este conectată: setările păstrate de ea nu au fost restaurate.
 477|Apăsați și acolo Adaugă computer.
+478|Partajare
+479|Partajează ce copiez
+480|Imagini
+481|Fișiere
+482|Parolele marcate ca secrete nu se trimit niciodată; celelalte nu pot fi recunoscute.
+483|Pauză 10 minute
+484|Reluați
+485|Se primește de la {name}
+486|Se trimite la {name}
+487|Fișierele de la {name} sunt gata de lipit
+488|Partajarea cu {name} a eșuat
+489|Folosește ce a trimis {name}

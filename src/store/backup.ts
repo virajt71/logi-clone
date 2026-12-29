@@ -21,6 +21,7 @@ import { DEFAULTS as POINTER, INITIAL as NO_POINTER, settingsOf, usePointScroll,
 import { GLOBAL } from './profiles';
 import { INITIAL as NO_RING, profileOf, tabOf, useRing, type RingProfile, type RingState } from './ring';
 import { describeLink, tryDescribeLink } from './ringLinks';
+import { useShare } from './share';
 import { useSmartActions, type SmartAction } from './smartActions';
 import { isColour, type Theme } from './theme';
 
@@ -41,6 +42,8 @@ export interface Backup {
     ownThemes: Theme[];
     homeView: HomeView;
     switches: Record<string, boolean>;
+    /** Which kinds of copy are shared with other computers. */
+    sharing: Record<'on' | 'text' | 'images' | 'files', boolean>;
     applications: AppInfo[];
   };
 }
@@ -119,7 +122,8 @@ export function writeFile(backup: Backup, when: Date): string {
         ownThemes: appSettings.ownThemes,
         homeView: appSettings.homeView,
         notificationsAndSwitches: appSettings.switches,
-        applications: appSettings.applications
+        applications: appSettings.applications,
+        sharing: appSettings.sharing
       }
     } : {})
   }, null, 2);
@@ -145,7 +149,8 @@ export function currentSettings(options: KeyboardOption): Backup {
       ownThemes: look.mine,
       homeView: look.view,
       switches: useAppSettings.getState(),
-      applications: useCustomApps.getState().custom
+      applications: useCustomApps.getState().custom,
+      sharing: (({ on, text, images, files }) => ({ on, text, images, files }))(useShare.getState())
     }
   };
 }
@@ -280,11 +285,13 @@ function readAppSettings(value: unknown): Backup['appSettings'] {
       ? [{ name: theme.name, bg: theme.bg, accent: theme.accent, card: isColour(theme.card) ? theme.card : null }] : [];
   }).slice(-3);
   const switches = object(v.notificationsAndSwitches);
+  const sharing = object(v.sharing);
   return {
     language: text(v.language) ? v.language : 'system',
     layout: { id: text(layout.id) ? layout.id : 'us', shape: oneOf(layout.shape, ['auto', 'ansi', 'iso'] as const, 'auto') },
     theme: text(v.theme) ? v.theme : 'graphite',
     ownThemes,
+    sharing: { on: flag(sharing.on, true), text: flag(sharing.text, true), images: flag(sharing.images, true), files: flag(sharing.files, true) },
     homeView: oneOf(v.homeView, ['cards', 'grid', 'list'] as const, 'cards'),
     switches: Object.fromEntries(Object.keys(useAppSettings.getState()).flatMap((k) => (typeof switches[k] === 'boolean' ? [[k, switches[k] as boolean]] : []))),
     applications: (Array.isArray(v.applications) ? v.applications.slice(0, 200) : []).flatMap((entry) => {
@@ -350,7 +357,8 @@ function fromVersion1(stores: Loose): Backup {
         layout: of('keyboard-layout', { id: 'us', shape: 'auto' as Shape }),
         theme: look.theme, ownThemes: look.mine, homeView: look.view,
         switches: of('app-settings', {} as Record<string, boolean>),
-        applications: of('custom-apps', { custom: [] as AppInfo[] }).custom
+        applications: of('custom-apps', { custom: [] as AppInfo[] }).custom,
+        sharing: { on: true, text: true, images: true, files: true }
       }
     } : {})
   };
@@ -382,6 +390,7 @@ export function restoreBackup(backup: Backup, parts: readonly Part[]): void {
     useKeyboardLayout.setState(app.layout);
     useAppearance.setState({ theme: app.theme, mine: app.ownThemes, view: app.homeView, draft: null });
     useAppSettings.setState(app.switches);
+    useShare.setState(app.sharing);
   }
   const mouse = chosen('mouse');
   if (mouse) {

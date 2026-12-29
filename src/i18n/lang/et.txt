@@ -431,3 +431,15 @@
 475|Klaviatuur pole ühendatud: selle enda seadeid ei salvestatud.
 476|Klaviatuur pole ühendatud: selle enda seadeid ei taastatud.
 477|Vajuta ka seal „Lisa arvuti“.
+478|Jagamine
+479|Jaga, mida kopeerin
+480|Pildid
+481|Failid
+482|Salajaseks märgitud paroole ei saadeta kunagi; teisi ei saa ära tunda.
+483|Peata 10 minutiks
+484|Jätka
+485|Vastuvõtt arvutist {name}
+486|Saatmine arvutisse {name}
+487|Failid arvutist {name} on kleepimiseks valmis
+488|Jagamine arvutiga {name} ebaõnnestus
+489|Kasuta arvutist {name} saadetut

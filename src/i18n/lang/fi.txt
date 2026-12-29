@@ -431,3 +431,15 @@
 475|Näppäimistö ei ole yhdistetty: sen omia asetuksia ei tallennettu.
 476|Näppäimistö ei ole yhdistetty: sen omia asetuksia ei palautettu.
 477|Paina sielläkin Lisää tietokone.
+478|Jakaminen
+479|Jaa kopioimani
+480|Kuvat
+481|Tiedostot
+482|Salaisiksi merkittyjä salasanoja ei koskaan lähetetä; muita ei voi tunnistaa.
+483|Keskeytä 10 minuutiksi
+484|Jatka
+485|Vastaanotetaan: {name}
+486|Lähetetään: {name}
+487|Tiedostot koneelta {name} ovat valmiina liitettäviksi
+488|Jakaminen koneen {name} kanssa epäonnistui
+489|Käytä koneen {name} lähettämää

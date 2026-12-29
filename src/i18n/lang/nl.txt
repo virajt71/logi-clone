@@ -431,3 +431,15 @@
 475|Toetsenbord niet verbonden: de instellingen die het zelf bewaart zijn niet opgeslagen.
 476|Toetsenbord niet verbonden: de instellingen die het zelf bewaart zijn niet teruggezet.
 477|Druk daar ook op Computer toevoegen.
+478|Delen
+479|Delen wat ik kopieer
+480|Afbeeldingen
+481|Bestanden
+482|Als geheim gemarkeerde wachtwoorden worden nooit verzonden; andere zijn niet te herkennen.
+483|10 minuten pauzeren
+484|Hervatten
+485|Ontvangen van {name}
+486|Verzenden naar {name}
+487|Bestanden van {name} zijn klaar om te plakken
+488|Delen met {name} is mislukt
+489|Gebruik wat {name} stuurde

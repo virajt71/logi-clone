@@ -431,3 +431,15 @@
 475|Bysellfwrdd heb ei gysylltu: ni chadwyd ei osodiadau ei hun.
 476|Bysellfwrdd heb ei gysylltu: ni adferwyd ei osodiadau ei hun.
 477|Pwyswch Ychwanegu cyfrifiadur yno hefyd.
+478|Rhannu
+479|Rhannu'r hyn a gopïaf
+480|Lluniau
+481|Ffeiliau
+482|Ni anfonir cyfrineiriau sydd wedi'u marcio'n gyfrinachol; ni ellir adnabod y lleill.
+483|Oedi am 10 munud
+484|Ailddechrau
+485|Yn derbyn o {name}
+486|Yn anfon at {name}
+487|Mae ffeiliau o {name} yn barod i'w gludo
+488|Methodd rhannu gyda {name}
+489|Defnyddio'r hyn a anfonodd {name}

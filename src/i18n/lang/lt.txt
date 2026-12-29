@@ -431,3 +431,15 @@
 475|Klaviatūra neprijungta: joje saugomos nuostatos neįrašytos.
 476|Klaviatūra neprijungta: joje saugomos nuostatos neatkurtos.
 477|Ten taip pat paspauskite „Pridėti kompiuterį“.
+478|Bendrinimas
+479|Bendrinti, ką nukopijuoju
+480|Paveikslai
+481|Failai
+482|Slaptais pažymėti slaptažodžiai niekada nesiunčiami; kitų atpažinti neįmanoma.
+483|Pristabdyti 10 minučių
+484|Tęsti
+485|Gaunama iš {name}
+486|Siunčiama į {name}
+487|Failai iš {name} paruošti įklijuoti
+488|Bendrinti su {name} nepavyko
+489|Naudoti, ką atsiuntė {name}

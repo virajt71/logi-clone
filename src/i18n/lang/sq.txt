@@ -431,3 +431,15 @@
 475|Tastiera nuk është e lidhur: cilësimet që mban vetë nuk u ruajtën.
 476|Tastiera nuk është e lidhur: cilësimet që mban vetë nuk u rikthyen.
 477|Shtyp Shto kompjuter edhe atje.
+478|Ndarja
+479|Ndaj atë që kopjoj
+480|Figura
+481|Skedarë
+482|Fjalëkalimet e shënuara si sekrete nuk dërgohen kurrë; të tjerat nuk mund të njihen.
+483|Ndalo për 10 minuta
+484|Vazhdo
+485|Po merret nga {name}
+486|Po dërgohet te {name}
+487|Skedarët nga {name} janë gati për ngjitje
+488|Ndarja me {name} dështoi
+489|Përdor atë që dërgoi {name}

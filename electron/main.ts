@@ -12,6 +12,11 @@ import { zones } from '../shared/flow/edges';
 import { FileStore } from './flow-engine/store';
 import { Arranger } from './flow-engine/arranger';
 import { monitorSystem } from './flow-engine/monitors';
+import { Sharing } from './share/sharing';
+import { WaylandClipboard } from './platform/linux/clipboard';
+import { WindowsClipboard } from './platform/windows/clipboard';
+import { SHARE_CHANNELS } from '../shared/share/bridge';
+import type { ShareSettings } from '../shared/share/types';
 import { RING_CHANNELS, ringLink } from '../shared/ring/bridge';
 import { CONTROLS } from '../shared/catalog/buttons';
 import { GLOBAL } from '../shared/catalog/profiles';
@@ -63,7 +68,7 @@ async function chosenApp(file: string): Promise<AppInfo> {
 }
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
-async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect'>): Promise<FlowEngine> {
+async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect' | 'onShareChannel' | 'onCrossed'>): Promise<FlowEngine> {
   if (process.env.FLOW_ENGINE === 'mock') return new MockFlowEngine();
   return NetworkFlowEngine.create({
     name: os.hostname(),
@@ -301,6 +306,29 @@ function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger): { reload: () => v
   return { reload: () => watch?.reload(), dispose: () => { trigger.dispose(); watch?.dispose(); } };
 }
 
+/** What is copied, shared with paired computers. It does nothing until the window says what is wanted. */
+function setUpSharing(): Sharing {
+  const sharing = new Sharing({
+    clipboard: isWindows ? new WindowsClipboard() : new WaylandClipboard(),
+    dir: path.join(app.getPath('userData'), 'shared'),
+    onSnapshot: (s) => BrowserWindow.getAllWindows().forEach((w) => { if (!w.isDestroyed()) w.webContents.send(SHARE_CHANNELS.snapshot, s); })
+  });
+  sharing.start();
+  ipcMain.handle(SHARE_CHANNELS.apply, (_e, settings: unknown) => {
+    const s = settings as Partial<ShareSettings> | null;
+    if (!s || typeof s !== 'object') return;
+    return sharing.apply({
+      on: s.on === true, text: s.text === true, images: s.images === true, files: s.files === true,
+      pausedUntil: Number.isFinite(s.pausedUntil) ? s.pausedUntil! : 0
+    });
+  });
+  ipcMain.handle(SHARE_CHANNELS.getSnapshot, () => sharing.getSnapshot());
+  ipcMain.handle(SHARE_CHANNELS.cancel, (_e, id: unknown) => { if (typeof id === 'string') sharing.cancel(id); });
+  ipcMain.handle(SHARE_CHANNELS.take, () => sharing.take());
+  app.on('will-quit', () => sharing.dispose());
+  return sharing;
+}
+
 async function start(helper: DeviceHelper, onResume: () => void): Promise<void> {
   setUpRingActions(helper);
   // Each calls the other, so the trigger is given the engine once there is one.
@@ -311,7 +339,14 @@ async function start(helper: DeviceHelper, onResume: () => void): Promise<void> 
     if (error) console.warn(`[flow] not crossed: ${error}`);
     else console.info(`[flow] crossed to the other computer in ${Date.now() - started} ms`);
   });
-  const engine = await createEngine(helper, { placePointer: (at) => placePointer(helper, at), onArrival: () => { console.info('[flow] the pointer is arriving here'); trigger.arrived(); }, onExpect: () => helper.rescan() });
+  const sharing = setUpSharing();
+  const engine = await createEngine(helper, {
+    placePointer: (at) => placePointer(helper, at),
+    onArrival: () => { console.info('[flow] the pointer is arriving here'); trigger.arrived(); },
+    onExpect: () => helper.rescan(),
+    onShareChannel: (peer, ws) => sharing.attach(peer, ws),
+    onCrossed: (peerId) => sharing.crossed(peerId)
+  });
   if (engine instanceof NetworkFlowEngine) network = engine;
   const edges = setUpEdges(engine, trigger);
   // A keyboard is passed on even when it looks away: idle, it may only be asleep.

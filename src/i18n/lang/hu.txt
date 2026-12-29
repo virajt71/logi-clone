@@ -431,3 +431,15 @@
 475|A billentyűzet nincs csatlakoztatva: a benne tárolt beállítások nem lettek elmentve.
 476|A billentyűzet nincs csatlakoztatva: a benne tárolt beállítások nem lettek visszaállítva.
 477|Ott is nyomja meg a Számítógép hozzáadása gombot.
+478|Megosztás
+479|A másoltak megosztása
+480|Képek
+481|Fájlok
+482|A titkosnak jelölt jelszavakat sosem küldjük el; a többit nem lehet felismerni.
+483|Szüneteltetés 10 percre
+484|Folytatás
+485|Fogadás innen: {name}
+486|Küldés ide: {name}
+487|A(z) {name} fájljai beilleszthetők
+488|Nem sikerült a megosztás: {name}
+489|A(z) {name} küldeményének használata

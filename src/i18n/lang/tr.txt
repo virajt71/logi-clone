@@ -431,3 +431,15 @@
 475|Klavye bağlı değil: kendi sakladığı ayarlar kaydedilmedi.
 476|Klavye bağlı değil: kendi sakladığı ayarlar geri yüklenmedi.
 477|Orada da Bilgisayar ekle'ye basın.
+478|Paylaşım
+479|Kopyaladıklarımı paylaş
+480|Resimler
+481|Dosyalar
+482|Gizli olarak işaretlenen parolalar asla gönderilmez; diğerleri anlaşılamaz.
+483|10 dakika duraklat
+484|Sürdür
+485|{name} bilgisayarından alınıyor
+486|{name} bilgisayarına gönderiliyor
+487|{name} dosyaları yapıştırılmaya hazır
+488|{name} ile paylaşım başarısız
+489|{name} bilgisayarından geleni kullan

@@ -431,3 +431,15 @@
 475|Teclado no conectado: no se guardaron los ajustes que conserva él mismo.
 476|Teclado no conectado: no se restauraron los ajustes que conserva él mismo.
 477|Pulsa también allí «Añadir ordenador».
+478|Compartir
+479|Compartir lo que copio
+480|Imágenes
+481|Archivos
+482|Las contraseñas marcadas como secretas nunca se envían; las demás no se pueden reconocer.
+483|Pausar 10 minutos
+484|Reanudar
+485|Recibiendo de {name}
+486|Enviando a {name}
+487|Los archivos de {name} están listos para pegar
+488|No se pudo compartir con {name}
+489|Usar lo que envió {name}

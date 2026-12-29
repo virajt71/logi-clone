@@ -431,3 +431,15 @@
 475|Teklatua ez dago konektatuta: berak gordetzen dituen ezarpenak ez dira gorde.
 476|Teklatua ez dago konektatuta: berak gordetzen dituen ezarpenak ez dira leheneratu.
 477|Sakatu han ere «Gehitu ordenagailua».
+478|Partekatzea
+479|Partekatu kopiatzen dudana
+480|Irudiak
+481|Fitxategiak
+482|Sekretu gisa markatutako pasahitzak ez dira inoiz bidaltzen; besteak ezin dira ezagutu.
+483|Pausatu 10 minutuz
+484|Jarraitu
+485|{name} ordenagailutik jasotzen
+486|{name} ordenagailura bidaltzen
+487|{name} ordenagailuko fitxategiak itsasteko prest
+488|Ezin izan da {name} ordenagailuarekin partekatu
+489|Erabili {name} ordenagailuak bidalitakoa

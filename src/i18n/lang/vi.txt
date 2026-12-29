@@ -431,3 +431,15 @@
 475|Chưa kết nối bàn phím: các cài đặt lưu trên bàn phím chưa được lưu.
 476|Chưa kết nối bàn phím: các cài đặt lưu trên bàn phím chưa được khôi phục.
 477|Cũng bấm Thêm máy tính ở máy đó.
+478|Chia sẻ
+479|Chia sẻ những gì tôi sao chép
+480|Hình ảnh
+481|Tệp
+482|Mật khẩu được đánh dấu bí mật không bao giờ được gửi; loại khác thì không nhận ra được.
+483|Tạm dừng 10 phút
+484|Tiếp tục
+485|Đang nhận từ {name}
+486|Đang gửi đến {name}
+487|Tệp từ {name} đã sẵn sàng để dán
+488|Không chia sẻ được với {name}
+489|Dùng nội dung {name} đã gửi

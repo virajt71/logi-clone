@@ -431,3 +431,15 @@
 475|Tastatur nicht verbunden: ihre eigenen Einstellungen wurden nicht gesichert.
 476|Tastatur nicht verbunden: ihre eigenen Einstellungen wurden nicht wiederhergestellt.
 477|Drücken Sie auch dort auf „Computer hinzufügen“.
+478|Teilen
+479|Kopiertes teilen
+480|Bilder
+481|Dateien
+482|Als geheim markierte Passwörter werden nie gesendet; andere lassen sich nicht erkennen.
+483|10 Minuten pausieren
+484|Fortsetzen
+485|Empfang von {name}
+486|Senden an {name}
+487|Dateien von {name} können eingefügt werden
+488|Teilen mit {name} fehlgeschlagen
+489|Von {name} Gesendetes verwenden

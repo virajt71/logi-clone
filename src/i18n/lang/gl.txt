@@ -431,3 +431,15 @@
 475|Teclado non conectado: non se gardaron os axustes que conserva el mesmo.
 476|Teclado non conectado: non se restauraron os axustes que conserva el mesmo.
 477|Preme tamén alí «Engadir ordenador».
+478|Compartir
+479|Compartir o que copio
+480|Imaxes
+481|Ficheiros
+482|Os contrasinais marcados como secretos nunca se envían; os demais non se poden recoñecer.
+483|Pausar 10 minutos
+484|Retomar
+485|Recibindo de {name}
+486|Enviando a {name}
+487|Os ficheiros de {name} están listos para pegar
+488|Non se puido compartir con {name}
+489|Usar o que enviou {name}

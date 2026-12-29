@@ -431,3 +431,15 @@
 475|Keyboard tidak tersambung: setelan yang disimpannya sendiri tidak ikut disimpan.
 476|Keyboard tidak tersambung: setelan yang disimpannya sendiri tidak dipulihkan.
 477|Tekan Tambah komputer di sana juga.
+478|Berbagi
+479|Bagikan yang saya salin
+480|Gambar
+481|Berkas
+482|Kata sandi yang ditandai rahasia tidak pernah dikirim; yang lain tidak bisa dikenali.
+483|Jeda 10 menit
+484|Lanjutkan
+485|Menerima dari {name}
+486|Mengirim ke {name}
+487|Berkas dari {name} siap ditempel
+488|Gagal berbagi dengan {name}
+489|Pakai kiriman {name}

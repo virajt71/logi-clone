@@ -431,3 +431,15 @@
 475|It-tastiera mhix imqabbda: is-settings li żżomm hi ma ġewx issejvjati.
 476|It-tastiera mhix imqabbda: is-settings li żżomm hi ma ġewx irrestawrati.
 477|Agħfas Żid kompjuter hemmhekk ukoll.
+478|Qsim
+479|Aqsam dak li nikkopja
+480|Stampi
+481|Fajls
+482|Il-passwords immarkati bħala sigrieti qatt ma jintbagħtu; l-oħrajn ma jistgħux jingħarfu.
+483|Waqqaf għal 10 minuti
+484|Kompli
+485|Qed tirċievi minn {name}
+486|Qed tibgħat lil {name}
+487|Il-fajls minn {name} lesti biex tippejstjahom
+488|Il-qsim ma' {name} falla
+489|Uża dak li bagħat {name}

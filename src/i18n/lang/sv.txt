@@ -431,3 +431,15 @@
 475|Tangentbordet är inte anslutet: dess egna inställningar sparades inte.
 476|Tangentbordet är inte anslutet: dess egna inställningar återställdes inte.
 477|Tryck på Lägg till dator där också.
+478|Delning
+479|Dela det jag kopierar
+480|Bilder
+481|Filer
+482|Lösenord märkta som hemliga skickas aldrig; andra går inte att känna igen.
+483|Pausa i 10 minuter
+484|Återuppta
+485|Tar emot från {name}
+486|Skickar till {name}
+487|Filer från {name} kan klistras in
+488|Delningen med {name} misslyckades
+489|Använd det {name} skickade

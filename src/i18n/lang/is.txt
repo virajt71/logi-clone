@@ -431,3 +431,15 @@
 475|Lyklaborð ekki tengt: eigin stillingar þess voru ekki vistaðar.
 476|Lyklaborð ekki tengt: eigin stillingar þess voru ekki endurheimtar.
 477|Ýttu líka á Bæta við tölvu þar.
+478|Deiling
+479|Deila því sem ég afrita
+480|Myndir
+481|Skrár
+482|Lykilorð merkt sem leynileg eru aldrei send; önnur er ekki hægt að þekkja.
+483|Gera hlé í 10 mínútur
+484|Halda áfram
+485|Tek við frá {name}
+486|Sendi til {name}
+487|Skrár frá {name} eru tilbúnar til að líma
+488|Deiling með {name} mistókst
+489|Nota það sem {name} sendi

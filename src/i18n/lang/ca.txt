@@ -431,3 +431,15 @@
 475|Teclat no connectat: no s'ha desat la configuració que guarda ell mateix.
 476|Teclat no connectat: no s'ha restaurat la configuració que guarda ell mateix.
 477|Premeu també allà «Afegeix un ordinador».
+478|Compartició
+479|Comparteix el que copio
+480|Imatges
+481|Fitxers
+482|Les contrasenyes marcades com a secretes no s'envien mai; les altres no es poden reconèixer.
+483|Posa en pausa 10 minuts
+484|Reprèn
+485|S'està rebent de {name}
+486|S'està enviant a {name}
+487|Els fitxers de {name} ja es poden enganxar
+488|No s'ha pogut compartir amb {name}
+489|Usa el que ha enviat {name}

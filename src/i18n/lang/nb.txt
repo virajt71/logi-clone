@@ -431,3 +431,15 @@
 475|Tastaturet er ikke tilkoblet: dets egne innstillinger ble ikke lagret.
 476|Tastaturet er ikke tilkoblet: dets egne innstillinger ble ikke gjenopprettet.
 477|Trykk Legg til datamaskin der også.
+478|Deling
+479|Del det jeg kopierer
+480|Bilder
+481|Filer
+482|Passord merket som hemmelige sendes aldri; andre kan ikke gjenkjennes.
+483|Sett på pause i 10 minutter
+484|Fortsett
+485|Mottar fra {name}
+486|Sender til {name}
+487|Filer fra {name} er klare til å limes inn
+488|Deling med {name} mislyktes
+489|Bruk det {name} sendte

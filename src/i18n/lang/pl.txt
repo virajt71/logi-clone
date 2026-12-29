@@ -431,3 +431,15 @@
 475|Klawiatura nie jest podłączona: jej własnych ustawień nie zapisano.
 476|Klawiatura nie jest podłączona: jej własnych ustawień nie przywrócono.
 477|Tam też naciśnij Dodaj komputer.
+478|Udostępnianie
+479|Udostępniaj to, co kopiuję
+480|Obrazy
+481|Pliki
+482|Hasła oznaczone jako tajne nigdy nie są wysyłane; innych nie da się rozpoznać.
+483|Wstrzymaj na 10 minut
+484|Wznów
+485|Odbieranie z {name}
+486|Wysyłanie do {name}
+487|Pliki z {name} są gotowe do wklejenia
+488|Udostępnianie z {name} nie powiodło się
+489|Użyj tego, co wysłał {name}

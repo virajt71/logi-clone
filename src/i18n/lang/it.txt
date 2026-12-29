@@ -431,3 +431,15 @@
 475|Tastiera non collegata: le impostazioni che conserva non sono state salvate.
 476|Tastiera non collegata: le impostazioni che conserva non sono state ripristinate.
 477|Premi «Aggiungi computer» anche lì.
+478|Condivisione
+479|Condividi ciò che copio
+480|Immagini
+481|File
+482|Le password contrassegnate come segrete non vengono mai inviate; le altre non sono riconoscibili.
+483|Sospendi per 10 minuti
+484|Riprendi
+485|Ricezione da {name}
+486|Invio a {name}
+487|I file di {name} sono pronti da incollare
+488|Condivisione con {name} non riuscita
+489|Usa ciò che ha inviato {name}

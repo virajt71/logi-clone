@@ -12,6 +12,8 @@ import { WindowControls } from './components/WindowControls';
 import { RingPopup } from './screens/popup/RingPopup';
 import { keepRingsLinked } from './store/ringLinks';
 import { keepNotificationsTold } from './store/notifications';
+import { keepSharingTold } from './store/share';
+import { ShareNotices } from './components/ShareNotices';
 import './styles/tokens.css';
 import './styles/popup.css';
 
@@ -25,6 +27,7 @@ if (popup) document.documentElement.classList.add('popup');
 else {
   keepRingsLinked();
   keepNotificationsTold();
+  keepSharingTold();
 }
 
 const dress = () => applyAppearance(document.documentElement, useAppearance.getState(), popup);
@@ -49,7 +52,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
       <InLanguage>
-        {popup ? <RingPopup /> : <><WindowControls /><App /></>}
+        {popup ? <RingPopup /> : <><WindowControls /><App /><ShareNotices /></>}
       </InLanguage>
     </ErrorBoundary>
   </StrictMode>

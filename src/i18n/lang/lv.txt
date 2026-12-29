@@ -431,3 +431,15 @@
 475|Tastatūra nav pievienota: tajā glabātie iestatījumi netika saglabāti.
 476|Tastatūra nav pievienota: tajā glabātie iestatījumi netika atjaunoti.
 477|Arī tur nospiediet “Pievienot datoru”.
+478|Koplietošana
+479|Kopīgot nokopēto
+480|Attēli
+481|Datnes
+482|Par slepenām atzīmētas paroles netiek sūtītas; citas atpazīt nevar.
+483|Pauzēt uz 10 minūtēm
+484|Atsākt
+485|Saņem no {name}
+486|Sūta uz {name}
+487|Datnes no {name} ir gatavas ielīmēšanai
+488|Kopīgošana ar {name} neizdevās
+489|Izmantot {name} atsūtīto

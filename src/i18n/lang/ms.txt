@@ -431,3 +431,15 @@
 475|Papan kekunci tidak disambungkan: tetapan yang disimpannya sendiri tidak disimpan.
 476|Papan kekunci tidak disambungkan: tetapan yang disimpannya sendiri tidak dipulihkan.
 477|Tekan Tambah komputer di sana juga.
+478|Perkongsian
+479|Kongsi apa yang saya salin
+480|Gambar
+481|Fail
+482|Kata laluan yang ditanda rahsia tidak pernah dihantar; yang lain tidak dapat dikenali.
+483|Jeda 10 minit
+484|Sambung
+485|Menerima daripada {name}
+486|Menghantar ke {name}
+487|Fail daripada {name} sedia ditampal
+488|Perkongsian dengan {name} gagal
+489|Guna kiriman {name}

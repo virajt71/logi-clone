@@ -8,6 +8,7 @@ declare global {
   interface Window {
     deviceBridge?: DeviceBridge;
     notifyBridge?: import('../shared/notify').NotifyBridge;
+    shareBridge?: import('../shared/share/bridge').ShareBridge;
     flowBridge?: FlowBridge;
     ringBridge?: RingBridge;
     windowBridge?: WindowBridge;

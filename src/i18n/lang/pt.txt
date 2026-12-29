@@ -431,3 +431,15 @@
 475|Teclado não ligado: as definições que ele próprio guarda não foram guardadas.
 476|Teclado não ligado: as definições que ele próprio guarda não foram repostas.
 477|Prima também lá em Adicionar computador.
+478|Partilha
+479|Partilhar o que copio
+480|Imagens
+481|Ficheiros
+482|As palavras-passe marcadas como secretas nunca são enviadas; as outras não se conseguem reconhecer.
+483|Pausar 10 minutos
+484|Retomar
+485|A receber de {name}
+486|A enviar para {name}
+487|Os ficheiros de {name} estão prontos a colar
+488|A partilha com {name} falhou
+489|Usar o que {name} enviou

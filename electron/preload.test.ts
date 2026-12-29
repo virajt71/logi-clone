@@ -6,6 +6,7 @@ import { DEVICE_CHANNELS } from '../shared/devices';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
 import { NOTIFY_CHANNEL } from '../shared/notify';
 import { RING_CHANNELS } from '../shared/ring/bridge';
+import { SHARE_CHANNELS } from '../shared/share/bridge';
 import { WINDOW_CHANNELS } from '../shared/window';
 
 describe('preload IPC channel contract', () => {
@@ -17,6 +18,7 @@ describe('preload IPC channel contract', () => {
     const sharedValues = [
       ...Object.values(FLOW_CHANNELS),
       ...Object.values(RING_CHANNELS),
+      ...Object.values(SHARE_CHANNELS),
       ...Object.values(WINDOW_CHANNELS),
       ...Object.values(APPS_CHANNELS),
       ...Object.values(DEVICE_CHANNELS),

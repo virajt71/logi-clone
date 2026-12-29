@@ -475,3 +475,15 @@
 475|Keyboard not connected: the settings it keeps itself were not saved.
 476|Keyboard not connected: the settings it keeps itself were not restored.
 477|Press Add computer there too.
+478|Sharing
+479|Share what I copy
+480|Pictures
+481|Files
+482|Passwords marked as secret are never sent; others can’t be recognised.
+483|Pause for 10 minutes
+484|Resume
+485|Receiving from {name}
+486|Sending to {name}
+487|Files from {name} are ready to paste
+488|Sharing with {name} failed
+489|Use what {name} sent
