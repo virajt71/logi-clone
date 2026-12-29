@@ -430,3 +430,4 @@
 474|Sicherung wiederhergestellt.
 475|Tastatur nicht verbunden: ihre eigenen Einstellungen wurden nicht gesichert.
 476|Tastatur nicht verbunden: ihre eigenen Einstellungen wurden nicht wiederhergestellt.
+477|Drücken Sie auch dort auf „Computer hinzufügen“.

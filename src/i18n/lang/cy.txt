@@ -430,3 +430,4 @@
 474|Adferwyd y copi wrth gefn.
 475|Bysellfwrdd heb ei gysylltu: ni chadwyd ei osodiadau ei hun.
 476|Bysellfwrdd heb ei gysylltu: ni adferwyd ei osodiadau ei hun.
+477|Pwyswch Ychwanegu cyfrifiadur yno hefyd.

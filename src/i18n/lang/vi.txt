@@ -430,3 +430,4 @@
 474|Đã khôi phục bản sao lưu.
 475|Chưa kết nối bàn phím: các cài đặt lưu trên bàn phím chưa được lưu.
 476|Chưa kết nối bàn phím: các cài đặt lưu trên bàn phím chưa được khôi phục.
+477|Cũng bấm Thêm máy tính ở máy đó.

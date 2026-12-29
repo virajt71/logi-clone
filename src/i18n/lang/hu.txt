@@ -430,3 +430,4 @@
 474|A biztonsági mentés visszaállítva.
 475|A billentyűzet nincs csatlakoztatva: a benne tárolt beállítások nem lettek elmentve.
 476|A billentyűzet nincs csatlakoztatva: a benne tárolt beállítások nem lettek visszaállítva.
+477|Ott is nyomja meg a Számítógép hozzáadása gombot.

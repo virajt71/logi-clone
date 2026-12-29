@@ -430,3 +430,4 @@
 474|Varnostna kopija je obnovljena.
 475|Tipkovnica ni povezana: njene lastne nastavitve niso bile shranjene.
 476|Tipkovnica ni povezana: njene lastne nastavitve niso bile obnovljene.
+477|Tudi tam pritisnite Dodaj računalnik.

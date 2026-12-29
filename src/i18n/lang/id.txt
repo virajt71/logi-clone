@@ -430,3 +430,4 @@
 474|Cadangan dipulihkan.
 475|Keyboard tidak tersambung: setelan yang disimpannya sendiri tidak ikut disimpan.
 476|Keyboard tidak tersambung: setelan yang disimpannya sendiri tidak dipulihkan.
+477|Tekan Tambah komputer di sana juga.

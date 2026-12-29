@@ -430,3 +430,4 @@
 474|Atsarginė kopija atkurta.
 475|Klaviatūra neprijungta: joje saugomos nuostatos neįrašytos.
 476|Klaviatūra neprijungta: joje saugomos nuostatos neatkurtos.
+477|Ten taip pat paspauskite „Pridėti kompiuterį“.

@@ -430,3 +430,4 @@
 474|Sigurnosna kopija je vraćena.
 475|Tipkovnica nije povezana: postavke koje sama čuva nisu spremljene.
 476|Tipkovnica nije povezana: postavke koje sama čuva nisu vraćene.
+477|I ondje pritisnite Dodaj računalo.

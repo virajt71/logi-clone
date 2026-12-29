@@ -430,3 +430,4 @@
 474|Kopja rezervë u rikthye.
 475|Tastiera nuk është e lidhur: cilësimet që mban vetë nuk u ruajtën.
 476|Tastiera nuk është e lidhur: cilësimet që mban vetë nuk u rikthyen.
+477|Shtyp Shto kompjuter edhe atje.

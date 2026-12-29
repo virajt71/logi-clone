@@ -430,3 +430,4 @@
 474|Cópia de segurança reposta.
 475|Teclado não ligado: as definições que ele próprio guarda não foram guardadas.
 476|Teclado não ligado: as definições que ele próprio guarda não foram repostas.
+477|Prima também lá em Adicionar computador.

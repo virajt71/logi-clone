@@ -430,3 +430,4 @@
 474|Varmuuskopio palautettu.
 475|Näppäimistö ei ole yhdistetty: sen omia asetuksia ei tallennettu.
 476|Näppäimistö ei ole yhdistetty: sen omia asetuksia ei palautettu.
+477|Paina sielläkin Lisää tietokone.

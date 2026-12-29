@@ -474,3 +474,4 @@
 474|Backup restored.
 475|Keyboard not connected: the settings it keeps itself were not saved.
 476|Keyboard not connected: the settings it keeps itself were not restored.
+477|Press Add computer there too.

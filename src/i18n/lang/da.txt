@@ -430,3 +430,4 @@
 474|Sikkerhedskopien er gendannet.
 475|Tastaturet er ikke tilsluttet: dets egne indstillinger blev ikke gemt.
 476|Tastaturet er ikke tilsluttet: dets egne indstillinger blev ikke gendannet.
+477|Tryk også på Tilføj computer der.

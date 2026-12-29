@@ -2,7 +2,8 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { NetworkFlowEngine } from './network';
 import { Arranger } from './arranger';
 import { MemoryStore } from './store';
-import { computeSas } from './identity';
+import { commitmentTo, computeSas, createIdentity } from './identity';
+import WebSocket from 'ws';
 import type { FlowSnapshot } from '../../shared/flow/types';
 
 const live: NetworkFlowEngine[] = [];
@@ -13,6 +14,8 @@ const keysAt = (host: number, online = true) => ({ id: 'k1', name: 'Keys', host,
 async function make(name: string, store = new MemoryStore(), extra = {}) {
   const e = await NetworkFlowEngine.create({ name, store, port: 0, enableDiscovery: false, ...extra });
   live.push(e);
+  // New computers may pair only with one that is looking.
+  if (!('quiet' in extra)) e.startDiscovery();
   return { e, store };
 }
 afterEach(() => { live.splice(0).forEach((e) => e.dispose()); });
@@ -105,6 +108,69 @@ describe('NetworkFlowEngine pairing', () => {
     imp.e.dispose();
     const imp2 = await make('A', impostorStore);
     await expect(imp2.e.connectTo('127.0.0.1', port)).rejects.toThrow(/certificate/i);
+  });
+});
+
+describe('NetworkFlowEngine pairing defences', () => {
+  // Making a certificate is slow, and the time limits below must not be spent on it.
+  let made: ReturnType<typeof createIdentity> | undefined;
+  /** A dialler written by hand, so that it can misbehave. */
+  async function stranger(port: number, id = 'stranger') {
+    const me = await (made ??= createIdentity('X'));
+    const ws = new WebSocket(`wss://127.0.0.1:${port}`, { cert: me.cert, key: me.key, rejectUnauthorized: false });
+    const got: { t: string }[] = [];
+    ws.on('message', (d) => got.push(JSON.parse(d.toString())));
+    const closed = new Promise<number>((resolve) => ws.on('close', resolve));
+    await new Promise((resolve, reject) => { ws.once('open', resolve); ws.once('error', reject); });
+    const say = (m: object) => ws.send(JSON.stringify(m));
+    return { ws, got, closed, say, hello: (extra: object) => say({ t: 'hello', v: 2, id, name: 'X', ...extra }) };
+  }
+  const nonce = 'a'.repeat(32);
+
+  it('shows a code only for the nonce that was promised before the reply', async () => {
+    const b = await make('B');
+    const s = await stranger(await listen(b.e));
+    s.hello({ commit: commitmentTo(nonce) });
+    await new Promise((r) => setTimeout(r, 200));
+    expect(b.e.getSnapshot().pairing).toBeNull();
+    // A man in the middle would pick another one here, having seen B's.
+    s.say({ t: 'reveal', nonce: 'b'.repeat(32) });
+    expect(await s.closed).toBe(4002);
+    expect(b.e.getSnapshot().pairing).toBeNull();
+  });
+
+  it('turns away a dialler that names its nonce outright', async () => {
+    const b = await make('B');
+    const s = await stranger(await listen(b.e));
+    s.hello({ nonce });
+    expect(await s.closed).toBe(4008);
+  });
+
+  it('does not ask to pair while it is not looking for computers', async () => {
+    const a = await make('A');
+    const b = await make('B', new MemoryStore(), { quiet: true });
+    await expect(a.e.connectTo('127.0.0.1', await listen(b.e))).rejects.toThrow(/Add computer/);
+    expect(b.e.getSnapshot().pairing).toBeNull();
+  });
+
+  it('closes a connection that never says who it is, and holds only a few from one place', async () => {
+    const b = await make('B', new MemoryStore(), { handshakeTimeoutMs: 1500 });
+    const port = await listen(b.e);
+    const first = await stranger(port), second = await stranger(port), third = await stranger(port);
+    expect(await third.closed).toBe(1006);
+    expect(await first.closed).toBe(4005);
+    expect(await second.closed).toBe(4005);
+  });
+
+  it('stops searching once paired', async () => {
+    const a = await make('A');
+    const b = await make('B');
+    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await connected;
+    await waitFor(b.e, (s) => s.state === 'idle');
   });
 });
 

@@ -430,3 +430,4 @@
 474|Copia de rezervă a fost restaurată.
 475|Tastatura nu este conectată: setările păstrate de ea nu au fost salvate.
 476|Tastatura nu este conectată: setările păstrate de ea nu au fost restaurate.
+477|Apăsați și acolo Adaugă computer.

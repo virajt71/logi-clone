@@ -430,3 +430,4 @@
 474|Sandaran dipulihkan.
 475|Papan kekunci tidak disambungkan: tetapan yang disimpannya sendiri tidak disimpan.
 476|Papan kekunci tidak disambungkan: tetapan yang disimpannya sendiri tidak dipulihkan.
+477|Tekan Tambah komputer di sana juga.

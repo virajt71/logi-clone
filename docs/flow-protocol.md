@@ -13,13 +13,23 @@ Beacons are unauthenticated hints; trust comes only from the pinned fingerprint 
 
 ## Session (WSS, default port 47800)
 Both sides present certificates (mutual TLS, self-signed accepted at TLS level, identity checked by fingerprint).
-1. Guest -> `{t:"hello", v:1, id, name, nonce}`; host -> `{t:"welcome", v:1, id, name, nonce}` (nonce = 16 random bytes, hex).
+1. Guest -> `{t:"hello", v:2, id, name, ...}`; host -> `{t:"welcome", v:2, id, name, nonce}` (nonce = 16 random bytes, hex).
+   A guest that has the host pinned sends `known: true` and its `nonce`. Otherwise it sends `commit`, the SHA-256 (hex)
+   of its nonce, and not the nonce.
 2. **Known peer** (id pinned with the same fp): both send `{t:"ready"}` and the link is connected. A pinned id whose fp differs closes the link (code 4003, certificate mismatch).
-3. **New peer**: both compute the same 6-digit SAS and show it; each user confirms it matches. Each sends `{t:"pair.decision", ok}`. Both ok -> both pin `{id, name, fp}` and send `ready`. Any decline, or 60 s without an answer, closes the link (4004).
-   `SAS = (first 4 bytes of SHA-256(sort([fpGuest, fpHost]).join("") + nonceGuest + nonceHost)) mod 10^6`, zero-padded. It binds both certificates and fresh nonces, so a man in the middle presents different fingerprints and the codes differ.
+3. **New peer**: only while the host is searching for computers (within 5 minutes of Add computer), else 4009. After
+   `welcome` the guest sends `{t:"reveal", nonce}`; the host closes (4002) unless it matches `commit`. Both then compute
+   the same 6-digit SAS and show it; each user confirms it matches. Each sends `{t:"pair.decision", ok}`. Both ok ->
+   both pin `{id, name, fp}` and send `ready`. Any decline, or 60 s without an answer, closes the link (4004).
+   `SAS = (first 4 bytes of SHA-256(sort([fpGuest, fpHost]).join("") + nonceGuest + nonceHost)) mod 10^6`, zero-padded.
+   It binds both certificates and nonces neither side could choose after seeing the other's: the host picks its nonce
+   having seen only a promise of the guest's. So a man in the middle cannot search for nonces that make two codes agree.
+   A version that sends a new peer's `nonce` outright is refused (4008): it has to be updated.
+
+The host holds at most 8 incoming connections, 2 from one address, and closes one that has not said who it is in 10 s.
 4. Keepalive: `{t:"ping"}` every 1 s, close after 8 s without any message. Unknown fields and unknown `t` are ignored.
 
-`hello` also carries `known: true` when the guest has the host pinned; a host that does not know the guest then closes
+A host that does not know a guest saying `known: true` closes
 with 4006 instead of asking to pair.
 
 ## Reconnecting

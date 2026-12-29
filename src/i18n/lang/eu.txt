@@ -430,3 +430,4 @@
 474|Babeskopia leheneratu da.
 475|Teklatua ez dago konektatuta: berak gordetzen dituen ezarpenak ez dira gorde.
 476|Teklatua ez dago konektatuta: berak gordetzen dituen ezarpenak ez dira leheneratu.
+477|Sakatu han ere «Gehitu ordenagailua».

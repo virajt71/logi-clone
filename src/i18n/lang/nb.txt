@@ -430,3 +430,4 @@
 474|Sikkerhetskopien er gjenopprettet.
 475|Tastaturet er ikke tilkoblet: dets egne innstillinger ble ikke lagret.
 476|Tastaturet er ikke tilkoblet: dets egne innstillinger ble ikke gjenopprettet.
+477|Trykk Legg til datamaskin der også.

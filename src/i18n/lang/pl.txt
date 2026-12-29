@@ -430,3 +430,4 @@
 474|Kopia zapasowa przywrócona.
 475|Klawiatura nie jest podłączona: jej własnych ustawień nie zapisano.
 476|Klawiatura nie jest podłączona: jej własnych ustawień nie przywrócono.
+477|Tam też naciśnij Dodaj komputer.

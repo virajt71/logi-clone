@@ -430,3 +430,4 @@
 474|Záloha bola obnovená.
 475|Klávesnica nie je pripojená: nastavenia uložené v nej sa neuložili.
 476|Klávesnica nie je pripojená: nastavenia uložené v nej sa neobnovili.
+477|Aj tam stlačte Pridať počítač.

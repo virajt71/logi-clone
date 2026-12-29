@@ -29,6 +29,9 @@ export async function createIdentity(name: string): Promise<Identity> {
   return { id, name, cert: pems.cert, key: pems.private, fp: fingerprintOfPem(pems.cert) };
 }
 
+/** What the dialling computer sends in place of its nonce, until the other has sent its own. */
+export const commitmentTo = (nonce: string) => crypto.createHash('sha256').update(nonce).digest('hex');
+
 /** 6-digit short authentication string; see docs/flow-protocol.md. */
 export function computeSas(fpA: string, fpB: string, nonceGuest: string, nonceHost: string): string {
   const fps = [fpA, fpB].sort().join('');

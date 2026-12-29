@@ -430,3 +430,4 @@
 474|Restaurouse a copia de seguranza.
 475|Teclado non conectado: non se gardaron os axustes que conserva el mesmo.
 476|Teclado non conectado: non se restauraron os axustes que conserva el mesmo.
+477|Preme tamén alí «Engadir ordenador».

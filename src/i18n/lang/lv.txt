@@ -430,3 +430,4 @@
 474|Dublējums atjaunots.
 475|Tastatūra nav pievienota: tajā glabātie iestatījumi netika saglabāti.
 476|Tastatūra nav pievienota: tajā glabātie iestatījumi netika atjaunoti.
+477|Arī tur nospiediet “Pievienot datoru”.

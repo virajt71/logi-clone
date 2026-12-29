@@ -17,7 +17,7 @@ import {
 } from '../../shared/flow/types';
 import { parseDisplays, type Display, type Point } from '../../shared/flow/layout';
 import { Discovery, type Sighting } from './discovery';
-import { computeSas, createIdentity, fingerprintOfDer, type Identity } from './identity';
+import { computeSas, commitmentTo, createIdentity, fingerprintOfDer, type Identity } from './identity';
 import type { FlowStore, Layout, PinnedPeer } from './store';
 import type { Arranger } from './arranger';
 import { parseChanges, parseMonitors, type Monitor } from '../../shared/flow/arrange';
@@ -46,6 +46,8 @@ export interface NetworkEngineOptions {
   placePointer?: (at: Point) => Promise<string | null>;
   /** Told when another computer has handed the pointer over to this one. */
   onArrival?: () => void;
+  /** How long a connection has to say who it is. */
+  handshakeTimeoutMs?: number;
   /** How long the other computer has to say it is ready. */
   enterTimeoutMs?: number;
   /** Moves this computer's monitors; left out where it cannot. */
@@ -54,7 +56,7 @@ export interface NetworkEngineOptions {
   keepMs?: number;
 }
 
-type Reason = 'certificate-mismatch' | 'pairing-declined' | 'pairing-timeout' | 'pairing-mismatch' | 'timeout' | 'busy' | 'protocol';
+type Reason = 'certificate-mismatch' | 'pairing-declined' | 'pairing-timeout' | 'pairing-mismatch' | 'timeout' | 'busy' | 'protocol' | 'outdated' | 'not-searching';
 
 const REASON_TEXT: Record<Reason, string> = {
   'certificate-mismatch': 'This computer\'s certificate changed. Forget it and pair again only if you trust the new device.',
@@ -63,11 +65,13 @@ const REASON_TEXT: Record<Reason, string> = {
   'pairing-mismatch': 'The other computer does not recognise this pairing. Forget this computer on both sides and try again.',
   timeout: 'The connection to the other computer timed out.',
   busy: 'Another pairing is already in progress.',
-  protocol: 'The other computer sent something unexpected.'
+  protocol: 'The other computer sent something unexpected.',
+  outdated: 'The other computer runs an older version. Update Logi Clone on both, then pair again.',
+  'not-searching': 'Press Add computer on the other computer, then try again.'
 };
 const CLOSE_CODE: Record<Reason, number> = {
   'certificate-mismatch': 4003, 'pairing-declined': 4004, 'pairing-timeout': 4004, 'pairing-mismatch': 4006,
-  timeout: 4005, busy: 4007, protocol: 4002
+  timeout: 4005, busy: 4007, protocol: 4002, outdated: 4008, 'not-searching': 4009
 };
 
 interface Link {
@@ -78,6 +82,12 @@ interface Link {
   peerId?: string;
   peerName?: string;
   peerNonce?: string;
+  /** The dialler's promise of a nonce it has yet to send. */
+  peerCommit?: string;
+  /** We dialled with only a promise of ours. */
+  committed?: boolean;
+  /** Where an incoming connection came from. */
+  address?: string;
   mode?: 'known' | 'pair';
   peerReady?: boolean;
   myDecision?: boolean;
@@ -108,6 +118,14 @@ interface Link {
 }
 
 const HEX32 = /^[0-9a-f]{32}$/;
+const HEX64 = /^[0-9a-f]{64}$/;
+/** How long a search for computers lets a new one pair with this one. */
+const PAIR_WINDOW_MS = 5 * 60_000;
+/** Incoming connections held at once, in all and from one address. */
+const MAX_INCOMING = 8;
+const MAX_FROM_ONE = 2;
+/** How long a connection has to say who it is. */
+const HANDSHAKE_MS = 10_000;
 const MAX_SIGHTINGS = 256;
 const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 /** How long to wait before dialling a paired computer again. */
@@ -142,6 +160,7 @@ export class NetworkFlowEngine implements FlowEngine {
   private searchTimer: ReturnType<typeof setTimeout> | null = null;
   private pruneTimer: ReturnType<typeof setInterval> | null = null;
   private discovering = false;
+  private searchingSince = 0;
   private searchExpired = false;
   private error: string | null = null;
   private devices: FlowDevice[] = [];
@@ -184,6 +203,7 @@ export class NetworkFlowEngine implements FlowEngine {
   startDiscovery(): void {
     this.error = null;
     this.discovering = true;
+    this.searchingSince = Date.now();
     this.searchExpired = false;
     this.publish();
     void this.begin().catch((e: Error) => {
@@ -556,13 +576,17 @@ export class NetworkFlowEngine implements FlowEngine {
       throw new Error(REASON_TEXT['certificate-mismatch']);
     }
     const done = new Promise<void>((resolve, reject) => { link.settle = { resolve, reject }; });
-    this.send(link, { t: 'hello', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce, known: Boolean(expected), caps: CAPS });
+    // A paired computer is known by its certificate. A new one gets only a promise of the nonce, so that
+    // neither side, nor one in between, can choose a nonce to make the codes come out as it likes.
+    link.committed = !expected;
+    const nonce = expected ? { nonce: link.nonce } : { commit: commitmentTo(link.nonce) };
+    this.send(link, { t: 'hello', v: 2, id: this.identity.id, name: this.identity.name, ...nonce, known: Boolean(expected), caps: CAPS });
     return done;
   }
 
   confirmPairing(accept: boolean): void {
     const link = this.pairingLink;
-    if (!link || link.myDecision !== undefined) return;
+    if (!link || !link.sas || link.myDecision !== undefined) return;
     link.myDecision = accept;
     this.send(link, { t: 'pair.decision', ok: accept });
     this.clearPairingPrompt(link);
@@ -621,7 +645,12 @@ export class NetworkFlowEngine implements FlowEngine {
       const wss = new WebSocketServer({ server, maxPayload: 64 * 1024 });
       wss.on('connection', (ws, req) => {
         const raw = (req.socket as TLSSocket).getPeerCertificate().raw;
-        if (!this.addLink(ws, 'host', raw)) ws.close(4001);
+        const address = req.socket.remoteAddress;
+        const incoming = [...this.links].filter((l) => l.role === 'host');
+        if (incoming.length >= MAX_INCOMING || incoming.filter((l) => l.address === address).length >= MAX_FROM_ONE) return ws.terminate();
+        const link = this.addLink(ws, 'host', raw);
+        if (!link) return ws.close(4001);
+        link.address = address;
       });
       server.once('error', (e) => { this.listenPromise = null; reject(e); });
       server.listen(this.opts.port ?? 47800, () => {
@@ -710,6 +739,10 @@ export class NetworkFlowEngine implements FlowEngine {
     link.timers.push(setInterval(() => {
       if (Date.now() - link.lastRx > timeoutMs) this.closeLink(link, 'timeout');
     }, pingMs));
+    link.timers.push(setTimeout(() => {
+      // One that is being paired has its own, longer limit.
+      if (!link.connected && link !== this.pairingLink) this.closeLink(link, 'timeout');
+    }, this.opts.handshakeTimeoutMs ?? HANDSHAKE_MS));
     ws.on('message', (data, isBinary) => {
       link.lastRx = Date.now();
       if (isBinary) return;
@@ -729,6 +762,9 @@ export class NetworkFlowEngine implements FlowEngine {
         break;
       case 'welcome':
         if (link.role === 'guest' && !link.peerId) this.onHandshake(link, msg, false);
+        break;
+      case 'reveal':
+        this.onReveal(link, msg.nonce);
         break;
       case 'ready':
         link.peerReady = true;
@@ -810,15 +846,16 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   private onHandshake(link: Link, msg: Record<string, unknown>, replyWelcome: boolean): void {
-    if (typeof msg.id !== 'string' || typeof msg.name !== 'string' || typeof msg.nonce !== 'string' || !HEX32.test(msg.nonce)) {
-      return this.closeLink(link, 'protocol');
-    }
+    const nonce = typeof msg.nonce === 'string' && HEX32.test(msg.nonce) ? msg.nonce : undefined;
+    const commit = replyWelcome && typeof msg.commit === 'string' && HEX64.test(msg.commit) ? msg.commit : undefined;
+    if (typeof msg.id !== 'string' || typeof msg.name !== 'string' || (!nonce && !commit)) return this.closeLink(link, 'protocol');
     link.peerId = msg.id;
     link.peerName = msg.name.slice(0, 64);
-    link.peerNonce = msg.nonce;
+    link.peerNonce = nonce;
+    link.peerCommit = commit;
     if ([...this.links].some((l) => l !== link && l.peerId === link.peerId)) return this.closeLink(link, 'busy');
     link.caps = Array.isArray(msg.caps) ? msg.caps.slice(0, 8).filter((c): c is string => typeof c === 'string') : [];
-    if (replyWelcome) this.send(link, { t: 'welcome', v: 1, id: this.identity.id, name: this.identity.name, nonce: link.nonce, caps: CAPS });
+    if (replyWelcome) this.send(link, { t: 'welcome', v: 2, id: this.identity.id, name: this.identity.name, nonce: link.nonce, caps: CAPS });
 
     const pin = this.pinned.get(link.peerId);
     if (pin) {
@@ -829,13 +866,33 @@ export class NetworkFlowEngine implements FlowEngine {
     }
     // It thinks we are paired and we are not: asking to pair again and again would only nag.
     if (msg.known === true) return this.closeLink(link, 'pairing-mismatch');
+    if (replyWelcome) {
+      if (!commit) return this.closeLink(link, 'outdated');
+      // Nobody on the network can make this computer ask to pair unless it is looking for one.
+      if (!this.discovering || Date.now() - this.searchingSince > PAIR_WINDOW_MS) return this.closeLink(link, 'not-searching');
+    } else if (Number(msg.v) < 2) {
+      return this.closeLink(link, 'outdated');
+    }
     if (this.pairingLink) return this.closeLink(link, 'busy');
     link.mode = 'pair';
-    const guestNonce = link.role === 'guest' ? link.nonce : link.peerNonce!;
-    const hostNonce = link.role === 'host' ? link.nonce : link.peerNonce!;
-    link.sas = computeSas(this.identity.fp, link.peerFp, guestNonce, hostNonce);
     this.pairingLink = link;
     this.pairingTimer = setTimeout(() => this.closeLink(link, 'pairing-timeout'), this.opts.pairingTimeoutMs ?? 60_000);
+    if (!replyWelcome) {
+      this.send(link, { t: 'reveal', nonce: link.nonce });
+      this.showCode(link, link.nonce, nonce!);
+    }
+  }
+
+  /** The dialler's nonce, which has to be the one it promised. */
+  private onReveal(link: Link, nonce: unknown): void {
+    if (link.role !== 'host' || link.mode !== 'pair' || link.sas) return;
+    if (typeof nonce !== 'string' || !HEX32.test(nonce) || commitmentTo(nonce) !== link.peerCommit) return this.closeLink(link, 'protocol');
+    link.peerNonce = nonce;
+    this.showCode(link, nonce, link.nonce);
+  }
+
+  private showCode(link: Link, guestNonce: string, hostNonce: string): void {
+    link.sas = computeSas(this.identity.fp, link.peerFp, guestNonce, hostNonce);
     this.publish();
   }
 
@@ -848,6 +905,8 @@ export class NetworkFlowEngine implements FlowEngine {
         this.pinned.set(link.peerId, { id: link.peerId, name: link.peerName ?? '', fp: link.peerFp });
         this.opts.store.savePinned([...this.pinned.values()]);
         this.send(link, { t: 'ready' });
+        // Paired: the search has found what it was for, and no further computer may ask.
+        this.cancelDiscovery();
         this.markConnected(link);
       }
     }
@@ -892,6 +951,8 @@ export class NetworkFlowEngine implements FlowEngine {
     link.killTimer = undefined;
     // A close code sent by the peer tells us why it hung up.
     link.closeReason ??= (Object.keys(CLOSE_CODE) as Reason[]).find((r) => CLOSE_CODE[r] === code);
+    // An older version cannot read a promise of a nonce, and calls it unexpected.
+    if (link.committed && !link.peerId && link.closeReason === 'protocol') link.closeReason = 'outdated';
     link.timers.forEach(clearInterval);
     link.arranged?.('The other computer disconnected.');
     // It can no longer keep or undo; what it changed here goes back when the time is up.
@@ -899,7 +960,8 @@ export class NetworkFlowEngine implements FlowEngine {
     this.links.delete(link);
     const relevant = Boolean(link.settle || link.connected || link.mode === 'pair' || link === this.pairingLink);
     this.clearPairingPrompt(link);
-    if (link.peerId && (link.closeReason === 'pairing-mismatch' || link.closeReason === 'certificate-mismatch')) {
+    // Only for a computer we dialled: a stranger calling in must not stop us from reaching the real one.
+    if (link.role === 'guest' && link.peerId && (link.closeReason === 'pairing-mismatch' || link.closeReason === 'certificate-mismatch')) {
       this.refused.add(link.peerId);
     }
     if (link.closeReason && relevant) this.error = REASON_TEXT[link.closeReason];

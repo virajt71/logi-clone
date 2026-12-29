@@ -430,3 +430,4 @@
 474|Il-backup ġie rrestawrat.
 475|It-tastiera mhix imqabbda: is-settings li żżomm hi ma ġewx issejvjati.
 476|It-tastiera mhix imqabbda: is-settings li żżomm hi ma ġewx irrestawrati.
+477|Agħfas Żid kompjuter hemmhekk ukoll.

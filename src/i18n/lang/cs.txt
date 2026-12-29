@@ -430,3 +430,4 @@
 474|Záloha byla obnovena.
 475|Klávesnice není připojena: nastavení uložená v ní se neuložila.
 476|Klávesnice není připojena: nastavení uložená v ní se neobnovila.
+477|I tam stiskněte Přidat počítač.

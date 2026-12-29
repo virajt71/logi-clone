@@ -430,3 +430,4 @@
 474|Yedek geri yüklendi.
 475|Klavye bağlı değil: kendi sakladığı ayarlar kaydedilmedi.
 476|Klavye bağlı değil: kendi sakladığı ayarlar geri yüklenmedi.
+477|Orada da Bilgisayar ekle'ye basın.

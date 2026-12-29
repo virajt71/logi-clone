@@ -430,3 +430,4 @@
 474|Varukoopia on taastatud.
 475|Klaviatuur pole ühendatud: selle enda seadeid ei salvestatud.
 476|Klaviatuur pole ühendatud: selle enda seadeid ei taastatud.
+477|Vajuta ka seal „Lisa arvuti“.

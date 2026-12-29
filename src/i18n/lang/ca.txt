@@ -430,3 +430,4 @@
 474|S'ha restaurat la còpia de seguretat.
 475|Teclat no connectat: no s'ha desat la configuració que guarda ell mateix.
 476|Teclat no connectat: no s'ha restaurat la configuració que guarda ell mateix.
+477|Premeu també allà «Afegeix un ordinador».

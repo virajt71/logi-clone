@@ -430,3 +430,4 @@
 474|Back-up teruggezet.
 475|Toetsenbord niet verbonden: de instellingen die het zelf bewaart zijn niet opgeslagen.
 476|Toetsenbord niet verbonden: de instellingen die het zelf bewaart zijn niet teruggezet.
+477|Druk daar ook op Computer toevoegen.

@@ -430,3 +430,4 @@
 474|Backup ripristinato.
 475|Tastiera non collegata: le impostazioni che conserva non sono state salvate.
 476|Tastiera non collegata: le impostazioni che conserva non sono state ripristinate.
+477|Premi «Aggiungi computer» anche lì.

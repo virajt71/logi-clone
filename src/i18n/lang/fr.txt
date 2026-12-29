@@ -430,3 +430,4 @@
 474|Sauvegarde restaurée.
 475|Clavier non connecté : les réglages qu'il conserve n'ont pas été enregistrés.
 476|Clavier non connecté : les réglages qu'il conserve n'ont pas été restaurés.
+477|Appuyez aussi sur « Ajouter un ordinateur » là-bas.

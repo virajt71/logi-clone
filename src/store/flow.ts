@@ -28,6 +28,8 @@ export const useFlow = create<FlowStore>((set) => {
     set((s) => {
       // The engine drives searching -> not-found; the other steps are user navigation.
       if (snapshot.state === 'not-found' && s.step === 'searching') return { snapshot, step: 'not-found' };
+      // Pairing ends the search by itself.
+      if (snapshot.state === 'idle' && s.step === 'searching') return { snapshot, step: 'welcome' };
       return { snapshot };
     })
   );
