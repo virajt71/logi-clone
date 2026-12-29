@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { ConnectedDevice, DeviceBattery, DeviceConnection } from '../../shared/devices';
 import type { Device } from '../devices';
 import { deviceOf, useConnected } from '../store/connected';
+import { useFlow } from '../store/flow';
 import { Icons } from './art';
 import { t } from '../i18n';
 
@@ -32,8 +33,11 @@ const ICONS: Record<DeviceConnection, ReactNode> = {
 
 export function Badge({ device }: { device: Device }) {
   const found = useConnected((s) => deviceOf(s.devices, device.id));
+  const away = useFlow((s) => s.snapshot.away?.[device.id]);
   const text = badgeText(found);
-  if (!text) return <span className="device-badge" title={t('Not connected to this computer')}>{t('Offline')}</span>;
+  if (!text) {
+    return <span className="device-badge" title={t('Not connected to this computer')}>{away ? t('On {name}', { name: away }) : t('Offline')}</span>;
+  }
   const { battery, connection } = text;
   return (
     <span className="device-badge">

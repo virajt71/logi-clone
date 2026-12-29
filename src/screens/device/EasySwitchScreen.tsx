@@ -23,7 +23,7 @@ export function EasySwitchScreen() {
   const channel = hosts ? hosts.findIndex((h) => h.active) : -1;
   const key = `switch${channel + 1}`;
   return (
-    <div className="device-stage easy-switch">
+    <div className="device-stage board easy-switch">
       {!hosts && <p className="chip-warning" role="status">{t('Keyboard not connected')}</p>}
       {hosts && (
         <ol className="channels" aria-label="Easy-Switch">

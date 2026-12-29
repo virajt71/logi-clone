@@ -4,7 +4,7 @@
  */
 export const BACKED_UP = [
   'buttons', 'keys', 'point-scroll', 'actions-ring', 'smart-actions', 'backlight', 'device-settings', 'app-settings',
-  'language', 'custom-apps', 'keyboard-layout'
+  'language', 'custom-apps', 'keyboard-layout', 'appearance'
 ] as const;
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;

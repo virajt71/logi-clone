@@ -3,7 +3,7 @@ import { EMPTY_SNAPSHOT, type FlowEngine, type FlowListener, type FlowSnapshot }
 
 /** Uses the Electron bridge when present; falls back to an in-page mock so `vite` alone works in a browser. */
 export function createFlowClient(): FlowEngine {
-  const bridge = window.flowBridge;
+  const bridge = typeof window === 'undefined' ? undefined : window.flowBridge;
   if (!bridge) return new MockFlowEngine();
 
   let snapshot: FlowSnapshot = EMPTY_SNAPSHOT;

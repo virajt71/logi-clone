@@ -7,10 +7,12 @@ import { Menu } from '../../components/Menu';
 import { toast } from '../../components/Toast';
 import { LANGUAGES, t } from '../../i18n';
 import { useAppSettings } from '../../store/appSettings';
+import { themeOf, useAppearance } from '../../store/appearance';
 import { readBackup, restoreBackup, writeBackup, type Backup } from '../../store/backup';
 import { findLayouts, layoutName, useKeyboardLayout, type Shape } from '../../store/keyboardLayout';
 import { useLanguage } from '../../store/language';
 import { PickerHeader } from '../device/ActionPicker';
+import { Appearance, VIEWS } from './Appearance';
 
 const Switch = ({ id, label }: { id: string; label: string }) => {
   const on = useAppSettings((s) => s[id]!);
@@ -89,20 +91,28 @@ function BackupSection() {
 
 /** What the gear on Home opens: language, version and the three notices. */
 export function AppSettings({ onClose }: { onClose(): void }) {
-  const [choosing, setChoosing] = useState(false);
+  const [choosing, setChoosing] = useState<'layout' | 'look' | null>(null);
+  const look = useAppearance();
   const layout = useKeyboardLayout((s) => s.id);
   const language = useLanguage((s) => s.choice);
   const name = (code: string) => LANGUAGES.find(([c]) => c === code)?.[1] ?? t('Use system language');
-  if (choosing) return <Layouts onBack={() => setChoosing(false)} onClose={onClose} />;
+  if (choosing === 'layout') return <Layouts onBack={() => setChoosing(null)} onClose={onClose} />;
+  if (choosing === 'look') return <Appearance onBack={() => setChoosing(null)} onClose={onClose} />;
   return (
     <div className="app-settings">
       <PickerHeader title={t('Settings')} onClose={onClose} />
+      <Line label={t('Appearance')}>
+        <button className="pill layout-choice" onClick={() => setChoosing('look')}>
+          <i className="accent-dot" aria-hidden="true" />
+          <span>{themeOf(look).name} · {t(VIEWS.find(([id]) => id === look.view)![1])}</span> ›
+        </button>
+      </Line>
       <Line label={t('Language')}>
         <Menu label={t('Language')} options={['system', ...LANGUAGES.map(([code]) => code)]} value={language} name={name}
           onPick={(choice) => useLanguage.setState({ choice })} />
       </Line>
       <Line label={t('Keyboard layout')}>
-        <button className="pill layout-choice" onClick={() => setChoosing(true)}><span>{layoutName(layout)}</span> ›</button>
+        <button className="pill layout-choice" onClick={() => setChoosing('layout')}><span>{layoutName(layout)}</span> ›</button>
       </Line>
       <Line label={t('Version {version}', { version: '0.1.0' })}>
         <button className="pill" onClick={() => toast(t('Updated by rebuilding the package'))}>{t('Check for update')}</button>

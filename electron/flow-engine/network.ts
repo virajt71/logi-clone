@@ -131,6 +131,8 @@ export class NetworkFlowEngine implements FlowEngine {
   private searchExpired = false;
   private error: string | null = null;
   private devices: FlowDevice[] = [];
+  /** Devices sent to another computer, by unit id. */
+  private away = new Map<string, { kind: FlowDevice['kind']; name: string }>();
   private readonly watchers = new Set<() => void>();
   private channels: Record<string, number>;
   private screens: Display[] = [];
@@ -197,6 +199,10 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   setDevices(devices: FlowDevice[]): void {
+    // Only a return counts: a device just sent still reads as here until its link drops.
+    for (const d of devices) {
+      if (d.online && this.devices.some((o) => o.id === d.id && !o.online)) this.away.delete(d.id);
+    }
     this.devices = devices.map((d) => ({ ...d, channelNames: d.channelNames ?? this.devices.find((o) => o.id === d.id)?.channelNames }));
     let changed = false;
     for (const d of devices) {
@@ -266,6 +272,10 @@ export class NetworkFlowEngine implements FlowEngine {
       this.send(link, { t: 'return', units: [keyboard.id] });
       return `${error ?? 'The mouse did not switch'}. The keyboard is being sent back; if it does not come, press its Easy-Switch key.`;
     }
+    for (const d of this.devices) {
+      if (moved.includes(d.id)) this.away.set(d.id, { kind: d.kind, name: link.peerName ?? '' });
+    }
+    this.publish();
     // Only a version that can answer is asked whether they arrived.
     if (link.caps?.includes('keyboard')) this.expect(link, moved);
     if (keyboard && moves.length === 2 && !moved.includes(keyboard.id)) return 'The keyboard could not be reached, so typing stays where it is.';
@@ -297,6 +307,9 @@ export class NetworkFlowEngine implements FlowEngine {
     if (!awaiting) return;
     clearTimeout(awaiting.late);
     link.awaiting = undefined;
+    // What did not get there is not known to be there.
+    for (const unit of awaiting.units) if (!units.includes(unit)) this.away.delete(unit);
+    this.publish();
     const missing = this.devices.filter((d) => awaiting.units.includes(d.id) && !units.includes(d.id)).map((d) => d.kind);
     if (missing.length) {
       this.report(`The ${missing.join(' and ')} did not arrive on ${link.peerName}. Press its Easy-Switch button.`);
@@ -799,6 +812,7 @@ export class NetworkFlowEngine implements FlowEngine {
       peers: list,
       mouse: this.mouseFor() ?? null,
       keyboard: this.keyboardHere(),
+      away: Object.fromEntries([...this.away.values()].map((a) => [a.kind, a.name])),
       enabled: this.enabled,
       screens: this.screens,
       pairing: pl && pl.sas && pl.peerId && pl.myDecision === undefined

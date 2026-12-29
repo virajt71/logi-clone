@@ -19,7 +19,7 @@ export function KeysScreen() {
   const remappable = useKeyboardDevice((s) => s.keyboard?.remappable);
 
   return (
-    <div className="device-stage">
+    <div className="device-stage board">
       <AppTabs store={keyboardKeys} profile={profile} adding={panel === 'apps'} onAdd={() => setPanel('apps')} onDone={close}
         onSelect={(p) => { setProfile(p); close(); }} />
       <div className="keyboard-stage">

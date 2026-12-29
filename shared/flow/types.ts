@@ -63,6 +63,8 @@ export interface FlowSnapshot {
   mouse: FlowMouse | null;
   /** The keyboard this computer knows, and whether it answers here now; null when there is none. */
   keyboard: { name: string; here: boolean } | null;
+  /** The computer each kind of device was last sent to, until it is heard here again. */
+  away: Partial<Record<FlowDevice['kind'], string>>;
   /** Off stops crossing edges; the computers stay paired and arranged. */
   enabled: boolean;
   /** This computer's monitors. */
@@ -104,4 +106,4 @@ export interface FlowEngine {
 /** Spec 3.11: the original app searches for about a minute before showing "not found". */
 export const DEFAULT_SEARCH_TIMEOUT_MS = 60_000;
 
-export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, keyboard: null, enabled: true, screens: [], pairing: null, error: null };
+export const EMPTY_SNAPSHOT: FlowSnapshot = { state: 'idle', peers: [], mouse: null, keyboard: null, away: {}, enabled: true, screens: [], pairing: null, error: null };

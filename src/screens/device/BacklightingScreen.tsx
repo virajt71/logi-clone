@@ -52,7 +52,7 @@ export function BacklightingScreen() {
   );
 
   return (
-    <div className="device-stage">
+    <div className="device-stage board">
       {!device && <p className="chip-warning" role="status">{t('Keyboard not connected')}</p>}
       {error && <p className="chip-warning" role="alert">{t(error)}</p>}
       <div className={device && b.on ? 'keyboard-stage light-stage lit' : 'keyboard-stage light-stage'}>

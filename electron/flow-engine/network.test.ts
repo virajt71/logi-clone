@@ -258,6 +258,18 @@ describe('NetworkFlowEngine keyboard follow', () => {
     expect(a.e.getSnapshot().error).toBeNull();
   });
 
+  it('names where the devices went until they are heard here again', async () => {
+    const { a, b } = await pair();
+    await a.e.sendMouse(b.e.identity.id);
+    b.e.setDevices([mouseAt(0), keysAt(2)]);
+    // The link has not dropped yet: still reading as here is not a return.
+    a.e.setDevices([mouseAt(1), keysAt(1)]);
+    expect(a.e.getSnapshot().away).toEqual({ mouse: 'B', keyboard: 'B' });
+    a.e.setDevices([{ ...mouseAt(1), online: false }, keysAt(1, false)]);
+    a.e.setDevices([mouseAt(1), keysAt(1, false)]);
+    expect(a.e.getSnapshot().away).toEqual({ keyboard: 'B' });
+  });
+
   it('says so when a device does not arrive', async () => {
     const { a, b } = await pair();
     await a.e.sendMouse(b.e.identity.id);

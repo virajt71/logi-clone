@@ -6,6 +6,7 @@ import { App } from './App';
 import './device/sync';
 import { currentLanguage } from './i18n';
 import { useLanguage } from './store/language';
+import { applyAppearance, useAppearance } from './store/appearance';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { WindowControls } from './components/WindowControls';
 import { RingPopup } from './screens/popup/RingPopup';
@@ -26,8 +27,15 @@ else {
   keepNotificationsTold();
 }
 
-// The pop-up is another window: it takes up a language chosen in the main one.
-window.addEventListener('storage', (e) => { if (e.key === 'language') void useLanguage.persist.rehydrate(); });
+const dress = () => applyAppearance(document.documentElement, useAppearance.getState(), popup);
+dress();
+useAppearance.subscribe(dress);
+
+// The pop-up is another window: it takes up a language or a colour chosen in the main one.
+window.addEventListener('storage', (e) => {
+  if (e.key === 'language') void useLanguage.persist.rehydrate();
+  if (e.key === 'appearance') void useAppearance.persist.rehydrate();
+});
 
 /** Draws everything anew when the language changes. */
 function InLanguage({ children }: { children: ReactNode }) {

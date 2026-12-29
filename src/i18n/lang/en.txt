@@ -438,3 +438,19 @@
 438|Your present settings will be replaced.
 439|Restore
 440|That file is not a backup.
+441|On {name}
+442|Appearance
+443|Theme
+444|Accent color
+445|Home view
+446|Cards
+447|Grid
+448|List
+449|My themes
+450|Background
+451|Dark
+452|Soft light
+453|Color
+454|Strength
+455|Color code
+456|Theme name
