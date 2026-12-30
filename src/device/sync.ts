@@ -53,5 +53,6 @@ if (bridge && !['#ring', '#spotlight'].includes(window.location.hash)) {
   keyboardKeys.use.subscribe(later);
   mouseButtons.use.subscribe(later);
   useSpotlight.subscribe(later);
+  useSpotlight.subscribe((settings) => window.spotlightBridge?.change(settings));
   send();
 }

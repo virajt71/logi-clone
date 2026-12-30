@@ -171,11 +171,11 @@ One display, 2736 x 1824 at 200 % scaling, Electron from this repository. The pr
 
 ## 8. Status
 
-Built (Windows): hold detection for every button and key, Highlight and Laser, double-click switching, their
-settings, saving and export/import. On Linux the action still leaves the button alone.
+Built (Windows): hold detection for every button and key, Highlight or Laser (one at a time), their
+settings, saving and export/import. Changes show while the button is held, and Reset puts the sliders back. On Linux the action still leaves the button alone.
 
-Where it differs from the design above: the settings have no preview, and the effect last chosen by double-click is
-remembered until the app restarts.
+Where it differs from the design above: the settings have no preview; only one effect can be on, so there is no
+double-click switching; the laser colour is picked from a spectrum bar.
 
 Checked: unit tests; the built overlay driven by a script on one display (dims while held, dot at the pointer,
 gone on release); the settings panel in the app.

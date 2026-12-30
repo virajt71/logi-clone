@@ -422,4 +422,4 @@
 489|Usar o que {name} enviou
 490|Destaque
 491|Laser
-492|Segure o botão para mostrar. Clique duas vezes para trocar de efeito.
+492|Segure o botão para mostrar.

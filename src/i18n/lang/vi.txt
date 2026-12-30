@@ -422,4 +422,4 @@
 489|Dùng nội dung {name} đã gửi
 490|Làm nổi bật
 491|Laser
-492|Giữ nút để hiển thị. Nhấp đúp để đổi hiệu ứng.
+492|Giữ nút để hiển thị.

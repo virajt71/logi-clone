@@ -422,4 +422,4 @@
 489|Käytä koneen {name} lähettämää
 490|Korostus
 491|Laser
-492|Näytä pitämällä painiketta pohjassa. Vaihda tehostetta kaksoisnapsauttamalla.
+492|Näytä pitämällä painiketta pohjassa.

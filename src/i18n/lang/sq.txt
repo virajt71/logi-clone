@@ -422,4 +422,4 @@
 489|Përdor atë që dërgoi {name}
 490|Theksim
 491|Lazer
-492|Mbajeni shtypur butonin për ta shfaqur. Klikoni dy herë për të ndërruar efektin.
+492|Mbajeni shtypur butonin për ta shfaqur.

@@ -422,4 +422,4 @@
 489|Naudoti, ką atsiuntė {name}
 490|Paryškinimas
 491|Lazeris
-492|Laikykite nuspaudę mygtuką, kad būtų rodoma. Dukart spustelėkite, kad pakeistumėte efektą.
+492|Laikykite nuspaudę mygtuką, kad būtų rodoma.

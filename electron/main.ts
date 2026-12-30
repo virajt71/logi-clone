@@ -1,5 +1,5 @@
 import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
-import { readSpotlight, SPOTLIGHT_ACTION } from '../shared/spotlight';
+import { readSpotlight, SPOTLIGHT_ACTION, SPOTLIGHT_CHANNELS } from '../shared/spotlight';
 import { Spotlight } from './spotlight/overlay';
 import os from 'node:os';
 import path from 'node:path';
@@ -152,6 +152,8 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): 
   let names: Map<string, string> | null = null;
   const apply = () => helper.apply(helperConfig(settingsFor(saved, front)));
   helper.onSpotlight = (down) => (down ? spotlight.press() : spotlight.release());
+  // The settings as a whole arrive only once they come to rest; the effect on screen follows each change.
+  ipcMain.on(SPOTLIGHT_CHANNELS.change, (_e, settings: unknown) => spotlight.change(readSpotlight(settings)));
   let lastFocus: string[] = [];
   const onFocus = (ids: string[]) => {
     lastFocus = ids;

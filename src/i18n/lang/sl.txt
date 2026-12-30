@@ -422,4 +422,4 @@
 489|Uporabi, kar je poslal {name}
 490|Osvetlitev
 491|Laser
-492|Držite gumb za prikaz. Dvokliknite za menjavo učinka.
+492|Držite gumb za prikaz.

@@ -422,4 +422,4 @@
 489|Guna kiriman {name}
 490|Serlahan
 491|Laser
-492|Tahan butang untuk memaparkannya. Klik dua kali untuk menukar kesan.
+492|Tahan butang untuk memaparkannya.

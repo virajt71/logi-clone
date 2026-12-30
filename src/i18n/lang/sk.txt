@@ -422,4 +422,4 @@
 489|Použiť, čo poslal {name}
 490|Zvýraznenie
 491|Laser
-492|Podržaním tlačidla sa efekt zobrazí. Dvojklikom efekt prepnete.
+492|Podržaním tlačidla sa efekt zobrazí.

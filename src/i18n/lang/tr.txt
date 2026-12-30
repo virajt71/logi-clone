@@ -422,4 +422,4 @@
 489|{name} bilgisayarından geleni kullan
 490|Vurgulama
 491|Lazer
-492|Göstermek için düğmeyi basılı tutun. Efekti değiştirmek için çift tıklayın.
+492|Göstermek için düğmeyi basılı tutun.

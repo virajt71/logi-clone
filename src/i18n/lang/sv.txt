@@ -422,4 +422,4 @@
 489|Använd det {name} skickade
 490|Markering
 491|Laser
-492|Håll ner knappen för att visa. Dubbelklicka för att byta effekt.
+492|Håll ner knappen för att visa.
