@@ -9,7 +9,7 @@ they were before the work.
 | [Flow v2](flow-v2-plan.md): screen, pairing, keyboard follow, clipboard | Mostly built |
 | [Flow sharing](flow-share-plan.md): clipboard, files and monitor arrangement | Built |
 | [Spotlight Effects](spotlight-plan.md) | Built except Magnify and X11 |
-| [Reliability and architecture](reliability-plan.md) | Built, awaiting merge |
+| [Reliability and architecture](reliability-plan.md) | Built |
 | [Windows testing](windows-test-plan.md) | A checklist to repeat after changes |
 
 Open work that has no plan is in [TODO.md](../../TODO.md).

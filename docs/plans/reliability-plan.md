@@ -1,6 +1,6 @@
 # Reliability and architecture plan
 
-**Status (2026-12-30): built** on `feature/reliability-plan`; not yet merged into `main`.
+**Status (2026-12-30): built** and merged into `main`.
 
 A slow, stuck or crashed part should never stall or silently break the rest, and every final failure should be visible.
 The plan came from comparing this project with [OpenLogi](https://github.com/aprilnea/openlogi) and from reading the
