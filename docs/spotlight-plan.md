@@ -172,7 +172,13 @@ One display, 2736 x 1824 at 200 % scaling, Electron from this repository. The pr
 ## 8. Status
 
 Built (Windows): hold detection for every button and key, Highlight or Laser (one at a time), their
-settings, saving and export/import. Changes show while the button is held, and Reset puts the sliders back. On Linux the action still leaves the button alone.
+settings, saving and export/import. Changes show while the button is held, and Reset puts the sliders back. On X11 and other desktops the action still leaves the button alone.
+
+Built (KDE Wayland): Electron there takes the keyboard with any window it shows and is not allowed to size it
+to each monitor, so `hidpp-helper --spotlight` draws layer-shell surfaces (`platform/linux/spotlight.rs`)
+and a KWin script reports the pointer (`electron/spotlight/wayland.ts`). Their namespace is `desktop`, or a
+forced blur effect blurs the screen behind them. Checked on three monitors, one portrait: each covered
+exactly, above panels, focus unchanged. Not checked: the real button, a slideshow, fractional scaling.
 
 Where it differs from the design above: the settings have no preview; only one effect can be on, so there is no
 double-click switching; the laser colour is picked from a spectrum bar.

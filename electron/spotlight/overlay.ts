@@ -5,6 +5,7 @@ import {
   SPOTLIGHT_CHANNELS, SPOTLIGHT_DEFAULTS, type SpotlightFrame, type SpotlightSettings
 } from '../../shared/spotlight';
 import { devServerUrl } from '../navigation';
+import type { WaylandSpotlight } from './wayland';
 
 const EVERY_MS = 16;
 /** A release that never arrives must not leave the screen dark. */
@@ -21,6 +22,9 @@ export class Spotlight {
   private wanted = false;
   private watching = false;
 
+  /** `wayland` draws in place of the windows here, where they cannot. */
+  constructor(private readonly wayland: WaylandSpotlight | null = null) {}
+
   get active(): boolean {
     return this.shown;
   }
@@ -35,28 +39,41 @@ export class Spotlight {
   /** Takes effect at once, on what is being shown too. */
   change(settings: SpotlightSettings): void {
     this.settings = settings;
+    this.wayland?.change(settings);
     this.draw();
   }
 
   /** Call once Electron is ready. */
   ready(): void {
-    // Only Windows lets the app cover a display and follow the pointer itself; see the plan for Linux.
-    if (process.platform !== 'win32' || !this.isReady()) return;
+    // Only Windows lets the app cover a display and follow the pointer itself.
+    if ((process.platform !== 'win32' && !this.wayland) || !this.isReady()) return;
     if (!this.watching) {
       this.watching = true;
       const rebuild = () => { this.close(); this.ready(); };
-      screen.on('display-added', rebuild);
-      screen.on('display-removed', rebuild);
-      screen.on('display-metrics-changed', rebuild);
+      // The helper follows the monitors by itself.
+      if (!this.wayland) {
+        screen.on('display-added', rebuild);
+        screen.on('display-removed', rebuild);
+        screen.on('display-metrics-changed', rebuild);
+      }
       powerMonitor.on('lock-screen', () => this.release());
       powerMonitor.on('suspend', () => this.release());
     }
     if (!this.wanted) this.close();
+    else if (this.wayland) this.wayland.prepare();
     else if (!this.overlays.length) this.overlays = screen.getAllDisplays().map((d) => this.create(d.bounds));
   }
 
   press(): void {
-    if (!this.overlays.length || this.shown) return;
+    if (this.shown) return;
+    if (this.wayland) {
+      if (!this.wanted) return;
+      this.shown = true;
+      this.wayland.show(this.settings);
+      this.longest = setTimeout(() => this.release(), LONGEST_MS);
+      return;
+    }
+    if (!this.overlays.length) return;
     this.shown = true;
     this.draw();
     for (const { win } of this.overlays) {
@@ -72,6 +89,7 @@ export class Spotlight {
     this.shown = false;
     clearInterval(this.moving);
     clearTimeout(this.longest);
+    this.wayland?.hide();
     for (const overlay of this.overlays) {
       this.send(overlay, null);
       overlay.win.hide();
@@ -80,6 +98,7 @@ export class Spotlight {
 
   close(): void {
     this.release();
+    this.wayland?.close();
     for (const { win } of this.overlays) if (!win.isDestroyed()) win.destroy();
     this.overlays = [];
   }
@@ -94,7 +113,7 @@ export class Spotlight {
   }
 
   private draw(): void {
-    if (!this.shown) return;
+    if (!this.shown || this.wayland) return;
     const { effect } = this.settings;
     const cursor = screen.getCursorScreenPoint();
     for (const overlay of this.overlays) {

@@ -14,9 +14,9 @@ mod watch;
 
 #[cfg(windows)]
 use platform::focus;
-#[cfg(target_os = "linux")]
-use platform::tray;
 use platform::{hook, inject, transport};
+#[cfg(target_os = "linux")]
+use platform::{spotlight, tray};
 
 use std::io::{BufRead, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -205,8 +205,10 @@ fn main() -> anyhow::Result<()> {
     #[cfg(target_os = "linux")]
     let mut args = std::env::args().skip(1);
     #[cfg(target_os = "linux")]
-    if args.next().as_deref() == Some("--tray") {
-        return tray::run(args.next().unwrap_or_default());
+    match args.next().as_deref() {
+        Some("--tray") => return tray::run(args.next().unwrap_or_default()),
+        Some("--spotlight") => return spotlight::run(),
+        _ => {}
     }
     log::set_max_level(if std::env::var_os("HIDPP_DEBUG").is_some() {
         log::LevelFilter::Debug

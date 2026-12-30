@@ -82,9 +82,9 @@ export function ActionPicker({ store, control, profile, onClose }:
   const { assign, assignmentOf } = store;
   const state = store.use();
   const current = assignmentOf(state, profile, control.id);
-  // The pointer effect can only be drawn on Windows so far, so only there is it adjusted.
+  // Where the pointer effect cannot be drawn there is nothing to adjust.
   const detailedFor = (action: string) => action === 'Gestures' || action === 'Keyboard shortcut'
-    || (action === SPOTLIGHT_ACTION && navigator.userAgent.includes('Windows'));
+    || (action === SPOTLIGHT_ACTION && window.spotlightBridge?.supported() === true);
   const detailed = detailedFor(current.action);
   // A number is one direction of a custom gesture: its list of actions, or the keys it sends.
   const [view, setView] = useState<'tiles' | 'detail' | number | { keys: number }>(detailed ? 'detail' : 'tiles');

@@ -13,7 +13,6 @@ import type { Point } from '../../shared/flow/layout';
 import { writeFileAtomic } from '../atomic';
 import { isKde, qdbus, qdbusAsync } from '../platform/linux/kde';
 
-const SCRIPT_NAME = 'logi-clone-flow';
 const POLL_MS = 16;
 const INTERFACE = 'local.logiclone.Flow';
 
@@ -30,7 +29,7 @@ export interface PointerListener {
 }
 
 /** Runs inside KWin. It reports the pointer while it is in a strip, once when it leaves, and at the start. */
-export function edgeScript(tag: string, zones: Pick<Zone, 'x' | 'y' | 'width' | 'height'>[]): string {
+export function edgeScript(tag: string, zones: Area[]): string {
   const strips = JSON.stringify(zones.map(({ x, y, width, height }) => [x, y, width, height]));
   return `const strips = ${strips};
 let inside = null;
@@ -60,22 +59,42 @@ export function parsePointer(line: string, tag: string): Point | null | undefine
   return undefined;
 }
 
-class KWinWatch implements PointerWatch {
+type Area = Pick<Zone, 'x' | 'y' | 'width' | 'height'>;
+
+/** `name` keeps the script of one watcher apart from another's. */
+export class KWinWatch implements PointerWatch {
   private monitor: ChildProcess | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
-  private zones: Zone[] = [];
+  private zones: Area[] = [];
   private readonly tag = `LOGIFLOW-${randomUUID()} `;
 
-  constructor(private readonly dir: string, private readonly listener: PointerListener) {}
+  private loading: Promise<void> = Promise.resolve();
+  private readonly script: string;
 
-  setZones(zones: Zone[]): void {
+  constructor(private readonly dir: string, private readonly listener: PointerListener, private readonly name = 'flow') {
+    this.script = `logi-clone-${name}`;
+  }
+
+  /** Listens ahead of time, so that the next zones take effect without the wait. */
+  prepare(): void {
+    if (!this.monitor) this.follow();
+  }
+
+  /** Takes the script out of KWin but goes on listening. */
+  pause(): void {
+    clearTimeout(this.timer);
+    this.zones = [];
+    this.queue(() => this.unload());
+  }
+
+  setZones(zones: Area[]): void {
     this.zones = zones;
     clearTimeout(this.timer);
     if (!zones.length) return this.stop();
     const starting = !this.monitor;
     if (starting) this.follow();
     // dbus-monitor needs a moment to start listening, or the first report is missed.
-    this.timer = setTimeout(() => void this.load(), starting ? 500 : 0);
+    this.timer = setTimeout(() => this.queue(() => this.load()), starting ? 500 : 0);
   }
 
   reload(): void {
@@ -111,15 +130,24 @@ class KWinWatch implements PointerWatch {
     this.monitor = child;
   }
 
+  /** One at a time, or a release could take out the script a later press has just put in. */
+  private queue(step: () => Promise<void>): void {
+    this.loading = this.loading.then(step);
+  }
+
+  private async unload(): Promise<void> {
+    await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.unloadScript', this.script).catch(() => {});
+  }
+
   private async load(): Promise<void> {
-    await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.unloadScript', SCRIPT_NAME).catch(() => {});
+    await this.unload();
     try {
-      const file = path.join(this.dir, 'flow-kwin.js');
+      const file = path.join(this.dir, `${this.name}-kwin.js`);
       writeFileAtomic(file, edgeScript(this.tag, this.zones));
-      await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.loadScript', file, SCRIPT_NAME);
+      await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.loadScript', file, this.script);
       await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.start');
     } catch {
-      console.warn('[flow] KWin is not reachable; crossing an edge will not work');
+      console.warn(`[${this.name}] KWin is not reachable; the pointer cannot be followed`);
     }
   }
 
@@ -129,7 +157,7 @@ class KWinWatch implements PointerWatch {
     if (!monitor) return;
     monitor.kill();
     try {
-      qdbus('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.unloadScript', SCRIPT_NAME);
+      qdbus('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.unloadScript', this.script);
     } catch { /* KWin or qdbus6 not available */ }
   }
 }
