@@ -199,6 +199,8 @@ fn main() -> anyhow::Result<()> {
     let mut engine = engine::Engine::new(tx.clone())?;
 
     stop_on_signals()?;
+    say(serde_json::json!({ "type": "hello", "protocol": 1 }));
+    let mut problems: Vec<engine::Problem> = Vec::new();
 
     let pairing_events = tx.clone();
     std::thread::spawn(move || {
@@ -326,6 +328,18 @@ fn main() -> anyhow::Result<()> {
             if !say(serde_json::json!({ "type": "devices", "devices": devices })) {
                 break;
             }
+        }
+        let now = engine.problems();
+        if now != problems {
+            let gone = problems.iter().filter(|old| !now.iter().any(|new| new.id == old.id));
+            let cleared = gone.map(|p| serde_json::json!({ "type": "problem-cleared", "id": p.id }));
+            let new = now.iter().filter(|p| !problems.contains(p));
+            let told =
+                new.map(|p| serde_json::json!({ "type": "problem", "id": p.id, "area": p.area, "message": p.message }));
+            if !cleared.chain(told).all(say) {
+                break;
+            }
+            problems = now;
         }
         // After the state, so that whoever asked sees what the keyboard now has.
         if !engine.take_answers().iter().cloned().all(&say) {

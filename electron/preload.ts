@@ -6,6 +6,7 @@ import type { WindowBridge } from '../shared/window';
 import type { AppsBridge } from '../shared/apps';
 import type { DeviceBridge } from '../shared/devices';
 import type { NotifyBridge } from '../shared/notify';
+import type { HealthBridge } from '../shared/health';
 import type { ShareBridge } from '../shared/share/bridge';
 import type { ShareSnapshot } from '../shared/share/types';
 import type { SpotlightBridge, SpotlightFrame } from '../shared/spotlight';
@@ -59,7 +60,9 @@ const CH = {
   shareSnapshot: 'share:snapshot',
   spotlightShow: 'spotlight:show',
   spotlightChange: 'spotlight:change',
-  spotlightSupported: 'spotlight:supported'
+  spotlightSupported: 'spotlight:supported',
+  healthList: 'health:list',
+  healthChanged: 'health:changed'
 } as const;
 
 const bridge: FlowBridge = {
@@ -165,3 +168,10 @@ const spotlight: SpotlightBridge = {
 };
 
 contextBridge.exposeInMainWorld('spotlightBridge', spotlight);
+
+const health: HealthBridge = {
+  list: () => ipcRenderer.invoke(CH.healthList),
+  onChange: (listener) => subscribe(CH.healthChanged, listener)
+};
+
+contextBridge.exposeInMainWorld('healthBridge', health);

@@ -3,6 +3,7 @@ import { DeviceArt, Icons } from '../../components/art';
 import { Popover } from '../../components/Popover';
 import { AppSettings } from '../pages/AppSettings';
 import { Badge } from '../../components/Badge';
+import { Problems } from '../../components/Problems';
 import { DEVICES, type PageId } from '../../devices';
 import { useAppearance } from '../../store/appearance';
 import { t } from '../../i18n';
@@ -47,6 +48,7 @@ export function HomeScreen() {
           </li>
         ))}
       </ul>
+      <Problems />
       {settings && (
         <Popover anchor="[data-anchor=app-settings]" label={t('Settings')} below alone onClose={() => setSettings(false)}>
           <AppSettings onClose={() => setSettings(false)} />

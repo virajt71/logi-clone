@@ -37,6 +37,8 @@ while ($true) {
 const encoded = (script: string) => ['-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')];
 
 export class WindowsClipboard implements Clipboard {
+  constructor(private readonly onMissing: (what: string) => void = () => {}) {}
+
   async problem(): Promise<string | null> {
     return null;
   }
@@ -59,7 +61,7 @@ export class WindowsClipboard implements Clipboard {
         if (!image.isEmpty()) onCopy({ kind: 'image', png: image.toPNG() });
       });
       return child;
-    }, { onMissing: () => console.warn('[share] cannot watch the clipboard: PowerShell was not found') });
+    }, { onMissing: () => this.onMissing('PowerShell was not found, so what you copy is not shared.') });
     return () => watcher.stop();
   }
 

@@ -63,6 +63,24 @@ describe('DeviceHelper', () => {
     await helper.dispose();
   });
 
+  it('passes a problem the helper reports on, and takes it back when the helper dies', async () => {
+    const seen: [string, string | null][] = [];
+    const script = `console.log('{"type":"hello","protocol":1}'); console.log('{"type":"problem","id":"uinput","area":"input","message":"none"}'); setTimeout(() => process.exit(1), 50);`;
+    helper = new DeviceHelper(process.execPath, () => {}, ['-e', script]);
+    helper.onProblem = (id, problem) => seen.push([id, problem?.message ?? null]);
+    helper.start();
+    await vi.waitFor(() => expect(seen.slice(0, 3)).toEqual([['helper-version', null], ['uinput', 'none'], ['uinput', null]]), { timeout: 5000 });
+  });
+
+  it('says so when the helper speaks another version', async () => {
+    const seen: [string, string | null][] = [];
+    const script = `console.log('{"type":"devices","devices":[]}'); setInterval(() => {}, 1000);`;
+    helper = new DeviceHelper(process.execPath, () => {}, ['-e', script]);
+    helper.onProblem = (id, problem) => seen.push([id, problem?.message ?? null]);
+    helper.start();
+    await vi.waitFor(() => expect(seen).toEqual([['helper-version', 'Rebuild the device helper: it does not match this version of the app.']]), { timeout: 5000 });
+  });
+
   it('does nothing without a binary', () => {
     helper = new DeviceHelper(null, () => {});
     helper.start();

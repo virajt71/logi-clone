@@ -1,3 +1,5 @@
+import { HEALTH_CHANNELS } from '../shared/health';
+import { Health } from './health';
 import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
 import { readSpotlight, SPOTLIGHT_ACTION, SPOTLIGHT_CHANNELS } from '../shared/spotlight';
 import { Spotlight } from './spotlight/overlay';
@@ -319,9 +321,10 @@ function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger): { reload: () => v
 }
 
 /** What is copied, shared with paired computers. It does nothing until the window says what is wanted. */
-function setUpSharing(): Sharing {
+function setUpSharing(health: Health): Sharing {
+  const missing = (message: string) => health.raise({ id: 'clipboard', area: 'share', message });
   const sharing = new Sharing({
-    clipboard: isWindows ? new WindowsClipboard() : new WaylandClipboard(),
+    clipboard: isWindows ? new WindowsClipboard(missing) : new WaylandClipboard(missing),
     dir: path.join(app.getPath('userData'), 'shared'),
     onSnapshot: (s) => BrowserWindow.getAllWindows().forEach((w) => { if (!w.isDestroyed()) w.webContents.send(SHARE_CHANNELS.snapshot, s); })
   });
@@ -341,7 +344,7 @@ function setUpSharing(): Sharing {
   return sharing;
 }
 
-async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () => void): Promise<void> {
+async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health, onResume: () => void): Promise<void> {
   spotlight.ready();
   app.on('before-quit', () => spotlight.close());
   setUpRingActions(helper);
@@ -355,7 +358,7 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () =>
     if (error) console.warn(`[flow] not crossed: ${error}`);
     else console.info(`[flow] crossed to the other computer in ${Date.now() - started} ms`);
   });
-  const sharing = setUpSharing();
+  const sharing = setUpSharing(health);
   const engine = await createEngine(helper, {
     placePointer: (at) => placePointer(helper, at),
     onArrival: () => { console.info('[flow] the pointer is arriving here'); trigger.arrived(); },
@@ -414,6 +417,12 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () =>
   ipcMain.handle(FLOW_CHANNELS.forget, (_e, peerId: unknown) => {
     if (typeof peerId === 'string') engine.forget(peerId);
   });
+  ipcMain.handle(HEALTH_CHANNELS.list, () => health.list());
+  health.subscribe((problems) => {
+    for (const w of BrowserWindow.getAllWindows()) {
+      if (!w.isDestroyed() && !w.webContents.isDestroyed()) w.webContents.send(HEALTH_CHANNELS.changed, problems);
+    }
+  });
   const win = createWindow(engine);
   mainWindow = win;
   // Closing only hides the window. The app carries on until Exit in the tray, or the session ends.
@@ -467,8 +476,10 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on('web-contents-created', (_e, contents) => lockNavigation(contents));
   app.on('child-process-gone', (_e, details) => console.error(`[app] child process gone (${details.type}): ${details.reason}`));
-  process.on('uncaughtException', (err) => console.error('[app] uncaught exception:', err));
-  process.on('unhandledRejection', (reason) => console.error('[app] unhandled rejection:', reason));
+  const health = new Health();
+  const failed = () => health.raise({ id: 'app-error', area: 'desktop', message: 'Something went wrong inside the app. Restart it if a feature has stopped working.' });
+  process.on('uncaughtException', (err) => { console.error('[app] uncaught exception:', err); failed(); });
+  process.on('unhandledRejection', (reason) => { console.error('[app] unhandled rejection:', reason); failed(); });
   // Windows shows notices only for an app that has named itself.
   if (isWindows) app.setAppUserModelId('local.logiclone.app');
   app.on('second-instance', showWindow);
@@ -480,6 +491,7 @@ if (!app.requestSingleInstanceLock()) {
     ? new WaylandSpotlight(helperFile, app.getPath('userData'))
     : null);
   const { helper, reloadFocus } = setUpDevices(ring.open, spotlight);
+  helper.onProblem = (id, problem) => (problem ? health.raise(problem) : health.clear(id));
   const onResume = () => {
     ring.reload();
     reloadFocus();
@@ -489,7 +501,7 @@ if (!app.requestSingleInstanceLock()) {
     const allowed = (permission: string) => permission === 'clipboard-sanitized-write';
     session.defaultSession.setPermissionRequestHandler((_contents, permission, answer) => answer(allowed(permission)));
     session.defaultSession.setPermissionCheckHandler((_contents, permission) => allowed(permission));
-    return start(helper, spotlight, onResume);
+    return start(helper, spotlight, health, onResume);
   }).catch((err) => {
     console.error('[app] failed to start:', err);
     void helper.dispose().finally(() => app.exit(1));

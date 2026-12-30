@@ -44,6 +44,8 @@ function copy(type: string, data: Buffer | string): Promise<void> {
 }
 
 export class WaylandClipboard implements Clipboard {
+  constructor(private readonly onMissing: (what: string) => void = () => {}) {}
+
   async problem(): Promise<string | null> {
     if (process.env.XDG_SESSION_TYPE !== 'wayland') return 'Sharing needs a Wayland session.';
     return new Promise((resolve) => execFile('wl-paste', ['--version'], (error) => resolve(error ? 'Install wl-clipboard to share what you copy.' : null)));
@@ -77,7 +79,7 @@ export class WaylandClipboard implements Clipboard {
       const child = spawn('wl-paste', [...extra, '--watch', ...script], { stdio: ['ignore', 'pipe', 'ignore'] });
       child.stdout!.on('data', (chunk) => String(chunk).split('\n').filter(Boolean).forEach(changed));
       return child;
-    }, { onMissing: () => console.warn('[share] cannot watch the clipboard: wl-paste is not installed') }));
+    }, { onMissing: () => this.onMissing('Install wl-clipboard to share what you copy.') }));
     return () => {
       stopped = true;
       clearTimeout(due);

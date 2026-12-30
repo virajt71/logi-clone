@@ -42,7 +42,10 @@ impl Engine {
                 }
                 Err(e) => {
                     complete = false;
-                    if self.refused.insert(path.clone()) {
+                    // The time it was first refused is kept.
+                    let first = !self.refused.contains_key(&path);
+                    self.refused.entry(path.clone()).or_insert_with(Instant::now);
+                    if first {
                         log::warn!("[engine] {path} not remapped, will keep trying: {e:#}");
                     }
                 }
@@ -59,10 +62,14 @@ impl Engine {
             match inject::create() {
                 Ok(out) => {
                     self.output = Some(out);
+                    self.no_output = false;
                     // Give the desktop a moment to notice the new device before it is used.
                     std::thread::sleep(Duration::from_millis(200));
                 }
-                Err(e) => log::warn!("[engine] no virtual input device (/dev/uinput): {e}"),
+                Err(e) => {
+                    self.no_output = true;
+                    log::warn!("[engine] no virtual input device (/dev/uinput): {e}");
+                }
             }
         }
         self.output.clone()

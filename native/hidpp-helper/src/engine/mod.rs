@@ -24,6 +24,7 @@ use std::time::{Duration, Instant};
 mod apply;
 mod dispatch;
 mod hooks;
+mod problems;
 mod report;
 mod requests;
 mod retry;
@@ -33,6 +34,7 @@ mod worker;
 use apply::*;
 pub use apply::{key_rules_for, rules_for};
 use dispatch::*;
+pub use problems::Problem;
 pub use report::DeviceReport;
 use requests::{Switching, Waiting};
 use retry::Reopen;
@@ -65,7 +67,9 @@ pub struct Engine {
     answers: Vec<serde_json::Value>,
     hooks: Vec<Hook>,
     /// Nodes that could not be taken, so each is reported once rather than on every retry.
-    refused: HashSet<String>,
+    refused: HashMap<String, Instant>,
+    /// Set while the virtual input device cannot be made.
+    no_output: bool,
     rules: Arc<Mutex<Rules>>,
     /// The same for the keyboard, whose navigation keys can only be remapped this way.
     key_rules: Arc<Mutex<Rules>>,
@@ -120,7 +124,8 @@ impl Engine {
             switching: Default::default(),
             answers: Vec::new(),
             hooks: Vec::new(),
-            refused: HashSet::new(),
+            refused: HashMap::new(),
+            no_output: false,
             rules: Arc::default(),
             key_rules: Arc::default(),
             output: None,

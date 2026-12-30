@@ -78,6 +78,7 @@ input[type='radio'] { accent-color: var(--accent); }
 .recorder.small { padding: 9px 12px; font-size: 14px; border-width: 1px; }
 .hint { margin: 0; color: var(--text-secondary); }
 .chip-warning { display: inline-flex; align-self: center; margin: 0; padding: 8px 14px; border-radius: 14px; background: var(--warning-bg); color: var(--warning); }
+.problems { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 0 28px 16px; list-style: none; color: var(--warning); }
 
 /* The bar on every screen. The window's own buttons sit at its right end. */
 .topbar { position: relative; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 68px; padding: 32px 28px 0; }

@@ -14,6 +14,7 @@ declare global {
     ringBridge?: RingBridge;
     windowBridge?: WindowBridge;
     appsBridge?: AppsBridge;
+    healthBridge?: import('../shared/health').HealthBridge;
   }
 }
 export {};
