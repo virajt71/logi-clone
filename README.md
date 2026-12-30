@@ -211,6 +211,8 @@ To report a security problem, contact the repository owner privately rather than
 | "Update Logi Clone on both" | The two run different pairing versions |
 | Pairing not recognised | Remove the computer on both sides and pair again |
 | Pointer does not cross | On Linux Wayland this needs KDE. Restart the app if KWin was busy when it started |
+| A line about a failure on the home screen | It says what failed and goes away once that is put right |
+| A file named `*.corrupt-<time>` in the settings folder | A saved file could not be read and was kept aside |
 | A button does nothing over an administrator window (Windows) | Windows blocks input from ordinary programs there |
 
 **Logs.** Start the app from a terminal with `logi-clone`, or read `journalctl --user -b | grep logi-clone`. Set

@@ -7,6 +7,11 @@
 - [ ] Windows: thumb button, opening the ring from a mouse button, thumb wheel direction.
 - [ ] Windows: Bolt and Unifying receivers, USB cables, Insert/Home/End/Page remapping, sleep and resume, tray menu.
 
+- [ ] After the reliability work: remap, gesture, ring, profile switch, Flow crossing and a sleeping keyboard with the helper's per-device threads.
+- [ ] After the reliability work: the problems line and greyed actions on screen; `kwin_wayland --replace` brings the KDE features back.
+- [ ] Record HID++ traces from the MX Master 3 and MX Mechanical, scrubbed, and add replay tests.
+- [ ] Review the machine translations of "Not available on this system".
+
 ## Build
 
 - [ ] Spotlight Effects: Magnify, then Linux on X11 and other desktops (`docs/spotlight-plan.md`).
