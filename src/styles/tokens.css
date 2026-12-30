@@ -98,6 +98,9 @@ input[type='radio'] { accent-color: var(--accent); }
 .device-badge svg { width: 16px; height: 16px; }
 .device-badge span { display: inline-flex; align-items: center; gap: 4px; }
 .device-badge .charge { color: var(--battery); }
+.device-badge { animation: badge-in 0.45s ease both; }
+@keyframes badge-in { from { opacity: 0; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .device-badge { animation: none; } }
 
 /* Home */
 /* Home: cards in one row that scrolls sideways, a grid three across, or a list. None shows a scroll bar. */
