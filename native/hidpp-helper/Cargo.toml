@@ -37,3 +37,5 @@ windows-sys = { version = "0.61", features = [
 [profile.release]
 lto = true
 strip = true
+# A panic in any thread ends the whole helper: the kernel drops the grab and the app starts a new one.
+panic = "abort"

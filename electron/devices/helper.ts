@@ -4,12 +4,9 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
 import type { BacklightPatch, KeyboardOption, ConnectedDevice, Pairing, Receiver } from '../../shared/devices';
+import { Backoff } from '../supervise';
 import type { HelperConfig } from './config';
 
-const FIRST_DELAY = 1000;
-const MAX_DELAY = 30_000;
-/** A run this long counts as healthy, so the next failure is retried quickly again. */
-const HEALTHY = 60_000;
 /** How long a change may take before it counts as failed. */
 const ANSWER = 10_000;
 
@@ -56,7 +53,7 @@ export class DeviceHelper {
   private asked = 0;
   private readonly waiting = new Map<number, (error: string | null, moved?: unknown) => void>();
   private config: HelperConfig | null = null;
-  private delay = FIRST_DELAY;
+  private readonly backoff = new Backoff();
   private timer: NodeJS.Timeout | undefined;
   private disposed = false;
 
@@ -87,9 +84,7 @@ export class DeviceHelper {
         this.pairing = false;
         this.onPairing({ state: 'failed', error: 'The device helper stopped' });
       }
-      if (Date.now() - started >= HEALTHY) this.delay = FIRST_DELAY;
-      this.timer = setTimeout(() => this.start(), this.delay);
-      this.delay = Math.min(this.delay * 2, MAX_DELAY);
+      this.timer = setTimeout(() => this.start(), this.backoff.next(Date.now() - started));
     };
     child.on('error', (e) => { console.warn(`[devices] helper failed: ${e.message}`); ended(); });
     child.on('exit', ended);
@@ -98,7 +93,7 @@ export class DeviceHelper {
 
   /** Ends the helper; a new one starts shortly and writes every setting again. */
   restart(): void {
-    this.delay = FIRST_DELAY;
+    this.backoff.reset();
     void stopChild(this.child);
   }
 
