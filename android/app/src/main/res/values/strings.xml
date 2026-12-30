@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edge_service">Test only: draws a thin strip on the left and right screen edges and notes when the mouse pointer touches it.</string>
+</resources>
