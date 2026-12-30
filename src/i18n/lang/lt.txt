@@ -420,3 +420,6 @@
 487|Failai iš {name} paruošti įklijuoti
 488|Bendrinti su {name} nepavyko
 489|Naudoti, ką atsiuntė {name}
+490|Paryškinimas
+491|Lazeris
+492|Laikykite nuspaudę mygtuką, kad būtų rodoma. Dukart spustelėkite, kad pakeistumėte efektą.

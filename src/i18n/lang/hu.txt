@@ -420,3 +420,6 @@
 487|A(z) {name} fájljai beilleszthetők
 488|Nem sikerült a megosztás: {name}
 489|A(z) {name} küldeményének használata
+490|Kiemelés
+491|Lézer
+492|A megjelenítéshez tartsa lenyomva a gombot. Effektváltáshoz kattintson duplán.

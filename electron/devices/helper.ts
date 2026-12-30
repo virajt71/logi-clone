@@ -49,6 +49,8 @@ export class DeviceHelper {
   onPairing: (pairing: Pairing) => void = () => {};
   /** The program in front, where the helper is what can tell (Windows). */
   onFocus: (ids: string[]) => void = () => {};
+  /** A control with the pointer effect was pressed or let go. */
+  onSpotlight: (down: boolean) => void = () => {};
   private pairing = false;
   private child: ChildProcessWithoutNullStreams | null = null;
   private asked = 0;
@@ -75,6 +77,8 @@ export class DeviceHelper {
       this.child = null;
       this.devices = [];
       this.receivers = [];
+      // Its release can no longer arrive.
+      this.onSpotlight(false);
       for (const answer of [...this.waiting.values()]) answer('The device helper stopped');
       if (this.disposed) return;
       this.onDevices(this.devices);
@@ -217,13 +221,14 @@ export class DeviceHelper {
   }
 
   private receive(line: string): void {
-    let message: { moved?: unknown; type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown; ids?: unknown };
+    let message: { moved?: unknown; type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown; ids?: unknown; down?: unknown };
     try {
       message = JSON.parse(line);
     } catch {
       return;
     }
     if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
+    else if (message?.type === 'spotlight') this.onSpotlight(message.down === true);
     else if (message?.type === 'focus' && Array.isArray(message.ids)) {
       this.onFocus(message.ids.filter((i): i is string => typeof i === 'string'));
     }

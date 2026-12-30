@@ -420,3 +420,6 @@
 487|Bestanden van {name} zijn klaar om te plakken
 488|Delen met {name} is mislukt
 489|Gebruik wat {name} stuurde
+490|Markering
+491|Laser
+492|Houd de knop ingedrukt om het te tonen. Dubbelklik om van effect te wisselen.

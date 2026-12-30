@@ -420,3 +420,6 @@
 487|Os ficheiros de {name} están listos para pegar
 488|Non se puido compartir con {name}
 489|Usar o que enviou {name}
+490|Resaltado
+491|Láser
+492|Manteña premido o botón para mostralo. Faga dobre clic para cambiar de efecto.

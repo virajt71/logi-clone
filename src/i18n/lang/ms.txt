@@ -420,3 +420,6 @@
 487|Fail daripada {name} sedia ditampal
 488|Perkongsian dengan {name} gagal
 489|Guna kiriman {name}
+490|Serlahan
+491|Laser
+492|Tahan butang untuk memaparkannya. Klik dua kali untuk menukar kesan.

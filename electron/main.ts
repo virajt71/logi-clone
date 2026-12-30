@@ -1,4 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
+import { readSpotlight, SPOTLIGHT_ACTION } from '../shared/spotlight';
+import { Spotlight } from './spotlight/overlay';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -139,7 +141,7 @@ function setUpRing(): { open: (link?: string) => void; reload: () => void } {
 }
 
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
-function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper; reloadFocus: () => void } {
+function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): { helper: DeviceHelper; reloadFocus: () => void } {
   // Each button or key has a ring of its own; which one depends on the application profile in force.
   const helper = new DeviceHelper(helperPath(app.getAppPath()), (source) => {
     const device = CONTROLS.some((c) => c.id === source) ? 'mouse' : 'keyboard';
@@ -149,6 +151,7 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
   let front: string | null = null;
   let names: Map<string, string> | null = null;
   const apply = () => helper.apply(helperConfig(settingsFor(saved, front)));
+  helper.onSpotlight = (down) => (down ? spotlight.press() : spotlight.release());
   let lastFocus: string[] = [];
   const onFocus = (ids: string[]) => {
     lastFocus = ids;
@@ -166,6 +169,10 @@ function setUpDevices(openRing: (link?: string) => void): { helper: DeviceHelper
   helper.onFocus = onFocus;
   const use = (settings: SavedSettings) => {
     saved = settings;
+    const assigned = [saved, ...Object.values(saved.apps ?? {})]
+      .flatMap((p) => Object.values({ ...p.buttons, ...p.keys }))
+      .some((a) => a?.action === SPOTLIGHT_ACTION);
+    spotlight.configure(readSpotlight(saved.spotlight), assigned);
     // Windows are only watched while there is an application profile to switch to.
     if (Object.keys(saved.apps ?? {}).length) focus.start();
     else { focus.stop(); front = null; }
@@ -329,11 +336,15 @@ function setUpSharing(): Sharing {
   return sharing;
 }
 
-async function start(helper: DeviceHelper, onResume: () => void): Promise<void> {
+async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () => void): Promise<void> {
+  spotlight.ready();
+  app.on('before-quit', () => spotlight.close());
   setUpRingActions(helper);
   // Each calls the other, so the trigger is given the engine once there is one.
   let network: NetworkFlowEngine | null = null;
   const trigger = new EdgeTrigger(async (peerId, to) => {
+    // Pointing at something near an edge is not asking to cross it.
+    if (spotlight.active) return;
     const started = Date.now();
     const error = await network?.handoff(peerId, to);
     if (error) console.warn(`[flow] not crossed: ${error}`);
@@ -459,7 +470,8 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
   const ring = setUpRing();
-  const { helper, reloadFocus } = setUpDevices(ring.open);
+  const spotlight = new Spotlight();
+  const { helper, reloadFocus } = setUpDevices(ring.open, spotlight);
   const onResume = () => {
     ring.reload();
     reloadFocus();
@@ -469,7 +481,7 @@ if (!app.requestSingleInstanceLock()) {
     const allowed = (permission: string) => permission === 'clipboard-sanitized-write';
     session.defaultSession.setPermissionRequestHandler((_contents, permission, answer) => answer(allowed(permission)));
     session.defaultSession.setPermissionCheckHandler((_contents, permission) => allowed(permission));
-    return start(helper, onResume);
+    return start(helper, spotlight, onResume);
   }).catch((err) => {
     console.error('[app] failed to start:', err);
     void helper.dispose().finally(() => app.exit(1));

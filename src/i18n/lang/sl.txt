@@ -420,3 +420,6 @@
 487|Datoteke od {name} so pripravljene za lepljenje
 488|Deljenje z {name} ni uspelo
 489|Uporabi, kar je poslal {name}
+490|Osvetlitev
+491|Laser
+492|Držite gumb za prikaz. Dvokliknite za menjavo učinka.

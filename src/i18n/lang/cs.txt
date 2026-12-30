@@ -420,3 +420,6 @@
 487|Soubory z {name} lze vložit
 488|Sdílení s {name} se nezdařilo
 489|Použít, co poslal {name}
+490|Zvýraznění
+491|Laser
+492|Podržením tlačítka se efekt zobrazí. Dvojklikem efekt přepnete.

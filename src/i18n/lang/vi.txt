@@ -420,3 +420,6 @@
 487|Tệp từ {name} đã sẵn sàng để dán
 488|Không chia sẻ được với {name}
 489|Dùng nội dung {name} đã gửi
+490|Làm nổi bật
+491|Laser
+492|Giữ nút để hiển thị. Nhấp đúp để đổi hiệu ứng.

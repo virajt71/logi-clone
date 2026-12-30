@@ -12,5 +12,6 @@ export const OTHER = [
 /** Actions offered for one direction of a custom gesture. */
 export const GESTURE_ACTIONS: readonly string[] = [
   'Task view', 'Show/hide desktop', 'Screen capture', 'Print screen', 'Switch application', 'Keyboard shortcut',
-  'Show Actions Ring', ...OTHER.filter((a) => !['Print screen', 'Screen capture', 'Switch application'].includes(a))
+  // The pointer effect lasts as long as a button is held, which a direction cannot be.
+  'Show Actions Ring', ...OTHER.filter((a) => !['Print screen', 'Screen capture', 'Switch application', 'Spotlight Effects'].includes(a))
 ];

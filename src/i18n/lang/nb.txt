@@ -420,3 +420,6 @@
 487|Filer fra {name} er klare til å limes inn
 488|Deling med {name} mislyktes
 489|Bruk det {name} sendte
+490|Fremheving
+491|Laser
+492|Hold inne knappen for å vise den. Dobbeltklikk for å bytte effekt.

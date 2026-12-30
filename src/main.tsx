@@ -10,6 +10,7 @@ import { applyAppearance, useAppearance } from './store/appearance';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { WindowControls } from './components/WindowControls';
 import { RingPopup } from './screens/popup/RingPopup';
+import { SpotlightOverlay } from './screens/spotlight/SpotlightOverlay';
 import { keepRingsLinked } from './store/ringLinks';
 import { keepNotificationsTold } from './store/notifications';
 import { keepSharingTold } from './store/share';
@@ -22,7 +23,9 @@ window.addEventListener('unhandledrejection', (e) => {
 });
 
 const popup = window.location.hash === '#ring';
+const overlay = window.location.hash === '#spotlight';
 if (popup) document.documentElement.classList.add('popup');
+else if (overlay) document.documentElement.classList.add('overlay');
 
 else {
   keepRingsLinked();
@@ -52,7 +55,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
       <InLanguage>
-        {popup ? <RingPopup /> : <><WindowControls /><App /><ShareNotices /></>}
+        {overlay ? <SpotlightOverlay /> : popup ? <RingPopup /> : <><WindowControls /><App /><ShareNotices /></>}
       </InLanguage>
     </ErrorBoundary>
   </StrictMode>

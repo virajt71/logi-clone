@@ -420,3 +420,6 @@
 487|Failid arvutist {name} on kleepimiseks valmis
 488|Jagamine arvutiga {name} ebaõnnestus
 489|Kasuta arvutist {name} saadetut
+490|Esiletõst
+491|Laser
+492|Näitamiseks hoidke nuppu all. Efekti vahetamiseks topeltklõpsake.

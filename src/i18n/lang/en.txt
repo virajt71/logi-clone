@@ -464,3 +464,6 @@
 487|Files from {name} are ready to paste
 488|Sharing with {name} failed
 489|Use what {name} sent
+490|Highlight
+491|Laser
+492|Hold the button to show it. Double-click to switch effects.

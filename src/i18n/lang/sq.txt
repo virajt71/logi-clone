@@ -420,3 +420,6 @@
 487|Skedarët nga {name} janë gati për ngjitje
 488|Ndarja me {name} dështoi
 489|Përdor atë që dërgoi {name}
+490|Theksim
+491|Lazer
+492|Mbajeni shtypur butonin për ta shfaqur. Klikoni dy herë për të ndërruar efektin.

@@ -420,3 +420,6 @@
 487|Fișierele de la {name} sunt gata de lipit
 488|Partajarea cu {name} a eșuat
 489|Folosește ce a trimis {name}
+490|Evidențiere
+491|Laser
+492|Țineți apăsat butonul pentru afișare. Faceți dublu clic pentru a schimba efectul.

@@ -9,6 +9,7 @@
 
 ## Build
 
+- [ ] Spotlight Effects: Magnify, then Linux (`docs/spotlight-plan.md`).
 - [ ] A working "Check for update".
 - [ ] Ring shortcut, application profiles and monitor moving on desktops other than KDE.
 - [ ] Sign the Windows executables; optionally start with Windows.
