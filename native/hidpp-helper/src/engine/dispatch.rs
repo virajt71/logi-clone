@@ -15,7 +15,47 @@ pub(super) fn key_id(name: &str) -> Option<&'static str> {
 pub(super) const TAP_HOLD: Duration = Duration::from_millis(30);
 
 impl Engine {
-    pub(super) fn on_hidpp(&mut self, i: usize, event: HidppEvent) -> bool {
+    /// Takes in what a device's thread says. Returns true when Actions Ring should open.
+    pub fn on_device(&mut self, key: u64, from: FromDevice) -> bool {
+        match from {
+            FromDevice::State(state) => {
+                if let Some(device) = self.devices.iter_mut().find(|d| d.key == key) {
+                    if device.state.product_ids != state.product_ids {
+                        self.last_hooks = None;
+                    }
+                    device.state = *state;
+                    if !device.state.report.id.is_empty() {
+                        self.seen.insert(device.state.report.id.clone());
+                    }
+                }
+                false
+            }
+            FromDevice::Event(event) => {
+                let Some(mouse) = self.devices.iter().find(|d| d.key == key).map(|d| d.state.is_mouse()) else {
+                    return false;
+                };
+                self.on_hidpp(mouse, event)
+            }
+            FromDevice::Done { serial, result } => {
+                let unpaired = result.is_ok() && self.is_removal(serial);
+                let unit = self.devices.iter().find(|d| d.key == key).map(|d| d.state.report.id.clone());
+                self.done(key, serial, result);
+                if unpaired {
+                    if let Some(unit) = unit {
+                        self.seen.remove(&unit);
+                    }
+                    self.forget(key);
+                }
+                false
+            }
+            FromDevice::Closed => {
+                self.forget(key);
+                false
+            }
+        }
+    }
+
+    pub(super) fn on_hidpp(&mut self, mouse: bool, event: HidppEvent) -> bool {
         match event {
             HidppEvent::GestureDown => self.press("gesture", true),
             HidppEvent::GestureUp => self.press("gesture", false),
@@ -29,28 +69,33 @@ impl Engine {
             }
             HidppEvent::ModeShiftUp => self.spotlit == Some("shift") && self.press("shift", false),
             HidppEvent::Reconnected => {
-                let client = &mut self.clients[i];
                 // Its release will not be reported.
-                if self.spotlit.is_some_and(|id| key_id(id).is_none() == client.is_mouse()) {
+                if self.spotlit.is_some_and(|id| key_id(id).is_none() == mouse) {
                     self.release_spotlight();
                 }
-                let client = &mut self.clients[i];
-                // The device has forgotten them, so they must be written again.
-                client.forget_diversions();
-                self.apply(i, None);
-                self.clients[i].refresh_keyboard();
-                // Its battery was dropped when it went.
-                self.clients[i].ask_status();
                 false
             }
             HidppEvent::Key { id, down } => self.press(id, down),
-            HidppEvent::BacklightChanged => {
-                self.clients[i].refresh_keyboard();
-                false
-            }
-            HidppEvent::Battery(b) => {
-                self.clients[i].battery = Some(b);
-                false
+            // The device's own thread deals with these.
+            HidppEvent::BacklightChanged | HidppEvent::Battery(_) => false,
+        }
+    }
+
+    /// Lets go of what the last mouse or keyboard to leave was holding down.
+    pub(super) fn release_lost(&mut self, mouse: bool, keyboard: bool) {
+        if !mouse && !keyboard {
+            return;
+        }
+        if self.spotlit.is_some_and(|id| if key_id(id).is_some() { keyboard } else { mouse }) {
+            self.release_spotlight();
+        }
+        let held: Vec<&'static str> =
+            self.pressed.keys().copied().filter(|id| if key_id(id).is_some() { keyboard } else { mouse }).collect();
+        for id in held {
+            if let Some(key) = self.pressed.remove(id) {
+                if let Some(out) = self.output.clone() {
+                    inject::key(&out, key, false);
+                }
             }
         }
     }
@@ -158,15 +203,14 @@ impl Engine {
             Action::Ring => return true,
             // Only a held control shows it (see `press`): a gesture or a single run has nothing to hold.
             Action::Nothing | Action::Spotlight => {}
-            Action::Backlight(step) => self.step_backlight(step),
+            Action::Backlight(step) => {
+                for device in self.devices.iter().filter(|d| d.state.has_backlight) {
+                    let _ = device.tell.send(Command::StepBacklight(step));
+                }
+            }
             Action::ToggleSmartShift => {
-                for client in self.clients.iter().filter(|c| c.has_smart_shift()) {
-                    if let Some([mode, threshold]) = client.read_smart_shift() {
-                        let next = if mode == 1 { 2 } else { 1 };
-                        if let Err(e) = client.set_smart_shift(next, threshold) {
-                            log::warn!("[engine] wheel mode: {e}");
-                        }
-                    }
+                for device in self.devices.iter().filter(|d| d.state.has_smart_shift) {
+                    let _ = device.tell.send(Command::ToggleSmartShift);
                 }
             }
             Action::Keys(keys) => {
@@ -190,13 +234,6 @@ impl Engine {
             }
         }
         false
-    }
-
-    pub(super) fn step_backlight(&mut self, step: i8) {
-        let now = self.clients.iter().filter_map(|c| c.keyboard.as_ref()?.backlight.as_ref()).next();
-        let Some(now) = now else { return };
-        let level = now.level.saturating_add_signed(step).min(now.levels.saturating_sub(1));
-        let _ = self.set_backlight(&BacklightPatch { level: Some(level), ..Default::default() });
     }
 
     pub(super) fn release_all_pressed(&mut self) {

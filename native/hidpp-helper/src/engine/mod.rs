@@ -27,12 +27,17 @@ mod hooks;
 mod report;
 mod requests;
 mod scan;
+mod worker;
 
 use apply::*;
 pub use apply::{key_rules_for, rules_for};
 use dispatch::*;
 pub use report::DeviceReport;
+use requests::{Switching, Waiting};
+pub use scan::probe;
 use scan::*;
+pub use worker::FromDevice;
+use worker::{Command, DeviceState, Failure};
 
 /// How often each device is asked for its battery, which also tells whether it is still there.
 /// How often the receivers plugged in are counted, so one plugged in or pulled out shows at once.
@@ -45,8 +50,17 @@ const POLL_WAIT: Duration = Duration::from_millis(8);
 pub struct Engine {
     scanner: Sender<Open>,
     scanning: bool,
-    config: Config,
-    clients: Vec<HidppClient>,
+    config: Arc<Config>,
+    /// The devices found, each run by a thread of its own.
+    devices: Vec<Handle>,
+    next_key: u64,
+    /// Each thread holds one, so that the engine can wait for them all to leave.
+    done_tx: Option<Sender<()>>,
+    done_rx: std::sync::mpsc::Receiver<()>,
+    serial: u64,
+    waiting: HashMap<u64, Waiting>,
+    switching: std::collections::VecDeque<Switching>,
+    answers: Vec<serde_json::Value>,
     hooks: Vec<Hook>,
     /// Nodes that could not be taken, so each is reported once rather than on every retry.
     refused: HashSet<String>,
@@ -69,8 +83,6 @@ pub struct Engine {
     last_hooks: Option<Instant>,
     /// The input nodes as they were when every wanted hook was last in place.
     hooked: Option<hook::NodesStamp>,
-    last_status: Instant,
-    last_retry: Instant,
     reported: Option<Vec<DeviceReport>>,
     receivers: Option<Vec<Receiver>>,
     last_receivers: Option<Instant>,
@@ -82,7 +94,6 @@ pub struct Engine {
     scan_wanted: bool,
     /// The unit ids of the devices found so far, to tell when one of them is away.
     seen: HashSet<String>,
-    last_away_ask: Instant,
     /// The button or key that last asked for the Actions Ring.
     pub ring_from: Option<&'static str>,
     /// The button or key holding the pointer effect on screen.
@@ -93,11 +104,19 @@ pub struct Engine {
 
 impl Engine {
     pub fn new(events: Sender<Message>) -> anyhow::Result<Self> {
+        let (done_tx, done_rx) = channel();
         Ok(Engine {
             scanner: scanner(events.clone())?,
             scanning: false,
-            config: Config::default(),
-            clients: Vec::new(),
+            config: Arc::default(),
+            devices: Vec::new(),
+            next_key: 0,
+            done_tx: Some(done_tx),
+            done_rx,
+            serial: 0,
+            waiting: HashMap::new(),
+            switching: Default::default(),
+            answers: Vec::new(),
             hooks: Vec::new(),
             refused: HashSet::new(),
             rules: Arc::default(),
@@ -114,8 +133,6 @@ impl Engine {
             started: Instant::now(),
             last_hooks: None,
             hooked: None,
-            last_status: Instant::now(),
-            last_retry: Instant::now(),
             reported: None,
             receivers: None,
             last_receivers: None,
@@ -124,7 +141,6 @@ impl Engine {
             woken: Arc::default(),
             scan_wanted: false,
             seen: HashSet::new(),
-            last_away_ask: Instant::now(),
             ring_from: None,
             spotlit: None,
             spotlight: Vec::new(),
@@ -132,7 +148,7 @@ impl Engine {
     }
 
     pub fn configure(&mut self, config: Config) {
-        let old = std::mem::replace(&mut self.config, config);
+        let old = std::mem::replace(&mut self.config, Arc::new(config));
         *self.rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = rules_for(&self.config);
         *self.key_rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = key_rules_for(&self.config);
         // Any button or key whose binding changed while held must not leave a virtual button stuck down.
@@ -151,19 +167,18 @@ impl Engine {
         for id in changed {
             self.press(id, false);
         }
-        for i in 0..self.clients.len() {
-            self.clients[i].retries = 0;
-            self.apply(i, Some(&old));
+        for device in &self.devices {
+            let _ = device.tell.send(Command::Configure(self.config.clone()));
         }
         self.last_hooks = None;
     }
 
     /// How long the main loop should wait before its next tick.
     pub fn next_wait(&self) -> Duration {
-        let watched = |c: &HidppClient| self.watchers.get(&c.path).is_some_and(Watcher::alive);
+        let heard = self.listeners.iter().all(|l| self.watchers.get(&l.path).is_some_and(Watcher::alive));
         let base = if !self.has_devices() {
             Duration::from_millis(250)
-        } else if self.clients.iter().all(watched) {
+        } else if heard {
             WATCHED_WAIT
         } else {
             POLL_WAIT
@@ -176,7 +191,7 @@ impl Engine {
     }
 
     pub fn has_devices(&self) -> bool {
-        !self.clients.is_empty()
+        !self.devices.is_empty()
     }
 
     /// A wake has arrived; what comes from now on is to send another.
@@ -184,11 +199,9 @@ impl Engine {
         self.woken.store(false, Ordering::SeqCst);
     }
 
-    /// Starts and stops watching as devices and receivers come and go.
+    /// Starts and stops watching as receivers come and go. Devices are watched by their own threads.
     fn watch(&mut self) {
-        let wanted: HashSet<&str> = (self.clients.iter().map(|c| c.path.as_str()))
-            .chain(self.listeners.iter().map(|l| l.path.as_str()))
-            .collect();
+        let wanted: HashSet<&str> = self.listeners.iter().map(|l| l.path.as_str()).collect();
         self.watchers.retain(|path, watcher| wanted.contains(path.as_str()) && watcher.alive());
         let new: Vec<&str> = wanted.into_iter().filter(|p| !self.watchers.contains_key(*p)).collect();
         if new.is_empty() {
@@ -196,7 +209,10 @@ impl Engine {
         }
         let Ok(api) = hidapi::HidApi::new() else { return };
         for path in new {
-            match Watcher::start(&api, path, &self.events, &self.woken) {
+            let (events, woken) = (self.events.clone(), self.woken.clone());
+            match Watcher::start(&api, path, woken, move || {
+                let _ = events.send(Message::Wake);
+            }) {
                 Ok(watcher) => {
                     self.watchers.insert(path.to_string(), watcher);
                 }
@@ -205,12 +221,12 @@ impl Engine {
         }
     }
 
-    /// One turn of the loop. Returns true when Actions Ring should open.
-    pub fn tick(&mut self) -> bool {
+    /// One turn of the loop.
+    pub fn tick(&mut self) {
         // A known device sees to itself; one that was away when last scanned is looked for at once.
         for listener in &self.listeners {
             for slot in listener.come_back() {
-                if !self.clients.iter().any(|c| c.path == listener.path && c.dev_idx == slot) {
+                if !self.devices.iter().any(|d| d.state.path == listener.path && d.state.dev_idx == slot) {
                     self.scan_wanted = true;
                 }
             }
@@ -227,82 +243,39 @@ impl Engine {
             self.scanning = self.scanner.send(self.open_slots()).is_ok();
         }
         self.flush_due_releases();
-        self.read_restored();
-        let mut ring = false;
-        for i in 0..self.clients.len() {
-            for event in self.clients[i].poll_events() {
-                ring |= self.on_hidpp(i, event);
-            }
-        }
-        self.clients.iter_mut().for_each(HidppClient::settle_link);
-        let had_mouse = self.clients.iter().any(HidppClient::is_mouse);
-        let had_keyboard = self.clients.iter().any(|c| !c.is_mouse());
-        let before = self.clients.len();
-        self.clients.retain(HidppClient::is_connected);
-        if self.clients.len() != before {
-            self.last_hooks = None;
-        }
-        let has_mouse = self.clients.iter().any(HidppClient::is_mouse);
-        let has_keyboard = self.clients.iter().any(|c| !c.is_mouse());
-        if (had_mouse && !has_mouse) || (had_keyboard && !has_keyboard) {
-            if let Some(id) = self.spotlit {
-                if if key_id(id).is_some() { !has_keyboard } else { !has_mouse } {
-                    self.release_spotlight();
-                }
-            }
-            let release_ids: Vec<&'static str> = self
-                .pressed
-                .keys()
-                .copied()
-                .filter(|id| {
-                    let is_key = key_id(id).is_some();
-                    (is_key && had_keyboard && !has_keyboard) || (!is_key && had_mouse && !has_mouse)
-                })
-                .collect();
-            for id in release_ids {
-                if let Some(key) = self.pressed.remove(id) {
-                    if let Some(out) = self.output.clone() {
-                        inject::key(&out, key, false);
-                    }
-                }
-            }
-        }
-        if self.last_retry.elapsed() >= Duration::from_secs(3) {
-            self.last_retry = Instant::now();
-            for i in 0..self.clients.len() {
-                if self.clients[i].retries > 0 {
-                    self.apply(i, None);
-                }
-            }
-        }
         if self.last_hooks.is_none_or(|t| t.elapsed() >= Duration::from_secs(2)) {
             self.manage_hooks();
             self.watch();
         }
-        if self.last_status.elapsed() >= STATUS_EVERY {
-            self.last_status = Instant::now();
-            for client in &mut self.clients {
-                client.ask_status();
-            }
-        }
-        // One that is still listed while away answers as soon as it is back.
-        if cfg!(windows) && self.last_away_ask.elapsed() >= AWAY_EVERY {
-            self.last_away_ask = Instant::now();
-            self.clients.iter_mut().filter(|c| !c.online).for_each(HidppClient::ask_status);
-        }
-        ring
     }
+}
+
+/// How long the threads are given to give their devices back.
+const LEAVE_WITHIN: Duration = Duration::from_secs(2);
+
+/// A device's thread, and what it last said of the device.
+struct Handle {
+    key: u64,
+    tell: Sender<Command>,
+    state: DeviceState,
 }
 
 impl Drop for Engine {
     fn drop(&mut self) {
         self.release_all_pressed();
+        for device in &self.devices {
+            let _ = device.tell.send(Command::Stop);
+        }
+        // Each thread drops its end as it leaves; one stuck on its device is left behind.
+        self.done_tx = None;
+        let until = Instant::now() + LEAVE_WITHIN;
+        while self.done_rx.recv_timeout(until.saturating_duration_since(Instant::now())).is_ok() {}
     }
 }
 
-fn same_device(a: &HidppClient, b: &HidppClient) -> bool {
-    if !a.unit_id.is_empty() && !b.unit_id.is_empty() {
-        a.unit_id == b.unit_id
+fn same_device(a: &DeviceState, b: &DeviceState) -> bool {
+    if !a.report.id.is_empty() && !b.report.id.is_empty() {
+        a.report.id == b.report.id
     } else {
         a.path == b.path && a.dev_idx == b.dev_idx
     }
@@ -316,3 +289,5 @@ mod tests;
 /// Needs /dev/uinput: `cargo test -- --ignored --test-threads=1`.
 #[cfg(all(test, target_os = "linux"))]
 mod live;
+#[cfg(test)]
+mod worker_tests;

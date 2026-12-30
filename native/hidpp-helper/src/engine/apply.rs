@@ -42,73 +42,70 @@ pub(super) fn evdev_code(button: &str) -> Option<u16> {
     }
 }
 
-impl Engine {
-    /// Writes the configured settings to one device. With `old`, only what changed.
-    pub(super) fn apply(&mut self, i: usize, old: Option<&Config>) {
-        let retrying = old.is_none() && self.clients[i].retries > 0;
-        let client = &mut self.clients[i];
-        // One that is asleep or on another computer refuses every write. All of it is written again when the
-        // device is heard from, so nothing is lost by waiting for that.
-        if !client.reachable() {
-            client.retries = 0;
-            return;
-        }
-        let mut failed = false;
-        let mut report = |what: &str, result: anyhow::Result<()>| {
-            if let Err(e) = result {
-                log::warn!("[engine] {what}: {e}");
-                failed = true;
-            }
-        };
-        if client.is_mouse() {
-            let m = &self.config.mouse;
-            if let Some(dpi) = m.dpi.filter(|_| old.is_none_or(|o| o.mouse.dpi != m.dpi)) {
-                report("DPI", client.set_dpi(dpi));
-            }
-            if let Some(ss) = m.smart_shift.filter(|_| old.is_none_or(|o| o.mouse.smart_shift != m.smart_shift)) {
-                if client.has_smart_shift() {
-                    report("SmartShift", client.set_smart_shift(ss.mode, ss.threshold));
-                }
-            }
-            let (gesture, mode_shift) = (m.buttons.contains_key("gesture"), m.buttons.contains_key("shift"));
-            report("buttons", client.set_diversion(gesture, mode_shift));
-            // Linux does these by taking the mouse over; on Windows the mouse does them itself.
-            if cfg!(windows) {
-                let wanted: Vec<(u16, bool)> = m
-                    .buttons
-                    .iter()
-                    .filter_map(|(name, b)| Some((button_control(name)?, matches!(b, Binding::Gestures { .. }))))
-                    .collect();
-                report("buttons", client.set_mouse_buttons(&wanted));
-                if client.wheel_idx.is_some() {
-                    report("scroll direction", client.set_wheel_inverted(m.invert_scroll));
-                }
-                if client.thumb_idx.is_some() {
-                    report("thumb wheel", client.set_thumb_wheel(m.thumbwheel.is_some(), m.invert_thumb));
-                }
-            }
-        }
-        if !client.is_mouse() {
-            let keys = &self.config.keyboard.keys;
-            let wanted: Vec<u16> =
-                HIDPP_KEYS.iter().filter(|(id, _)| keys.contains_key(*id)).map(|(_, cid)| *cid).collect();
-            report("keys", client.set_key_diversion(&wanted));
-            let disabled = self.config.keyboard.disabled.as_ref();
-            if let Some(disabled) = disabled.filter(|_| old.is_none_or(|o| o.keyboard.disabled.as_ref() != disabled)) {
-                if client.disable_idx.is_some() {
-                    report("disabled keys", client.set_disabled_keys(disabled).map(drop));
-                    // Shown from what the keyboard says now, not from what was asked.
-                    if old.is_some() {
-                        client.refresh_keyboard();
-                    }
-                }
-            }
-        }
-        // A device that was waking up may miss a write; try again shortly, a few times.
-        client.retries = match (failed, retrying) {
-            (false, _) => 0,
-            (true, false) => 3,
-            (true, true) => client.retries - 1,
-        };
+/// Writes the configured settings to one device. With `old`, only what changed.
+pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Option<&Config>) {
+    let retrying = old.is_none() && client.retries > 0;
+    // One that is asleep or on another computer refuses every write. All of it is written again when the
+    // device is heard from, so nothing is lost by waiting for that.
+    if !client.reachable() {
+        client.retries = 0;
+        return;
     }
+    let mut failed = false;
+    let mut report = |what: &str, result: anyhow::Result<()>| {
+        if let Err(e) = result {
+            log::warn!("[engine] {what}: {e}");
+            failed = true;
+        }
+    };
+    if client.is_mouse() {
+        let m = &config.mouse;
+        if let Some(dpi) = m.dpi.filter(|_| old.is_none_or(|o| o.mouse.dpi != m.dpi)) {
+            report("DPI", client.set_dpi(dpi));
+        }
+        if let Some(ss) = m.smart_shift.filter(|_| old.is_none_or(|o| o.mouse.smart_shift != m.smart_shift)) {
+            if client.has_smart_shift() {
+                report("SmartShift", client.set_smart_shift(ss.mode, ss.threshold));
+            }
+        }
+        let (gesture, mode_shift) = (m.buttons.contains_key("gesture"), m.buttons.contains_key("shift"));
+        report("buttons", client.set_diversion(gesture, mode_shift));
+        // Linux does these by taking the mouse over; on Windows the mouse does them itself.
+        if cfg!(windows) {
+            let wanted: Vec<(u16, bool)> = m
+                .buttons
+                .iter()
+                .filter_map(|(name, b)| Some((button_control(name)?, matches!(b, Binding::Gestures { .. }))))
+                .collect();
+            report("buttons", client.set_mouse_buttons(&wanted));
+            if client.wheel_idx.is_some() {
+                report("scroll direction", client.set_wheel_inverted(m.invert_scroll));
+            }
+            if client.thumb_idx.is_some() {
+                report("thumb wheel", client.set_thumb_wheel(m.thumbwheel.is_some(), m.invert_thumb));
+            }
+        }
+    }
+    if !client.is_mouse() {
+        let keys = &config.keyboard.keys;
+        let wanted: Vec<u16> =
+            HIDPP_KEYS.iter().filter(|(id, _)| keys.contains_key(*id)).map(|(_, cid)| *cid).collect();
+        report("keys", client.set_key_diversion(&wanted));
+        let disabled = config.keyboard.disabled.as_ref();
+        if let Some(disabled) = disabled.filter(|_| old.is_none_or(|o| o.keyboard.disabled.as_ref() != disabled)) {
+            if client.disable_idx.is_some() {
+                report("disabled keys", client.set_disabled_keys(disabled).map(drop));
+                // Shown from what the keyboard says now, not from what was asked.
+                if old.is_some() {
+                    client.refresh_keyboard();
+                }
+            }
+        }
+    }
+    // A device that was waking up may miss a write; try again shortly, a few times.
+    client.retries = match (failed, retrying) {
+        (false, _) => 0,
+        (true, false) => 3,
+        (true, true) => client.retries - 1,
+    };
 }

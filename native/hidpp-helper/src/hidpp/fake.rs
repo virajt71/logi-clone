@@ -22,6 +22,10 @@ pub struct State {
     pub gone: bool,
     /// Every request written, as (feature id, function, parameters).
     pub asked: Vec<(u16, u8, Vec<u8>)>,
+    /// When each of them was written.
+    pub at: Vec<Instant>,
+    /// After this (feature id, function) nothing more is answered: the device has gone elsewhere.
+    pub leaves_on: Option<(u16, u8)>,
     pending: VecDeque<(Instant, Vec<u8>)>,
 }
 
@@ -50,6 +54,13 @@ impl Fake {
         self.state().asked.iter().filter(|(f, n, _)| *f == feature && *n == function).count()
     }
 
+    /// When (feature id, function) was first asked.
+    pub fn first(&self, feature: u16, function: u8) -> Option<Instant> {
+        let state = self.state();
+        let at = state.asked.iter().position(|(f, n, _)| *f == feature && *n == function)?;
+        state.at.get(at).copied()
+    }
+
     /// Sends a report by itself, as a button press does.
     pub fn send(&self, bytes: &[u8]) {
         self.state().pending.push_back((Instant::now(), long(bytes)));
@@ -70,6 +81,10 @@ impl Port for Fake {
             n => state.features.get(usize::from(n) - 1).copied().unwrap_or(0xFFFF),
         };
         state.asked.push((feature, function, params.clone()));
+        state.at.push(Instant::now());
+        if state.leaves_on == Some((feature, function)) {
+            state.silent = true;
+        }
         if state.silent {
             return Ok(());
         }

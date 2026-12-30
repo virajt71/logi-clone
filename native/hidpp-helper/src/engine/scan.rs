@@ -92,18 +92,44 @@ pub(super) type Known = Mutex<HashMap<String, device::Profile>>;
 /// looked for this often.
 pub(super) const AWAY_EVERY: Duration = Duration::from_secs(1);
 
+/// Every device there is now, read once. Used by `--probe`, which writes nothing.
+pub fn probe() -> anyhow::Result<Vec<serde_json::Value>> {
+    let found = Mutex::new(Vec::new());
+    find(&mut hidapi::HidApi::new()?, &Vec::new(), &Known::default(), |client| {
+        found.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(client);
+    });
+    let found = found.into_inner().unwrap_or_else(std::sync::PoisonError::into_inner);
+    Ok(found
+        .iter()
+        .map(|c| {
+            serde_json::json!({
+                "name": c.name,
+                "slot": c.dev_idx,
+                "node": c.path,
+                "productIds": c.product_ids.iter().map(|p| format!("{p:04x}")).collect::<Vec<_>>(),
+                "kind": if c.is_mouse() { "mouse" } else { "keyboard" },
+                "battery": c.battery,
+                "host": c.host,
+                "dpi": c.read_dpi(),
+                "smartShift": c.read_smart_shift(),
+                "keyboard": c.keyboard,
+            })
+        })
+        .collect())
+}
+
 impl Engine {
     /// Takes in what a scan found. Devices are matched by unit id (or node+slot if unread), as one can be reached through two nodes.
     pub fn add(&mut self, client: HidppClient) {
-        let known = self.clients.iter().position(|c| same_device(c, &client));
-        if let Some(i) = known {
-            if self.clients[i].online {
+        let state = DeviceState::of(&client);
+        if let Some(i) = self.devices.iter().position(|d| same_device(&d.state, &state)) {
+            if self.devices[i].state.report.online {
                 return;
             }
             // It has come back another way, by Bluetooth, say, while its receiver still lists it.
-            let mut old = self.clients.remove(i);
-            old.forget_diversions();
-            old.device = None;
+            let old = self.devices.remove(i);
+            let _ = old.tell.send(Command::Abandon);
+            self.give_up_on(old.key);
         }
         log::info!("[engine] found {} (slot {})", client.name, client.dev_idx);
         log::debug!(
@@ -115,35 +141,37 @@ impl Engine {
         if !client.unit_id.is_empty() {
             self.seen.insert(client.unit_id.clone());
         }
-        self.clients.push(client);
-        let i = self.clients.len() - 1;
-        // For one known from before, the writes wait until it has been shown.
-        if !self.clients[i].restored {
-            self.apply(i, None);
+        let Some(done) = self.done_tx.clone() else { return };
+        self.next_key += 1;
+        let key = self.next_key;
+        crate::timing::mark(format_args!("ready: {}", client.name));
+        match worker::spawn(key, client, self.config.clone(), self.events.clone(), done) {
+            Ok(tell) => self.devices.push(Handle { key, tell, state }),
+            Err(e) => log::warn!("[engine] cannot start a thread for a device: {e}"),
         }
-        crate::timing::mark(format_args!("ready: {}", self.clients[i].name));
         self.last_hooks = None;
     }
 
+    /// Takes a device out of the list, letting go of whatever it was holding down.
+    pub(super) fn forget(&mut self, key: u64) {
+        let Some(i) = self.devices.iter().position(|d| d.key == key) else { return };
+        let had_mouse = self.devices.iter().any(|d| d.state.is_mouse());
+        let had_keyboard = self.devices.iter().any(|d| !d.state.is_mouse());
+        self.devices.remove(i);
+        self.give_up_on(key);
+        self.last_hooks = None;
+        let has_mouse = self.devices.iter().any(|d| d.state.is_mouse());
+        let has_keyboard = self.devices.iter().any(|d| !d.state.is_mouse());
+        self.release_lost(had_mouse && !has_mouse, had_keyboard && !has_keyboard);
+    }
+
     pub(super) fn open_slots(&self) -> Open {
-        self.clients.iter().map(|c| (c.path.clone(), c.dev_idx)).collect()
+        self.devices.iter().map(|d| (d.state.path.clone(), d.state.dev_idx)).collect()
     }
 
     pub fn scan_finished(&mut self) {
         self.scanning = false;
         self.scan_ended = Some(Instant::now());
-    }
-
-    /// One scan, waited for. Used by `--probe`.
-    pub fn scan_now(&mut self) -> anyhow::Result<()> {
-        let found = Mutex::new(Vec::new());
-        find(&mut hidapi::HidApi::new()?, &self.open_slots(), &Known::default(), |client| {
-            found.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(client);
-        });
-        for client in found.into_inner().unwrap_or_else(std::sync::PoisonError::into_inner) {
-            self.add(client);
-        }
-        Ok(())
     }
 
     /// Looks closely for a while, as after launch: a device may just have been paired or connected.
@@ -180,28 +208,12 @@ impl Engine {
         }
     }
 
-    /// A device taken back from its profile is shown first, and only then given its settings and asked how it
-    /// is now.
-    pub(super) fn read_restored(&mut self) {
-        for i in 0..self.clients.len() {
-            let Some(shown) = &self.reported else { return };
-            if !self.clients[i].restored || !shown.iter().any(|d| d.id == self.clients[i].unit_id) {
-                continue;
-            }
-            self.clients[i].restored = false;
-            self.apply(i, None);
-            let client = &mut self.clients[i];
-            client.ask_status();
-            if !client.is_mouse() {
-                // The channels take a dozen requests and do not change by going away.
-                client.refresh_keyboard_parts(false);
-            }
-        }
-    }
-
     /// Whether there is nothing at all, or a device found before cannot be reached now.
     pub(super) fn device_away(&self) -> bool {
-        self.clients.is_empty()
-            || self.seen.iter().any(|unit| !self.clients.iter().any(|c| c.online && &c.unit_id == unit))
+        self.devices.is_empty()
+            || self
+                .seen
+                .iter()
+                .any(|unit| !self.devices.iter().any(|d| d.state.report.online && &d.state.report.id == unit))
     }
 }

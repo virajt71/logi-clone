@@ -17,10 +17,10 @@ impl Engine {
         for (rules, mouse) in [(&self.rules, true), (&self.key_rules, false)] {
             let needed = rules.lock().unwrap_or_else(std::sync::PoisonError::into_inner).needs_grab();
             let products: HashSet<u16> = self
-                .clients
+                .devices
                 .iter()
-                .filter(|c| c.is_mouse() == mouse)
-                .flat_map(|c| c.product_ids.iter().copied())
+                .filter(|d| d.state.is_mouse() == mouse)
+                .flat_map(|d| d.state.product_ids.iter().copied())
                 .collect();
             if needed && !products.is_empty() {
                 let paths = if mouse { hook::mice(&products) } else { hook::keyboards(&products) };

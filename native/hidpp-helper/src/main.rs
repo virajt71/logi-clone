@@ -50,9 +50,11 @@ pub enum Message {
     /// Whether the Easy-Switch channels are wanted too.
     Refresh(bool),
     Found(Box<hidpp::HidppClient>),
+    /// What a device's thread says.
+    Device(u64, Box<engine::FromDevice>),
     /// A scan has looked everywhere.
     Scanned,
-    /// A device has sent something; the next turn of the loop reads it.
+    /// A receiver has sent something; the next turn of the loop reads it.
     Wake,
     /// The app has gone.
     Quit,
@@ -124,32 +126,6 @@ enum Request {
     },
 }
 
-#[derive(Default)]
-struct Pending {
-    patch: hidpp::keyboard::BacklightPatch,
-    ids: Vec<u32>,
-    keys: Option<Vec<String>>,
-    key_ids: Vec<u32>,
-    options: Vec<(u32, Option<bool>, Option<bool>)>,
-    refresh: Option<bool>,
-    remove: Vec<(u32, String)>,
-    reset: Vec<(u32, String, u16, config::SmartShift)>,
-    switch: Vec<(u32, Vec<(String, u8)>)>,
-    warp: Vec<(u32, f64, f64)>,
-}
-
-impl Pending {
-    fn backlight(&mut self, id: u32, patch: hidpp::keyboard::BacklightPatch) {
-        self.patch.merge(patch);
-        self.ids.push(id);
-    }
-
-    fn disabled(&mut self, id: u32, keys: Vec<String>) {
-        self.keys = Some(keys);
-        self.key_ids.push(id);
-    }
-}
-
 static STOP: AtomicBool = AtomicBool::new(false);
 
 /// Lets an interrupted helper give the devices back before it leaves.
@@ -215,14 +191,12 @@ fn main() -> anyhow::Result<()> {
     } else {
         log::LevelFilter::Info
     });
-    let (tx, rx) = channel();
-    let mut engine = engine::Engine::new(tx.clone())?;
-
     if std::env::args().any(|a| a == "--probe") {
-        engine.scan_now()?;
-        say(serde_json::json!(engine.probe_report()));
+        say(serde_json::json!(engine::probe()?));
         return Ok(());
     }
+    let (tx, rx) = channel();
+    let mut engine = engine::Engine::new(tx.clone())?;
 
     stop_on_signals()?;
 
@@ -288,25 +262,24 @@ fn main() -> anyhow::Result<()> {
             Err(RecvTimeoutError::Disconnected) => break,
         };
         let mut ring = false;
-        // Several waiting changes are written once, as the last of them leaves things.
-        let mut pending = Pending::default();
         while let Some(message) = next {
             match message {
                 Message::Configure(config) => engine.configure(config),
                 Message::Hook(event) => ring |= engine.on_hook(event),
+                Message::Device(key, from) => ring |= engine.on_device(key, *from),
                 Message::Run(action) => {
                     if engine.run(&action, None) {
                         ring = true;
                         engine.ring_from = None;
                     }
                 }
-                Message::Backlight(id, patch) => pending.backlight(id, patch),
-                Message::DisabledKeys(id, keys) => pending.disabled(id, keys),
-                Message::KeyboardOption(id, fn_keys, layout) => pending.options.push((id, fn_keys, layout)),
-                Message::Remove(id, unit) => pending.remove.push((id, unit)),
-                Message::ResetMouse(id, unit, dpi, smart_shift) => pending.reset.push((id, unit, dpi, smart_shift)),
-                Message::SwitchHost(id, moves) => pending.switch.push((id, moves)),
-                Message::Warp(id, x, y) => pending.warp.push((id, x, y)),
+                Message::Backlight(id, patch) => engine.set_backlight(id, patch),
+                Message::DisabledKeys(id, keys) => engine.set_disabled(id, keys),
+                Message::KeyboardOption(id, fn_keys, layout) => engine.set_keyboard_option(id, fn_keys, layout),
+                Message::Remove(id, unit) => engine.remove(id, &unit),
+                Message::ResetMouse(id, unit, dpi, smart_shift) => engine.reset_mouse(id, &unit, dpi, smart_shift),
+                Message::SwitchHost(id, moves) => engine.switch_hosts(id, moves),
+                Message::Warp(id, x, y) => engine.place_pointer(id, x, y),
                 Message::Pair(receiver) => pairing.start(&receiver),
                 Message::CancelPairing => pairing.cancel(),
                 Message::Paired(progress) => {
@@ -318,7 +291,7 @@ fn main() -> anyhow::Result<()> {
                     }
                 }
                 Message::Rescan => engine.rescan_soon(),
-                Message::Refresh(hosts) => pending.refresh = Some(hosts || pending.refresh == Some(true)),
+                Message::Refresh(hosts) => engine.refresh(hosts),
                 Message::Found(device) => engine.add(*device),
                 Message::Scanned => engine.scan_finished(),
                 Message::Wake => engine.woken(),
@@ -326,39 +299,7 @@ fn main() -> anyhow::Result<()> {
             }
             next = rx.try_recv().ok();
         }
-        let mut answers = Vec::new();
-        let mut answer = |kind: &str, ids: Vec<u32>, result: Result<(), String>| {
-            let error = result.err();
-            answers.extend(ids.into_iter().map(|id| serde_json::json!({ "type": kind, "id": id, "error": error })));
-        };
-        if let Some(keys) = pending.keys {
-            answer("disabled-keys", pending.key_ids, engine.set_disabled(keys));
-        }
-        for (id, fn_keys, layout) in pending.options {
-            answer("keyboard-option", vec![id], engine.set_keyboard_option(fn_keys, layout));
-        }
-        if !pending.ids.is_empty() {
-            answer("backlight", pending.ids, engine.set_backlight(&pending.patch));
-        }
-        for (id, unit, dpi, smart_shift) in pending.reset {
-            answer("reset-mouse", vec![id], engine.reset_mouse(&unit, dpi, smart_shift));
-        }
-        for (id, x, y) in pending.warp {
-            answer("warp", vec![id], engine.place_pointer(x, y));
-        }
-        // Last, so that what was changed with it is written while the device is still here.
-        for (id, unit) in pending.remove {
-            answer("remove", vec![id], engine.remove(&unit));
-        }
-        for (id, moves) in pending.switch {
-            let (moved, error) = engine.switch_hosts(&moves);
-            answers.push(serde_json::json!({ "type": "switch-host", "id": id, "error": error, "moved": moved }));
-        }
-        // Reading comes after writing, so that it never holds a change up.
-        if let Some(hosts) = pending.refresh {
-            engine.refresh(hosts);
-        }
-        ring |= engine.tick();
+        engine.tick();
         // On Linux the app asks KWin for this itself.
         #[cfg(windows)]
         if let Some(program) = focus.changed() {
@@ -387,7 +328,7 @@ fn main() -> anyhow::Result<()> {
             }
         }
         // After the state, so that whoever asked sees what the keyboard now has.
-        if !answers.into_iter().all(&say) {
+        if !engine.take_answers().iter().cloned().all(&say) {
             break;
         }
     }

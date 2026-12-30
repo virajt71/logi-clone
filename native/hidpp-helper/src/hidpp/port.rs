@@ -29,6 +29,7 @@ pub struct Recorder {
 }
 
 impl Recorder {
+    #[cfg(test)]
     pub fn new(inner: Box<dyn Port + Send>, path: &std::path::Path) -> std::io::Result<Recorder> {
         let file = std::fs::OpenOptions::new().create(true).append(true).open(path)?;
         Ok(Recorder { inner, file: std::sync::Mutex::new(file) })
@@ -111,7 +112,8 @@ impl Port for Replay {
         let mut used = self.used.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let matching = || self.exchanges.iter().enumerate().filter(|(_, (k, _))| *k == key);
         // The next one not played yet, else the last again.
-        let Some((at, (_, answers))) = matching().find(|(i, _)| !used.contains(i)).or_else(|| matching().last()) else {
+        let Some((at, (_, answers))) = matching().find(|(i, _)| !used.contains(i)).or_else(|| matching().next_back())
+        else {
             return Ok(());
         };
         used.insert(at);
