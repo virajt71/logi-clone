@@ -19,7 +19,7 @@
 19|Aquest fitxer és massa gran per ser un paquet de perfil.
 20|Aquest no és un paquet de perfil vàlid.
 21|Aquest perfil és per a un altre tipus de dispositiu ({type}).
-22|Aquest perfil no ha estat exportat per Logi Clone. La disposició de l'anell dels fitxers de Logi Options+ encara no es pot llegir.
+22|Aquest perfil no ha estat exportat per Tactile. La disposició de l'anell dels fitxers de Logi Options+ encara no es pot llegir.
 23|Aquest paquet de perfil està malmès: no es poden llegir les ranures de l'anell.
 24|Gest predefinit
 25|Drecera de teclat
@@ -234,7 +234,7 @@
 244|Reprodueix un so
 245|OBRE
 246|Gestor de fitxers
-247|Logi Clone
+247|Tactile
 248|NAVEGACIÓ
 249|Mostra l'escriptori
 250|UTILITATS
@@ -263,7 +263,7 @@
 273|ADAPTA A L'APLICACIÓ
 274|Adapta a l'aplicació activat/desactivat
 275|Afegeix un dispositiu
-276|Actiu mentre Logi Clone estigui en execució.
+276|Actiu mentre Tactile estigui en execució.
 277|No hi ha cap drecera definida.
 278|Una altra drecera ja utilitza aquestes tecles. Tria'n unes altres.
 279|Aquestes tecles no es poden utilitzar. Utilitza lletres, dígits, F1-F12 o les tecles de navegació.
@@ -343,7 +343,7 @@
 364|Emparella
 365|Torna-ho a provar
 366|Afegeix un ordinador
-367|Obre Logi Clone a l'altre ordinador, a la mateixa xarxa.
+367|Obre Tactile a l'altre ordinador, a la mateixa xarxa.
 368|Prem Easy-Switch per canviar-hi un cop
 369|Prova-ho ara
 370|Atura la cerca

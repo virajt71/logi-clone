@@ -6,7 +6,7 @@ import { FileStore } from './store';
 
 describe('FileStore', () => {
   it('rejects corrupt or mismatched identity files and filters bad pinned peers', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logi-flow-store-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tactile-flow-store-'));
     try {
       const store = new FileStore(dir);
       fs.writeFileSync(path.join(dir, 'identity.json'), '{not json');
@@ -34,7 +34,7 @@ describe('FileStore', () => {
   });
 
   it('keeps a broken file aside and says which was damaged', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logi-flow-store-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tactile-flow-store-'));
     try {
       const report = vi.fn();
       const store = new FileStore(dir, report);

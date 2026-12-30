@@ -27,9 +27,16 @@ describe('.lp5 packages', () => {
       [zipSync({ ...entries(), 'ProfileInfo.json': strToU8('{') }), /damaged/],
       [zipSync({ ...entries(), 'ProfileInfo.json': json({ deviceType: 'Loupedeck50' }) }), /another device type/],
       [zipSync({ ...entries(), 'ProfileInfo.json': json({ deviceType: 'Loupedeck72' }) }), /Logi Options\+/],
-      [zipSync({ ...entries(), 'ProfileInfo.json': json({ deviceType: 'Loupedeck72', logiCloneSlots: [1] }) }), /slots/]
+      [zipSync({ ...entries(), 'ProfileInfo.json': json({ deviceType: 'Loupedeck72', tactileSlots: [1] }) }), /slots/]
     ];
     for (const [bytes, reason] of cases) expect(() => readPackage(bytes)).toThrow(reason);
+  });
+
+  it('still reads a profile exported under the old name', () => {
+    const { 'ProfileInfo.json': info, ...rest } = entries();
+    const { tactileSlots, ...fields } = JSON.parse(new TextDecoder().decode(info));
+    const old = zipSync({ ...rest, 'ProfileInfo.json': json({ ...fields, logiCloneSlots: ['Logi Clone', ...tactileSlots.slice(1)] }) });
+    expect(readPackage(old)).toEqual({ ...profile, slots: ['Tactile', ...profile.slots.slice(1)] });
   });
 
   it('keeps path characters out of the file name', () => {

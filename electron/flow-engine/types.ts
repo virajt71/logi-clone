@@ -60,10 +60,10 @@ export const REASON_TEXT: Record<Reason, string> = {
   timeout: 'The connection to the other computer timed out.',
   busy: 'Another pairing is already in progress.',
   protocol: 'The other computer sent something unexpected.',
-  outdated: 'The other computer runs an older version. Update Logi Clone on both, then pair again.',
+  outdated: 'The other computer runs an older version. Update Tactile on both, then pair again.',
   'not-searching': 'Press Add computer on the other computer, then try again.'
 };
-export const UNREACHABLE = 'Could not reach that computer. Check that it is awake, on this network and running Logi Clone.';
+export const UNREACHABLE = 'Could not reach that computer. Check that it is awake, on this network and running Tactile.';
 export const CLOSE_CODE: Record<Reason, number> = {
   'certificate-mismatch': 4003, 'pairing-declined': 4004, 'pairing-timeout': 4004, 'pairing-mismatch': 4006,
   timeout: 4005, busy: 4007, protocol: 4002, outdated: 4008, 'not-searching': 4009

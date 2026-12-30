@@ -19,7 +19,7 @@
 19|Tệp này quá lớn để làm gói hồ sơ.
 20|Đây không phải gói hồ sơ hợp lệ.
 21|Hồ sơ này dành cho loại thiết bị khác ({type}).
-22|Hồ sơ này không được xuất từ Logi Clone. Chưa thể đọc bố cục vòng của tệp Logi Options+.
+22|Hồ sơ này không được xuất từ Tactile. Chưa thể đọc bố cục vòng của tệp Logi Options+.
 23|Gói hồ sơ này bị hỏng: không thể đọc các ô của vòng.
 24|Bộ cử chỉ có sẵn
 25|Phím tắt bàn phím
@@ -234,7 +234,7 @@
 244|Phát âm thanh
 245|MỞ
 246|Trình quản lý tệp
-247|Logi Clone
+247|Tactile
 248|ĐIỀU HƯỚNG
 249|Hiện màn hình nền
 250|TIỆN ÍCH
@@ -263,7 +263,7 @@
 273|THÍCH ỨNG ỨNG DỤNG
 274|Bật/tắt Thích ứng ứng dụng
 275|Thêm thiết bị
-276|Hoạt động khi Logi Clone đang chạy.
+276|Hoạt động khi Tactile đang chạy.
 277|Chưa đặt phím tắt.
 278|Phím tắt khác đã dùng tổ hợp phím này. Hãy chọn phím khác.
 279|Không thể dùng các phím này. Hãy dùng chữ cái, chữ số, F1-F12 hoặc phím điều hướng.
@@ -343,7 +343,7 @@
 364|Ghép nối
 365|Thử lại
 366|Thêm máy tính
-367|Mở Logi Clone trên máy tính kia, trong cùng mạng.
+367|Mở Tactile trên máy tính kia, trong cùng mạng.
 368|Nhấn Easy-Switch để chuyển sang máy đó một lần
 369|Thử ngay
 370|Dừng tìm kiếm

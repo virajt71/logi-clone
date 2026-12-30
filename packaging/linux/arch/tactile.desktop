@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Logi Clone
+Name=Tactile
 Comment=Logi Options+ UI recreation with LAN Flow
-Exec=logi-clone
-Icon=logi-clone
+Exec=tactile
+Icon=tactile
 Terminal=false
 Categories=Utility;
-StartupWMClass=logi-options-recreation
+StartupWMClass=tactile

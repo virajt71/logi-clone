@@ -150,7 +150,7 @@ fn a_silent_device_does_not_block_shutdown() {
 fn a_stuck_device_whose_node_has_gone_is_taken_off_the_list() {
     let (mut engine, _rx) = engine();
     let (mut client, _fake) = mouse("m");
-    client.path = "/dev/logi-clone-no-such-node".into();
+    client.path = "/dev/tactile-no-such-node".into();
     engine.add(client);
     let key = engine.devices[0].key;
     engine.on_device(key, FromDevice::Stuck);

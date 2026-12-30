@@ -1,9 +1,9 @@
 {
-  "name": "logi-options-recreation",
+  "name": "tactile",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Configure Logitech MX devices on Linux and Windows, and share them between two computers",
+  "description": "Configure Logitech MX devices on Linux and Windows, and share them between computers",
   "main": "dist-electron/electron/main.js",
   "scripts": {
     "dev": "npm run build:electron && concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
@@ -41,8 +41,8 @@
     "wait-on": "^8.0.0"
   },
   "build": {
-    "appId": "local.logiclone.app",
-    "productName": "Logi Clone",
+    "appId": "local.tactile.app",
+    "productName": "Tactile",
     "directories": {
       "output": "release"
     },
@@ -81,10 +81,10 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "LogiClone-Setup-${version}.${ext}"
+      "artifactName": "Tactile-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "LogiClone-Portable-${version}.${ext}"
+      "artifactName": "Tactile-Portable-${version}.${ext}"
     }
   },
   "overrides": {

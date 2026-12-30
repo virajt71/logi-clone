@@ -19,7 +19,7 @@
 19|Acest fișier este prea mare pentru a fi un pachet de profil.
 20|Acesta nu este un pachet de profil valid.
 21|Acest profil este pentru un alt tip de dispozitiv ({type}).
-22|Acest profil nu a fost exportat din Logi Clone. Aspectul inelului din fișierele Logi Options+ nu poate fi citit încă.
+22|Acest profil nu a fost exportat din Tactile. Aspectul inelului din fișierele Logi Options+ nu poate fi citit încă.
 23|Acest pachet de profil este deteriorat: pozițiile inelului nu pot fi citite.
 24|Presetare gesturi
 25|Scurtătură de tastatură
@@ -234,7 +234,7 @@
 244|Redă sunet
 245|DESCHIDE
 246|Manager de fișiere
-247|Logi Clone
+247|Tactile
 248|NAVIGARE
 249|Afișează desktopul
 250|UTILITARE
@@ -263,7 +263,7 @@
 273|ADAPTARE LA APLICAȚIE
 274|Adaptare la aplicație Pornit/Oprit
 275|Adaugă dispozitiv
-276|Activ cât timp rulează Logi Clone.
+276|Activ cât timp rulează Tactile.
 277|Nicio scurtătură setată.
 278|O altă scurtătură folosește deja aceste taste. Alege alte taste.
 279|Aceste taste nu pot fi folosite. Folosește litere, cifre, F1-F12 sau tastele de navigare.
@@ -343,7 +343,7 @@
 364|Asociază
 365|Încearcă din nou
 366|Adaugă computer
-367|Deschide Logi Clone pe celălalt computer, în aceeași rețea.
+367|Deschide Tactile pe celălalt computer, în aceeași rețea.
 368|Apasă o dată Easy-Switch către acesta
 369|Încearcă acum
 370|Oprește căutarea

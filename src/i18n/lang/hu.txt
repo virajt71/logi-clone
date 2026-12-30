@@ -19,7 +19,7 @@
 19|Ez a fájl túl nagy ahhoz, hogy profilcsomag legyen.
 20|Ez nem érvényes profilcsomag.
 21|Ez a profil másik eszköztípushoz készült ({type}).
-22|Ezt a profilt nem a Logi Clone exportálta. A Logi Options+ fájlok gyűrűelrendezése még nem olvasható.
+22|Ezt a profilt nem a Tactile exportálta. A Logi Options+ fájlok gyűrűelrendezése még nem olvasható.
 23|Ez a profilcsomag sérült: a gyűrűhelyei nem olvashatók.
 24|Gesztusbeállítás
 25|Billentyűparancs
@@ -234,7 +234,7 @@
 244|Hang lejátszása
 245|MEGNYITÁS
 246|Fájlkezelő
-247|Logi Clone
+247|Tactile
 248|NAVIGÁCIÓ
 249|Asztal megjelenítése
 250|SEGÉDESZKÖZÖK
@@ -263,7 +263,7 @@
 273|ALKALMAZÁSHOZ IGAZÍTÁS
 274|Alkalmazáshoz igazítás be/ki
 275|Eszköz hozzáadása
-276|Aktív, amíg a Logi Clone fut.
+276|Aktív, amíg a Tactile fut.
 277|Nincs beállítva billentyűparancs.
 278|Ezeket a billentyűket már egy másik parancs használja. Válasszon másikat.
 279|Ezek a billentyűk nem használhatók. Használjon betűket, számjegyeket, F1-F12 vagy navigációs billentyűket.
@@ -343,7 +343,7 @@
 364|Párosítás
 365|Próbálja újra
 366|Számítógép hozzáadása
-367|Nyissa meg a Logi Clone alkalmazást a másik számítógépen, ugyanazon a hálózaton.
+367|Nyissa meg a Tactile alkalmazást a másik számítógépen, ugyanazon a hálózaton.
 368|Nyomja meg egyszer az Easy-Switch gombot a váltáshoz
 369|Próbálja meg most
 370|Keresés leállítása

@@ -7,7 +7,7 @@ import { writeFileAtomic } from '../../atomic';
 import { isKde, qdbus, qdbusAsync } from './kde';
 import { RING_TITLE } from './kwin';
 
-const SCRIPT_NAME = 'logi-clone-raise';
+const SCRIPT_NAME = 'tactile-raise';
 
 export function raiseScript(pid: number): string {
   return `for (const w of workspace.windowList()) {

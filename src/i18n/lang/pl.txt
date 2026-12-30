@@ -19,7 +19,7 @@
 19|Ten plik jest zbyt duży, aby być pakietem profilu.
 20|To nie jest prawidłowy pakiet profilu.
 21|Ten profil jest przeznaczony dla innego typu urządzenia ({type}).
-22|Ten profil nie został wyeksportowany przez Logi Clone. Układ pierścienia z plików Logi Options+ nie jest jeszcze obsługiwany.
+22|Ten profil nie został wyeksportowany przez Tactile. Układ pierścienia z plików Logi Options+ nie jest jeszcze obsługiwany.
 23|Ten pakiet profilu jest uszkodzony: nie można odczytać slotów pierścienia.
 24|Zestaw gestów
 25|Skrót klawiszowy
@@ -234,7 +234,7 @@
 244|Odtwórz dźwięk
 245|OTWÓRZ
 246|Menedżer plików
-247|Logi Clone
+247|Tactile
 248|NAWIGACJA
 249|Pokaż pulpit
 250|NARZĘDZIA
@@ -263,7 +263,7 @@
 273|DOPASUJ DO APLIKACJI
 274|Dopasuj do aplikacji: wł./wył.
 275|Dodaj urządzenie
-276|Aktywny, gdy aplikacja Logi Clone jest uruchomiona.
+276|Aktywny, gdy aplikacja Tactile jest uruchomiona.
 277|Nie ustawiono skrótu.
 278|Inny skrót używa już tych klawiszy. Wybierz inne.
 279|Nie można użyć tych klawiszy. Użyj liter, cyfr, klawiszy F1-F12 lub nawigacyjnych.
@@ -343,7 +343,7 @@
 364|Sparuj
 365|Spróbuj ponownie
 366|Dodaj komputer
-367|Otwórz Logi Clone na drugim komputerze w tej samej sieci.
+367|Otwórz Tactile na drugim komputerze w tej samej sieci.
 368|Naciśnij raz Easy-Switch, aby przełączyć na ten komputer
 369|Spróbuj teraz
 370|Zatrzymaj wyszukiwanie

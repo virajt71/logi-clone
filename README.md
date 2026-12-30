@@ -1,8 +1,8 @@
-# Logi Clone
+# Tactile
 
 **Set up your Logitech MX mouse and keyboard on Linux and Windows, and use one set of them across three computers.**
 
-Logi Clone is a free, open-source alternative to Logi Options+. It talks to the devices directly, so it needs no
+Tactile is a free, open-source alternative to Logi Options+. It talks to the devices directly, so it needs no
 Logitech software and no account, and it sends nothing to the internet.
 
 > **Not affiliated with Logitech.** It is an independent recreation. "Logitech", "Logi Options+", "MX Master", "MX
@@ -82,11 +82,11 @@ cd logi-clone/packaging/linux/arch
 makepkg -si
 ```
 
-The package uses the system's `electron43`, installs the udev rule and adds "Logi Clone" to the application menu.
+The package uses the system's `electron43`, installs the udev rule and adds "Tactile" to the application menu.
 Replug the receivers (or restart) after the first install, so that the rule applies.
 
 If `node` and `npm` do not come from pacman (Homebrew, asdf), build with `makepkg -d`, then install with
-`sudo pacman -U logi-clone-*.pkg.tar.zst`.
+`sudo pacman -U tactile-*.pkg.tar.zst`.
 
 | Optional package | For |
 | --- | --- |
@@ -108,8 +108,8 @@ npm ci
 npm run dist:win
 ```
 
-`release/` then holds `LogiClone-Setup-<version>.exe`, which installs for the current user, and
-`LogiClone-Portable-<version>.exe`, which runs without installing. They are not signed, so SmartScreen asks first:
+`release/` then holds `Tactile-Setup-<version>.exe`, which installs for the current user, and
+`Tactile-Portable-<version>.exe`, which runs without installing. They are not signed, so SmartScreen asks first:
 choose "More info", then "Run anyway".
 
 ### First start
@@ -121,9 +121,13 @@ tray, and **remaps work only while it runs**. Choose Exit from the tray icon to 
 
 To upgrade, `git pull` and build again, then restart the app from the tray. Upgrade every computer that shares a mouse.
 An older version cannot read the settings file a newer one has written, so copy the settings folder first if you may
-want to go back. To remove it on Arch: `sudo pacman -R logi-clone`.
+want to go back. To remove it on Arch: `sudo pacman -R tactile`.
 
-Settings are kept in `~/.config/logi-options-recreation` (Windows: `%APPDATA%\logi-options-recreation`).
+Settings are kept in `~/.config/tactile` (Windows: `%APPDATA%\tactile`).
+
+**Coming from Logi Clone** (the old name): settings and Flow pairings are copied over the first time Tactile starts.
+On Arch, pacman asks to remove `logi-clone`; say yes. Quit the old app first. The Windows installer puts Tactile beside
+the old app, so uninstall Logi Clone yourself.
 
 ## Using it
 
@@ -226,14 +230,14 @@ What cannot be put right shows as a line on the home screen, and goes away once 
 | Remaps stop working | Is the app still in the tray? On Windows, is Logi Options+ running? |
 | The other computer is not found | Both searching? Ports open? Same network? **Try now** also tries its last address |
 | "Press Add computer on the other computer" | Pairing needs both computers to be searching |
-| "Update Logi Clone on both" | The two run different pairing versions |
+| "Update Tactile on both" | The two run different pairing versions |
 | Pairing not recognised | Remove the computer on both sides and pair again |
 | The pointer does not cross | Place the screens so that they share an edge. On KDE, restart the app if KWin was busy when it started |
 | A button does nothing over an administrator window (Windows) | Windows blocks input from ordinary programs there |
 | Insert or Home is remapped on every keyboard (Windows) | Windows does not say which keyboard a key came from |
 
-**Logs.** Start the app from a terminal with `logi-clone`, or read `journalctl --user -b | grep logi-clone`. Set
-`HIDPP_DEBUG=1` for protocol detail. `/usr/lib/logi-clone/hidpp-helper --probe` prints the devices and their settings
+**Logs.** Start the app from a terminal with `tactile`, or read `journalctl --user -b | grep tactile`. Set
+`HIDPP_DEBUG=1` for protocol detail. `/usr/lib/tactile/hidpp-helper --probe` prints the devices and their settings
 without changing anything.
 
 ## Privacy and security
@@ -326,7 +330,7 @@ devices, a remap, the ring and Flow on real hardware.
 
 ## Licence and credits
 
-Logi Clone is released under the [MIT License](LICENSE). The licence covers this project's code and drawings; it grants
+Tactile is released under the [MIT License](LICENSE). The licence covers this project's code and drawings; it grants
 no rights to Logitech's trademarks.
 
 The device helper is adapted from **mouser-rs** and keeps its authors' MIT notice; see its

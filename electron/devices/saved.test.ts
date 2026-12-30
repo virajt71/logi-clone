@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { readSaved, writeSaved } from './saved';
 
 describe('saved device settings', () => {
-  const fresh = () => fs.mkdtempSync(path.join(os.tmpdir(), 'logi-saved-'));
+  const fresh = () => fs.mkdtempSync(path.join(os.tmpdir(), 'tactile-saved-'));
   const file = (dir: string) => path.join(dir, 'device-settings.json');
 
   it('come back as written, and as nothing when missing', () => {

@@ -19,7 +19,7 @@
 19|Bu dosya bir profil paketi olmak için çok büyük.
 20|Bu geçerli bir profil paketi değil.
 21|Bu profil başka bir cihaz türü ({type}) içindir.
-22|Bu profil Logi Clone tarafından dışa aktarılmadı. Logi Options+ dosyalarının halka düzeni henüz okunamıyor.
+22|Bu profil Tactile tarafından dışa aktarılmadı. Logi Options+ dosyalarının halka düzeni henüz okunamıyor.
 23|Bu profil paketi bozuk: halka yuvaları okunamıyor.
 24|Hareket ön ayarı
 25|Klavye kısayolu
@@ -234,7 +234,7 @@
 244|Ses Çal
 245|AÇ
 246|Dosya Yöneticisi
-247|Logi Clone
+247|Tactile
 248|GEZİNTİ
 249|Masaüstünü göster
 250|ARAÇLAR
@@ -263,7 +263,7 @@
 273|UYGULAMAYA UYARLA
 274|Uygulamaya Uyarla Açık/Kapalı
 275|Cihaz Ekle
-276|Logi Clone çalışırken etkindir.
+276|Tactile çalışırken etkindir.
 277|Kısayol ayarlanmadı.
 278|Başka bir kısayol bu tuşları zaten kullanıyor. Farklı tuşlar seçin.
 279|Bu tuşlar kullanılamaz. Harf, rakam, F1-F12 veya yön tuşlarını kullanın.
@@ -343,7 +343,7 @@
 364|Eşleştir
 365|Tekrar dene
 366|Bilgisayar ekle
-367|Aynı ağdaki diğer bilgisayarda Logi Clone uygulamasını açın.
+367|Aynı ağdaki diğer bilgisayarda Tactile uygulamasını açın.
 368|Geçmek için Easy-Switch düğmesine bir kez basın
 369|Şimdi dene
 370|Aramayı durdur

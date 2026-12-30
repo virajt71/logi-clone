@@ -19,7 +19,7 @@
 19|Fitxategi hau handiegia da profil-pakete bat izateko.
 20|Hau ez da baliozko profil-pakete bat.
 21|Profil hau beste gailu mota batentzat da ({type}).
-22|Profil hau ez du Logi Clone-k esportatu. Oraindik ezin da Logi Options+ fitxategien eraztunaren diseinua irakurri.
+22|Profil hau ez du Tactile-k esportatu. Oraindik ezin da Logi Options+ fitxategien eraztunaren diseinua irakurri.
 23|Profil-pakete hau hondatuta dago: ezin dira eraztunaren zirrikituak irakurri.
 24|Keinu-aurrezarpena
 25|Teklatuko lasterbidea
@@ -234,7 +234,7 @@
 244|Erreproduzitu soinua
 245|IREKI
 246|Fitxategi-kudeatzailea
-247|Logi Clone
+247|Tactile
 248|NABIGAZIOA
 249|Erakutsi mahaigaina
 250|TRESNAK
@@ -263,7 +263,7 @@
 273|EGOKITU APLIKAZIORA
 274|Egokitu aplikaziora aktibatuta/desaktibatuta
 275|Gehitu gailua
-276|Aktibo dago Logi Clone exekutatzen ari den bitartean.
+276|Aktibo dago Tactile exekutatzen ari den bitartean.
 277|Ez da lasterbiderik ezarri.
 278|Beste lasterbide batek baditu tekla hauek dagoeneko. Aukeratu beste batzuk.
 279|Tekla hauek ezin dira erabili. Erabili letrak, zifrak, F1-F12 edo nabigazio-teklak.
@@ -343,7 +343,7 @@
 364|Parekatu
 365|Saiatu berriro
 366|Gehitu ordenagailua
-367|Ireki Logi Clone beste ordenagailuan, sare berean.
+367|Ireki Tactile beste ordenagailuan, sare berean.
 368|Sakatu Easy-Switch behin hara aldatzeko
 369|Saiatu orain
 370|Utzi bilatzeari

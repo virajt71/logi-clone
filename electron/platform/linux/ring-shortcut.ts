@@ -10,6 +10,9 @@ import { keepScript } from './keep-script';
 import type { ShortcutStatus } from '../../../shared/ring/bridge';
 import { kwinScript, SCRIPT_NAME, toKdeKey } from './kwin';
 
+/** The name the script had before the app was renamed. KDE still holds its key until it is unregistered. */
+const OLD_SCRIPT_NAME = 'logi-clone-ring';
+
 /** Removes our script and shortcut. Also clears what a crashed run left behind. */
 function unload(): void {
   try {
@@ -23,9 +26,11 @@ async function unloadAsync(): Promise<void> {
   try {
     await qdbusAsync('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.unloadScript', SCRIPT_NAME);
   } catch { /* KWin or qdbus6 not available */ }
-  try {
-    await qdbusAsync('org.kde.kglobalaccel', '/kglobalaccel', 'org.kde.KGlobalAccel.unregister', 'kwin', SCRIPT_NAME);
-  } catch { /* KWin or qdbus6 not available */ }
+  for (const name of [SCRIPT_NAME, OLD_SCRIPT_NAME]) {
+    try {
+      await qdbusAsync('org.kde.kglobalaccel', '/kglobalaccel', 'org.kde.KGlobalAccel.unregister', 'kwin', name);
+    } catch { /* KWin or qdbus6 not available */ }
+  }
 }
 
 /** KDE leaves the key as "none" when something else already owns it. */
@@ -47,7 +52,7 @@ export class DesktopShortcut {
   private disposed = false;
   /** null until first set. '' still loads the script, which places the ring window. */
   private lastShortcut: string | null = null;
-  private readonly tag = `LOGIRING-${randomUUID()}`;
+  private readonly tag = `TACTILERING-${randomUUID()}`;
 
   constructor(private readonly dir: string, private readonly onTrigger: () => void, private readonly report: KdeReport = () => {}) {}
 

@@ -37,7 +37,7 @@ fn a_late_reply_is_not_taken_for_the_next_request() {
 
 #[test]
 fn a_recorded_exchange_can_be_played_back() {
-    let dir = std::env::temp_dir().join(format!("logi-trace-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("tactile-trace-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("mouse.trace");
     {

@@ -1,4 +1,4 @@
-//! Device helper for logi-clone: JSON lines in (configuration) and out (devices, ring requests).
+//! Device helper for tactile: JSON lines in (configuration) and out (devices, ring requests).
 
 mod actions;
 mod config;

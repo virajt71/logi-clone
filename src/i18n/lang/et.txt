@@ -19,7 +19,7 @@
 19|See fail on profiilipaketi jaoks liiga suur.
 20|See ei ole kehtiv profiilipakett.
 21|See profiil on mõeldud teist tüüpi seadmele ({type}).
-22|Seda profiili ei eksportinud Logi Clone. Logi Options+ failide rõngapaigutust ei saa veel lugeda.
+22|Seda profiili ei eksportinud Tactile. Logi Options+ failide rõngapaigutust ei saa veel lugeda.
 23|See profiilipakett on kahjustatud: selle rõngapesasid ei saa lugeda.
 24|Žesti eelseade
 25|Kiirklahv
@@ -234,7 +234,7 @@
 244|Esita heli
 245|AVA
 246|Failihaldur
-247|Logi Clone
+247|Tactile
 248|NAVIGEERIMINE
 249|Näita töölauda
 250|UTILIIDID
@@ -263,7 +263,7 @@
 273|KOHANDA RAKENDUSELE
 274|Kohanda rakendusele sees/väljas
 275|Lisa seade
-276|Aktiivne seni, kuni Logi Clone töötab.
+276|Aktiivne seni, kuni Tactile töötab.
 277|Ühtegi kiirklahvi pole määratud.
 278|Teine otsetee kasutab juba neid klahve. Vali teised.
 279|Neid klahve ei saa kasutada. Kasuta tähti, numbreid, F1-F12 või navigeerimisklahve.
@@ -343,7 +343,7 @@
 364|Seo
 365|Proovi uuesti
 366|Lisa arvuti
-367|Ava Logi Clone teises sama võrgu arvutis.
+367|Ava Tactile teises sama võrgu arvutis.
 368|Vajuta korra nuppu Easy-Switch, et sellele lülituda
 369|Proovi kohe
 370|Lõpeta otsimine

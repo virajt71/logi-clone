@@ -19,7 +19,7 @@
 19|Ova datoteka je prevelika da bi bila paket profila.
 20|Ovo nije važeći paket profila.
 21|Ovaj profil je za drugi tip uređaja ({type}).
-22|Ovaj profil nije izvezen iz Logi Clone. Raspored prstena u Logi Options+ datotekama još nije moguće pročitati.
+22|Ovaj profil nije izvezen iz Tactile. Raspored prstena u Logi Options+ datotekama još nije moguće pročitati.
 23|Ovaj paket profila je oštećen: njegova mjesta na prstenu nije moguće pročitati.
 24|Predložak gesti
 25|Prečica na tastaturi
@@ -234,7 +234,7 @@
 244|Pusti zvuk
 245|OTVORI
 246|Upravitelj datoteka
-247|Logi Clone
+247|Tactile
 248|NAVIGACIJA
 249|Prikaži radnu površinu
 250|ALATI
@@ -263,7 +263,7 @@
 273|PRILAGODI APLIKACIJI
 274|Prilagodi aplikaciji uključeno/isključeno
 275|Dodaj uređaj
-276|Aktivno dok je Logi Clone pokrenut.
+276|Aktivno dok je Tactile pokrenut.
 277|Prečica nije postavljena.
 278|Druga prečica već koristi ove tipke. Odaberi druge.
 279|Ove tipke se ne mogu koristiti. Koristi slova, cifre, F1-F12 ili navigacijske tipke.
@@ -343,7 +343,7 @@
 364|Upari
 365|Pokušaj ponovo
 366|Dodaj računar
-367|Otvori Logi Clone na drugom računaru, na istoj mreži.
+367|Otvori Tactile na drugom računaru, na istoj mreži.
 368|Jednom pritisni Easy-Switch da prebaciš na njega
 369|Pokušaj sada
 370|Zaustavi pretragu

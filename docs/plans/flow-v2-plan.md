@@ -107,7 +107,7 @@ Empty:
  └───────────────────────────────────────────────────────────────┘
    Use one mouse and keyboard on two computers.
                       [  ADD COMPUTER  ]
-   On the other computer, open Logi Clone on the same network.
+   On the other computer, open Tactile on the same network.
 ```
 
 Pairing, starting computer (A):
@@ -168,7 +168,7 @@ Mouse can switch, keyboard cannot:
 Error, after a failed crossing (inline, not a dialog):
 
 ```
-  ⚠ Didn't cross: DESKTOP-WIN needs a newer version of Logi Clone.
+  ⚠ Didn't cross: DESKTOP-WIN needs a newer version of Tactile.
     Mouse and keyboard are still here.                  [Dismiss]
 ```
 

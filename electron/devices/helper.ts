@@ -20,8 +20,8 @@ function timing(what: string): void {
   if (process.env.HIDPP_DEBUG) console.log(`[timing] ${Math.round(process.uptime() * 1000)}ms app: ${what}`);
 }
 
-/** The installed binary, else the one built in this checkout. LOGI_CLONE_HIDPP_HELPER overrides; "off" disables. */
-export function helperPath(appPath: string, env = process.env.LOGI_CLONE_HIDPP_HELPER): string | null {
+/** The installed binary, else the one built in this checkout. TACTILE_HIDPP_HELPER overrides; "off" disables. */
+export function helperPath(appPath: string, env = process.env.TACTILE_HIDPP_HELPER): string | null {
   if (env === 'off') return null;
   const name = process.platform === 'win32' ? 'hidpp-helper.exe' : 'hidpp-helper';
   // A packaged app is an archive, which cannot run a program; the installer puts the helper beside it.

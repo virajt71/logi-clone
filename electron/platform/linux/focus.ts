@@ -7,7 +7,7 @@ import { supervise, type Supervised } from '../../supervise';
 import { isKde, KWIN_UNREACHABLE, qdbus, qdbusAsync, type KdeReport } from './kde';
 import { keepScript } from './keep-script';
 
-const SCRIPT_NAME = 'logi-clone-focus';
+const SCRIPT_NAME = 'tactile-focus';
 
 /** Runs inside KWin. It reports only the window's application ids, never its title. */
 export function focusScript(tag: string): string {
@@ -36,7 +36,7 @@ export class FocusWatcher {
   private loadTimer: ReturnType<typeof setTimeout> | undefined;
   private stopKeeping: (() => void) | undefined;
   private active = false;
-  private readonly tag = `LOGIFOCUS-${randomUUID()} `;
+  private readonly tag = `TACTILEFOCUS-${randomUUID()} `;
 
   constructor(private readonly dir: string, private readonly onFocus: (ids: string[]) => void, private readonly report: KdeReport = () => {}) {}
 

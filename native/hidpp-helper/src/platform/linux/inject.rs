@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
-pub const NAME: &str = "logi-clone virtual input";
+pub const NAME: &str = "tactile virtual input";
 
 pub type Output = Arc<Mutex<VirtualDevice>>;
 
@@ -77,7 +77,7 @@ impl Pointer {
         keys.insert(Key::BTN_LEFT);
         let axis = |code| UinputAbsSetup::new(code, AbsInfo::new(0, 0, SPAN, 0, 0, 0));
         let device = VirtualDeviceBuilder::new()?
-            .name("logi-clone pointer")
+            .name("tactile pointer")
             .with_keys(&keys)?
             .with_absolute_axis(&axis(AbsoluteAxisType::ABS_X))?
             .with_absolute_axis(&axis(AbsoluteAxisType::ABS_Y))?

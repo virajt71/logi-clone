@@ -17,7 +17,7 @@ when the helper is compiled (`cfg`) and, in the app, by `process.platform`.
 | Desktop entries and icon themes | Start menu shortcuts and each program's own icon |
 | `ksni` tray in the helper | Electron's tray |
 | The desktop's Bluetooth manager | Settings > Bluetooth |
-| `~/.config/logi-options-recreation` | `%APPDATA%\logi-options-recreation` |
+| `~/.config/tactile` | `%APPDATA%\tactile` |
 
 ## Differences from Linux
 

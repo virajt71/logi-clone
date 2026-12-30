@@ -25,7 +25,7 @@ export function HomeScreen() {
   return (
     <main className={making ? 'home making' : 'home'}>
       <header className="topbar">
-        <h1 className="brand">Logi Clone</h1>
+        <h1 className="brand">Tactile</h1>
         <nav className="topbar-end" aria-label={t('Main')}>
           {page('actions-ring', 'Actions Ring', Icons.actionsRing)}
           {page('add-device', 'Add Device', Icons.plus)}

@@ -19,7 +19,7 @@
 19|Este ficheiro é demasiado grande para ser um pacote de perfil.
 20|Este não é um pacote de perfil válido.
 21|Este perfil destina-se a outro tipo de dispositivo ({type}).
-22|Este perfil não foi exportado pelo Logi Clone. Ainda não é possível ler a disposição do anel de ficheiros do Logi Options+.
+22|Este perfil não foi exportado pelo Tactile. Ainda não é possível ler a disposição do anel de ficheiros do Logi Options+.
 23|Este pacote de perfil está danificado: não é possível ler as posições do anel.
 24|Predefinição de gestos
 25|Atalho de teclado
@@ -234,7 +234,7 @@
 244|Reproduzir som
 245|ABRIR
 246|Gestor de ficheiros
-247|Logi Clone
+247|Tactile
 248|NAVEGAÇÃO
 249|Mostrar ambiente de trabalho
 250|UTILITÁRIOS
@@ -263,7 +263,7 @@
 273|ADAPTAR À APLICAÇÃO
 274|Adaptar à aplicação ligado/desligado
 275|Adicionar dispositivo
-276|Ativo enquanto o Logi Clone estiver em execução.
+276|Ativo enquanto o Tactile estiver em execução.
 277|Nenhum atalho definido.
 278|Outro atalho já utiliza estas teclas. Escolha outras.
 279|Não é possível utilizar estas teclas. Utilize letras, dígitos, F1-F12 ou as teclas de navegação.
@@ -343,7 +343,7 @@
 364|Emparelhar
 365|Tentar novamente
 366|Adicionar computador
-367|Abra o Logi Clone no outro computador, na mesma rede.
+367|Abra o Tactile no outro computador, na mesma rede.
 368|Prima Easy-Switch uma vez para mudar para lá
 369|Tentar agora
 370|Parar procura

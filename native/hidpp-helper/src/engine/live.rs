@@ -25,7 +25,7 @@ impl Rig {
             [Rel::REL_X, Rel::REL_Y, Rel::REL_WHEEL, Rel::REL_HWHEEL, Rel::REL_WHEEL_HI_RES, Rel::REL_HWHEEL_HI_RES]
                 .into_iter()
                 .collect();
-        let builder = VirtualDeviceBuilder::new().unwrap().name("logi-clone test mouse");
+        let builder = VirtualDeviceBuilder::new().unwrap().name("tactile test mouse");
         let mut mouse = builder.with_keys(&keys).unwrap().with_relative_axes(&axes).unwrap().build().unwrap();
         let (tx, rx) = channel();
         let mut engine = Engine::new(tx.clone()).unwrap();
@@ -195,7 +195,7 @@ fn switching_profile_while_a_button_is_down_leaves_nothing_stuck() {
 #[ignore]
 fn navigation_keys_are_remapped_and_typing_passes() {
     let keys: AttributeSet<Key> = [Key::KEY_A, Key::KEY_INSERT, Key::KEY_HOME, Key::KEY_CAPSLOCK].into_iter().collect();
-    let builder = VirtualDeviceBuilder::new().unwrap().name("logi-clone test keyboard");
+    let builder = VirtualDeviceBuilder::new().unwrap().name("tactile test keyboard");
     let mut keyboard = builder.with_keys(&keys).unwrap().build().unwrap();
     let (tx, rx) = channel();
     let mut engine = Engine::new(tx.clone()).unwrap();

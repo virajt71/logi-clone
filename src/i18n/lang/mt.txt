@@ -19,7 +19,7 @@
 19|Dan il-fajl huwa kbir wisq biex ikun pakkett ta' profil.
 20|Dan mhuwiex pakkett ta' profil validu.
 21|Dan il-profil huwa għal tip ta' tagħmir ieħor ({type}).
-22|Dan il-profil ma ġiex esportat minn Logi Clone. It-tqassim taċ-ċirku tal-fajls ta' Logi Options+ għadu ma jistax jinqara.
+22|Dan il-profil ma ġiex esportat minn Tactile. It-tqassim taċ-ċirku tal-fajls ta' Logi Options+ għadu ma jistax jinqara.
 23|Dan il-pakkett ta' profil huwa bil-ħsara: is-slottijiet taċ-ċirku tiegħu ma jistgħux jinqraw.
 24|Preset ta' ġesti
 25|Shortcut tat-tastjera
@@ -234,7 +234,7 @@
 244|Doqq ħoss
 245|IFTAĦ
 246|Maniġer tal-fajls
-247|Logi Clone
+247|Tactile
 248|NAVIGAZZJONI
 249|Uri d-desktop
 250|UTILITAJIET
@@ -263,7 +263,7 @@
 273|ADATTA GĦALL-APP
 274|Adatta għall-App Mixgħul/Mitfi
 275|Żid tagħmir
-276|Attiv waqt li Logi Clone ikun qed jaħdem.
+276|Attiv waqt li Tactile ikun qed jaħdem.
 277|L-ebda shortcut issettjat.
 278|Shortcut ieħor diġà juża dawn it-tasti. Agħżel oħrajn.
 279|Dawn it-tasti ma jistgħux jintużaw. Uża ittri, ċifri, F1-F12 jew it-tasti tan-navigazzjoni.
@@ -343,7 +343,7 @@
 364|Qabbad
 365|Erġa' pprova
 366|Żid kompjuter
-367|Iftaħ Logi Clone fuq il-kompjuter l-ieħor, fuq l-istess netwerk.
+367|Iftaħ Tactile fuq il-kompjuter l-ieħor, fuq l-istess netwerk.
 368|Agħfas Easy-Switch għalih darba
 369|Ipprova issa
 370|Waqqaf it-tfittxija

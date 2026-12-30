@@ -9,11 +9,11 @@ later. CI runs the type checks and unit tests on Windows, but builds no installe
 - [ ] The branch on GitHub has the latest commits, including the device badge change (no "Unavailable").
 - [ ] Node.js 22, Rust with the MSVC toolchain, the Visual Studio C++ build tools and Git are installed.
 - [ ] Logi Options+ is quit.
-- [ ] If an older Logi Clone has run here, quit it and copy its settings folder. The new version rewrites
+- [ ] If an older Tactile has run here, quit it and copy its settings folder. The new version rewrites
       `device-settings.json` in a format that older versions cannot read.
 
 ```powershell
-Copy-Item -Recurse "$env:APPDATA\logi-options-recreation" "$env:APPDATA\logi-options-recreation.before-test"
+Copy-Item -Recurse "$env:APPDATA\tactile" "$env:APPDATA\tactile.before-test"
 ```
 
 ## 2. Build and install
@@ -27,14 +27,14 @@ npm run dist:win
 ```
 
 - [ ] `npm run check` passes.
-- [ ] `release\` holds `LogiClone-Setup-<version>.exe` and `LogiClone-Portable-<version>.exe`.
+- [ ] `release\` holds `Tactile-Setup-<version>.exe` and `Tactile-Portable-<version>.exe`.
 - [ ] Run the Setup exe (SmartScreen: "More info", then "Run anyway"). The app starts and has a tray icon.
 
 For logs, quit the installed app from the tray and run the unpacked build:
 
 ```powershell
 $env:HIDPP_DEBUG = "1"
-& ".\release\win-unpacked\Logi Clone.exe" 2>&1 | Tee-Object app.log
+& ".\release\win-unpacked\Tactile.exe" 2>&1 | Tee-Object app.log
 ```
 
 ## 3. Devices (each device now has its own thread)

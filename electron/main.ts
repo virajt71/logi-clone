@@ -8,6 +8,7 @@ import { spotlightSupported } from './spotlight/support';
 import { WaylandSpotlight } from './spotlight/wayland';
 import os from 'node:os';
 import path from 'node:path';
+import { carryOver } from './rename';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
 import { MockFlowEngine } from '../shared/flow/mock';
 import type { Arrangement, FlowEngine } from '../shared/flow/types';
@@ -479,6 +480,13 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
 
 // One instance per user: a later launch only hands over to the first and ends. Electron takes the
 // lock atomically, so two launches at the same moment cannot both get it.
+// Before anything reads the settings folder, the single-instance lock included.
+try {
+  carryOver(app.getPath('appData'), app.getPath('userData'));
+} catch (err) {
+  console.error('[app] could not bring over the settings saved under the old name:', err);
+}
+
 if (!app.requestSingleInstanceLock()) {
   app.exit();
 } else {
@@ -489,7 +497,7 @@ if (!app.requestSingleInstanceLock()) {
   process.on('uncaughtException', (err) => { console.error('[app] uncaught exception:', err); failed(); });
   process.on('unhandledRejection', (reason) => { console.error('[app] unhandled rejection:', reason); failed(); });
   // Windows shows notices only for an app that has named itself.
-  if (isWindows) app.setAppUserModelId('local.logiclone.app');
+  if (isWindows) app.setAppUserModelId('local.tactile.app');
   app.on('second-instance', showWindow);
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.

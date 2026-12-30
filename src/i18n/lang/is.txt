@@ -19,7 +19,7 @@
 19|Þessi skrá er of stór til að vera sniðpakki.
 20|Þetta er ekki gildur sniðpakki.
 21|Þetta snið er fyrir aðra gerð tækis ({type}).
-22|Þetta snið var ekki flutt út af Logi Clone. Ekki er enn hægt að lesa skipulag hringsins í Logi Options+ skrám.
+22|Þetta snið var ekki flutt út af Tactile. Ekki er enn hægt að lesa skipulag hringsins í Logi Options+ skrám.
 23|Þessi sniðpakki er skemmdur: ekki er hægt að lesa reiti hringsins.
 24|Forstilling bendinga
 25|Flýtilykill
@@ -234,7 +234,7 @@
 244|Spila hljóð
 245|OPNA
 246|Skráastjóri
-247|Logi Clone
+247|Tactile
 248|LEIÐSÖGN
 249|Sýna skjáborð
 250|VERKFÆRI
@@ -263,7 +263,7 @@
 273|AÐLAGA AÐ FORRITI
 274|Aðlaga að forriti kveikt/slökkt
 275|Bæta við tæki
-276|Virkt á meðan Logi Clone er í gangi.
+276|Virkt á meðan Tactile er í gangi.
 277|Enginn flýtilykill stilltur.
 278|Annar flýtilykill notar þegar þessa lykla. Veldu aðra.
 279|Ekki er hægt að nota þessa lykla. Notaðu bókstafi, tölustafi, F1-F12 eða leiðsagnarlykla.
@@ -343,7 +343,7 @@
 364|Para
 365|Reyna aftur
 366|Bæta við tölvu
-367|Opnaðu Logi Clone á hinni tölvunni, á sama neti.
+367|Opnaðu Tactile á hinni tölvunni, á sama neti.
 368|Ýttu einu sinni á Easy-Switch til að skipta yfir á hana
 369|Reyna núna
 370|Hætta að leita

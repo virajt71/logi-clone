@@ -19,7 +19,7 @@
 19|Ce fichier est trop volumineux pour être un paquet de profil.
 20|Ce n'est pas un paquet de profil valide.
 21|Ce profil est destiné à un autre type d'appareil ({type}).
-22|Ce profil n'a pas été exporté par Logi Clone. La disposition d'anneau des fichiers Logi Options+ ne peut pas encore être lue.
+22|Ce profil n'a pas été exporté par Tactile. La disposition d'anneau des fichiers Logi Options+ ne peut pas encore être lue.
 23|Ce paquet de profil est endommagé : ses emplacements d'anneau ne peuvent pas être lus.
 24|Préréglage de geste
 25|Raccourci clavier
@@ -234,7 +234,7 @@
 244|Lire un son
 245|OUVRIR
 246|Gestionnaire de fichiers
-247|Logi Clone
+247|Tactile
 248|NAVIGATION
 249|Afficher le bureau
 250|UTILITAIRES
@@ -263,7 +263,7 @@
 273|ADAPTER À L'APPLICATION
 274|Adapter à l'application Activé/Désactivé
 275|Ajouter un appareil
-276|Actif lorsque Logi Clone est en cours d'exécution.
+276|Actif lorsque Tactile est en cours d'exécution.
 277|Aucun raccourci défini.
 278|Un autre raccourci utilise déjà ces touches. Choisissez-en d'autres.
 279|Ces touches ne peuvent pas être utilisées. Utilisez des lettres, des chiffres, F1-F12 ou les touches de navigation.
@@ -343,7 +343,7 @@
 364|Appairer
 365|Réessayer
 366|Ajouter un ordinateur
-367|Ouvrez Logi Clone sur l'autre ordinateur, sur le même réseau.
+367|Ouvrez Tactile sur l'autre ordinateur, sur le même réseau.
 368|Appuyez une fois sur Easy-Switch pour y passer
 369|Essayer maintenant
 370|Arrêter la recherche

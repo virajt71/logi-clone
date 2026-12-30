@@ -16,7 +16,7 @@ import { keepScript } from '../platform/linux/keep-script';
 import { supervise, type Supervised } from '../supervise';
 
 const POLL_MS = 16;
-const INTERFACE = 'local.logiclone.Flow';
+const INTERFACE = 'local.tactile.Flow';
 
 export interface PointerWatch {
   setZones(zones: Zone[]): void;
@@ -69,14 +69,14 @@ export class KWinWatch implements PointerWatch {
   private stopKeeping: (() => void) | undefined;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private zones: Area[] = [];
-  private readonly tag = `LOGIFLOW-${randomUUID()} `;
+  private readonly tag = `TACTILEFLOW-${randomUUID()} `;
 
   private loading: Promise<void> = Promise.resolve();
   private readonly script: string;
 
   constructor(private readonly dir: string, private readonly listener: PointerListener, private readonly name = 'flow',
     private readonly report: KdeReport = () => {}) {
-    this.script = `logi-clone-${name}`;
+    this.script = `tactile-${name}`;
   }
 
   /** Listens ahead of time, so that the next zones take effect without the wait. */

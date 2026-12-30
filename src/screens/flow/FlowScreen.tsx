@@ -64,7 +64,7 @@ export function FlowScreen() {
           ))}
           {!searching && <button className="primary big" onClick={search}>{t(step === 'not-found' ? 'Try again' : 'Add computer')}</button>}
           {step !== 'welcome' && <button className="more" onClick={cancel}>{t('Cancel')}</button>}
-          <p className="hint">{t('Open Logi Clone on the other computer, on the same network.')} {t('Press Add computer there too.')}</p>
+          <p className="hint">{t('Open Tactile on the other computer, on the same network.')} {t('Press Add computer there too.')}</p>
         </div>
       </section>
     );

@@ -28,7 +28,7 @@ describe('supervise', () => {
   });
 
   it('calls onMissing once for a program that is not there, and stops', async () => {
-    const start = vi.fn(() => spawn('logi-clone-no-such-program', [], { stdio: 'ignore' }));
+    const start = vi.fn(() => spawn('tactile-no-such-program', [], { stdio: 'ignore' }));
     const onMissing = vi.fn();
     running = supervise(start, { onMissing, backoff: new Backoff(10, 10) });
     await new Promise((r) => setTimeout(r, 200));

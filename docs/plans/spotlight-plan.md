@@ -140,7 +140,7 @@ Decisions (my suggestion in brackets):
 3. One set of effect settings for all buttons and applications (yes).
 
 Worth checking in Options+ on this PC, about five minutes, to replace the guesses above. Options+ takes over the
-buttons while it runs, so quit it afterwards from Logi Clone:
+buttons while it runs, so quit it afterwards from Tactile:
 
 - Slider limits, and how large the circles are at the defaults.
 - What a short single click shows.

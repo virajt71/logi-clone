@@ -19,7 +19,7 @@
 19|Denne fil er for stor til at være en profilpakke.
 20|Dette er ikke en gyldig profilpakke.
 21|Denne profil er til en anden enhedstype ({type}).
-22|Denne profil blev ikke eksporteret af Logi Clone. Ringlayoutet i Logi Options+-filer kan ikke læses endnu.
+22|Denne profil blev ikke eksporteret af Tactile. Ringlayoutet i Logi Options+-filer kan ikke læses endnu.
 23|Denne profilpakke er beskadiget: dens ringpladser kan ikke læses.
 24|Bevægelsesforudindstilling
 25|Tastaturgenvej
@@ -234,7 +234,7 @@
 244|Afspil lyd
 245|ÅBN
 246|Filhåndtering
-247|Logi Clone
+247|Tactile
 248|NAVIGATION
 249|Vis skrivebord
 250|VÆRKTØJER
@@ -263,7 +263,7 @@
 273|TILPAS TIL APP
 274|Tilpas til app til/fra
 275|Tilføj enhed
-276|Aktiv, mens Logi Clone kører.
+276|Aktiv, mens Tactile kører.
 277|Ingen genvej angivet.
 278|En anden genvej bruger allerede disse taster. Vælg nogle andre.
 279|Disse taster kan ikke bruges. Brug bogstaver, cifre, F1-F12 eller navigationstasterne.
@@ -343,7 +343,7 @@
 364|Par
 365|Prøv igen
 366|Tilføj computer
-367|Åbn Logi Clone på den anden computer på samme netværk.
+367|Åbn Tactile på den anden computer på samme netværk.
 368|Tryk én gang på Easy-Switch til den
 369|Prøv nu
 370|Stop søgning

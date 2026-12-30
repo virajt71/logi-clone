@@ -89,16 +89,21 @@ describe('backup', () => {
 
   it('still reads a file of the first form', () => {
     const store = (state: object, version = 1) => JSON.stringify({ state, version });
-    const old = JSON.stringify({ app: 'logi-clone', version: 1, stores: { buttons: store({ apps: [], profiles: { [GLOBAL]: { back: { action: 'Lock Workstation' }, forward: { action: 'Paste' } } } }, 0) } });
+    const old = JSON.stringify({ app: 'tactile', version: 1, stores: { buttons: store({ apps: [], profiles: { [GLOBAL]: { back: { action: 'Lock Workstation' }, forward: { action: 'Paste' } } } }, 0) } });
     const backup = readBackup(old);
     expect(Object.keys(backup)).toEqual(['mouse']);
     expect(backup.mouse!.buttons.profiles[GLOBAL]).toEqual({ forward: { action: 'Paste' } });
   });
 
+  it('still reads a backup saved under the old name', () => {
+    const old = JSON.stringify({ app: 'logi-clone', version: 1, stores: { buttons: JSON.stringify({ state: { apps: [], profiles: { [GLOBAL]: { forward: { action: 'Paste' } } } }, version: 1 }) } });
+    expect(Object.keys(readBackup(old))).toEqual(['mouse']);
+  });
+
   it('refuses a file that is not one', () => {
     expect(() => readBackup('{}')).toThrow();
     expect(() => readBackup('nonsense')).toThrow();
-    expect(() => readBackup(JSON.stringify({ app: 'logi-clone', version: 9, mouse: {} }))).toThrow();
-    expect(() => readBackup(JSON.stringify({ app: 'logi-clone', version: 1, stores: { buttons: '5' } }))).toThrow();
+    expect(() => readBackup(JSON.stringify({ app: 'tactile', version: 9, mouse: {} }))).toThrow();
+    expect(() => readBackup(JSON.stringify({ app: 'tactile', version: 1, stores: { buttons: '5' } }))).toThrow();
   });
 });
