@@ -203,7 +203,8 @@ describe('what arrives from elsewhere', () => {
   });
 });
 
-describe('a Wayland copy', () => {
+// Wayland is Linux only, and its file addresses are not paths elsewhere.
+describe.skipIf(process.platform === 'win32')('a Wayland copy', () => {
   const read = (values: Record<string, string>) => async (type: string) => (type in values ? Buffer.from(values[type]!) : null);
   it('is told apart by the types it offers', async () => {
     expect(await readCopy(['text/plain', 'x-kde-passwordManagerHint'], read({ 'text/plain': 'pw' }))).toBeNull();
