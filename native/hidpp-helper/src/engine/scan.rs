@@ -1,0 +1,207 @@
+//! Finds devices and receivers, on a thread of its own.
+
+use super::*;
+
+/// Probes every node for devices that are not open yet, separate receivers at the same time, and
+/// hands each device over as it answers.
+pub(super) fn find(api: &mut hidapi::HidApi, open: &Open, known: &Known, found: impl Fn(HidppClient) + Sync) {
+    if let Err(e) = api.refresh_devices() {
+        log::warn!("[engine] could not list devices: {e}");
+        return;
+    }
+    let mut interfaces: HashMap<String, Vec<hidapi::DeviceInfo>> = HashMap::new();
+    for info in device::hidpp_nodes(api) {
+        interfaces.entry(device::interface_of(&info)).or_default().push(info);
+    }
+    let found = &found;
+    std::thread::scope(|scope| {
+        for nodes in interfaces.values() {
+            scope.spawn(move || {
+                let api = match hidapi::HidApi::new() {
+                    Ok(api) => api,
+                    Err(e) => return log::warn!("[engine] could not open hidapi: {e}"),
+                };
+                for info in nodes {
+                    let path = info.path().to_string_lossy();
+                    let skip: Vec<u8> = open.iter().filter(|(p, _)| *p == path).map(|(_, slot)| *slot).collect();
+                    let lock = || known.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                    let before = lock().get(path.as_ref()).cloned();
+                    device::open_node(&api, info, &skip, before.as_ref(), |mut client| {
+                        crate::timing::mark(format_args!("features read: {}", client.name));
+                        // A device known from before is shown first and asked the rest afterwards.
+                        if !client.restored {
+                            client.battery = client.read_battery();
+                            client.refresh_keyboard();
+                        }
+                        crate::timing::mark(format_args!("state read: {}", client.name));
+                        if let Some(profile) = client.profile().filter(|_| cfg!(windows)) {
+                            lock().insert(path.to_string(), profile);
+                        }
+                        found(client);
+                    });
+                }
+            });
+        }
+    });
+}
+
+/// Scanning can wait seconds on a sleeping device, so it has a thread of its own.
+pub(super) fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
+    let mut api = hidapi::HidApi::new()?;
+    let (ask, asked) = channel::<Open>();
+    std::thread::Builder::new().name("scan".into()).spawn(move || {
+        let known = Known::default();
+        for open in asked {
+            crate::timing::mark("scan started");
+            find(&mut api, &open, &known, |client| {
+                let _ = events.send(Message::Found(Box::new(client)));
+            });
+            crate::timing::mark("scan finished");
+            if events.send(Message::Scanned).is_err() {
+                break;
+            }
+        }
+    })?;
+    Ok(ask)
+}
+
+/// Whether to scan again, going by how long ago the last scan began and ended, and whether a device is away.
+pub(super) fn scan_due(running: Duration, began: Option<Duration>, ended: Option<Duration>, away: bool) -> bool {
+    match began {
+        None => true,
+        Some(_) if away => ended.is_some_and(|t| t >= AWAY_EVERY),
+        Some(_) if running < STARTING => ended.is_some_and(|t| t >= STARTING_PAUSE),
+        Some(began) => began >= SCAN_EVERY,
+    }
+}
+
+pub(super) const SCAN_EVERY: Duration = Duration::from_secs(10);
+
+/// Just after launch a device may still be asleep or coming up, so a scan is followed by another much sooner.
+pub(super) const STARTING: Duration = Duration::from_secs(30);
+
+pub(super) const STARTING_PAUSE: Duration = Duration::from_secs(1);
+
+/// The device slots already open, which a scan leaves alone.
+pub(super) type Open = Vec<(String, u8)>;
+
+/// Bluetooth and cabled devices found before, by node. Only Windows drops such a node while the device is away.
+pub(super) type Known = Mutex<HashMap<String, device::Profile>>;
+
+/// Windows says nothing when a Bluetooth device comes back from another computer, so one that is away is
+/// looked for this often.
+pub(super) const AWAY_EVERY: Duration = Duration::from_secs(1);
+
+impl Engine {
+    /// Takes in what a scan found. Devices are matched by unit id (or node+slot if unread), as one can be reached through two nodes.
+    pub fn add(&mut self, client: HidppClient) {
+        let known = self.clients.iter().position(|c| same_device(c, &client));
+        if let Some(i) = known {
+            if self.clients[i].online {
+                return;
+            }
+            // It has come back another way, by Bluetooth, say, while its receiver still lists it.
+            let mut old = self.clients.remove(i);
+            old.forget_diversions();
+            old.device = None;
+        }
+        log::info!("[engine] found {} (slot {})", client.name, client.dev_idx);
+        log::debug!(
+            "[engine] wheel {:?}, thumb wheel {:?}, divertible {:04x?}",
+            client.wheel_idx,
+            client.thumb_idx,
+            client.divertible
+        );
+        if !client.unit_id.is_empty() {
+            self.seen.insert(client.unit_id.clone());
+        }
+        self.clients.push(client);
+        let i = self.clients.len() - 1;
+        // For one known from before, the writes wait until it has been shown.
+        if !self.clients[i].restored {
+            self.apply(i, None);
+        }
+        crate::timing::mark(format_args!("ready: {}", self.clients[i].name));
+        self.last_hooks = None;
+    }
+
+    pub(super) fn open_slots(&self) -> Open {
+        self.clients.iter().map(|c| (c.path.clone(), c.dev_idx)).collect()
+    }
+
+    pub fn scan_finished(&mut self) {
+        self.scanning = false;
+        self.scan_ended = Some(Instant::now());
+    }
+
+    /// One scan, waited for. Used by `--probe`.
+    pub fn scan_now(&mut self) -> anyhow::Result<()> {
+        let found = Mutex::new(Vec::new());
+        find(&mut hidapi::HidApi::new()?, &self.open_slots(), &Known::default(), |client| {
+            found.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(client);
+        });
+        for client in found.into_inner().unwrap_or_else(std::sync::PoisonError::into_inner) {
+            self.add(client);
+        }
+        Ok(())
+    }
+
+    /// Looks closely for a while, as after launch: a device may just have been paired or connected.
+    pub fn rescan_soon(&mut self) {
+        self.started = Instant::now();
+        self.scan_ended = self.scan_ended.and_then(|t| t.checked_sub(STARTING_PAUSE));
+    }
+
+    /// The receivers plugged in, when they differ from the last ones returned.
+    pub fn changed_receivers(&mut self) -> Option<Vec<Receiver>> {
+        if self.last_receivers.is_some_and(|t| t.elapsed() < RECEIVERS_EVERY) {
+            return None;
+        }
+        self.last_receivers = Some(Instant::now());
+        let now = pairing::receivers();
+        if self.receivers.as_ref() == Some(&now) {
+            return None;
+        }
+        self.receivers = Some(now.clone());
+        self.listen(&now);
+        self.rescan_soon();
+        Some(now)
+    }
+
+    pub(super) fn listen(&mut self, receivers: &[Receiver]) {
+        self.listeners.clear();
+        let Ok(api) = hidapi::HidApi::new() else { return };
+        for receiver in receivers.iter().filter(|r| r.accessible) {
+            self.last_hooks = None;
+            match Listener::open(&api, &receiver.id) {
+                Ok(listener) => self.listeners.push(listener),
+                Err(e) => log::warn!("[engine] cannot listen to {}: {e}", receiver.id),
+            }
+        }
+    }
+
+    /// A device taken back from its profile is shown first, and only then given its settings and asked how it
+    /// is now.
+    pub(super) fn read_restored(&mut self) {
+        for i in 0..self.clients.len() {
+            let Some(shown) = &self.reported else { return };
+            if !self.clients[i].restored || !shown.iter().any(|d| d.id == self.clients[i].unit_id) {
+                continue;
+            }
+            self.clients[i].restored = false;
+            self.apply(i, None);
+            let client = &mut self.clients[i];
+            client.ask_status();
+            if !client.is_mouse() {
+                // The channels take a dozen requests and do not change by going away.
+                client.refresh_keyboard_parts(false);
+            }
+        }
+    }
+
+    /// Whether there is nothing at all, or a device found before cannot be reached now.
+    pub(super) fn device_away(&self) -> bool {
+        self.clients.is_empty()
+            || self.seen.iter().any(|unit| !self.clients.iter().any(|c| c.online && &c.unit_id == unit))
+    }
+}
