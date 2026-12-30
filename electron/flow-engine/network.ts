@@ -73,9 +73,10 @@ export class NetworkFlowEngine extends FlowLinks implements FlowEngine {
   resume(): void {
     this.unheard.clear();
     this.dialled.clear();
-    this.discovery?.stop();
-    this.discovery = null;
-    this.start();
+    // The socket may not have lived through the sleep.
+    this.dropSocket();
+    if (this.discovering) void this.watch().catch(() => this.start());
+    else this.start();
   }
 
   setEnabled(on: boolean): void {
@@ -248,8 +249,7 @@ export class NetworkFlowEngine extends FlowLinks implements FlowEngine {
         port: this.opts.discoveryPort, target: this.opts.discoveryTarget,
         onError: (e) => {
           console.warn(`[flow] discovery failed: ${e.message}`);
-          discovery.stop();
-          if (this.discovery === discovery) this.discovery = null;
+          if (this.discovery === discovery) this.dropSocket();
           this.retryTimer = setTimeout(() => this.start(), this.listenBackoff.next(0));
         }
       }
@@ -298,6 +298,14 @@ export class NetworkFlowEngine extends FlowLinks implements FlowEngine {
       this.dialling.add(pin.id);
       void this.connectTo(pin.address, pin.port, pin.id, true).catch(() => {}).finally(() => this.dialling.delete(pin.id));
     }
+  }
+
+  /** Closes the announcements, keeping everything else about a search. */
+  protected dropSocket(): void {
+    this.discovery?.stop();
+    this.discovery = null;
+    if (this.pruneTimer) clearInterval(this.pruneTimer);
+    this.pruneTimer = null;
   }
 
   protected stopDiscovery(): void {

@@ -1,5 +1,5 @@
 import net from 'node:net';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NetworkFlowEngine } from './network';
 import { Arranger } from './arranger';
 import { MemoryStore } from './store';
@@ -245,6 +245,19 @@ describe('NetworkFlowEngine identity', () => {
     const a = await make('A', store);
     expect(store.loadEnabled()).toBe(false);
     expect(a.e.getSnapshot().enabled).toBe(false);
+  });
+});
+
+describe('NetworkFlowEngine resume', () => {
+  it('goes on searching after sleep, with one timer for what is no longer heard', async () => {
+    const a = await make('A', new MemoryStore(), { enableDiscovery: true, discoveryPort: 40000 + Math.floor(Math.random() * 9000), discoveryTarget: '127.0.0.1' });
+    const inside = a.e as unknown as { discovery: unknown };
+    await vi.waitFor(() => expect(inside.discovery).not.toBeNull());
+    const timers = vi.spyOn(global, 'clearInterval');
+    a.e.resume();
+    await vi.waitFor(() => expect(inside.discovery).not.toBeNull());
+    expect(timers).toHaveBeenCalled();
+    timers.mockRestore();
   });
 });
 
