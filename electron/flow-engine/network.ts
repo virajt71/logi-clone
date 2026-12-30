@@ -155,6 +155,8 @@ export class NetworkFlowEngine implements FlowEngine {
     let identity = opts.store.loadIdentity();
     if (!identity) {
       identity = await createIdentity(opts.name);
+      // The computers paired before know the old one, so nothing is switched on until the person does it.
+      if (opts.store.damaged?.('identity.json')) opts.store.saveEnabled(false);
       opts.store.saveIdentity(identity);
     }
     return new NetworkFlowEngine({ ...opts }, identity);

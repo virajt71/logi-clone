@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { FileStore } from './store';
 
 describe('FileStore', () => {
@@ -28,6 +28,24 @@ describe('FileStore', () => {
       store.savePinned([{ id: 'peer-3', name: 'Laptop', fp: 'xyz' }]);
       expect(store.loadPinned()).toEqual([{ id: 'peer-3', name: 'Laptop', fp: 'xyz' }]);
       expect(fs.readdirSync(dir).some((f) => f.endsWith('.tmp'))).toBe(false);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps a broken file aside and says which was damaged', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logi-flow-store-'));
+    try {
+      const report = vi.fn();
+      const store = new FileStore(dir, report);
+      fs.writeFileSync(path.join(dir, 'pinned.json'), '[{');
+      fs.writeFileSync(path.join(dir, 'identity.json'), '{}');
+      expect(store.loadPinned()).toEqual([]);
+      expect(store.loadIdentity()).toBeNull();
+      expect(store.damaged('identity.json')).toBe(true);
+      expect(store.damaged('channels.json')).toBe(false);
+      expect(report).toHaveBeenCalledTimes(2);
+      expect(fs.readdirSync(dir).filter((f) => f.includes('.corrupt-'))).toHaveLength(2);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

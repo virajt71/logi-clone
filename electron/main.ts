@@ -74,14 +74,14 @@ async function chosenApp(file: string): Promise<AppInfo> {
 }
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
-async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect' | 'onShareChannel' | 'onCrossed'>): Promise<FlowEngine> {
+async function createEngine(helper: DeviceHelper, report: (message: string) => void, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect' | 'onShareChannel' | 'onCrossed'>): Promise<FlowEngine> {
   if (process.env.FLOW_ENGINE === 'mock') return new MockFlowEngine();
   return NetworkFlowEngine.create({
     name: os.hostname(),
     switchHosts: (moves) => helper.switchHosts(moves),
     arranger: new Arranger(monitorSystem()),
     ...hooks,
-    store: new FileStore(path.join(app.getPath('userData'), 'flow'))
+    store: new FileStore(path.join(app.getPath('userData'), 'flow'), report)
   });
 }
 
@@ -145,13 +145,14 @@ function setUpRing(): { open: (link?: string) => void; reload: () => void } {
 }
 
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
-function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): { helper: DeviceHelper; reloadFocus: () => void } {
+function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, health: Health): { helper: DeviceHelper; reloadFocus: () => void } {
   // Each button or key has a ring of its own; which one depends on the application profile in force.
   const helper = new DeviceHelper(helperPath(app.getAppPath()), (source) => {
     const device = CONTROLS.some((c) => c.id === source) ? 'mouse' : 'keyboard';
     openRing(source ? ringLink(device, source, front && saved.apps?.[front] ? front : GLOBAL) : undefined);
   });
   let saved: SavedSettings = {};
+  const keeping = (message: string) => health.raise({ id: 'device-settings', area: 'settings', message });
   let front: string | null = null;
   let names: Map<string, string> | null = null;
   const apply = () => helper.apply(helperConfig(settingsFor(saved, front)));
@@ -189,7 +190,7 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): 
   };
   ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
     if (!settings || typeof settings !== 'object') return;
-    writeSaved(app.getPath('userData'), settings as SavedSettings);
+    writeSaved(app.getPath('userData'), settings as SavedSettings, keeping);
     use(settings as SavedSettings);
   });
   ipcMain.handle(WINDOW_CHANNELS.quitConflict, async () => {
@@ -199,7 +200,7 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): 
     return true;
   });
   // Last run's settings, so that the mouse does not wait for the page to load.
-  use(readSaved(app.getPath('userData')));
+  use(readSaved(app.getPath('userData'), keeping));
   app.on('will-quit', () => focus.stop());
   ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
   ipcMain.handle(DEVICE_CHANNELS.backlight, (_e, patch: unknown) => {
@@ -359,7 +360,8 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     else console.info(`[flow] crossed to the other computer in ${Date.now() - started} ms`);
   });
   const sharing = setUpSharing(health);
-  const engine = await createEngine(helper, {
+  const damaged = (message: string) => health.raise({ id: `flow-file:${message}`, area: 'settings', message });
+  const engine = await createEngine(helper, damaged, {
     placePointer: (at) => placePointer(helper, at),
     onArrival: () => { console.info('[flow] the pointer is arriving here'); trigger.arrived(); },
     onExpect: () => helper.rescan(),
@@ -490,7 +492,7 @@ if (!app.requestSingleInstanceLock()) {
   const spotlight = new Spotlight(process.platform === 'linux' && spotlightSupported() && helperFile
     ? new WaylandSpotlight(helperFile, app.getPath('userData'))
     : null);
-  const { helper, reloadFocus } = setUpDevices(ring.open, spotlight);
+  const { helper, reloadFocus } = setUpDevices(ring.open, spotlight, health);
   helper.onProblem = (id, problem) => (problem ? health.raise(problem) : health.clear(id));
   const onResume = () => {
     ring.reload();

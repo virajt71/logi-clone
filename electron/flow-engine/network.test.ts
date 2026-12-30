@@ -196,6 +196,16 @@ describe('NetworkFlowEngine pairing defences', () => {
   });
 });
 
+describe('NetworkFlowEngine identity', () => {
+  it('leaves Flow off where the saved identity was damaged', async () => {
+    const store = new MemoryStore();
+    store.damaged = (file) => file === 'identity.json';
+    const a = await make('A', store);
+    expect(store.loadEnabled()).toBe(false);
+    expect(a.e.getSnapshot().enabled).toBe(false);
+  });
+});
+
 describe('computeSas', () => {
   it('is symmetric in the fingerprints and depends on nonces', () => {
     const n1 = 'a'.repeat(32), n2 = 'b'.repeat(32);

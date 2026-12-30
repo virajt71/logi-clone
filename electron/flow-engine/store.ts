@@ -1,6 +1,7 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { parseDisplays, type Display, type Point } from '../../shared/flow/layout';
-import { writeFileAtomic } from '../atomic';
+import { readJsonFile, writeFileAtomic } from '../atomic';
 import { fingerprintOfPem, type Identity } from './identity';
 
 export interface PinnedPeer {
@@ -55,9 +56,12 @@ export interface FlowStore {
   /** Whether crossing is switched on. */
   loadEnabled(): boolean;
   saveEnabled(on: boolean): void;
+  /** Whether this file was found damaged and moved aside. */
+  damaged?(file: string): boolean;
 }
 
 export class MemoryStore implements FlowStore {
+  damaged(_file: string): boolean { return false; }
   private identity: Identity | null = null;
   private pinned: PinnedPeer[] = [];
   private channels: Record<string, number> = {};
@@ -77,19 +81,27 @@ export class MemoryStore implements FlowStore {
 
 /** JSON file store. The identity file holds a private key, so it is written owner-only (best effort on Windows). */
 export class FileStore implements FlowStore {
-  constructor(private readonly dir: string) {
+  private readonly broken = new Set<string>();
+  constructor(private readonly dir: string, private readonly report: (message: string) => void = () => {}) {
     fs.mkdirSync(dir, { recursive: true });
   }
-  private read<T>(file: string, fallback: T): T {
-    try { return JSON.parse(fs.readFileSync(`${this.dir}/${file}`, 'utf8')) as T; } catch { return fallback; }
+  damaged(file: string): boolean { return this.broken.has(file); }
+  private read<T>(file: string, fallback: T, valid?: (value: unknown) => boolean): T {
+    const read = readJsonFile(`${this.dir}/${file}`, valid);
+    if (read.status === 'ok') return read.value as T;
+    if (read.status === 'corrupt') {
+      this.broken.add(file);
+      this.report(`A saved Flow file was damaged. A copy was kept as ${path.basename(read.movedTo)}.`);
+    }
+    if (read.status === 'unreadable') this.report(`A saved Flow file cannot be read: ${read.error}`);
+    return fallback;
   }
   loadIdentity() {
-    const loaded = this.read<unknown>('identity.json', null);
-    return isValidIdentity(loaded) ? loaded : null;
+    return this.read<Identity | null>('identity.json', null, isValidIdentity);
   }
   saveIdentity(i: Identity) { writeFileAtomic(`${this.dir}/identity.json`, JSON.stringify(i), 0o600); }
   loadPinned() {
-    const loaded = this.read<unknown>('pinned.json', []);
+    const loaded = this.read<unknown>('pinned.json', [], Array.isArray);
     return Array.isArray(loaded) ? loaded.filter(isValidPinned) : [];
   }
   savePinned(p: PinnedPeer[]) { writeFileAtomic(`${this.dir}/pinned.json`, JSON.stringify(p)); }
