@@ -19,6 +19,8 @@ export interface DiscoveryOptions {
   intervalMs?: number;
   /** Where beacons are sent. Defaults to the broadcast address of every IPv4 interface. */
   target?: string;
+  /** The socket failed after it was listening. */
+  onError?: (error: Error) => void;
 }
 
 /**
@@ -56,11 +58,13 @@ export class Discovery {
       const b = parseBeacon(msg);
       if (b && b.id !== this.self.id) this.onSighting({ ...b, address: rinfo.address });
     });
-    socket.on('error', () => {});
+    let listening = false;
+    socket.on('error', (e) => { if (listening) this.opts.onError?.(e); });
     return new Promise((resolve, reject) => {
       socket.once('error', reject);
       socket.bind(port, () => {
         socket.removeListener('error', reject);
+        listening = true;
         try { socket.setBroadcast(true); } catch { /* not fatal */ }
         const send = () => {
           const payload = Buffer.from(JSON.stringify({ t: 'beacon', v: 1, ...this.self }));

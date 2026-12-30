@@ -75,7 +75,7 @@ async function chosenApp(file: string): Promise<AppInfo> {
 }
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
-async function createEngine(helper: DeviceHelper, report: (message: string) => void, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect' | 'onShareChannel' | 'onCrossed'>): Promise<FlowEngine> {
+async function createEngine(helper: DeviceHelper, report: (message: string) => void, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect' | 'onShareChannel' | 'onCrossed' | 'onProblem'>): Promise<FlowEngine> {
   if (process.env.FLOW_ENGINE === 'mock') return new MockFlowEngine();
   return NetworkFlowEngine.create({
     name: os.hostname(),
@@ -369,7 +369,8 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     onArrival: () => { console.info('[flow] the pointer is arriving here'); trigger.arrived(); },
     onExpect: () => helper.rescan(),
     onShareChannel: (peer, ws) => sharing.attach(peer, ws),
-    onCrossed: (peerId) => sharing.crossed(peerId)
+    onCrossed: (peerId) => sharing.crossed(peerId),
+    onProblem: (message) => (message ? health.raise({ id: 'flow-port', area: 'flow', message }) : health.clear('flow-port'))
   });
   if (engine instanceof NetworkFlowEngine) network = engine;
   const edges = setUpEdges(engine, trigger, (message) =>
@@ -444,6 +445,7 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
   powerMonitor.on('resume', () => {
     onResume();
     edges.reload();
+    network?.resume();
     if (helper.running) helper.refresh(false);
   });
 

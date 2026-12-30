@@ -16,6 +16,7 @@ import {
   type FlowSnapshot,
   type Arrangement
 } from '../../shared/flow/types';
+import { Backoff } from '../supervise';
 import { parseDisplays, type Display, type Point } from '../../shared/flow/layout';
 import { Discovery, type Sighting } from './discovery';
 import { computeSas, commitmentTo, createIdentity, fingerprintOfDer, type Identity } from './identity';
@@ -55,6 +56,12 @@ export interface NetworkEngineOptions {
   handshakeTimeoutMs?: number;
   /** How long the other computer has to say it is ready. */
   enterTimeoutMs?: number;
+  /** How long before a paired computer not heard is first dialled again, and then twice as long, up to a minute. */
+  redialMs?: number;
+  /** How long before a port that could not be taken is tried again, and then twice as long, up to 30 s. */
+  retryMs?: number;
+  /** Told why Flow cannot listen, or null once it can. */
+  onProblem?: (message: string | null) => void;
   /** Moves this computer's monitors; left out where it cannot. */
   arranger?: Arranger;
   /** How long a change of monitors waits to be kept. */
@@ -190,6 +197,13 @@ export class NetworkFlowEngine implements FlowEngine {
   private layouts: Record<string, Layout>;
   private enabled: boolean;
   private readonly dialled = new Map<string, number>();
+  private readonly unheard = new Map<string, { at: number; backoff: Backoff }>();
+  private readonly dialling = new Set<string>();
+  private dialTimer: ReturnType<typeof setInterval> | undefined;
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly listenBackoff: Backoff;
+  private listenFailed = false;
+  private disposed = false;
   /** Paired computers that no longer accept us; left alone until the user connects by hand. */
   private readonly refused = new Set<string>();
 
@@ -198,6 +212,7 @@ export class NetworkFlowEngine implements FlowEngine {
     this.channels = opts.store.loadChannels();
     this.layouts = opts.store.loadLayouts();
     this.enabled = opts.store.loadEnabled();
+    this.listenBackoff = new Backoff(opts.retryMs ?? 1000, 30_000);
     this.publish();
   }
 
@@ -246,11 +261,34 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   start(): void {
-    if (!this.pinned.size) return;
-    void this.watch().catch((e: Error) => {
-      this.error = `Could not listen for paired computers: ${e.message}`;
+    if (!this.pinned.size || this.disposed) return;
+    clearTimeout(this.retryTimer);
+    void this.watch().then(() => {
+      if (!this.listenFailed) return;
+      this.listenFailed = false;
+      this.listenBackoff.reset();
+      this.error = null;
+      this.opts.onProblem?.(null);
       this.publish();
+    }).catch((e: Error) => {
+      if (this.disposed) return;
+      this.listenFailed = true;
+      this.error = `Could not listen for paired computers: ${e.message}`;
+      this.opts.onProblem?.(`Flow cannot listen on port ${this.opts.port ?? 47800} or ${this.opts.discoveryPort ?? 47801}. Another program may be using it.`);
+      this.publish();
+      clearTimeout(this.retryTimer);
+      this.retryTimer = setTimeout(() => this.start(), this.listenBackoff.next(0));
+      this.retryTimer.unref?.();
     });
+  }
+
+  /** After sleep: what was waiting to be tried again is tried now. */
+  resume(): void {
+    this.unheard.clear();
+    this.dialled.clear();
+    this.discovery?.stop();
+    this.discovery = null;
+    this.start();
   }
 
   setDevices(devices: FlowDevice[]): void {
@@ -646,6 +684,10 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   dispose(): void {
+    this.disposed = true;
+    clearTimeout(this.retryTimer);
+    clearInterval(this.dialTimer);
+    this.dialTimer = undefined;
     // Quitting with a change unconfirmed puts the monitors back.
     if (this.arranging) clearTimeout(this.arranging.timer);
     void this.opts.arranger?.revert();
@@ -687,6 +729,8 @@ export class NetworkFlowEngine implements FlowEngine {
         minVersion: 'TLSv1.3'
       });
       const wss = new WebSocketServer({ server, maxPayload: 64 * 1024 });
+      // It passes on the server's errors, which are dealt with below; unheard, they would be thrown.
+      wss.on('error', () => {});
       wss.on('connection', (ws, req) => {
         const raw = (req.socket as TLSSocket).getPeerCertificate().raw;
         if (req.url === SHARE_PATH) return this.acceptShare(ws, raw);
@@ -720,6 +764,9 @@ export class NetworkFlowEngine implements FlowEngine {
   /** Listen, announce ourselves and note who else is there. Safe to call again. */
   private async watch(): Promise<void> {
     await this.startServer();
+    const every = Math.min(this.opts.redialMs ?? REDIAL_MS, 1000);
+    this.dialTimer ??= setInterval(() => this.dialUnheard(), every);
+    this.dialTimer.unref?.();
     if (this.opts.enableDiscovery === false || this.discovery) return;
     const discovery = new Discovery(
       { id: this.identity.id, name: this.identity.name, port: this.port, fp: this.identity.fp },
@@ -733,7 +780,15 @@ export class NetworkFlowEngine implements FlowEngine {
         if (!seen) this.publish();
         this.redial(s);
       },
-      { port: this.opts.discoveryPort, target: this.opts.discoveryTarget }
+      {
+        port: this.opts.discoveryPort, target: this.opts.discoveryTarget,
+        onError: (e) => {
+          console.warn(`[flow] discovery failed: ${e.message}`);
+          discovery.stop();
+          if (this.discovery === discovery) this.discovery = null;
+          this.retryTimer = setTimeout(() => this.start(), this.listenBackoff.next(0));
+        }
+      }
     );
     this.discovery = discovery;
     this.pruneTimer = setInterval(() => {
@@ -761,7 +816,31 @@ export class NetworkFlowEngine implements FlowEngine {
     });
   }
 
+  /** Announcements can be lost, so a paired computer that is not heard is also tried where it was last. */
+  private dialUnheard(): void {
+    const now = Date.now();
+    for (const pin of this.pinned.values()) {
+      const linked = [...this.links].some((l) => l.peerId === pin.id);
+      // One side dials, so that the two do not collide.
+      if (linked || !pin.address || !pin.port || this.identity.id > pin.id) continue;
+      if (this.sightings.has(pin.id) || this.refused.has(pin.id) || this.pairingLink || this.dialling.has(pin.id)) continue;
+      let next = this.unheard.get(pin.id);
+      if (!next) {
+        const backoff = new Backoff(this.opts.redialMs ?? REDIAL_MS, 60_000);
+        this.unheard.set(pin.id, (next = { at: now + backoff.next(0), backoff }));
+      }
+      if (now < next.at) continue;
+      next.at = now + next.backoff.next(0);
+      this.dialling.add(pin.id);
+      void this.connectTo(pin.address, pin.port, pin.id, true).catch(() => {}).finally(() => this.dialling.delete(pin.id));
+    }
+  }
+
   private stopDiscovery(): void {
+    if (!this.pinned.size) {
+      clearInterval(this.dialTimer);
+      this.dialTimer = undefined;
+    }
     this.discovery?.stop();
     this.discovery = null;
     if (this.searchTimer) clearTimeout(this.searchTimer);
@@ -962,6 +1041,7 @@ export class NetworkFlowEngine implements FlowEngine {
 
   private markConnected(link: Link): void {
     link.connected = true;
+    this.unheard.delete(link.peerId!);
     link.settle?.resolve();
     link.settle = undefined;
     this.error = null;

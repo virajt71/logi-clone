@@ -1,3 +1,4 @@
+import net from 'node:net';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { NetworkFlowEngine } from './network';
 import { Arranger } from './arranger';
@@ -110,6 +111,47 @@ describe('NetworkFlowEngine pairing', () => {
     b.e.dispose();
     const a3 = await make('A', a.store);
     await expect(a3.e.connect(b.e.identity.id)).rejects.toThrow(/Could not reach/);
+  });
+
+  /** Two computers paired, then stopped: each store knows where the other listens. */
+  async function paired() {
+    const a = await make('A');
+    const b = await make('B');
+    const portA = await listen(a.e);
+    const portB = await listen(b.e);
+    const first = a.e.connectTo('127.0.0.1', portB);
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await first;
+    a.e.dispose();
+    b.e.dispose();
+    a.store.savePinned([{ ...a.store.loadPinned()[0]!, address: '127.0.0.1', port: portB }]);
+    b.store.savePinned([{ ...b.store.loadPinned()[0]!, address: '127.0.0.1', port: portA }]);
+    return { a: a.store, b: b.store, portA, portB };
+  }
+
+  it('dials the last address again by itself when the other is not heard', async () => {
+    const stores = await paired();
+    const a = await make('A', stores.a, { quiet: true, port: stores.portA, redialMs: 100 });
+    const b = await make('B', stores.b, { quiet: true, port: stores.portB, redialMs: 100 });
+    a.e.start();
+    b.e.start();
+    await waitFor(a.e, (s) => s.peers.some((p) => p.connected), 8000);
+  });
+
+  it('tries a busy port again until it is free', async () => {
+    const stores = await paired();
+    const other = net.createServer();
+    await new Promise<void>((resolve) => other.listen(stores.portA, resolve));
+    const problems: (string | null)[] = [];
+    const a = await make('A', stores.a, { quiet: true, port: stores.portA, retryMs: 50, onProblem: (m: string | null) => problems.push(m) });
+    a.e.start();
+    await waitFor(a.e, (s) => s.error !== null);
+    expect(problems.at(-1)).toContain(String(stores.portA));
+    await new Promise((r) => other.close(r));
+    await waitFor(a.e, (s) => s.error === null, 8000);
+    expect(a.e.port).toBe(stores.portA);
   });
 
   it('rejects a pinned peer whose certificate changed', async () => {
