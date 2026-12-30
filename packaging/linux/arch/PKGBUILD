@@ -1,6 +1,6 @@
 pkgname=logi-clone
 pkgver=0.1.0
-pkgrel=72
+pkgrel=73
 pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
 arch=('x86_64')
 url="file://$startdir"

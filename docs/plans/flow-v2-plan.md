@@ -5,7 +5,7 @@ built; it has automated tests only and has not moved a real keyboard through the
 plan: a held key stops the crossing at once (no 800 ms wait), there is no "don't cross" setting, and there is no
 test step in setup. The layout of section 2 and the Flow on/off switch are built too (without clipboard
 status or last-seen time). Everything else is still a plan.
-It builds on [flow-handoff-plan.md](flow-handoff-plan.md) and [flow-protocol.md](flow-protocol.md).
+It builds on [flow-handoff-plan.md](flow-handoff-plan.md) and [flow-protocol.md](../flow-protocol.md).
 
 ## 0. Summary
 
@@ -39,7 +39,7 @@ It builds on [flow-handoff-plan.md](flow-handoff-plan.md) and [flow-protocol.md]
 | Keyboard: ChangeHost present, 3 channels, currently channel 2 here | Verified, read-only, Bolt |
 | Keyboard: all three channels paired (two Bluetooth, one Bolt) | Verified, read-only (HostsInfo) |
 | Keyboard switched by software from Linux to Windows | Verified on hardware (one run, 2026-12-28) |
-| Keyboard Easy-Switch names readable on Windows over Bluetooth | Recorded in [windows.md](windows.md) |
+| Keyboard Easy-Switch names readable on Windows over Bluetooth | Recorded in [windows.md](../windows.md) |
 
 ### 1.3 Findings
 

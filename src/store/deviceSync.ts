@@ -1,9 +1,9 @@
 /** Passes saved settings to the device backend, at start and whenever they change. Draws nothing. */
 import type { SavedSettings } from '../../shared/devices';
-import { GLOBAL, keyboardKeys, mouseButtons } from '../store/buttons';
-import { useDeviceSettings } from '../store/deviceSettings';
-import { usePointScroll } from '../store/pointScroll';
-import { useSpotlight } from '../store/spotlight';
+import { GLOBAL, keyboardKeys, mouseButtons } from './buttons';
+import { useDeviceSettings } from './deviceSettings';
+import { usePointScroll } from './pointScroll';
+import { useSpotlight } from './spotlight';
 
 function appProfiles(): SavedSettings['apps'] {
   const buttons = mouseButtons.use.getState();

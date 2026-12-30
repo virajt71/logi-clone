@@ -1,4 +1,4 @@
-/** The pointer effect shown while a button assigned to "Spotlight Effects" is held. See docs/spotlight-plan.md. */
+/** The pointer effect shown while a button assigned to "Spotlight Effects" is held. See docs/plans/spotlight-plan.md. */
 
 export const SPOTLIGHT_ACTION = 'Spotlight Effects';
 export const SPOTLIGHT_CHANNELS = { show: 'spotlight:show', change: 'spotlight:change', supported: 'spotlight:supported' } as const;
