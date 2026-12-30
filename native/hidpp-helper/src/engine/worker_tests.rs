@@ -144,6 +144,8 @@ fn a_silent_device_does_not_block_shutdown() {
     assert!(began.elapsed() < Duration::from_millis(2600), "{:?}", began.elapsed());
 }
 
+/// Only Linux names a node by a file, so only there can it be seen to go.
+#[cfg(target_os = "linux")]
 #[test]
 fn a_stuck_device_whose_node_has_gone_is_taken_off_the_list() {
     let (mut engine, _rx) = engine();
