@@ -8,6 +8,7 @@ import { CONTROLS, GESTURE_ACTIONS, PRESETS, type Control } from '../../shared/c
 import { DISABLEABLE_KEYS, KEYS } from '../../shared/catalog/keyboard';
 import { DEFAULT_SLOTS, SLOT_COUNT } from '../../shared/catalog/ring';
 import type { KeyboardOption } from '../../shared/devices';
+import { readSpotlight, type SpotlightSettings } from '../../shared/spotlight';
 import { useAppSettings } from './appSettings';
 import { useAppearance, type HomeView } from './appearance';
 import { useCustomApps } from './apps';
@@ -22,6 +23,7 @@ import { GLOBAL } from './profiles';
 import { INITIAL as NO_RING, profileOf, tabOf, useRing, type RingProfile, type RingState } from './ring';
 import { describeLink, tryDescribeLink } from './ringLinks';
 import { useShare } from './share';
+import { useSpotlight } from './spotlight';
 import { isColour, type Theme } from './theme';
 
 export const PARTS = ['mouse', 'keyboard', 'actionsRing', 'appSettings'] as const;
@@ -30,7 +32,7 @@ export type Part = (typeof PARTS)[number];
 interface PointerState { apps: string[]; profiles: Record<string, Partial<PointScrollSettings>> }
 
 export interface Backup {
-  mouse?: { buttons: AssignmentState; pointer: PointerState; swapButtons: boolean };
+  mouse?: { buttons: AssignmentState; pointer: PointerState; swapButtons: boolean; spotlight?: SpotlightSettings };
   keyboard?: { keys: AssignmentState; backlight: Backlight; disabledKeys: string[]; options: KeyboardOption };
   actionsRing?: Pick<RingState, 'size' | 'shortcut' | 'adaptToApp' | 'profiles' | 'active'>;
   appSettings?: {
@@ -103,7 +105,7 @@ export function writeFile(backup: Backup, when: Date): string {
     app: 'logi-clone',
     version: 2,
     saved: when.toISOString(),
-    ...(mouse ? { mouse: { buttons: describeAssignments(CONTROLS, mouse.buttons), pointAndScroll: describePointer(mouse.pointer), swapButtons: mouse.swapButtons } } : {}),
+    ...(mouse ? { mouse: { buttons: describeAssignments(CONTROLS, mouse.buttons), pointAndScroll: describePointer(mouse.pointer), swapButtons: mouse.swapButtons, spotlight: mouse.spotlight } } : {}),
     ...(keyboard ? {
       keyboard: {
         keys: describeAssignments(KEYS, keyboard.keys),
@@ -137,7 +139,7 @@ export function currentSettings(options: KeyboardOption): Backup {
   const ring = useRing.getState();
   const look = useAppearance.getState();
   return {
-    mouse: { buttons: { apps, profiles }, pointer: { apps: pointer.apps, profiles: pointer.profiles }, swapButtons: device.swapButtons },
+    mouse: { buttons: { apps, profiles }, pointer: { apps: pointer.apps, profiles: pointer.profiles }, swapButtons: device.swapButtons, spotlight: useSpotlight.getState() },
     keyboard: { keys: { apps: keys.apps, profiles: keys.profiles }, backlight: useBacklight.getState(), disabledKeys: device.disabledKeys, options },
     actionsRing: { size: ring.size, shortcut: ring.shortcut, adaptToApp: ring.adaptToApp, profiles: ring.profiles, active: ring.active },
     appSettings: {
@@ -301,7 +303,7 @@ function readVersion2(file: Loose): Backup {
   const found: Backup = {};
   if (file.mouse) {
     const m = object(file.mouse);
-    found.mouse = { buttons: readAssignments(CONTROLS, m.buttons), pointer: readPointer(m.pointAndScroll), swapButtons: flag(m.swapButtons, false) };
+    found.mouse = { buttons: readAssignments(CONTROLS, m.buttons), pointer: readPointer(m.pointAndScroll), swapButtons: flag(m.swapButtons, false), ...(m.spotlight ? { spotlight: readSpotlight(m.spotlight) } : {}) };
   }
   if (file.keyboard) {
     const k = object(file.keyboard);
@@ -388,6 +390,7 @@ export function restoreBackup(backup: Backup, parts: readonly Part[]): void {
     mouseButtons.use.setState(mouse.buttons);
     usePointScroll.setState(mouse.pointer);
     useDeviceSettings.setState({ swapButtons: mouse.swapButtons });
+    if (mouse.spotlight) useSpotlight.setState(mouse.spotlight);
   }
   const keyboard = chosen('keyboard');
   if (keyboard) {

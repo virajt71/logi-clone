@@ -420,3 +420,6 @@
 487|{name} dosyaları yapıştırılmaya hazır
 488|{name} ile paylaşım başarısız
 489|{name} bilgisayarından geleni kullan
+490|Vurgulama
+491|Lazer
+492|Göstermek için düğmeyi basılı tutun. Efekti değiştirmek için çift tıklayın.

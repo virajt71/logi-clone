@@ -172,6 +172,10 @@ pub struct Engine {
     last_away_ask: Instant,
     /// The button or key that last asked for the Actions Ring.
     pub ring_from: Option<&'static str>,
+    /// The button or key holding the pointer effect on screen.
+    spotlit: Option<&'static str>,
+    /// Presses and releases of it not yet told to the app, in order: one turn of the loop may see both.
+    spotlight: Vec<(bool, &'static str)>,
 }
 
 /// The evdev code of a button the mouse reports itself; the other two are read over HID++.
@@ -258,6 +262,8 @@ impl Engine {
             seen: HashSet::new(),
             last_away_ask: Instant::now(),
             ring_from: None,
+            spotlit: None,
+            spotlight: Vec::new(),
         })
     }
 
@@ -271,6 +277,7 @@ impl Engine {
             .pressed
             .keys()
             .copied()
+            .chain(self.spotlit)
             .filter(|id| {
                 let key_changed = key_id(id).is_some() && old.keyboard.keys.get(*id) != config.keyboard.keys.get(*id);
                 let mouse_changed = old.mouse.buttons.get(*id) != config.mouse.buttons.get(*id);
@@ -490,6 +497,11 @@ impl Engine {
         let has_mouse = self.clients.iter().any(HidppClient::is_mouse);
         let has_keyboard = self.clients.iter().any(|c| !c.is_mouse());
         if (had_mouse && !has_mouse) || (had_keyboard && !has_keyboard) {
+            if let Some(id) = self.spotlit {
+                if if key_id(id).is_some() { !has_keyboard } else { !has_mouse } {
+                    self.release_spotlight();
+                }
+            }
             let release_ids: Vec<&'static str> = self
                 .pressed
                 .keys()
@@ -775,11 +787,18 @@ impl Engine {
             HidppEvent::GestureMove { dx, dy } => self.motion(Some("gesture"), dx.into(), dy.into()),
             HidppEvent::ButtonMove { dx, dy } => self.motion(None, dx.into(), dy.into()),
             HidppEvent::Thumb(ticks) => self.thumb(ticks),
+            // Other actions are a tap; only the pointer effect lasts as long as the button is down.
             HidppEvent::ModeShiftDown => {
                 let ring = self.press("shift", true);
-                self.press("shift", false) || ring
+                self.spotlit != Some("shift") && self.press("shift", false) || ring
             }
+            HidppEvent::ModeShiftUp => self.spotlit == Some("shift") && self.press("shift", false),
             HidppEvent::Reconnected => {
+                let client = &mut self.clients[i];
+                // Its release will not be reported.
+                if self.spotlit.is_some_and(|id| key_id(id).is_none() == client.is_mouse()) {
+                    self.release_spotlight();
+                }
                 let client = &mut self.clients[i];
                 // The device has forgotten them, so they must be written again.
                 client.forget_diversions();
@@ -812,6 +831,9 @@ impl Engine {
     fn press(&mut self, button: &'static str, down: bool) -> bool {
         log::debug!("[engine] {button} {}", if down { "down" } else { "up" });
         if !down {
+            if self.spotlit == Some(button) {
+                self.release_spotlight();
+            }
             if let Some(key) = self.pressed.remove(button) {
                 if let Some(out) = self.output() {
                     inject::key(&out, key, false);
@@ -821,6 +843,10 @@ impl Engine {
         let key = || self.config.keyboard.keys.get(button).map(|action| Binding::Action { action: action.clone() });
         match self.config.mouse.buttons.get(button).cloned().or_else(key) {
             Some(Binding::Action { action }) if down => {
+                if output(&action) == Some(Action::Spotlight) && self.spotlit.is_none() {
+                    self.spotlit = Some(button);
+                    self.spotlight.push((true, button));
+                }
                 let ring = self.run(&action, Some(button));
                 self.ring_from_control(ring, button)
             }
@@ -836,6 +862,17 @@ impl Engine {
             }
             _ => false,
         }
+    }
+
+    fn release_spotlight(&mut self) {
+        if let Some(button) = self.spotlit.take() {
+            self.spotlight.push((false, button));
+        }
+    }
+
+    /// What has happened to the pointer effect since last asked: down or up, and which control did it.
+    pub fn take_spotlight(&mut self) -> Vec<(bool, &'static str)> {
+        std::mem::take(&mut self.spotlight)
     }
 
     fn ring_from_control(&mut self, ring: bool, control: &'static str) -> bool {
@@ -884,7 +921,8 @@ impl Engine {
         };
         match action {
             Action::Ring => return true,
-            Action::Nothing => {}
+            // Only a held control shows it (see `press`): a gesture or a single run has nothing to hold.
+            Action::Nothing | Action::Spotlight => {}
             Action::Backlight(step) => self.step_backlight(step),
             Action::ToggleSmartShift => {
                 for client in self.clients.iter().filter(|c| c.has_smart_shift()) {
@@ -1164,6 +1202,31 @@ mod tests {
         engine.pressed.insert("middle", Key::BTN_SIDE);
         engine.configure(Config::default());
         assert!(!engine.pressed.contains_key("middle"));
+    }
+
+    #[test]
+    fn the_pointer_effect_lasts_as_long_as_its_control() {
+        let (tx, _rx) = channel();
+        let mut engine = Engine::new(tx).unwrap();
+        let spot = r#"{"action":"spotlight"}"#;
+        engine.configure(config(&format!(r#"{{"mouse":{{"buttons":{{"back":{spot},"forward":{spot}}}}}}}"#)));
+        engine.press("back", true);
+        // Only one control holds it at a time.
+        engine.press("forward", true);
+        engine.press("forward", false);
+        assert_eq!(engine.take_spotlight(), [(true, "back")]);
+        engine.press("back", false);
+        assert_eq!(engine.take_spotlight(), [(false, "back")]);
+    }
+
+    #[test]
+    fn rebinding_a_held_control_releases_the_pointer_effect() {
+        let (tx, _rx) = channel();
+        let mut engine = Engine::new(tx).unwrap();
+        engine.configure(config(r#"{"mouse":{"buttons":{"back":{"action":"spotlight"}}}}"#));
+        engine.press("back", true);
+        engine.configure(Config::default());
+        assert_eq!(engine.take_spotlight(), [(true, "back"), (false, "back")]);
     }
 
     #[test]

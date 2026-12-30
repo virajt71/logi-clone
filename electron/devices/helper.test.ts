@@ -42,6 +42,15 @@ describe('DeviceHelper', () => {
     await vi.waitFor(() => expect(ring).toHaveBeenCalledTimes(2), { timeout: 8000, interval: 100 });
   }, 10_000);
 
+  it('passes on the pointer effect going down and up, and lets go when the helper dies', async () => {
+    const seen: boolean[] = [];
+    const script = `console.log('{"type":"spotlight","down":true}'); setTimeout(() => process.exit(1), 50);`;
+    helper = new DeviceHelper(process.execPath, () => {}, ['-e', script]);
+    helper.onSpotlight = (down) => seen.push(down);
+    helper.start();
+    await vi.waitFor(() => expect(seen.slice(0, 2)).toEqual([true, false]), { timeout: 5000 });
+  });
+
   it('is gone once disposed, even one that ignores its closing input', async () => {
     const stubborn = `console.log('{"type":"ring"}'); setInterval(() => {}, 1000);`;
     const ring = vi.fn();

@@ -25,6 +25,8 @@ const ACTIONS: Record<string, string> = {
   'Middle button': 'mouse_middle_click',
   'Show Actions Ring': 'actions_ring_open',
   'Shift wheel mode': 'toggle_smart_shift',
+  // Only Windows can draw it so far; elsewhere the button is left as it is.
+  ...(process.platform === 'win32' ? { 'Spotlight Effects': 'spotlight' } : {}),
   'Do nothing': 'none',
   'Brightness down': 'brightness_down',
   'Brightness up': 'brightness_up',

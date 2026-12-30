@@ -420,3 +420,6 @@
 487|Filer från {name} kan klistras in
 488|Delningen med {name} misslyckades
 489|Använd det {name} skickade
+490|Markering
+491|Laser
+492|Håll ner knappen för att visa. Dubbelklicka för att byta effekt.

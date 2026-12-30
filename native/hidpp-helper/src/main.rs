@@ -367,6 +367,13 @@ fn main() -> anyhow::Result<()> {
         if ring && !say(serde_json::json!({ "type": "ring", "source": engine.ring_from.take() })) {
             break;
         }
+        let spotlight = engine.take_spotlight().into_iter();
+        if !spotlight
+            .map(|(down, source)| serde_json::json!({ "type": "spotlight", "down": down, "source": source }))
+            .all(&say)
+        {
+            break;
+        }
         if let Some(receivers) = engine.changed_receivers() {
             if !say(serde_json::json!({ "type": "receivers", "receivers": receivers })) {
                 break;

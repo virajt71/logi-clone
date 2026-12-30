@@ -420,3 +420,6 @@
 487|Datoteke od {name} spremne su za lijepljenje
 488|Dijeljenje s {name} nije uspjelo
 489|Koristi ono što je {name} poslao
+490|Isticanje
+491|Laser
+492|Držite tipku za prikaz. Dvaput kliknite za promjenu efekta.

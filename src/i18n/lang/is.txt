@@ -420,3 +420,6 @@
 487|Skrár frá {name} eru tilbúnar til að líma
 488|Deiling með {name} mistókst
 489|Nota það sem {name} sendi
+490|Áhersla
+491|Leysir
+492|Haltu hnappinum niðri til að sýna. Tvísmelltu til að skipta um áhrif.

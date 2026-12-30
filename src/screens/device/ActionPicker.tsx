@@ -6,6 +6,8 @@ import { t } from '../../i18n';
 import { gestureActions, keyboardKeys, presetOf, shortcutFrom, type Assignment, type Assignments } from '../../store/buttons';
 import { openRingFrom } from '../../store/ringReturn';
 import { ActionIcon } from '../ring/ActionIcon';
+import { SPOTLIGHT_ACTION } from '../../../shared/spotlight';
+import { SpotlightSettings } from './SpotlightSettings';
 
 const GROUPS: readonly [name: string, match: RegExp][] = [
   ['Editing', /^(Copy|Cut|Paste|Undo|Redo|Keyboard shortcut|Right Ctrl|Insert)$/],
@@ -80,14 +82,17 @@ export function ActionPicker({ store, control, profile, onClose }:
   const { assign, assignmentOf } = store;
   const state = store.use();
   const current = assignmentOf(state, profile, control.id);
-  const detailed = current.action === 'Gestures' || current.action === 'Keyboard shortcut';
+  // The pointer effect can only be drawn on Windows so far, so only there is it adjusted.
+  const detailedFor = (action: string) => action === 'Gestures' || action === 'Keyboard shortcut'
+    || (action === SPOTLIGHT_ACTION && navigator.userAgent.includes('Windows'));
+  const detailed = detailedFor(current.action);
   // A number is one direction of a custom gesture: its list of actions, or the keys it sends.
   const [view, setView] = useState<'tiles' | 'detail' | number | { keys: number }>(detailed ? 'detail' : 'tiles');
 
   const change = (patch: Partial<Assignment>) => assign(profile, control.id, patch);
   const pick = (action: string) => {
     change({ action, shortcut: undefined });
-    setView(action === 'Gestures' || action === 'Keyboard shortcut' ? 'detail' : 'tiles');
+    setView(detailedFor(action) ? 'detail' : 'tiles');
   };
   const reset = () => {
     change({ action: control.defaultAction, preset: undefined, custom: undefined, customShortcuts: undefined, shortcut: undefined });
@@ -140,6 +145,11 @@ export function ActionPicker({ store, control, profile, onClose }:
       ) : view === 'detail' && current.action === 'Keyboard shortcut' ? (
         <>
           <Recorder value={current.shortcut} onRecord={(shortcut) => change({ shortcut })} />
+          <button className="more" onClick={() => setView('tiles')}>{t('Change action')}</button>
+        </>
+      ) : view === 'detail' && current.action === SPOTLIGHT_ACTION && detailed ? (
+        <>
+          <SpotlightSettings />
           <button className="more" onClick={() => setView('tiles')}>{t('Change action')}</button>
         </>
       ) : (

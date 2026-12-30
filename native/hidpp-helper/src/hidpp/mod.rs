@@ -32,6 +32,7 @@ pub enum HidppEvent {
         dy: i16,
     },
     ModeShiftDown,
+    ModeShiftUp,
     /// Movement while a diverted middle, back or forward button gestures.
     ButtonMove {
         dx: i16,
@@ -345,6 +346,9 @@ impl HidppClient {
             let mode_shift = held.contains(&CID_MODE_SHIFT);
             if mode_shift && !self.mode_shift_held {
                 events.push(HidppEvent::ModeShiftDown);
+            }
+            if !mode_shift && self.mode_shift_held {
+                events.push(HidppEvent::ModeShiftUp);
             }
             self.mode_shift_held = mode_shift;
             for &cid in &self.diverted {

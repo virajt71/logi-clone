@@ -420,3 +420,6 @@
 487|I file di {name} sono pronti da incollare
 488|Condivisione con {name} non riuscita
 489|Usa ciò che ha inviato {name}
+490|Evidenziazione
+491|Laser
+492|Tieni premuto il pulsante per mostrarlo. Fai doppio clic per cambiare effetto.

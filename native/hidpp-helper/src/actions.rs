@@ -8,6 +8,8 @@ pub enum Output {
     /// A mouse button, held as long as the physical one.
     Mouse(Key),
     Ring,
+    /// The on-screen pointer effect, shown while the button is held.
+    Spotlight,
     ToggleSmartShift,
     /// One step brighter or dimmer on the keyboard.
     Backlight(i8),
@@ -27,6 +29,7 @@ pub fn output(id: &str) -> Option<Output> {
     Some(match id {
         "none" => Output::Nothing,
         "actions_ring_open" => Output::Ring,
+        "spotlight" => Output::Spotlight,
         "toggle_smart_shift" => Output::ToggleSmartShift,
         "backlight_up" => Output::Backlight(1),
         "backlight_down" => Output::Backlight(-1),

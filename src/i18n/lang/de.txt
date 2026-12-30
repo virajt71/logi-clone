@@ -420,3 +420,6 @@
 487|Dateien von {name} können eingefügt werden
 488|Teilen mit {name} fehlgeschlagen
 489|Von {name} Gesendetes verwenden
+490|Hervorheben
+491|Laser
+492|Zum Anzeigen die Taste halten. Doppelklick wechselt den Effekt.

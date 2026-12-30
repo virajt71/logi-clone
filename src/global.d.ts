@@ -9,6 +9,7 @@ declare global {
     deviceBridge?: DeviceBridge;
     notifyBridge?: import('../shared/notify').NotifyBridge;
     shareBridge?: import('../shared/share/bridge').ShareBridge;
+    spotlightBridge?: import('../shared/spotlight').SpotlightBridge;
     flowBridge?: FlowBridge;
     ringBridge?: RingBridge;
     windowBridge?: WindowBridge;

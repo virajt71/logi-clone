@@ -420,3 +420,6 @@
 487|Els fitxers de {name} ja es poden enganxar
 488|No s'ha pogut compartir amb {name}
 489|Usa el que ha enviat {name}
+490|Ressaltat
+491|Làser
+492|Manteniu premut el botó per mostrar-ho. Feu doble clic per canviar d'efecte.

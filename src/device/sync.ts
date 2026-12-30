@@ -3,6 +3,7 @@ import type { SavedSettings } from '../../shared/devices';
 import { GLOBAL, keyboardKeys, mouseButtons } from '../store/buttons';
 import { useDeviceSettings } from '../store/deviceSettings';
 import { usePointScroll } from '../store/pointScroll';
+import { useSpotlight } from '../store/spotlight';
 
 function appProfiles(): SavedSettings['apps'] {
   const buttons = mouseButtons.use.getState();
@@ -20,13 +21,14 @@ function saved(): SavedSettings {
     buttons: mouseButtons.use.getState().profiles[GLOBAL],
     keys: keyboardKeys.use.getState().profiles[GLOBAL],
     disabledKeys: useDeviceSettings.getState().disabledKeys,
-    apps: appProfiles()
+    apps: appProfiles(),
+    spotlight: useSpotlight.getState()
   };
 }
 
 const bridge = window.deviceBridge;
-// The ring pop-up loads this page too; only the main window speaks for the settings.
-if (bridge && window.location.hash !== '#ring') {
+// The ring pop-up and the pointer effect load this page too; only the main window speaks for the settings.
+if (bridge && !['#ring', '#spotlight'].includes(window.location.hash)) {
   let timer: number | undefined;
   let sent = '';
   const send = () => {
@@ -50,5 +52,6 @@ if (bridge && window.location.hash !== '#ring') {
   useDeviceSettings.subscribe(later);
   keyboardKeys.use.subscribe(later);
   mouseButtons.use.subscribe(later);
+  useSpotlight.subscribe(later);
   send();
 }

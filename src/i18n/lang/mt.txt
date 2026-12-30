@@ -420,3 +420,6 @@
 487|Il-fajls minn {name} lesti biex tippejstjahom
 488|Il-qsim ma' {name} falla
 489|Uża dak li bagħat {name}
+490|Enfasi
+491|Lejżer
+492|Żomm il-buttuna biex turih. Ikklikkja darbtejn biex tibdel l-effett.

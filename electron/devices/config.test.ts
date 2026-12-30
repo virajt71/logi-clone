@@ -40,6 +40,7 @@ describe('helperConfig', () => {
     expect(mouse.buttons).toEqual({
       back: { action: 'copy' },
       forward: { action: 'custom:ctrl+shift+t' },
+      ...(process.platform === 'win32' ? { middle: { action: 'spotlight' } } : {}),
       gesture: { gestures: { left: 'rotate_left', right: 'rotate_right', up: 'zoom_in', down: 'zoom_out', click: 'zoom_reset' } }
     });
     expect(mouse.thumbwheel).toEqual({ right: 'volume_up', left: 'volume_down' });

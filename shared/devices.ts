@@ -1,3 +1,5 @@
+import type { SpotlightSettings } from './spotlight';
+
 export const DEVICE_CHANNELS = {
   apply: 'device:apply',
   list: 'device:list',
@@ -44,6 +46,8 @@ export interface SavedSettings {
   keys?: Partial<Record<string, SavedAssignment>>;
   /** Keys switched off in the keyboard, by the names the Settings page lists. */
   disabledKeys?: string[];
+  /** How the pointer effect looks. */
+  spotlight?: SpotlightSettings;
   /** Application profiles, by the name the application is listed by. */
   apps?: Record<string, SavedProfile>;
 }

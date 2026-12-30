@@ -17,7 +17,7 @@ const ids = (value: unknown): string[] =>
 
 /** No Linux equivalent yet: the control is left as it is. */
 const UNSUPPORTED = [
-  'Spotlight Effects', 'Notifications', 'Add desktop', 'Change pointer speed', 'Close desktop', 'Dictation', 'Input language',
+  ...(process.platform === 'win32' ? [] : ['Spotlight Effects']), 'Notifications', 'Add desktop', 'Change pointer speed', 'Close desktop', 'Dictation', 'Input language',
   'Open application', 'Open file', 'Open folder', 'Open web page', 'Set screen brightness'
 ];
 

@@ -8,6 +8,7 @@ import type { DeviceBridge } from '../shared/devices';
 import type { NotifyBridge } from '../shared/notify';
 import type { ShareBridge } from '../shared/share/bridge';
 import type { ShareSnapshot } from '../shared/share/types';
+import type { SpotlightBridge, SpotlightFrame } from '../shared/spotlight';
 
 // Sandboxed preload cannot require local files, so channel names are inlined (keep in sync with shared/flow/bridge.ts).
 const CH = {
@@ -55,7 +56,8 @@ const CH = {
   shareGet: 'share:get-snapshot',
   shareCancel: 'share:cancel',
   shareTake: 'share:take',
-  shareSnapshot: 'share:snapshot'
+  shareSnapshot: 'share:snapshot',
+  spotlightShow: 'spotlight:show'
 } as const;
 
 const bridge: FlowBridge = {
@@ -153,3 +155,7 @@ const share: ShareBridge = {
 };
 
 contextBridge.exposeInMainWorld('shareBridge', share);
+
+const spotlight: SpotlightBridge = { onShow: (listener) => subscribe<SpotlightFrame | null>(CH.spotlightShow, listener) };
+
+contextBridge.exposeInMainWorld('spotlightBridge', spotlight);

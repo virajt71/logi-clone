@@ -420,3 +420,6 @@
 487|Les fichiers de {name} sont prêts à coller
 488|Échec du partage avec {name}
 489|Utiliser l'envoi de {name}
+490|Surbrillance
+491|Laser
+492|Maintenez le bouton pour l'afficher. Double-cliquez pour changer d'effet.
