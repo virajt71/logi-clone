@@ -422,4 +422,4 @@
 489|Úsáid ar sheol {name}
 490|Aibhsiú
 491|Léasar
-492|Coinnigh an cnaipe síos chun é a thaispeáint. Déchliceáil chun an éifeacht a athrú.
+492|Coinnigh an cnaipe síos chun é a thaispeáint.

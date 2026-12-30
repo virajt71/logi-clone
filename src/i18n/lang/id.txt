@@ -422,4 +422,4 @@
 489|Pakai kiriman {name}
 490|Sorot
 491|Laser
-492|Tahan tombol untuk menampilkannya. Klik ganda untuk berganti efek.
+492|Tahan tombol untuk menampilkannya.

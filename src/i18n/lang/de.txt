@@ -422,4 +422,4 @@
 489|Von {name} Gesendetes verwenden
 490|Hervorheben
 491|Laser
-492|Zum Anzeigen die Taste halten. Doppelklick wechselt den Effekt.
+492|Zum Anzeigen die Taste halten.

@@ -422,4 +422,4 @@
 489|Usar lo que envió {name}
 490|Resaltar
 491|Láser
-492|Mantén pulsado el botón para mostrarlo. Haz doble clic para cambiar de efecto.
+492|Mantén pulsado el botón para mostrarlo.

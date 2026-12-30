@@ -422,4 +422,4 @@
 489|Erabili {name} ordenagailuak bidalitakoa
 490|Nabarmendu
 491|Laserra
-492|Eduki sakatuta botoia erakusteko. Egin klik bikoitza efektuz aldatzeko.
+492|Eduki sakatuta botoia erakusteko.

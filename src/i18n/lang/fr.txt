@@ -422,4 +422,4 @@
 489|Utiliser l'envoi de {name}
 490|Surbrillance
 491|Laser
-492|Maintenez le bouton pour l'afficher. Double-cliquez pour changer d'effet.
+492|Maintenez le bouton pour l'afficher.

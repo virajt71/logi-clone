@@ -422,4 +422,4 @@
 489|Folosește ce a trimis {name}
 490|Evidențiere
 491|Laser
-492|Țineți apăsat butonul pentru afișare. Faceți dublu clic pentru a schimba efectul.
+492|Țineți apăsat butonul pentru afișare.

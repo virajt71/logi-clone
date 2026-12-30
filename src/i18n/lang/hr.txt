@@ -422,4 +422,4 @@
 489|Upotrijebi poslano od {name}
 490|Isticanje
 491|Laser
-492|Držite gumb za prikaz. Dvokliknite za promjenu efekta.
+492|Držite gumb za prikaz.

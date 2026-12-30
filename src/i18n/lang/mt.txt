@@ -422,4 +422,4 @@
 489|Uża dak li bagħat {name}
 490|Enfasi
 491|Lejżer
-492|Żomm il-buttuna biex turih. Ikklikkja darbtejn biex tibdel l-effett.
+492|Żomm il-buttuna biex turih.

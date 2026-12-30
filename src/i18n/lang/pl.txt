@@ -422,4 +422,4 @@
 489|Użyj tego, co wysłał {name}
 490|Podświetlenie
 491|Laser
-492|Przytrzymaj przycisk, aby pokazać. Kliknij dwukrotnie, aby zmienić efekt.
+492|Przytrzymaj przycisk, aby pokazać.

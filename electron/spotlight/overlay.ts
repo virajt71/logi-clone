@@ -2,10 +2,9 @@
 import { BrowserWindow, powerMonitor, screen } from 'electron';
 import path from 'node:path';
 import {
-  effectsOf, SPOTLIGHT_CHANNELS, SPOTLIGHT_DEFAULTS, type SpotlightEffect, type SpotlightFrame, type SpotlightSettings
+  SPOTLIGHT_CHANNELS, SPOTLIGHT_DEFAULTS, type SpotlightFrame, type SpotlightSettings
 } from '../../shared/spotlight';
 import { devServerUrl } from '../navigation';
-import { SpotlightState } from './state';
 
 const EVERY_MS = 16;
 /** A release that never arrives must not leave the screen dark. */
@@ -15,23 +14,28 @@ interface Overlay { win: BrowserWindow; bounds: Electron.Rectangle; frame: Spotl
 
 export class Spotlight {
   private settings: SpotlightSettings = SPOTLIGHT_DEFAULTS;
-  private readonly state = new SpotlightState();
   private overlays: Overlay[] = [];
-  private shown: SpotlightEffect | null = null;
+  private shown = false;
   private moving: NodeJS.Timeout | undefined;
   private longest: NodeJS.Timeout | undefined;
   private wanted = false;
   private watching = false;
 
   get active(): boolean {
-    return this.shown !== null;
+    return this.shown;
   }
 
   /** `wanted` when some button has the action: the windows are then made ahead of time. */
   configure(settings: SpotlightSettings, wanted: boolean): void {
-    this.settings = settings;
+    this.change(settings);
     this.wanted = wanted;
     this.ready();
+  }
+
+  /** Takes effect at once, on what is being shown too. */
+  change(settings: SpotlightSettings): void {
+    this.settings = settings;
+    this.draw();
   }
 
   /** Call once Electron is ready. */
@@ -53,8 +57,7 @@ export class Spotlight {
 
   press(): void {
     if (!this.overlays.length || this.shown) return;
-    const effects = effectsOf(this.settings);
-    this.shown = effects[this.state.press(Date.now(), screen.getCursorScreenPoint(), effects.length)]!;
+    this.shown = true;
     this.draw();
     for (const { win } of this.overlays) {
       win.showInactive();
@@ -66,8 +69,7 @@ export class Spotlight {
 
   release(): void {
     if (!this.shown) return;
-    this.state.release(Date.now(), screen.getCursorScreenPoint());
-    this.shown = null;
+    this.shown = false;
     clearInterval(this.moving);
     clearTimeout(this.longest);
     for (const overlay of this.overlays) {
@@ -92,15 +94,15 @@ export class Spotlight {
   }
 
   private draw(): void {
-    const effect = this.shown;
-    if (!effect) return;
+    if (!this.shown) return;
+    const { effect } = this.settings;
     const cursor = screen.getCursorScreenPoint();
     for (const overlay of this.overlays) {
       const { x, y, width, height } = overlay.bounds;
       const inside = cursor.x >= x && cursor.x < x + width && cursor.y >= y && cursor.y < y + height;
       const pointer = inside ? { x: cursor.x - x, y: cursor.y - y } : null;
       const last = overlay.frame;
-      if (last && last.effect === effect && last.pointer?.x === pointer?.x && last.pointer?.y === pointer?.y) continue;
+      if (last && last.settings === this.settings && last.pointer?.x === pointer?.x && last.pointer?.y === pointer?.y) continue;
       this.send(overlay, { effect, settings: this.settings, pointer });
     }
   }

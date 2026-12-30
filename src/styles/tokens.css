@@ -243,6 +243,10 @@ fieldset label:has(:focus-visible) { outline: 2px solid var(--accent); outline-o
 .slider input { appearance: none; width: 100%; height: 4px; margin: 14px 0 6px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), var(--raised) var(--fill)); }
 .slider input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--accent); background: var(--bg-surface); }
 .slider.disabled { opacity: 0.4; }
+.slider.spectrum > span { align-items: center; }
+.slider .swatch { width: 16px; height: 16px; border-radius: 50%; background: var(--colour); }
+.slider.spectrum input { height: 10px; border-radius: 5px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.slider.spectrum input::-webkit-slider-thumb { width: 18px; height: 18px; border-color: #fff; background: var(--colour); box-shadow: 0 0 0 1px #0006; }
 /* Light: the keyboard, with one panel of settings under it. */
 /* The Light tab: the keys that work the backlight are marked, each with a label above that opens the same pop-up. */
 .keyboard-stage.light-stage { position: relative; }

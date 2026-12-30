@@ -422,4 +422,4 @@
 489|Usa el que ha enviat {name}
 490|Ressaltat
 491|Làser
-492|Manteniu premut el botó per mostrar-ho. Feu doble clic per canviar d'efecte.
+492|Manteniu premut el botó per mostrar-ho.

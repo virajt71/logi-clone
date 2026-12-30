@@ -422,4 +422,4 @@
 489|Nota það sem {name} sendi
 490|Áhersla
 491|Leysir
-492|Haltu hnappinum niðri til að sýna. Tvísmelltu til að skipta um áhrif.
+492|Haltu hnappinum niðri til að sýna.

@@ -422,4 +422,4 @@
 489|Gebruik wat {name} stuurde
 490|Markering
 491|Laser
-492|Houd de knop ingedrukt om het te tonen. Dubbelklik om van effect te wisselen.
+492|Houd de knop ingedrukt om het te tonen.

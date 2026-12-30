@@ -422,4 +422,4 @@
 489|Kasuta arvutist {name} saadetut
 490|Esiletõst
 491|Laser
-492|Näitamiseks hoidke nuppu all. Efekti vahetamiseks topeltklõpsake.
+492|Näitamiseks hoidke nuppu all.
