@@ -1,5 +1,6 @@
 import { useEffect, useState, } from 'react';
 import { useFlow } from '../../store/flow';
+import { canAddComputer } from '../../../shared/flow/types';
 import { ArrangeScreens } from './ArrangeScreens';
 import { RemovePeer } from './RemovePeer';
 import { Sharing } from './Sharing';
@@ -43,6 +44,7 @@ export function FlowScreen() {
   const paired = snapshot.peers.filter((p) => p.paired);
   const found = snapshot.peers.filter((p) => !p.paired);
   const searching = step === 'searching';
+  const room = canAddComputer(paired.length);
 
   if (!paired.length) {
     return (
@@ -62,7 +64,7 @@ export function FlowScreen() {
           ))}
           {!searching && <button className="primary big" onClick={search}>{t(step === 'not-found' ? 'Try again' : 'Add computer')}</button>}
           {step !== 'welcome' && <button className="more" onClick={cancel}>{t('Cancel')}</button>}
-          <p className="hint">{t('Open Logi Clone on the other computer, on the same network.')} {t('Press Add computer there too.')}</p>
+          <p className="hint">{t('Open Tactile on the other computer, on the same network.')} {t('Press Add computer there too.')}</p>
         </div>
       </section>
     );
@@ -94,13 +96,13 @@ export function FlowScreen() {
             <RemovePeer name={p.name} onRemove={() => forget(p.id)} />
           </article>
         ))}
-        {found.map((p) => (
+        {room && found.map((p) => (
           <article key={p.id} className="peer-chip" aria-label={p.name}>
             <strong>{p.name}</strong>
             <button className="primary" onClick={() => connectPeer(p.id)}>{t('Pair')}</button>
           </article>
         ))}
-        <button className="peer-chip add" onClick={searching ? cancel : search}>{searching ? t('Stop searching') : `+ ${t('Add computer')}`}</button>
+        {room && <button className="peer-chip add" onClick={searching ? cancel : search}>{searching ? t('Stop searching') : `+ ${t('Add computer')}`}</button>}
       </div>
     </section>
   );

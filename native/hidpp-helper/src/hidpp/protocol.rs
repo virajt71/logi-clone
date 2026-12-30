@@ -51,13 +51,7 @@ impl HidppClient {
 
     pub fn rx(&self, timeout_ms: i32) -> Result<Option<Vec<u8>>> {
         let dev = self.device.as_ref().ok_or_else(|| anyhow!("Device closed"))?;
-        let mut buf = [0u8; 64];
-        let bytes_read = dev.read_timeout(&mut buf, timeout_ms)?;
-        if bytes_read > 0 {
-            Ok(Some(buf[..bytes_read].to_vec()))
-        } else {
-            Ok(None)
-        }
+        dev.read(timeout_ms)
     }
 
     /// Sends a request and waits for the reply from the same device slot: its data, None if the device

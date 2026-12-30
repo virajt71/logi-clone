@@ -1,6 +1,7 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { SLOT_COUNT } from '../shared/catalog/ring';
 import { t } from './i18n';
+import { renameSaved } from './store/linuxNames';
 
 /**
  * `.lp5` profile packages (spec 3.9.1, Step 9). The entry names, device type and top-level keys match a real
@@ -9,7 +10,9 @@ import { t } from './i18n';
  */
 export const DEVICE_TYPE = 'Loupedeck72';
 export const MAX_PACKAGE_BYTES = 1024 * 1024;
-const SLOTS_KEY = 'logiCloneSlots';
+const SLOTS_KEY = 'tactileSlots';
+/** What packages exported before the app was renamed use. */
+const OLD_SLOTS_KEY = 'logiCloneSlots';
 
 export interface PackagedProfile {
   name: string;
@@ -28,11 +31,11 @@ export function writePackage(profile: PackagedProfile): Uint8Array {
   const application = profile.app ?? '';
   return zipSync({
     'ApplicationInfo.json': json({
-      $type: 'logi-clone', name: application, displayName: application, description: '', ...shared,
+      $type: 'tactile', name: application, displayName: application, description: '', ...shared,
       processOrBundleName: application, modes: [{ name: 'main', displayName: 'Main' }], defaultProfileName: id, isEnabled: true
     }),
     'ProfileInfo.json': json({
-      $type: 'logi-clone', name: id, profileFlags: 0, displayName: profile.name, description: '', ...shared,
+      $type: 'tactile', name: id, profileFlags: 0, displayName: profile.name, description: '', ...shared,
       applicationName: application, additionalNativePluginNames: [], lastModifiedTimeUtc: new Date().toISOString(),
       profileSettings: {}, actionImages90: {}, actionImages60: {}, wheelImages: {}, actionColors: {}, layout: {},
       macroCommands: [], macroAdjustments: [], profileCommands: [], profileAdjustments: [], conversionHistory: [],
@@ -78,16 +81,16 @@ export function readPackage(bytes: Uint8Array): PackagedProfile {
   for (const type of [info.deviceType, application.deviceType]) {
     if (type !== DEVICE_TYPE) throw new PackageError(t('This profile is for another device type ({type}).', { type: String(type ?? 'unknown') }));
   }
-  const slots = info[SLOTS_KEY];
+  const slots = info[SLOTS_KEY] ?? info[OLD_SLOTS_KEY];
   if (slots === undefined) {
-    throw new PackageError(t('This profile was not exported by Logi Clone. The ring layout of Logi Options+ files cannot be read yet.'));
+    throw new PackageError(t('This profile was not exported by Tactile. The ring layout of Logi Options+ files cannot be read yet.'));
   }
   const valid = Array.isArray(slots) && slots.length === SLOT_COUNT &&
     slots.every((s) => s === null || (typeof s === 'string' && s.length > 0 && s.length <= 100));
   if (!valid) throw new PackageError(t('This profile package is damaged: its ring slots cannot be read.'));
   const name = typeof info.displayName === 'string' ? info.displayName.trim().slice(0, 100) : '';
   const app = typeof info.applicationName === 'string' ? info.applicationName.slice(0, 100) : '';
-  return { name: name || 'Imported Profile', app: app || null, slots: slots as (string | null)[] };
+  return { name: name || 'Imported Profile', app: app || null, slots: renameSaved(slots as (string | null)[]) };
 }
 
 export const exportFileName = (name: string) => `${name.replace(/[^\p{L}\p{N} ()._-]/gu, '_')}_ring.lp5`;

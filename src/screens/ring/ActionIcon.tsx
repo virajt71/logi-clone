@@ -29,7 +29,7 @@ const PATHS: Record<string, string> = {
   'Zoom in/out': I.zoom, 'Zoom in': I.zoom, 'Zoom out': I.zoom, 'Zoom reset': I.zoom, Rotate: I.turn,
   'Brightness up': I.sun, 'Brightness down': I.sun, 'Brightness up/down': I.sun, 'Backlight up': I.sun, 'Backlight down': I.sun,
   Lock: I.lock, 'Lock Screen': I.lock, Calculator: I.calc, Emoji: I.emoji, 'Emojis menu': I.emoji, 'New Note': I.note, 'Explore AI': I.spark,
-  'File Manager': I.folder, Folder: I.folder, 'Home folder': I.folder, 'Do nothing': I.off, 'Logi Clone': I.logo,
+  'File Manager': I.folder, Folder: I.folder, 'Home folder': I.folder, 'Do nothing': I.off, 'Tactile': I.logo,
   'Spotlight Effects': I.spark, Notifications: I.note, 'Add desktop': I.screen, 'Close desktop': I.screen, 'Change pointer speed': I.mouse,
   'Input language': I.keys, 'Right Ctrl': I.keys, 'Open application': I.window, 'Open file': I.note, 'Open folder': I.folder, 'Open web page': I.window,
   'Set screen brightness': I.sun, 'Run command': I.keys, 'CPU usage': I.grid, Battery: I.grid, 'Switch Profile': I.turn, 'Adapt to App On/Off': I.logo,

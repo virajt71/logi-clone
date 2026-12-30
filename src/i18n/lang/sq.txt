@@ -19,7 +19,7 @@
 19|Ky skedar është shumë i madh për të qenë paketë profili.
 20|Kjo nuk është një paketë e vlefshme profili.
 21|Ky profil është për një lloj tjetër pajisjeje ({type}).
-22|Ky profil nuk u eksportua nga Logi Clone. Struktura e unazës e skedarëve Logi Options+ nuk mund të lexohet ende.
+22|Ky profil nuk u eksportua nga Tactile. Struktura e unazës e skedarëve Logi Options+ nuk mund të lexohet ende.
 23|Kjo paketë profili është e dëmtuar: vendet e unazës nuk mund të lexohen.
 24|Paracaktim gjestesh
 25|Shkurtore tastiere
@@ -234,7 +234,7 @@
 244|Luaj tingull
 245|HAP
 246|Menaxhuesi i skedarëve
-247|Logi Clone
+247|Tactile
 248|NAVIGIMI
 249|Shfaq desktopin
 250|MJETE
@@ -263,7 +263,7 @@
 273|PËRSHTAT ME APLIKACIONIN
 274|Përshtat me aplikacionin Aktiv/Joaktiv
 275|Shto pajisje
-276|Aktiv ndërsa Logi Clone është në ekzekutim.
+276|Aktiv ndërsa Tactile është në ekzekutim.
 277|Asnjë shkurtore e caktuar.
 278|Një shkurtore tjetër po i përdor tashmë këta tasta. Zgjidh të tjerë.
 279|Këta tasta nuk mund të përdoren. Përdor shkronja, shifra, F1-F12 ose tastet e navigimit.
@@ -343,7 +343,7 @@
 364|Çifto
 365|Provo përsëri
 366|Shto kompjuter
-367|Hap Logi Clone në kompjuterin tjetër, në të njëjtin rrjet.
+367|Hap Tactile në kompjuterin tjetër, në të njëjtin rrjet.
 368|Shtyp Easy-Switch drejt tij një herë
 369|Provo tani
 370|Ndalo kërkimin
@@ -422,4 +422,6 @@
 489|Përdor atë që dërgoi {name}
 490|Theksim
 491|Lazer
-492|Mbajeni shtypur butonin për ta shfaqur. Klikoni dy herë për të ndërruar efektin.
+492|Mbajeni shtypur butonin për ta shfaqur.
+493|Nuk ofrohet në këtë sistem
+494|Mbyllni softuerin tjetër të miut, pastaj lidheni sërish marrësin.

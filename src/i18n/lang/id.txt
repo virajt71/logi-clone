@@ -19,7 +19,7 @@
 19|File ini terlalu besar untuk menjadi paket profil.
 20|Ini bukan paket profil yang valid.
 21|Profil ini untuk jenis perangkat lain ({type}).
-22|Profil ini tidak diekspor oleh Logi Clone. Tata letak ring dari file Logi Options+ belum dapat dibaca.
+22|Profil ini tidak diekspor oleh Tactile. Tata letak ring dari file Logi Options+ belum dapat dibaca.
 23|Paket profil ini rusak: slot ring-nya tidak dapat dibaca.
 24|Prasetel gestur
 25|Pintasan keyboard
@@ -234,7 +234,7 @@
 244|Putar Suara
 245|BUKA
 246|Manajer File
-247|Logi Clone
+247|Tactile
 248|NAVIGASI
 249|Tampilkan desktop
 250|UTILITAS
@@ -263,7 +263,7 @@
 273|SESUAIKAN DENGAN APLIKASI
 274|Sesuaikan dengan Aplikasi Aktif/Nonaktif
 275|Tambah Perangkat
-276|Aktif saat Logi Clone berjalan.
+276|Aktif saat Tactile berjalan.
 277|Tidak ada pintasan diatur.
 278|Pintasan lain sudah menggunakan tombol ini. Pilih tombol lain.
 279|Tombol ini tidak dapat digunakan. Gunakan huruf, angka, F1-F12, atau tombol navigasi.
@@ -343,7 +343,7 @@
 364|Sandingkan
 365|Coba lagi
 366|Tambah komputer
-367|Buka Logi Clone di komputer lain, pada jaringan yang sama.
+367|Buka Tactile di komputer lain, pada jaringan yang sama.
 368|Tekan Easy-Switch ke sana sekali
 369|Coba sekarang
 370|Berhenti mencari
@@ -422,4 +422,6 @@
 489|Pakai kiriman {name}
 490|Sorot
 491|Laser
-492|Tahan tombol untuk menampilkannya. Klik ganda untuk berganti efek.
+492|Tahan tombol untuk menampilkannya.
+493|Tidak tersedia di sistem ini
+494|Tutup perangkat lunak mouse lain, lalu pasang ulang penerima.

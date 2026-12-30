@@ -19,7 +19,7 @@
 19|Ova datoteka je prevelika da bi bila paket profila.
 20|Ovo nije valjani paket profila.
 21|Ovaj profil je za drugu vrstu uređaja ({type}).
-22|Ovaj profil nije izvezen iz aplikacije Logi Clone. Raspored prstena iz datoteka Logi Options+ još nije moguće pročitati.
+22|Ovaj profil nije izvezen iz aplikacije Tactile. Raspored prstena iz datoteka Logi Options+ još nije moguće pročitati.
 23|Ovaj paket profila je oštećen: njegove utore prstena nije moguće pročitati.
 24|Predložak gesti
 25|Tipkovnički prečac
@@ -234,7 +234,7 @@
 244|Reproduciraj zvuk
 245|OTVORI
 246|Upravitelj datoteka
-247|Logi Clone
+247|Tactile
 248|NAVIGACIJA
 249|Prikaži radnu površinu
 250|ALATI
@@ -263,7 +263,7 @@
 273|PRILAGODI APLIKACIJI
 274|Prilagodi aplikaciji uklj./isklj.
 275|Dodaj uređaj
-276|Aktivno dok je Logi Clone pokrenut.
+276|Aktivno dok je Tactile pokrenut.
 277|Prečac nije postavljen.
 278|Drugi prečac već koristi ove tipke. Odaberite druge.
 279|Ove tipke se ne mogu koristiti. Koristite slova, znamenke, F1-F12 ili navigacijske tipke.
@@ -343,7 +343,7 @@
 364|Upari
 365|Pokušaj ponovno
 366|Dodaj računalo
-367|Otvorite Logi Clone na drugom računalu, na istoj mreži.
+367|Otvorite Tactile na drugom računalu, na istoj mreži.
 368|Jednom pritisnite Easy-Switch za prijelaz na njega
 369|Pokušaj sada
 370|Zaustavi traženje
@@ -422,4 +422,6 @@
 489|Upotrijebi poslano od {name}
 490|Isticanje
 491|Laser
-492|Držite gumb za prikaz. Dvokliknite za promjenu efekta.
+492|Držite gumb za prikaz.
+493|Nije dostupno na ovom sustavu
+494|Zatvorite drugi softver za miša, zatim ponovno priključite prijamnik.

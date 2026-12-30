@@ -7,6 +7,7 @@ import { execFile, spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { clipboard, nativeImage } from 'electron';
 import type { Clip, Clipboard } from '../../share/clipboard';
+import { supervise } from '../../supervise';
 
 const WATCH = String.raw`
 $ErrorActionPreference = 'SilentlyContinue'
@@ -36,28 +37,32 @@ while ($true) {
 const encoded = (script: string) => ['-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')];
 
 export class WindowsClipboard implements Clipboard {
+  constructor(private readonly onMissing: (what: string) => void = () => {}) {}
+
   async problem(): Promise<string | null> {
     return null;
   }
 
   watch(onCopy: (clip: Clip | null) => void): () => void {
-    const child = spawn('powershell.exe', encoded(WATCH), { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
-    child.on('error', (e) => console.warn(`[share] cannot watch the clipboard: ${e.message}`));
-    createInterface({ input: child.stdout }).on('line', (line) => {
-      let found: { secret?: boolean; files?: string[] };
-      try {
-        found = JSON.parse(line) as typeof found;
-      } catch {
-        return;
-      }
-      if (found.secret) return onCopy(null);
-      if (found.files?.length) return onCopy({ kind: 'files', paths: found.files });
-      const text = clipboard.readText();
-      if (text) return onCopy({ kind: 'text', text });
-      const image = clipboard.readImage();
-      if (!image.isEmpty()) onCopy({ kind: 'image', png: image.toPNG() });
-    });
-    return () => child.kill();
+    const watcher = supervise(() => {
+      const child = spawn('powershell.exe', encoded(WATCH), { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+      createInterface({ input: child.stdout }).on('line', (line) => {
+        let found: { secret?: boolean; files?: string[] };
+        try {
+          found = JSON.parse(line) as typeof found;
+        } catch {
+          return;
+        }
+        if (found.secret) return onCopy(null);
+        if (found.files?.length) return onCopy({ kind: 'files', paths: found.files });
+        const text = clipboard.readText();
+        if (text) return onCopy({ kind: 'text', text });
+        const image = clipboard.readImage();
+        if (!image.isEmpty()) onCopy({ kind: 'image', png: image.toPNG() });
+      });
+      return child;
+    }, { onMissing: () => this.onMissing('PowerShell was not found, so what you copy is not shared.') });
+    return () => watcher.stop();
   }
 
   write(clip: Clip): Promise<void> {

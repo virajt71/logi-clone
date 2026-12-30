@@ -2,10 +2,11 @@
  * The Wayland clipboard through wl-clipboard, which may watch it without a window in front. Tried on KDE
  * Plasma 6. Pictures need a watcher of their own: the plain one is not told of a picture alone.
  */
-import { execFile, spawn, type ChildProcess } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Clip, Clipboard } from '../../share/clipboard';
 import { MAX_CLIP } from '../../share/transfer';
+import { supervise } from '../../supervise';
 
 const paste = (args: string[]) => new Promise<Buffer | null>((resolve) =>
   execFile('wl-paste', args, { encoding: 'buffer', maxBuffer: MAX_CLIP, timeout: 15_000 }, (error, out) => resolve(error ? null : out)));
@@ -43,6 +44,8 @@ function copy(type: string, data: Buffer | string): Promise<void> {
 }
 
 export class WaylandClipboard implements Clipboard {
+  constructor(private readonly onMissing: (what: string) => void = () => {}) {}
+
   async problem(): Promise<string | null> {
     if (process.env.XDG_SESSION_TYPE !== 'wayland') return 'Sharing needs a Wayland session.';
     return new Promise((resolve) => execFile('wl-paste', ['--version'], (error) => resolve(error ? 'Install wl-clipboard to share what you copy.' : null)));
@@ -53,7 +56,7 @@ export class WaylandClipboard implements Clipboard {
     let due: ReturnType<typeof setTimeout> | undefined;
     let secret = false;
     // The first notices are of what was there already.
-    const since = Date.now() + 700;
+    let since = Date.now() + 700;
     const changed = (state: string) => {
       if (Date.now() < since || state === 'nil' || state === 'clear') return;
       secret ||= state === 'sensitive';
@@ -71,16 +74,16 @@ export class WaylandClipboard implements Clipboard {
       }, 150);
     };
     const script = ['sh', '-c', 'cat >/dev/null; echo "${CLIPBOARD_STATE:-data}"'];
-    const watchers: ChildProcess[] = [[], ['--type', 'image/png']].map((extra) => {
+    const watchers = [[], ['--type', 'image/png']].map((extra) => supervise(() => {
+      since = Date.now() + 700;
       const child = spawn('wl-paste', [...extra, '--watch', ...script], { stdio: ['ignore', 'pipe', 'ignore'] });
-      child.on('error', (e) => console.warn(`[share] cannot watch the clipboard: ${e.message}`));
       child.stdout!.on('data', (chunk) => String(chunk).split('\n').filter(Boolean).forEach(changed));
       return child;
-    });
+    }, { onMissing: () => this.onMissing('Install wl-clipboard to share what you copy.') }));
     return () => {
       stopped = true;
       clearTimeout(due);
-      watchers.forEach((w) => w.kill());
+      watchers.forEach((w) => w.stop());
     };
   }
 

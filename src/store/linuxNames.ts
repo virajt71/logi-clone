@@ -7,7 +7,9 @@ const RENAMED: Record<string, string> = {
   'Windows management': 'Window management',
   'Windows/Start key': 'Super (Meta) key',
   'Lock Workstation': 'Lock Screen',
-  'Logi Options+': 'Logi Clone'
+  'Logi Options+': 'Tactile',
+  // This app's own name before it was renamed.
+  'Logi Clone': 'Tactile'
 };
 
 export function renameSaved<T>(value: T): T {

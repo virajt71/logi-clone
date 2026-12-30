@@ -11,7 +11,7 @@ export const PLUGINS: readonly Plugin[] = [
     id: 'system', badge: 'OS', name: 'System', title: 'System Actions',
     categories: [
       { name: 'MEDIA & VOLUME', actions: ['System Volume', 'Toggle Mute', 'Volume Up', 'Volume Down', 'Play/Pause', 'Next Track', 'Previous Track', 'Stop', 'Play Sound'] },
-      { name: 'OPEN', actions: ['File Manager', 'Logi Clone', 'Open application', 'Open web page'] },
+      { name: 'OPEN', actions: ['File Manager', 'Tactile', 'Open application', 'Open web page'] },
       { name: 'NAVIGATION', actions: ['Desktop left', 'Desktop right', 'Task view', 'Show desktop'] },
       { name: 'UTILITIES', actions: ['New Note', 'Screenshot', 'Emoji', 'Calculator', 'Explore AI'] },
       { name: 'SYSTEM', actions: ['Lock Screen', 'Sleep'] },

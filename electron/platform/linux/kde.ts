@@ -1,6 +1,11 @@
 /** What the ring shortcut, the application profiles and window raising need to talk to KDE. */
 import { execFile, execFileSync } from 'node:child_process';
 
+/** Something a KDE feature needs has failed (a message), or works again (null). */
+export type KdeReport = (message: string | null) => void;
+
+export const KWIN_UNREACHABLE = 'KWin is not answering, so the KDE features are paused.';
+
 export const isKde = () => process.platform === 'linux' && (process.env.XDG_CURRENT_DESKTOP ?? '').split(':').includes('KDE');
 
 export const qdbus = (...args: string[]) => execFileSync('qdbus6', args, { encoding: 'utf8', timeout: 3000, stdio: ['ignore', 'pipe', 'ignore'] }).trim();

@@ -9,6 +9,7 @@ export const DEVICE_CHANNELS = {
   keyboardOption: 'device:keyboard-option',
   remove: 'device:remove',
   resetMouse: 'device:reset-mouse',
+  unavailable: 'device:unavailable',
   receivers: 'device:receivers',
   receiversChanged: 'device:receivers-changed',
   pair: 'device:pair',
@@ -149,6 +150,8 @@ export type Pairing =
   | { state: 'cancelled' };
 
 export interface DeviceBridge {
+  /** The actions the pickers offer that cannot be done on this system. */
+  unavailableActions(): Promise<string[]>;
   receivers(): Promise<Receiver[]>;
   onReceivers(listener: (receivers: Receiver[]) => void): () => void;
   /** Opens pairing on a receiver. Resolves to why it could not start, else null; progress comes through `onPairing`. */

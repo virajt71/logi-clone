@@ -19,7 +19,7 @@
 19|Tá an comhad seo ró-mhór le bheith ina phacáiste próifíle.
 20|Ní pacáiste próifíle bailí é seo.
 21|Tá an phróifíl seo do chineál gléis eile ({type}).
-22|Níor easpórtáil Logi Clone an phróifíl seo. Ní féidir leagan amach fáinne comhad Logi Options+ a léamh fós.
+22|Níor easpórtáil Tactile an phróifíl seo. Ní féidir leagan amach fáinne comhad Logi Options+ a léamh fós.
 23|Tá an pacáiste próifíle seo millte: ní féidir a shliotáin fáinne a léamh.
 24|Réamhshocrú gotha
 25|Aicearra méarchláir
@@ -234,7 +234,7 @@
 244|Seinn Fuaim
 245|OSCAIL
 246|Bainisteoir Comhad
-247|Logi Clone
+247|Tactile
 248|NASCLEANÚINT
 249|Taispeáin deasc
 250|UIRLÍSÍ
@@ -263,7 +263,7 @@
 273|OIRIÚNAIGH D'FHEIDHMCHLÁR
 274|Oiriúnaigh d'Fheidhmchlár Air/As
 275|Cuir Gléas Leis
-276|Gníomhach fad atá Logi Clone ag rith.
+276|Gníomhach fad atá Tactile ag rith.
 277|Níl aicearra socraithe.
 278|Úsáideann aicearra eile na heochracha seo cheana. Roghnaigh cinn eile.
 279|Ní féidir na heochracha seo a úsáid. Úsáid litreacha, digití, F1-F12 nó na heochracha nascleanúna.
@@ -343,7 +343,7 @@
 364|Péireáil
 365|Bain triail eile as
 366|Cuir ríomhaire leis
-367|Oscail Logi Clone ar an ríomhaire eile, ar an líonra céanna.
+367|Oscail Tactile ar an ríomhaire eile, ar an líonra céanna.
 368|Brúigh Easy-Switch chuige uair amháin
 369|Bain triail as anois
 370|Stop ag cuardach
@@ -422,4 +422,6 @@
 489|Úsáid ar sheol {name}
 490|Aibhsiú
 491|Léasar
-492|Coinnigh an cnaipe síos chun é a thaispeáint. Déchliceáil chun an éifeacht a athrú.
+492|Coinnigh an cnaipe síos chun é a thaispeáint.
+493|Níl sé ar fáil ar an gcóras seo
+494|Dún bogearraí luiche eile, ansin cuir an glacadóir isteach arís.

@@ -123,6 +123,11 @@ export interface FlowEngine {
   dispose(): void;
 }
 
+/** A mouse or keyboard has three Easy-Switch channels, so Flow joins no more computers than that. */
+export const MAX_COMPUTERS = 3;
+/** Whether there is a channel left, with `paired` other computers beside this one. */
+export const canAddComputer = (paired: number) => paired + 1 < MAX_COMPUTERS;
+
 /** Spec 3.11: the original app searches for about a minute before showing "not found". */
 export const DEFAULT_SEARCH_TIMEOUT_MS = 60_000;
 

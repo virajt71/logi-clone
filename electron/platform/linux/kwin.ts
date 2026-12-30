@@ -2,7 +2,7 @@
 import { RING_TITLE, toKdeKey } from '../../ring/shortcut';
 
 export { RING_TITLE, toKdeKey };
-export const SCRIPT_NAME = 'logi-clone-ring';
+export const SCRIPT_NAME = 'tactile-ring';
 
 /**
  * Runs inside KWin: owns the shortcut and puts our ring window at the cursor as it appears, because on

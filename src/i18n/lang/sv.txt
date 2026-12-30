@@ -19,7 +19,7 @@
 19|Den här filen är för stor för att vara ett profilpaket.
 20|Det här är inte ett giltigt profilpaket.
 21|Den här profilen är för en annan enhetstyp ({type}).
-22|Den här profilen exporterades inte av Logi Clone. Ringlayouten i Logi Options+-filer kan inte läsas ännu.
+22|Den här profilen exporterades inte av Tactile. Ringlayouten i Logi Options+-filer kan inte läsas ännu.
 23|Det här profilpaketet är skadat: dess ringplatser kan inte läsas.
 24|Gestförinställning
 25|Kortkommando
@@ -234,7 +234,7 @@
 244|Spela upp ljud
 245|ÖPPNA
 246|Filhanterare
-247|Logi Clone
+247|Tactile
 248|NAVIGERING
 249|Visa skrivbord
 250|VERKTYG
@@ -263,7 +263,7 @@
 273|ANPASSA TILL APP
 274|Anpassa till app på/av
 275|Lägg till enhet
-276|Aktiv medan Logi Clone körs.
+276|Aktiv medan Tactile körs.
 277|Inget kortkommando angivet.
 278|Ett annat kortkommando använder redan dessa tangenter. Välj andra.
 279|De här tangenterna kan inte användas. Använd bokstäver, siffror, F1-F12 eller navigeringstangenterna.
@@ -343,7 +343,7 @@
 364|Parkoppla
 365|Försök igen
 366|Lägg till dator
-367|Öppna Logi Clone på den andra datorn, på samma nätverk.
+367|Öppna Tactile på den andra datorn, på samma nätverk.
 368|Tryck på Easy-Switch till den en gång
 369|Försök nu
 370|Sluta söka
@@ -422,4 +422,6 @@
 489|Använd det {name} skickade
 490|Markering
 491|Laser
-492|Håll ner knappen för att visa. Dubbelklicka för att byta effekt.
+492|Håll ner knappen för att visa.
+493|Inte tillgängligt på det här systemet
+494|Stäng andra musprogram och sätt i mottagaren igen.

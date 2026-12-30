@@ -7,7 +7,7 @@ import { isWindows } from '../platform';
 export const useShortcutStatus = create<{ status: ShortcutStatus }>()(() => ({ status: 'none' }));
 
 export const STATUS_TEXT: Record<ShortcutStatus, string> = {
-  active: 'Active while Logi Clone is running.',
+  active: 'Active while Tactile is running.',
   none: 'No shortcut set.',
   taken: 'Another shortcut already uses these keys. Choose different ones.',
   invalid: 'These keys cannot be used. Use letters, digits, F1-F12 or the navigation keys.',

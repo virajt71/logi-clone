@@ -39,7 +39,7 @@ export function AddDeviceScreen() {
           <small>{t('System settings')}</small>
         </button>
       </div>
-      {receivers.some((r) => !r.accessible) && <p className="chip-warning" role="alert">{t('Reinstall the udev rule, then replug the receiver.')}</p>}
+      {receivers.some((r) => !r.accessible) && <p className="chip-warning" role="alert">{t(navigator.userAgent.includes('Windows') ? 'Close other mouse software, then replug the receiver.' : 'Reinstall the udev rule, then replug the receiver.')}</p>}
       {receivers.length === 0 && <p className="hint">{t('No receiver plugged in')}</p>}
     </div>
   );

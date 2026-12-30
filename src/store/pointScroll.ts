@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { GLOBAL, type AppStore } from './profiles';
 import { localSettings } from './storage';
 
-/** Mouse settings (spec 3.6), stored here and passed to the mouse by device/sync.ts. Percentages are 0-100. */
+/** Mouse settings (spec 3.6), stored here and passed to the mouse by deviceSync.ts. Percentages are 0-100. */
 export interface PointScrollSettings {
   scrollDirection: 'Inverted' | 'Standard';
   smoothScrolling: boolean;
@@ -66,8 +66,6 @@ export const pointScrollApps: AppStore = {
 };
 
 export type PanelId = 'scroll' | 'thumb' | 'pointer';
-
-export const PANEL_TITLES: Record<PanelId, string> = { scroll: 'Scroll wheel', thumb: 'Thumb wheel', pointer: 'Pointer speed' };
 
 const onOff = (v: boolean) => (v ? 'On' : 'Off');
 

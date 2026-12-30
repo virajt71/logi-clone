@@ -1,8 +1,14 @@
+import { HEALTH_CHANNELS } from '../shared/health';
+import { Health } from './health';
+import type { KdeReport } from './platform/linux/kde';
 import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
-import { readSpotlight, SPOTLIGHT_ACTION } from '../shared/spotlight';
+import { readSpotlight, SPOTLIGHT_ACTION, SPOTLIGHT_CHANNELS } from '../shared/spotlight';
 import { Spotlight } from './spotlight/overlay';
+import { spotlightSupported } from './spotlight/support';
+import { WaylandSpotlight } from './spotlight/wayland';
 import os from 'node:os';
 import path from 'node:path';
+import { carryOver } from './rename';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
 import { MockFlowEngine } from '../shared/flow/mock';
 import type { Arrangement, FlowEngine } from '../shared/flow/types';
@@ -30,7 +36,7 @@ import { Notifier } from './notify';
 import { NOTIFY_CHANNEL, type NotifyConfig } from '../shared/notify';
 import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type BacklightPatch, type KeyboardOption, type ConnectedDevice, type SavedSettings } from '../shared/devices';
-import { disabledIds, helperConfig, mouseDefaults, settingsFor } from './devices/config';
+import { disabledIds, helperConfig, mouseDefaults, settingsFor, unavailableActions } from './devices/config';
 import { openBluetooth } from './platform/linux/bluetooth';
 import { FocusWatcher } from './platform/linux/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
@@ -70,14 +76,14 @@ async function chosenApp(file: string): Promise<AppInfo> {
 }
 
 /** FLOW_ENGINE=mock keeps the original four-screen behavior; default is the real network engine. */
-async function createEngine(helper: DeviceHelper, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect' | 'onShareChannel' | 'onCrossed'>): Promise<FlowEngine> {
+async function createEngine(helper: DeviceHelper, report: (message: string) => void, hooks: Pick<NetworkEngineOptions, 'placePointer' | 'onArrival' | 'onExpect' | 'onShareChannel' | 'onCrossed' | 'onProblem'>): Promise<FlowEngine> {
   if (process.env.FLOW_ENGINE === 'mock') return new MockFlowEngine();
   return NetworkFlowEngine.create({
     name: os.hostname(),
     switchHosts: (moves) => helper.switchHosts(moves),
     arranger: new Arranger(monitorSystem()),
     ...hooks,
-    store: new FileStore(path.join(app.getPath('userData'), 'flow'))
+    store: new FileStore(path.join(app.getPath('userData'), 'flow'), report)
   });
 }
 
@@ -123,10 +129,10 @@ function createWindow(engine: FlowEngine): BrowserWindow {
 }
 
 /** The ring shortcut and pop-up. The renderer owns the settings and passes them along. Returns how to open it. */
-function setUpRing(): { open: (link?: string) => void; reload: () => void } {
+function setUpRing(report: KdeReport): { open: (link?: string) => void; reload: () => void } {
   let size = 'Medium (Default)';
   const toggle = () => togglePopup(size);
-  const shortcut = isWindows ? new GlobalShortcut(toggle) : new DesktopShortcut(app.getPath('userData'), toggle);
+  const shortcut = isWindows ? new GlobalShortcut(toggle) : new DesktopShortcut(app.getPath('userData'), toggle, report);
   ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
     if (typeof nextSize === 'string') size = nextSize;
     return shortcut.set(typeof key === 'string' ? key : '');
@@ -141,17 +147,21 @@ function setUpRing(): { open: (link?: string) => void; reload: () => void } {
 }
 
 /** The native helper for Logitech devices. As with the ring, the renderer owns the settings. */
-function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): { helper: DeviceHelper; reloadFocus: () => void } {
+function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, health: Health): { helper: DeviceHelper; reloadFocus: () => void } {
   // Each button or key has a ring of its own; which one depends on the application profile in force.
   const helper = new DeviceHelper(helperPath(app.getAppPath()), (source) => {
     const device = CONTROLS.some((c) => c.id === source) ? 'mouse' : 'keyboard';
     openRing(source ? ringLink(device, source, front && saved.apps?.[front] ? front : GLOBAL) : undefined);
   });
   let saved: SavedSettings = {};
+  const keeping = (message: string) => health.raise({ id: 'device-settings', area: 'settings', message });
   let front: string | null = null;
   let names: Map<string, string> | null = null;
   const apply = () => helper.apply(helperConfig(settingsFor(saved, front)));
   helper.onSpotlight = (down) => (down ? spotlight.press() : spotlight.release());
+  // The settings as a whole arrive only once they come to rest; the effect on screen follows each change.
+  ipcMain.on(SPOTLIGHT_CHANNELS.supported, (e) => { e.returnValue = spotlightSupported(); });
+  ipcMain.on(SPOTLIGHT_CHANNELS.change, (_e, settings: unknown) => spotlight.change(readSpotlight(settings)));
   let lastFocus: string[] = [];
   const onFocus = (ids: string[]) => {
     lastFocus = ids;
@@ -164,7 +174,8 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): 
     front = next;
     apply();
   };
-  const focus = new FocusWatcher(app.getPath('userData'), onFocus);
+  const focus = new FocusWatcher(app.getPath('userData'), onFocus,
+    (message) => (message ? health.raise({ id: 'kde-profiles', area: 'desktop', message }) : health.clear('kde-profiles')));
   // Windows has no KWin to ask: the helper says which program is in front.
   helper.onFocus = onFocus;
   const use = (settings: SavedSettings) => {
@@ -182,7 +193,7 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): 
   };
   ipcMain.handle(DEVICE_CHANNELS.apply, (_e, settings: unknown) => {
     if (!settings || typeof settings !== 'object') return;
-    writeSaved(app.getPath('userData'), settings as SavedSettings);
+    writeSaved(app.getPath('userData'), settings as SavedSettings, keeping);
     use(settings as SavedSettings);
   });
   ipcMain.handle(WINDOW_CHANNELS.quitConflict, async () => {
@@ -192,9 +203,10 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): 
     return true;
   });
   // Last run's settings, so that the mouse does not wait for the page to load.
-  use(readSaved(app.getPath('userData')));
+  use(readSaved(app.getPath('userData'), keeping));
   app.on('will-quit', () => focus.stop());
   ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
+  ipcMain.handle(DEVICE_CHANNELS.unavailable, () => unavailableActions());
   ipcMain.handle(DEVICE_CHANNELS.backlight, (_e, patch: unknown) => {
     // The helper reads each field by its type and ignores a message that does not fit.
     return patch && typeof patch === 'object' ? helper.setBacklight(patch as BacklightPatch) : null;
@@ -297,8 +309,8 @@ function placePointer(helper: DeviceHelper, at: { x: number; y: number }): Promi
 }
 
 /** Watches the shared edges of the computers that are connected and placed. Returns how to reload and stop. */
-function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger): { reload: () => void; dispose: () => void } {
-  const watch = watchPointer(app.getPath('userData'), () => screen.getCursorScreenPoint(), trigger);
+function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger, report: KdeReport): { reload: () => void; dispose: () => void } {
+  const watch = watchPointer(app.getPath('userData'), () => screen.getCursorScreenPoint(), trigger, process.env, report);
   if (!watch) console.warn('[flow] this desktop does not say where the pointer is; use Send mouse');
   let last = '';
   engine.subscribe((s) => {
@@ -314,9 +326,10 @@ function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger): { reload: () => v
 }
 
 /** What is copied, shared with paired computers. It does nothing until the window says what is wanted. */
-function setUpSharing(): Sharing {
+function setUpSharing(health: Health): Sharing {
+  const missing = (message: string) => health.raise({ id: 'clipboard', area: 'share', message });
   const sharing = new Sharing({
-    clipboard: isWindows ? new WindowsClipboard() : new WaylandClipboard(),
+    clipboard: isWindows ? new WindowsClipboard(missing) : new WaylandClipboard(missing),
     dir: path.join(app.getPath('userData'), 'shared'),
     onSnapshot: (s) => BrowserWindow.getAllWindows().forEach((w) => { if (!w.isDestroyed()) w.webContents.send(SHARE_CHANNELS.snapshot, s); })
   });
@@ -336,7 +349,7 @@ function setUpSharing(): Sharing {
   return sharing;
 }
 
-async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () => void): Promise<void> {
+async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health, onResume: () => void): Promise<void> {
   spotlight.ready();
   app.on('before-quit', () => spotlight.close());
   setUpRingActions(helper);
@@ -350,16 +363,19 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () =>
     if (error) console.warn(`[flow] not crossed: ${error}`);
     else console.info(`[flow] crossed to the other computer in ${Date.now() - started} ms`);
   });
-  const sharing = setUpSharing();
-  const engine = await createEngine(helper, {
+  const sharing = setUpSharing(health);
+  const damaged = (message: string) => health.raise({ id: `flow-file:${message}`, area: 'settings', message });
+  const engine = await createEngine(helper, damaged, {
     placePointer: (at) => placePointer(helper, at),
     onArrival: () => { console.info('[flow] the pointer is arriving here'); trigger.arrived(); },
     onExpect: () => helper.rescan(),
     onShareChannel: (peer, ws) => sharing.attach(peer, ws),
-    onCrossed: (peerId) => sharing.crossed(peerId)
+    onCrossed: (peerId) => sharing.crossed(peerId),
+    onProblem: (message) => (message ? health.raise({ id: 'flow-port', area: 'flow', message }) : health.clear('flow-port'))
   });
   if (engine instanceof NetworkFlowEngine) network = engine;
-  const edges = setUpEdges(engine, trigger);
+  const edges = setUpEdges(engine, trigger, (message) =>
+    (message ? health.raise({ id: 'kde-edges', area: 'desktop', message }) : health.clear('kde-edges')));
   // A keyboard is passed on even when it looks away: idle, it may only be asleep.
   const devicesHere = (devices: ConnectedDevice[]) => engine.setDevices(devices.flatMap((d) =>
     d.host && d.id ? [{
@@ -409,6 +425,12 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () =>
   ipcMain.handle(FLOW_CHANNELS.forget, (_e, peerId: unknown) => {
     if (typeof peerId === 'string') engine.forget(peerId);
   });
+  ipcMain.handle(HEALTH_CHANNELS.list, () => health.list());
+  health.subscribe((problems) => {
+    for (const w of BrowserWindow.getAllWindows()) {
+      if (!w.isDestroyed() && !w.webContents.isDestroyed()) w.webContents.send(HEALTH_CHANNELS.changed, problems);
+    }
+  });
   const win = createWindow(engine);
   mainWindow = win;
   // Closing only hides the window. The app carries on until Exit in the tray, or the session ends.
@@ -424,6 +446,7 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () =>
   powerMonitor.on('resume', () => {
     onResume();
     edges.reload();
+    network?.resume();
     if (helper.running) helper.refresh(false);
   });
 
@@ -457,21 +480,35 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, onResume: () =>
 
 // One instance per user: a later launch only hands over to the first and ends. Electron takes the
 // lock atomically, so two launches at the same moment cannot both get it.
+// Before anything reads the settings folder, the single-instance lock included.
+try {
+  carryOver(app.getPath('appData'), app.getPath('userData'));
+} catch (err) {
+  console.error('[app] could not bring over the settings saved under the old name:', err);
+}
+
 if (!app.requestSingleInstanceLock()) {
   app.exit();
 } else {
   app.on('web-contents-created', (_e, contents) => lockNavigation(contents));
   app.on('child-process-gone', (_e, details) => console.error(`[app] child process gone (${details.type}): ${details.reason}`));
-  process.on('uncaughtException', (err) => console.error('[app] uncaught exception:', err));
-  process.on('unhandledRejection', (reason) => console.error('[app] unhandled rejection:', reason));
+  const health = new Health();
+  const failed = () => health.raise({ id: 'app-error', area: 'desktop', message: 'Something went wrong inside the app. Restart it if a feature has stopped working.' });
+  process.on('uncaughtException', (err) => { console.error('[app] uncaught exception:', err); failed(); });
+  process.on('unhandledRejection', (reason) => { console.error('[app] unhandled rejection:', reason); failed(); });
   // Windows shows notices only for an app that has named itself.
-  if (isWindows) app.setAppUserModelId('local.logiclone.app');
+  if (isWindows) app.setAppUserModelId('local.tactile.app');
   app.on('second-instance', showWindow);
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
-  const ring = setUpRing();
-  const spotlight = new Spotlight();
-  const { helper, reloadFocus } = setUpDevices(ring.open, spotlight);
+  const kde = (id: string): KdeReport => (message) => (message ? health.raise({ id, area: 'desktop', message }) : health.clear(id));
+  const ring = setUpRing(kde('kde-ring'));
+  const helperFile = helperPath(app.getAppPath());
+  const spotlight = new Spotlight(process.platform === 'linux' && spotlightSupported() && helperFile
+    ? new WaylandSpotlight(helperFile, app.getPath('userData'), kde('kde-spotlight'))
+    : null);
+  const { helper, reloadFocus } = setUpDevices(ring.open, spotlight, health);
+  helper.onProblem = (id, problem) => (problem ? health.raise(problem) : health.clear(id));
   const onResume = () => {
     ring.reload();
     reloadFocus();
@@ -481,7 +518,7 @@ if (!app.requestSingleInstanceLock()) {
     const allowed = (permission: string) => permission === 'clipboard-sanitized-write';
     session.defaultSession.setPermissionRequestHandler((_contents, permission, answer) => answer(allowed(permission)));
     session.defaultSession.setPermissionCheckHandler((_contents, permission) => allowed(permission));
-    return start(helper, spotlight, onResume);
+    return start(helper, spotlight, health, onResume);
   }).catch((err) => {
     console.error('[app] failed to start:', err);
     void helper.dispose().finally(() => app.exit(1));

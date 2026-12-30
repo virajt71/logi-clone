@@ -102,7 +102,7 @@ const describeRing = (ring: NonNullable<Backup['actionsRing']>) => ({
 export function writeFile(backup: Backup, when: Date): string {
   const { mouse, keyboard, actionsRing, appSettings } = backup;
   return JSON.stringify({
-    app: 'logi-clone',
+    app: 'tactile',
     version: 2,
     saved: when.toISOString(),
     ...(mouse ? { mouse: { buttons: describeAssignments(CONTROLS, mouse.buttons), pointAndScroll: describePointer(mouse.pointer), swapButtons: mouse.swapButtons, spotlight: mouse.spotlight } } : {}),
@@ -363,7 +363,8 @@ function fromVersion1(stores: Loose): Backup {
 /** What a backup file holds; throws when the file is something else. */
 export function readBackup(contents: string): Backup {
   const file = object(JSON.parse(contents));
-  if (file.app !== 'logi-clone') throw new Error('not a backup');
+  // 'logi-clone' is what this app was called before.
+  if (file.app !== 'tactile' && file.app !== 'logi-clone') throw new Error('not a backup');
   const found = file.version === 2 ? readVersion2(file) : file.version === 1 ? fromVersion1(object(file.stores)) : {};
   if (!Object.keys(found).length) throw new Error('not a backup');
   return found;

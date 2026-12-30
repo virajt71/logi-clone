@@ -3,23 +3,25 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
+import type { Problem } from '../../shared/health';
 import type { BacklightPatch, KeyboardOption, ConnectedDevice, Pairing, Receiver } from '../../shared/devices';
+import { Backoff } from '../supervise';
 import type { HelperConfig } from './config';
 
-const FIRST_DELAY = 1000;
-const MAX_DELAY = 30_000;
-/** A run this long counts as healthy, so the next failure is retried quickly again. */
-const HEALTHY = 60_000;
 /** How long a change may take before it counts as failed. */
 const ANSWER = 10_000;
+/** What the helper says it speaks in its first line. */
+const PROTOCOL = 1;
+/** This many short runs in a row are worth telling the person about. */
+const QUICK_FAILURES = 3;
 
 /** With `HIDPP_DEBUG` set, says how long after the app was launched something happened. */
 function timing(what: string): void {
   if (process.env.HIDPP_DEBUG) console.log(`[timing] ${Math.round(process.uptime() * 1000)}ms app: ${what}`);
 }
 
-/** The installed binary, else the one built in this checkout. LOGI_CLONE_HIDPP_HELPER overrides; "off" disables. */
-export function helperPath(appPath: string, env = process.env.LOGI_CLONE_HIDPP_HELPER): string | null {
+/** The installed binary, else the one built in this checkout. TACTILE_HIDPP_HELPER overrides; "off" disables. */
+export function helperPath(appPath: string, env = process.env.TACTILE_HIDPP_HELPER): string | null {
   if (env === 'off') return null;
   const name = process.platform === 'win32' ? 'hidpp-helper.exe' : 'hidpp-helper';
   // A packaged app is an archive, which cannot run a program; the installer puts the helper beside it.
@@ -51,12 +53,18 @@ export class DeviceHelper {
   onFocus: (ids: string[]) => void = () => {};
   /** A control with the pointer effect was pressed or let go. */
   onSpotlight: (down: boolean) => void = () => {};
+  /** A problem the helper has or no longer has (null). */
+  onProblem: (id: string, problem: Problem | null) => void = () => {};
   private pairing = false;
+  private greeted = false;
+  private readonly raised = new Set<string>();
+  private failures = 0;
+  private healthy: NodeJS.Timeout | undefined;
   private child: ChildProcessWithoutNullStreams | null = null;
   private asked = 0;
   private readonly waiting = new Map<number, (error: string | null, moved?: unknown) => void>();
   private config: HelperConfig | null = null;
-  private delay = FIRST_DELAY;
+  private readonly backoff = new Backoff();
   private timer: NodeJS.Timeout | undefined;
   private disposed = false;
 
@@ -67,6 +75,10 @@ export class DeviceHelper {
     const started = Date.now();
     const child = spawn(this.command, this.args, { stdio: 'pipe' });
     this.child = child;
+    this.greeted = false;
+    clearTimeout(this.healthy);
+    this.healthy = setTimeout(() => { this.failures = 0; this.problem('helper-down', null); }, 60_000);
+    this.healthy.unref();
     timing('helper spawned');
     createInterface({ input: child.stdout }).on('line', (line) => this.receive(line));
     child.stderr.on('data', (data) => process.stderr.write(`[devices] ${data}`));
@@ -79,6 +91,11 @@ export class DeviceHelper {
       this.receivers = [];
       // Its release can no longer arrive.
       this.onSpotlight(false);
+      clearTimeout(this.healthy);
+      for (const id of [...this.raised]) if (id !== 'helper-down') this.problem(id, null);
+      if (!this.disposed && Date.now() - started < 60_000 && ++this.failures >= QUICK_FAILURES) {
+        this.problem('helper-down', { id: 'helper-down', area: 'devices', message: 'The device helper keeps stopping.' });
+      }
       for (const answer of [...this.waiting.values()]) answer('The device helper stopped');
       if (this.disposed) return;
       this.onDevices(this.devices);
@@ -87,9 +104,7 @@ export class DeviceHelper {
         this.pairing = false;
         this.onPairing({ state: 'failed', error: 'The device helper stopped' });
       }
-      if (Date.now() - started >= HEALTHY) this.delay = FIRST_DELAY;
-      this.timer = setTimeout(() => this.start(), this.delay);
-      this.delay = Math.min(this.delay * 2, MAX_DELAY);
+      this.timer = setTimeout(() => this.start(), this.backoff.next(Date.now() - started));
     };
     child.on('error', (e) => { console.warn(`[devices] helper failed: ${e.message}`); ended(); });
     child.on('exit', ended);
@@ -98,7 +113,7 @@ export class DeviceHelper {
 
   /** Ends the helper; a new one starts shortly and writes every setting again. */
   restart(): void {
-    this.delay = FIRST_DELAY;
+    this.backoff.reset();
     void stopChild(this.child);
   }
 
@@ -209,7 +224,20 @@ export class DeviceHelper {
   dispose(patience = 3000): Promise<void> {
     this.disposed = true;
     clearTimeout(this.timer);
+    clearTimeout(this.healthy);
     return stopChild(this.child, patience);
+  }
+
+  private problem(id: string, problem: Problem | null): void {
+    if (problem) this.raised.add(id);
+    else this.raised.delete(id);
+    this.onProblem(id, problem);
+  }
+
+  private greet(protocol: unknown): void {
+    this.greeted = true;
+    this.problem('helper-version', protocol === PROTOCOL ? null
+      : { id: 'helper-version', area: 'devices', message: 'Rebuild the device helper: it does not match this version of the app.' });
   }
 
   private send(): void {
@@ -221,13 +249,20 @@ export class DeviceHelper {
   }
 
   private receive(line: string): void {
-    let message: { moved?: unknown; type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown; ids?: unknown; down?: unknown };
+    let message: { moved?: unknown; type?: unknown; receivers?: unknown; pairing?: Pairing; devices?: unknown; id?: unknown; error?: unknown; source?: unknown; ids?: unknown; down?: unknown; protocol?: unknown; area?: unknown; message?: unknown };
     try {
       message = JSON.parse(line);
     } catch {
       return;
     }
-    if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
+    if (message?.type === 'hello') return this.greet(message.protocol);
+    // A helper from before it greeted is another version too.
+    if (!this.greeted) this.greet(undefined);
+    if (message?.type === 'problem' && typeof message.id === 'string' && typeof message.message === 'string') {
+      this.problem(message.id, { id: message.id, area: message.area as Problem['area'], message: message.message });
+    }
+    else if (message?.type === 'problem-cleared' && typeof message.id === 'string') this.problem(message.id, null);
+    else if (message?.type === 'ring') this.onRing(typeof message.source === 'string' ? message.source : null);
     else if (message?.type === 'spotlight') this.onSpotlight(message.down === true);
     else if (message?.type === 'focus' && Array.isArray(message.ids)) {
       this.onFocus(message.ids.filter((i): i is string => typeof i === 'string'));

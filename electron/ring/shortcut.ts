@@ -1,5 +1,5 @@
 /** What every system's ring shortcut and pop-up share. */
-export const RING_TITLE = 'logi-clone ring';
+export const RING_TITLE = 'tactile ring';
 
 const KEY = /^([A-Z0-9]|F([1-9]|1[0-2])|Space|Home|End|PageUp|PageDown|Insert|Delete|Up|Down|Left|Right)$/;
 

@@ -1,10 +1,13 @@
-pkgname=logi-clone
+pkgname=tactile
 pkgver=0.1.0
-pkgrel=67
-pkgdesc="Logi Options+ UI recreation with a LAN Flow engine and Logitech HID++ support"
+pkgrel=74
+pkgdesc="Configure Logitech MX devices and share them between computers"
 arch=('x86_64')
 url="file://$startdir"
 license=('MIT')
+# The same app under its old name.
+conflicts=('logi-clone')
+replaces=('logi-clone')
 depends=('electron43' 'systemd-libs' 'gcc-libs' 'glibc' 'dbus')
 optdepends=('wl-clipboard: copy and paste between computers' 'libkscreen: move and turn monitors from the Flow tab on KDE' 'libnotify: notifications' 'qt6-tools: qdbus6, for the Actions Ring shortcut on KDE Plasma'
             'noto-fonts: letters for the Indian and other non-Latin interface languages'
@@ -12,7 +15,7 @@ optdepends=('wl-clipboard: copy and paste between computers' 'libkscreen: move a
 makedepends=('nodejs' 'npm' 'cargo')
 # !lto: makepkg's C flags would hand the Rust linker objects it cannot read.
 options=('!strip' '!debug' '!lto')
-source=('logi-clone' 'logi-clone.desktop')
+source=('tactile' 'tactile.desktop')
 sha256sums=('SKIP' 'SKIP')
 
 prepare() {
@@ -47,11 +50,11 @@ package() {
   find node_modules -type d -empty -delete
   install -d "$appdir"
   cp -r --no-preserve=ownership "$srcdir"/app/{package.json,assets,dist,dist-electron,node_modules} "$appdir/"
-  install -Dm644 "$srcdir/app/assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/logi-clone.svg"
+  install -Dm644 "$srcdir/app/assets/icon.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/tactile.svg"
   install -Dm755 "$srcdir/cargo-target/release/hidpp-helper" "$appdir/hidpp-helper"
   install -Dm644 "$srcdir/app/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 "$srcdir/app/native/hidpp-helper/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.mouser-rs"
-  install -Dm644 "$startdir/../69-logi-clone.rules" "$pkgdir/usr/lib/udev/rules.d/69-logi-clone.rules"
-  install -Dm755 "$srcdir/logi-clone" "$pkgdir/usr/bin/logi-clone"
-  install -Dm644 "$srcdir/logi-clone.desktop" "$pkgdir/usr/share/applications/logi-clone.desktop"
+  install -Dm644 "$startdir/../69-tactile.rules" "$pkgdir/usr/lib/udev/rules.d/69-tactile.rules"
+  install -Dm755 "$srcdir/tactile" "$pkgdir/usr/bin/tactile"
+  install -Dm644 "$srcdir/tactile.desktop" "$pkgdir/usr/share/applications/tactile.desktop"
 }

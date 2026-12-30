@@ -32,7 +32,7 @@ export async function createIdentity(name: string): Promise<Identity> {
 /** What the dialling computer sends in place of its nonce, until the other has sent its own. */
 export const commitmentTo = (nonce: string) => crypto.createHash('sha256').update(nonce).digest('hex');
 
-/** 6-digit short authentication string; see docs/flow-protocol.md. */
+/** 6-digit short authentication string; see docs/design/flow-protocol.md. */
 export function computeSas(fpA: string, fpB: string, nonceGuest: string, nonceHost: string): string {
   const fps = [fpA, fpB].sort().join('');
   const digest = crypto.createHash('sha256').update(fps + nonceGuest + nonceHost).digest();

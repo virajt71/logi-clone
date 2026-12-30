@@ -105,7 +105,9 @@ export class Sharing {
     if (!peer || !files || files.sentTo.has(peerId) || !this.allows('files')) return;
     files.sentTo.add(peerId);
     void listFiles(files.paths)
-      .then((source) => (source.entries.length ? peer.channel.send('files', source) : undefined))
+      .then((source) => (source.entries.length ? peer.channel.send('files', source) : null))
+      // One the person cancelled is not sent again; one that failed is, on the next crossing.
+      .then((error) => { if (error && error !== 'cancelled') files.sentTo.delete(peerId); })
       .catch((e: Error) => {
         files.sentTo.delete(peerId);
         this.say('failed', peer.name, e.message);

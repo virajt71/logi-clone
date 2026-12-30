@@ -6,6 +6,7 @@ import type { WindowBridge } from '../shared/window';
 import type { AppsBridge } from '../shared/apps';
 import type { DeviceBridge } from '../shared/devices';
 import type { NotifyBridge } from '../shared/notify';
+import type { HealthBridge } from '../shared/health';
 import type { ShareBridge } from '../shared/share/bridge';
 import type { ShareSnapshot } from '../shared/share/types';
 import type { SpotlightBridge, SpotlightFrame } from '../shared/spotlight';
@@ -44,6 +45,7 @@ const CH = {
   deviceKeyboardOption: 'device:keyboard-option',
   deviceRemove: 'device:remove',
   deviceResetMouse: 'device:reset-mouse',
+  deviceUnavailable: 'device:unavailable',
   deviceReceivers: 'device:receivers',
   deviceReceiversChanged: 'device:receivers-changed',
   devicePair: 'device:pair',
@@ -57,7 +59,11 @@ const CH = {
   shareCancel: 'share:cancel',
   shareTake: 'share:take',
   shareSnapshot: 'share:snapshot',
-  spotlightShow: 'spotlight:show'
+  spotlightShow: 'spotlight:show',
+  spotlightChange: 'spotlight:change',
+  spotlightSupported: 'spotlight:supported',
+  healthList: 'health:list',
+  healthChanged: 'health:changed'
 } as const;
 
 const bridge: FlowBridge = {
@@ -115,6 +121,7 @@ function subscribe<T>(channel: string, listener: (value: T) => void): () => void
 }
 
 const device: DeviceBridge = {
+  unavailableActions: () => ipcRenderer.invoke(CH.deviceUnavailable),
   apply: (settings) => ipcRenderer.invoke(CH.deviceApply, settings),
   list: () => ipcRenderer.invoke(CH.deviceList),
   setBacklight: (patch) => ipcRenderer.invoke(CH.deviceBacklight, patch),
@@ -156,6 +163,17 @@ const share: ShareBridge = {
 
 contextBridge.exposeInMainWorld('shareBridge', share);
 
-const spotlight: SpotlightBridge = { onShow: (listener) => subscribe<SpotlightFrame | null>(CH.spotlightShow, listener) };
+const spotlight: SpotlightBridge = {
+  supported: () => ipcRenderer.sendSync(CH.spotlightSupported) === true,
+  change: (settings) => ipcRenderer.send(CH.spotlightChange, settings),
+  onShow: (listener) => subscribe<SpotlightFrame | null>(CH.spotlightShow, listener)
+};
 
 contextBridge.exposeInMainWorld('spotlightBridge', spotlight);
+
+const health: HealthBridge = {
+  list: () => ipcRenderer.invoke(CH.healthList),
+  onChange: (listener) => subscribe(CH.healthChanged, listener)
+};
+
+contextBridge.exposeInMainWorld('healthBridge', health);

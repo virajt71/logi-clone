@@ -19,7 +19,7 @@
 19|Ta datoteka je prevelika za paket profila.
 20|To ni veljaven paket profila.
 21|Ta profil je za drugo vrsto naprave ({type}).
-22|Tega profila ni izvozil Logi Clone. Postavitve obroča iz datotek Logi Options+ še ni mogoče prebrati.
+22|Tega profila ni izvozil Tactile. Postavitve obroča iz datotek Logi Options+ še ni mogoče prebrati.
 23|Ta paket profila je poškodovan: mest v obroču ni mogoče prebrati.
 24|Prednastavitev gest
 25|Tipkovna bližnjica
@@ -234,7 +234,7 @@
 244|Predvajaj zvok
 245|ODPRI
 246|Upravljalnik datotek
-247|Logi Clone
+247|Tactile
 248|NAVIGACIJA
 249|Prikaži namizje
 250|PRIPOMOČKI
@@ -263,7 +263,7 @@
 273|PRILAGODI APLIKACIJI
 274|Prilagodi aplikaciji vklop/izklop
 275|Dodaj napravo
-276|Aktivno, dokler teče Logi Clone.
+276|Aktivno, dokler teče Tactile.
 277|Bližnjica ni nastavljena.
 278|Te tipke že uporablja druga bližnjica. Izberite druge.
 279|Teh tipk ni mogoče uporabiti. Uporabite črke, številke, F1-F12 ali navigacijske tipke.
@@ -343,7 +343,7 @@
 364|Seznani
 365|Poskusi znova
 366|Dodaj računalnik
-367|Odprite Logi Clone na drugem računalniku v istem omrežju.
+367|Odprite Tactile na drugem računalniku v istem omrežju.
 368|Enkrat pritisnite Easy-Switch, da preklopite nanj
 369|Poskusi zdaj
 370|Ustavi iskanje
@@ -422,4 +422,6 @@
 489|Uporabi, kar je poslal {name}
 490|Osvetlitev
 491|Laser
-492|Držite gumb za prikaz. Dvokliknite za menjavo učinka.
+492|Držite gumb za prikaz.
+493|V tem sistemu ni na voljo
+494|Zaprite drugo programsko opremo za miško in znova priključite sprejemnik.

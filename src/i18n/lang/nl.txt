@@ -19,7 +19,7 @@
 19|Dit bestand is te groot om een profielpakket te zijn.
 20|Dit is geen geldig profielpakket.
 21|Dit profiel is voor een ander apparaattype ({type}).
-22|Dit profiel is niet geëxporteerd door Logi Clone. De ringindeling van Logi Options+-bestanden kan nog niet worden gelezen.
+22|Dit profiel is niet geëxporteerd door Tactile. De ringindeling van Logi Options+-bestanden kan nog niet worden gelezen.
 23|Dit profielpakket is beschadigd: de ringvakken kunnen niet worden gelezen.
 24|Gebaarvoorinstelling
 25|Sneltoets
@@ -234,7 +234,7 @@
 244|Geluid afspelen
 245|OPENEN
 246|Bestandsbeheer
-247|Logi Clone
+247|Tactile
 248|NAVIGATIE
 249|Bureaublad tonen
 250|HULPPROGRAMMA'S
@@ -263,7 +263,7 @@
 273|AANPASSEN AAN APP
 274|Aanpassen aan app aan/uit
 275|Apparaat toevoegen
-276|Actief zolang Logi Clone actief is.
+276|Actief zolang Tactile actief is.
 277|Geen sneltoets ingesteld.
 278|Een andere sneltoets gebruikt deze toetsen al. Kies andere toetsen.
 279|Deze toetsen kunnen niet worden gebruikt. Gebruik letters, cijfers, F1-F12 of de navigatietoetsen.
@@ -343,7 +343,7 @@
 364|Koppelen
 365|Opnieuw proberen
 366|Computer toevoegen
-367|Open Logi Clone op de andere computer, op hetzelfde netwerk.
+367|Open Tactile op de andere computer, op hetzelfde netwerk.
 368|Druk eenmaal op Easy-Switch om daarnaar te schakelen
 369|Nu proberen
 370|Zoeken stoppen
@@ -422,4 +422,6 @@
 489|Gebruik wat {name} stuurde
 490|Markering
 491|Laser
-492|Houd de knop ingedrukt om het te tonen. Dubbelklik om van effect te wisselen.
+492|Houd de knop ingedrukt om het te tonen.
+493|Niet beschikbaar op dit systeem
+494|Sluit andere muissoftware en sluit de ontvanger opnieuw aan.

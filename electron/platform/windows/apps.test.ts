@@ -4,7 +4,7 @@ import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { programId, programNames, startEntries } from './apps';
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logi-start-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tactile-start-'));
 afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 describe('the Start menu', () => {

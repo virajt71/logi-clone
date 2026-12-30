@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tactile
+Comment=Logi Options+ UI recreation with LAN Flow
+Exec=tactile
+Icon=tactile
+Terminal=false
+Categories=Utility;
+StartupWMClass=tactile

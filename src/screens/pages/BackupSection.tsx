@@ -20,7 +20,7 @@ function save() {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([writeBackup(options, new Date())], { type: 'application/json' }));
   // The date where the user is, which "en-CA" writes as year-month-day.
-  link.download = `logi-clone-backup-${new Date().toLocaleDateString('en-CA')}.json`;
+  link.download = `tactile-backup-${new Date().toLocaleDateString('en-CA')}.json`;
   link.click();
   URL.revokeObjectURL(link.href);
   if (!here) toast(t('Keyboard not connected: the settings it keeps itself were not saved.'));

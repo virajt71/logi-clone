@@ -1,6 +1,8 @@
+import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import type WebSocket from 'ws';
 import { afterEach, describe, expect, it } from 'vitest';
 import { NetworkFlowEngine, type NetworkEngineOptions } from '../flow-engine/network';
 import { MemoryStore } from '../flow-engine/store';
@@ -9,6 +11,7 @@ import { readCopy } from '../platform/linux/clipboard';
 import type { Clip, Clipboard } from './clipboard';
 import { listFiles, refusal } from './files';
 import { Sharing } from './sharing';
+import { ShareChannel } from './transfer';
 
 const temp: string[] = [];
 const live: (() => void)[] = [];
@@ -95,7 +98,12 @@ describe('sharing between two computers', () => {
     fs.writeFileSync(path.join(from, 'photos', 'big.bin'), Buffer.alloc(300_000, 3));
     fs.writeFileSync(path.join(from, 'photos', 'zero.txt'), '');
     fs.writeFileSync(path.join(from, 'note.txt'), 'note');
-    fs.symlinkSync('/etc/hostname', path.join(from, 'photos', 'link'));
+    try {
+      fs.symlinkSync('/etc/hostname', path.join(from, 'photos', 'link'));
+    } catch (e) {
+      // Windows lets only administrators and developer mode make links.
+      if (process.platform !== 'win32' || (e as NodeJS.ErrnoException).code !== 'EPERM') throw e;
+    }
     a.copy({ kind: 'files', paths: [path.join(from, 'photos'), path.join(from, 'note.txt')] });
     await new Promise((r) => setTimeout(r, 300));
     expect(b.written).toEqual([]);
@@ -108,6 +116,34 @@ describe('sharing between two computers', () => {
     expect(fs.readFileSync(note!, 'utf8')).toBe('note');
     expect(b.sharing.getSnapshot().notice).toMatchObject({ kind: 'received', from: 'A', detail: '2' });
     expect(fs.readdirSync(b.dir).some((n) => n.endsWith('.part'))).toBe(false);
+  });
+
+  it('sends a failed transfer again on the next crossing', async () => {
+    const { a, b, peerOfA } = await pair();
+    const from = folder();
+    fs.writeFileSync(path.join(from, 'big'), Buffer.alloc(20_000_000));
+    await b.sharing.apply({ ...SHARE_DEFAULTS, files: false });
+    a.copy({ kind: 'files', paths: [path.join(from, 'big')] });
+    a.sharing.crossed(peerOfA);
+    await until(() => a.sharing.getSnapshot().notice?.kind === 'failed');
+    await b.sharing.apply(SHARE_DEFAULTS);
+    a.sharing.crossed(peerOfA);
+    await until(() => b.written.length === 1);
+  });
+
+  it('drops a transfer nothing more arrives of, and its folder', async () => {
+    const dir = folder();
+    const ws = Object.assign(new EventEmitter(), { send: (_data: unknown, done?: () => void) => done?.() });
+    const ended: (string | null)[] = [];
+    new ShareChannel(ws as unknown as WebSocket, { dir, stallMs: 100, accepts: () => true, progress: () => {}, ended: (_p, error) => ended.push(error) });
+    const say = (message: object) => ws.emit('message', Buffer.from(JSON.stringify(message)), false);
+    say({ t: 'offer', n: 1, kind: 'files', total: 10, count: 1 });
+    say({ t: 'entries', n: 1, entries: [{ path: 'a', size: 10, dir: false }] });
+    ws.emit('message', Buffer.from([0, 0, 0, 1, 7, 7, 7]), true);
+    await until(() => ended.length === 1);
+    expect(ended).toEqual(['nothing more arrived']);
+    await until(() => fs.readdirSync(dir).length === 0);
+    ws.emit('close');
   });
 
   it('does not replace what was copied while files were on their way', async () => {
@@ -172,7 +208,8 @@ describe('what arrives from elsewhere', () => {
   });
 });
 
-describe('a Wayland copy', () => {
+// Wayland is Linux only, and its file addresses are not paths elsewhere.
+describe.skipIf(process.platform === 'win32')('a Wayland copy', () => {
   const read = (values: Record<string, string>) => async (type: string) => (type in values ? Buffer.from(values[type]!) : null);
   it('is told apart by the types it offers', async () => {
     expect(await readCopy(['text/plain', 'x-kde-passwordManagerHint'], read({ 'text/plain': 'pw' }))).toBeNull();

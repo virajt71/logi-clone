@@ -19,7 +19,7 @@
 19|Fail ini terlalu besar untuk menjadi pakej profil.
 20|Ini bukan pakej profil yang sah.
 21|Profil ini adalah untuk jenis peranti lain ({type}).
-22|Profil ini tidak dieksport oleh Logi Clone. Susun atur gelang fail Logi Options+ belum dapat dibaca.
+22|Profil ini tidak dieksport oleh Tactile. Susun atur gelang fail Logi Options+ belum dapat dibaca.
 23|Pakej profil ini rosak: slot gelangnya tidak dapat dibaca.
 24|Pratetap gerak isyarat
 25|Pintasan papan kekunci
@@ -234,7 +234,7 @@
 244|Main Bunyi
 245|BUKA
 246|Pengurus Fail
-247|Logi Clone
+247|Tactile
 248|NAVIGASI
 249|Tunjuk desktop
 250|UTILITI
@@ -263,7 +263,7 @@
 273|SESUAIKAN DENGAN APLIKASI
 274|Sesuaikan dengan Aplikasi Hidup/Mati
 275|Tambah Peranti
-276|Aktif semasa Logi Clone sedang berjalan.
+276|Aktif semasa Tactile sedang berjalan.
 277|Tiada pintasan ditetapkan.
 278|Pintasan lain sudah menggunakan kekunci ini. Pilih kekunci yang berbeza.
 279|Kekunci ini tidak boleh digunakan. Guna huruf, digit, F1-F12 atau kekunci navigasi.
@@ -343,7 +343,7 @@
 364|Gandingkan
 365|Cuba lagi
 366|Tambah komputer
-367|Buka Logi Clone pada komputer lain, dalam rangkaian yang sama.
+367|Buka Tactile pada komputer lain, dalam rangkaian yang sama.
 368|Tekan Easy-Switch ke komputer itu sekali
 369|Cuba sekarang
 370|Henti mencari
@@ -422,4 +422,6 @@
 489|Guna kiriman {name}
 490|Serlahan
 491|Laser
-492|Tahan butang untuk memaparkannya. Klik dua kali untuk menukar kesan.
+492|Tahan butang untuk memaparkannya.
+493|Tidak tersedia pada sistem ini
+494|Tutup perisian tetikus lain, kemudian pasang semula penerima.

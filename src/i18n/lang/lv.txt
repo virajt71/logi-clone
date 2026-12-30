@@ -19,7 +19,7 @@
 19|Šis fails ir pārāk liels, lai būtu profila pakotne.
 20|Šī nav derīga profila pakotne.
 21|Šis profils ir paredzēts citam ierīces tipam ({type}).
-22|Šo profilu neeksportēja Logi Clone. Logi Options+ failu gredzena izkārtojumu vēl nevar nolasīt.
+22|Šo profilu neeksportēja Tactile. Logi Options+ failu gredzena izkārtojumu vēl nevar nolasīt.
 23|Šī profila pakotne ir bojāta: nevar nolasīt tās gredzena vietas.
 24|Žestu sagatave
 25|Tastatūras saīsne
@@ -234,7 +234,7 @@
 244|Atskaņot skaņu
 245|ATVĒRT
 246|Failu pārvaldnieks
-247|Logi Clone
+247|Tactile
 248|NAVIGĀCIJA
 249|Rādīt darbvirsmu
 250|RĪKI
@@ -263,7 +263,7 @@
 273|PIELĀGOT LIETOTNEI
 274|Pielāgot lietotnei iesl./izsl.
 275|Pievienot ierīci
-276|Aktīvs, kamēr darbojas Logi Clone.
+276|Aktīvs, kamēr darbojas Tactile.
 277|Nav iestatīta saīsne.
 278|Cita saīsne jau izmanto šos taustiņus. Izvēlieties citus.
 279|Šos taustiņus nevar izmantot. Izmantojiet burtus, ciparus, F1-F12 vai navigācijas taustiņus.
@@ -343,7 +343,7 @@
 364|Sapārot
 365|Mēģināt vēlreiz
 366|Pievienot datoru
-367|Atveriet Logi Clone otrā datorā tajā pašā tīklā.
+367|Atveriet Tactile otrā datorā tajā pašā tīklā.
 368|Vienreiz nospiediet Easy-Switch uz to
 369|Mēģināt tūlīt
 370|Pārtraukt meklēšanu
@@ -422,4 +422,6 @@
 489|Izmantot {name} atsūtīto
 490|Izcēlums
 491|Lāzers
-492|Turiet pogu, lai parādītu. Veiciet dubultklikšķi, lai mainītu efektu.
+492|Turiet pogu, lai parādītu.
+493|Šajā sistēmā nav pieejams
+494|Aizveriet citu peles programmatūru un pievienojiet uztvērēju vēlreiz.

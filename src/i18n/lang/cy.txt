@@ -19,7 +19,7 @@
 19|Mae’r ffeil hon yn rhy fawr i fod yn becyn proffil.
 20|Nid pecyn proffil dilys yw hwn.
 21|Mae’r proffil hwn ar gyfer math arall o ddyfais ({type}).
-22|Ni allforiwyd y proffil hwn gan Logi Clone. Ni ellir darllen cynllun cylch ffeiliau Logi Options+ eto.
+22|Ni allforiwyd y proffil hwn gan Tactile. Ni ellir darllen cynllun cylch ffeiliau Logi Options+ eto.
 23|Mae’r pecyn proffil hwn wedi’i ddifrodi: ni ellir darllen ei slotiau cylch.
 24|Rhagosodiad ystum
 25|Llwybr byr bysellfwrdd
@@ -234,7 +234,7 @@
 244|Chwarae sain
 245|AGOR
 246|Rheolwr ffeiliau
-247|Logi Clone
+247|Tactile
 248|LLYWIO
 249|Dangos y bwrdd gwaith
 250|CYFLEUSTERAU
@@ -263,7 +263,7 @@
 273|ADDASU I AP
 274|Addasu i Ap Ymlaen/I ffwrdd
 275|Ychwanegu dyfais
-276|Yn weithredol tra bo Logi Clone yn rhedeg.
+276|Yn weithredol tra bo Tactile yn rhedeg.
 277|Dim llwybr byr wedi’i osod.
 278|Mae llwybr byr arall eisoes yn defnyddio’r bysellau hyn. Dewiswch rai gwahanol.
 279|Ni ellir defnyddio’r bysellau hyn. Defnyddiwch lythrennau, digidau, F1-F12 neu’r bysellau llywio.
@@ -343,7 +343,7 @@
 364|Paru
 365|Ceisio eto
 366|Ychwanegu cyfrifiadur
-367|Agorwch Logi Clone ar y cyfrifiadur arall, ar yr un rhwydwaith.
+367|Agorwch Tactile ar y cyfrifiadur arall, ar yr un rhwydwaith.
 368|Pwyswch Easy-Switch ato unwaith
 369|Ceisio nawr
 370|Stopio chwilio
@@ -422,4 +422,6 @@
 489|Defnyddio'r hyn a anfonodd {name}
 490|Amlygu
 491|Laser
-492|Daliwch y botwm i'w ddangos. Cliciwch ddwywaith i newid effaith.
+492|Daliwch y botwm i'w ddangos.
+493|Ddim ar gael ar y system hon
+494|Caewch feddalwedd llygoden arall, yna ailblygiwch y derbynnydd.

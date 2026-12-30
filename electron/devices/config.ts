@@ -1,7 +1,8 @@
 /** Turns saved settings into the helper's configuration. Anything left out is not touched on the device. */
 import type { SavedAssignment, SavedProfile, SavedSettings } from '../../shared/devices';
-import { PRESETS } from '../../shared/catalog/buttons';
+import { CONTROLS, GESTURE_ACTIONS, PRESETS } from '../../shared/catalog/buttons';
 import { DISABLEABLE_KEYS, KEYS } from '../../shared/catalog/keyboard';
+import { spotlightSupported } from '../spotlight/support';
 
 type Binding = { action: string } | { gestures: { left: string; right: string; up: string; down: string; click: string } };
 
@@ -25,8 +26,8 @@ const ACTIONS: Record<string, string> = {
   'Middle button': 'mouse_middle_click',
   'Show Actions Ring': 'actions_ring_open',
   'Shift wheel mode': 'toggle_smart_shift',
-  // Only Windows can draw it so far; elsewhere the button is left as it is.
-  ...(process.platform === 'win32' ? { 'Spotlight Effects': 'spotlight' } : {}),
+  // Where it cannot be drawn the button is left as it is.
+  ...(spotlightSupported() ? { 'Spotlight Effects': 'spotlight' } : {}),
   'Do nothing': 'none',
   'Brightness down': 'brightness_down',
   'Brightness up': 'brightness_up',
@@ -213,4 +214,32 @@ export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabl
     keyboard.disabled = disabledIds(disabledKeys);
   }
   return { mouse, keyboard };
+}
+
+/** Names that need no action of ours: they are settings, or what a control does by itself. */
+const CHOICES = new Set(['Do nothing', 'Keyboard shortcut', 'Gestures', 'Horizontal scroll', ...Object.values(NATIVE),
+  ...Object.keys(THUMBWHEEL), ...Object.keys(DIRECTIONAL)]);
+
+const cannot = (name: string) => !CHOICES.has(name) && !ACTIONS[name];
+
+/** The actions the pickers offer that cannot be done on this system. */
+export function unavailableActions(): string[] {
+  const offered = [
+    ...CONTROLS.flatMap((c) => [...c.recommended, ...c.other]),
+    ...GESTURE_ACTIONS,
+    ...Object.values(PRESETS).flat()
+  ];
+  return [...new Set(offered)].filter(cannot);
+}
+
+/** The saved assignments that will do nothing here, so that it can be said rather than left out quietly. */
+export function unsupported({ buttons = {}, keys = {} }: SavedSettings): { control: string; action: string }[] {
+  const defaults = new Map([...CONTROLS, ...KEYS].map((c) => [c.id, c.defaultAction]));
+  return Object.entries({ ...buttons, ...keys }).flatMap(([control, saved]) => {
+    if (!saved) return [];
+    // A control doing what it does anyway is left to the device.
+    if (saved.action === defaults.get(control)) return [];
+    const names = saved.action === 'Gestures' ? PRESETS[saved.preset ?? 'Virtual desktops'] ?? saved.custom ?? [] : [saved.action];
+    return names.filter((name): name is string => Boolean(name) && cannot(name!)).map((action) => ({ control, action }));
+  });
 }

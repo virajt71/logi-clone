@@ -19,7 +19,7 @@
 19|Šis failas per didelis, kad būtų profilio paketas.
 20|Tai nėra tinkamas profilio paketas.
 21|Šis profilis skirtas kitam įrenginio tipui ({type}).
-22|Šio profilio neeksportavo Logi Clone. Logi Options+ failų žiedo išdėstymo kol kas negalima perskaityti.
+22|Šio profilio neeksportavo Tactile. Logi Options+ failų žiedo išdėstymo kol kas negalima perskaityti.
 23|Šis profilio paketas sugadintas: nepavyksta perskaityti jo žiedo lizdų.
 24|Gestų šablonas
 25|Spartusis klavišas
@@ -234,7 +234,7 @@
 244|Leisti garsą
 245|ATIDARYTI
 246|Failų tvarkyklė
-247|Logi Clone
+247|Tactile
 248|NARŠYMAS
 249|Rodyti darbalaukį
 250|ĮRANKIAI
@@ -263,7 +263,7 @@
 273|PRITAIKYTI PROGRAMAI
 274|Pritaikyti programai (įj. / išj.)
 275|Pridėti įrenginį
-276|Veikia, kol veikia Logi Clone.
+276|Veikia, kol veikia Tactile.
 277|Spartusis klavišas nenustatytas.
 278|Kitas spartusis klavišas jau naudoja šiuos klavišus. Pasirinkite kitus.
 279|Šių klavišų negalima naudoti. Naudokite raides, skaitmenis, F1-F12 arba naršymo klavišus.
@@ -343,7 +343,7 @@
 364|Suporuoti
 365|Bandyti dar kartą
 366|Pridėti kompiuterį
-367|Atidarykite Logi Clone kitame kompiuteryje tame pačiame tinkle.
+367|Atidarykite Tactile kitame kompiuteryje tame pačiame tinkle.
 368|Kartą paspauskite Easy-Switch, kad persijungtumėte į jį
 369|Bandyti dabar
 370|Sustabdyti paiešką
@@ -422,4 +422,6 @@
 489|Naudoti, ką atsiuntė {name}
 490|Paryškinimas
 491|Lazeris
-492|Laikykite nuspaudę mygtuką, kad būtų rodoma. Dukart spustelėkite, kad pakeistumėte efektą.
+492|Laikykite nuspaudę mygtuką, kad būtų rodoma.
+493|Šioje sistemoje neprieinama
+494|Uždarykite kitą pelės programinę įrangą ir iš naujo prijunkite imtuvą.

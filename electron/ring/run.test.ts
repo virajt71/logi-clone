@@ -21,9 +21,9 @@ describe('Actions Ring items', () => {
   });
 
   it('opens a new empty note, the home folder and the app', () => {
-    const documents = fs.mkdtempSync(path.join(os.tmpdir(), 'logi-ring-'));
+    const documents = fs.mkdtempSync(path.join(os.tmpdir(), 'tactile-ring-'));
     const desktop: Desktop = { open: vi.fn(), showApp: vi.fn(), home: '/home/someone', documents };
-    for (const name of ['New Note', 'File Manager', 'Logi Clone']) {
+    for (const name of ['New Note', 'File Manager', 'Tactile']) {
       const step = stepFor(name)!;
       if ('own' in step) step.own(desktop);
     }

@@ -19,7 +19,7 @@
 19|Questo file è troppo grande per essere un pacchetto profilo.
 20|Questo pacchetto profilo non è valido.
 21|Questo profilo è per un altro tipo di dispositivo ({type}).
-22|Questo profilo non è stato esportato da Logi Clone. Il layout dell'anello dei file di Logi Options+ non può ancora essere letto.
+22|Questo profilo non è stato esportato da Tactile. Il layout dell'anello dei file di Logi Options+ non può ancora essere letto.
 23|Questo pacchetto profilo è danneggiato: impossibile leggere gli slot dell'anello.
 24|Preimpostazione gesti
 25|Scorciatoia da tastiera
@@ -234,7 +234,7 @@
 244|Riproduci suono
 245|APRI
 246|Gestore file
-247|Logi Clone
+247|Tactile
 248|NAVIGAZIONE
 249|Mostra desktop
 250|UTILITÀ
@@ -263,7 +263,7 @@
 273|ADATTA ALL'APP
 274|Adatta all'app On/Off
 275|Aggiungi dispositivo
-276|Attivo mentre Logi Clone è in esecuzione.
+276|Attivo mentre Tactile è in esecuzione.
 277|Nessuna scorciatoia impostata.
 278|Un'altra scorciatoia usa già questi tasti. Scegline altri.
 279|Questi tasti non possono essere usati. Usa lettere, cifre, F1-F12 o i tasti di navigazione.
@@ -343,7 +343,7 @@
 364|Associa
 365|Riprova
 366|Aggiungi computer
-367|Apri Logi Clone sull'altro computer, sulla stessa rete.
+367|Apri Tactile sull'altro computer, sulla stessa rete.
 368|Premi Easy-Switch per selezionarlo una volta
 369|Prova ora
 370|Interrompi ricerca
@@ -422,4 +422,6 @@
 489|Usa ciò che ha inviato {name}
 490|Evidenziazione
 491|Laser
-492|Tieni premuto il pulsante per mostrarlo. Fai doppio clic per cambiare effetto.
+492|Tieni premuto il pulsante per mostrarlo.
+493|Non disponibile su questo sistema
+494|Chiudi altri software per mouse, poi ricollega il ricevitore.

@@ -290,7 +290,7 @@ mod tests {
 
     #[test]
     fn the_stamp_changes_when_a_node_comes_or_goes() {
-        let dir = std::env::temp_dir().join(format!("logi-nodes-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("tactile-nodes-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let empty = stamp_of(&dir).unwrap();
         std::fs::write(dir.join("event0"), "").unwrap();

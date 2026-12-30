@@ -1,4 +1,5 @@
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import net from 'node:net';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NetworkFlowEngine } from './network';
 import { Arranger } from './arranger';
 import { MemoryStore } from './store';
@@ -112,6 +113,47 @@ describe('NetworkFlowEngine pairing', () => {
     await expect(a3.e.connect(b.e.identity.id)).rejects.toThrow(/Could not reach/);
   });
 
+  /** Two computers paired, then stopped: each store knows where the other listens. */
+  async function paired() {
+    const a = await make('A');
+    const b = await make('B');
+    const portA = await listen(a.e);
+    const portB = await listen(b.e);
+    const first = a.e.connectTo('127.0.0.1', portB);
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await first;
+    a.e.dispose();
+    b.e.dispose();
+    a.store.savePinned([{ ...a.store.loadPinned()[0]!, address: '127.0.0.1', port: portB }]);
+    b.store.savePinned([{ ...b.store.loadPinned()[0]!, address: '127.0.0.1', port: portA }]);
+    return { a: a.store, b: b.store, portA, portB };
+  }
+
+  it('dials the last address again by itself when the other is not heard', async () => {
+    const stores = await paired();
+    const a = await make('A', stores.a, { quiet: true, port: stores.portA, redialMs: 100 });
+    const b = await make('B', stores.b, { quiet: true, port: stores.portB, redialMs: 100 });
+    a.e.start();
+    b.e.start();
+    await waitFor(a.e, (s) => s.peers.some((p) => p.connected), 8000);
+  });
+
+  it('tries a busy port again until it is free', async () => {
+    const stores = await paired();
+    const other = net.createServer();
+    await new Promise<void>((resolve) => other.listen(stores.portA, resolve));
+    const problems: (string | null)[] = [];
+    const a = await make('A', stores.a, { quiet: true, port: stores.portA, retryMs: 50, onProblem: (m: string | null) => problems.push(m) });
+    a.e.start();
+    await waitFor(a.e, (s) => s.error !== null);
+    expect(problems.at(-1)).toContain(String(stores.portA));
+    await new Promise((r) => other.close(r));
+    await waitFor(a.e, (s) => s.error === null, 8000);
+    expect(a.e.port).toBe(stores.portA);
+  });
+
   it('rejects a pinned peer whose certificate changed', async () => {
     const a = await make('A');
     const b = await make('B');
@@ -193,6 +235,29 @@ describe('NetworkFlowEngine pairing defences', () => {
     b.e.confirmPairing(true);
     await connected;
     await waitFor(b.e, (s) => s.state === 'idle');
+  });
+});
+
+describe('NetworkFlowEngine identity', () => {
+  it('leaves Flow off where the saved identity was damaged', async () => {
+    const store = new MemoryStore();
+    store.damaged = (file) => file === 'identity.json';
+    const a = await make('A', store);
+    expect(store.loadEnabled()).toBe(false);
+    expect(a.e.getSnapshot().enabled).toBe(false);
+  });
+});
+
+describe('NetworkFlowEngine resume', () => {
+  it('goes on searching after sleep, with one timer for what is no longer heard', async () => {
+    const a = await make('A', new MemoryStore(), { enableDiscovery: true, discoveryPort: 40000 + Math.floor(Math.random() * 9000), discoveryTarget: '127.0.0.1' });
+    const inside = a.e as unknown as { discovery: unknown };
+    await vi.waitFor(() => expect(inside.discovery).not.toBeNull());
+    const timers = vi.spyOn(global, 'clearInterval');
+    a.e.resume();
+    await vi.waitFor(() => expect(inside.discovery).not.toBeNull());
+    expect(timers).toHaveBeenCalled();
+    timers.mockRestore();
   });
 });
 
@@ -309,34 +374,38 @@ describe('NetworkFlowEngine handoff', () => {
   });
 });
 
-describe('NetworkFlowEngine keyboard follow', () => {
-  /** A has both devices; B has seen them before. `refuse` names a device A cannot switch. */
-  async function pair(refuse?: 'm1' | 'k1', bKnowsKeyboard = true) {
-    const log: string[] = [];
-    const switcher = (name: string) => async (moves: Moves) => {
-      const moved: string[] = [];
-      for (const m of moves) {
-        if (name === 'A' && m.unit === refuse) return { error: 'refused', moved };
-        log.push(`${name} sends ${m.unit} to ${m.host}`);
-        moved.push(m.unit);
-      }
-      return { error: null, moved };
-    };
-    const options = (name: string) => ({ switchHosts: switcher(name), arrivalTimeoutMs: 300 });
-    const a = await make('A', new MemoryStore(), options('A'));
-    const b = await make('B', new MemoryStore(), options('B'));
-    b.e.setDevices(bKnowsKeyboard ? [mouseAt(0), keysAt(2)] : [mouseAt(0)]);
-    b.e.setDevices([]);
-    a.e.setDevices([mouseAt(1), keysAt(1)]);
-    const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
-    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
-    a.e.confirmPairing(true);
-    b.e.confirmPairing(true);
-    await connected;
-    await waitFor(a.e, (s) => s.peers.some((p) => p.host === 0));
-    return { a, b, log };
-  }
+/** A has both devices; B has seen them before. `refuse` names a device A cannot switch. */
+async function pair(refuse?: 'm1' | 'k1', bKnowsKeyboard = true, leaving?: (a: NetworkFlowEngine) => void, oldB = false) {
+  let sender: NetworkFlowEngine | undefined;
+  const log: string[] = [];
+  const switcher = (name: string) => async (moves: Moves) => {
+    const moved: string[] = [];
+    for (const m of moves) {
+      if (name === 'A' && m.unit === refuse) return { error: 'refused', moved };
+      log.push(`${name} sends ${m.unit} to ${m.host}`);
+      moved.push(m.unit);
+    }
+    if (name === 'A' && sender) leaving?.(sender);
+    return { error: null, moved };
+  };
+  const options = (name: string) => ({ switchHosts: switcher(name), arrivalTimeoutMs: 300 });
+  const a = await make('A', new MemoryStore(), options('A'));
+  const b = await make('B', new MemoryStore(), options('B'));
+  sender = a.e;
+  if (oldB) vi.spyOn(b.e as unknown as { caps(): string[] }, 'caps').mockReturnValue(['keyboard', 'arrange']);
+  b.e.setDevices(bKnowsKeyboard ? [mouseAt(0), keysAt(2)] : [mouseAt(0)]);
+  b.e.setDevices([]);
+  a.e.setDevices([mouseAt(1), keysAt(1)]);
+  const connected = a.e.connectTo('127.0.0.1', await listen(b.e));
+  await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+  a.e.confirmPairing(true);
+  b.e.confirmPairing(true);
+  await connected;
+  await waitFor(a.e, (s) => s.peers.some((p) => p.host === 0));
+  return { a, b, log };
+}
 
+describe('NetworkFlowEngine keyboard follow', () => {
   it('sends the keyboard first, each to its own channel, and hears that both arrived', async () => {
     const { a, b, log } = await pair();
     expect(a.e.getSnapshot().peers[0].keyboard).toBe('follows');
@@ -357,6 +426,24 @@ describe('NetworkFlowEngine keyboard follow', () => {
     a.e.setDevices([{ ...mouseAt(1), online: false }, keysAt(1, false)]);
     a.e.setDevices([mouseAt(1), keysAt(1, false)]);
     expect(a.e.getSnapshot().away).toEqual({ keyboard: 'B' });
+  });
+
+  // Windows drops a Bluetooth keyboard from the list as soon as it leaves, before the mouse has been sent.
+  it('names where a keyboard went that left the list while the mouse was still being sent', async () => {
+    const { a, b } = await pair(undefined, true, (engine) => engine.setDevices([mouseAt(1)]));
+    expect(await a.e.sendMouse(b.e.identity.id)).toBeNull();
+    expect(a.e.getSnapshot().away).toEqual({ mouse: 'B', keyboard: 'B' });
+    // Listed again, it is back.
+    a.e.setDevices([mouseAt(1), keysAt(1)]);
+    expect(a.e.getSnapshot().away).toEqual({ mouse: 'B' });
+  });
+
+  it('says so when a keyboard that left the list does not arrive', async () => {
+    const { a, b } = await pair(undefined, true, (engine) => engine.setDevices([mouseAt(1)]));
+    await a.e.sendMouse(b.e.identity.id);
+    b.e.setDevices([mouseAt(0)]);
+    const s = await waitFor(a.e, (x) => x.error !== null);
+    expect(s.error).toMatch(/keyboard did not arrive/);
   });
 
   it('says so when a device does not arrive', async () => {
@@ -387,6 +474,64 @@ describe('NetworkFlowEngine keyboard follow', () => {
     await new Promise((r) => setTimeout(r, 500));
     // B returns it to A's channel for it.
     expect(log).toEqual(['A sends k1 to 2', 'B sends k1 to 1']);
+  });
+});
+
+describe('NetworkFlowEngine where the devices are', () => {
+  type Pair = Awaited<ReturnType<typeof pair>>;
+  const away = (e: NetworkFlowEngine, want: Record<string, string>) => vi.waitFor(() => expect(e.getSnapshot().away).toEqual(want));
+  /** Both sent from A, and gone from there to B. */
+  async function moved({ a, b }: Pair) {
+    await a.e.sendMouse(b.e.identity.id);
+    b.e.setDevices([mouseAt(0), keysAt(2)]);
+    a.e.setDevices([]);
+    await away(a.e, { mouse: 'B', keyboard: 'B' });
+    await away(b.e, {});
+  }
+
+  it('reads as offline on both once switched off on the computer that has it', async () => {
+    const both = await pair();
+    await moved(both);
+    both.b.e.setDevices([mouseAt(0)]);
+    await away(both.a.e, { mouse: 'B' });
+    await away(both.b.e, {});
+    both.b.e.setDevices([]);
+    await away(both.a.e, {});
+    await away(both.b.e, {});
+    // Switched on again, it is named again.
+    both.b.e.setDevices([keysAt(2)]);
+    await away(both.a.e, { keyboard: 'B' });
+  });
+
+  it('names the computer a device was switched to by hand, whichever notices first', async () => {
+    const { a, b } = await pair();
+    a.e.setDevices([mouseAt(1)]);
+    b.e.setDevices([keysAt(2)]);
+    await away(a.e, { keyboard: 'B' });
+    // B has the mouse before A has dropped it.
+    b.e.setDevices([keysAt(2), mouseAt(0)]);
+    await new Promise((r) => setTimeout(r, 200));
+    a.e.setDevices([]);
+    await away(a.e, { mouse: 'B', keyboard: 'B' });
+  });
+
+  it('stops naming a computer that is no longer connected', async () => {
+    const both = await pair();
+    await moved(both);
+    both.b.e.dispose();
+    await away(both.a.e, {});
+  });
+
+  it('keeps naming an older computer, which does not say what it has', async () => {
+    const { a, b } = await pair(undefined, true, undefined, true);
+    await a.e.sendMouse(b.e.identity.id);
+    b.e.setDevices([mouseAt(0), keysAt(2)]);
+    a.e.setDevices([]);
+    // Long enough to be told they arrived, before B loses them again.
+    await new Promise((r) => setTimeout(r, 300));
+    b.e.setDevices([]);
+    await new Promise((r) => setTimeout(r, 600));
+    await away(a.e, { mouse: 'B', keyboard: 'B' });
   });
 });
 

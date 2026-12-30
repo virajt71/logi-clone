@@ -19,7 +19,7 @@
 19|This file is too large to be a profile package.
 20|This is not a valid profile package.
 21|This profile is for another device type ({type}).
-22|This profile was not exported by Logi Clone. The ring layout of Logi Options+ files cannot be read yet.
+22|This profile was not exported by Tactile. The ring layout of Logi Options+ files cannot be read yet.
 23|This profile package is damaged: its ring slots cannot be read.
 24|Gesture preset
 25|Keyboard shortcut
@@ -234,7 +234,7 @@
 244|Play Sound
 245|OPEN
 246|File Manager
-247|Logi Clone
+247|Tactile
 248|NAVIGATION
 249|Show desktop
 250|UTILITIES
@@ -263,7 +263,7 @@
 273|ADAPT TO APP
 274|Adapt to App On/Off
 275|Add Device
-276|Active while Logi Clone is running.
+276|Active while Tactile is running.
 277|No shortcut set.
 278|Another shortcut already uses these keys. Choose different ones.
 279|These keys cannot be used. Use letters, digits, F1-F12 or the navigation keys.
@@ -343,7 +343,7 @@
 364|Pair
 365|Try again
 366|Add computer
-367|Open Logi Clone on the other computer, on the same network.
+367|Open Tactile on the other computer, on the same network.
 368|Press Easy-Switch to it once
 369|Try now
 370|Stop searching
@@ -466,4 +466,6 @@
 489|Use what {name} sent
 490|Highlight
 491|Laser
-492|Hold the button to show it. Double-click to switch effects.
+492|Hold the button to show it.
+493|Not available on this system
+494|Close other mouse software, then replug the receiver.

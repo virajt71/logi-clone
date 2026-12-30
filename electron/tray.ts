@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { Menu, Tray, nativeImage } from 'electron';
 import { stopChild } from './devices/helper';
 
-export const APP_NAME = 'Logi Clone';
+export const APP_NAME = 'Tactile';
 
 /** The app's icon, drawn in assets/icon.svg. Windows takes the .ico, which holds a sharp image for every size. */
 export const APP_ICON = path.join(__dirname, '../../assets', process.platform === 'win32' ? 'icon.ico' : 'icon.png');

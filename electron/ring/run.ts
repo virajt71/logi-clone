@@ -44,7 +44,7 @@ export interface Desktop {
 
 const OWN: Record<string, (desktop: Desktop) => void> = {
   'File Manager': (d) => d.open(d.home),
-  'Logi Clone': (d) => d.showApp(),
+  'Tactile': (d) => d.showApp(),
   Sleep: () => {
     const [program, args]: [string, string[]] = process.platform === 'win32'
       ? ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',

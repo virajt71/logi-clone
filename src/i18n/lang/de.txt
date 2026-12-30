@@ -19,7 +19,7 @@
 19|Diese Datei ist zu groß für ein Profilpaket.
 20|Dies ist kein gültiges Profilpaket.
 21|Dieses Profil ist für einen anderen Gerätetyp ({type}).
-22|Dieses Profil wurde nicht von Logi Clone exportiert. Das Ring-Layout von Logi Options+-Dateien kann noch nicht gelesen werden.
+22|Dieses Profil wurde nicht von Tactile exportiert. Das Ring-Layout von Logi Options+-Dateien kann noch nicht gelesen werden.
 23|Dieses Profilpaket ist beschädigt: Die Ring-Plätze können nicht gelesen werden.
 24|Gestenvoreinstellung
 25|Tastenkürzel
@@ -234,7 +234,7 @@
 244|Ton abspielen
 245|ÖFFNEN
 246|Dateimanager
-247|Logi Clone
+247|Tactile
 248|NAVIGATION
 249|Desktop anzeigen
 250|DIENSTPROGRAMME
@@ -263,7 +263,7 @@
 273|AN APP ANPASSEN
 274|An App anpassen Ein/Aus
 275|Gerät hinzufügen
-276|Aktiv, solange Logi Clone läuft.
+276|Aktiv, solange Tactile läuft.
 277|Kein Tastenkürzel festgelegt.
 278|Ein anderes Tastenkürzel verwendet diese Tasten bereits. Wählen Sie andere.
 279|Diese Tasten können nicht verwendet werden. Verwenden Sie Buchstaben, Ziffern, F1-F12 oder die Navigationstasten.
@@ -343,7 +343,7 @@
 364|Koppeln
 365|Erneut versuchen
 366|Computer hinzufügen
-367|Logi Clone auf dem anderen Computer im selben Netzwerk öffnen.
+367|Tactile auf dem anderen Computer im selben Netzwerk öffnen.
 368|Einmal Easy-Switch dorthin drücken
 369|Jetzt versuchen
 370|Suche stoppen
@@ -422,4 +422,6 @@
 489|Von {name} Gesendetes verwenden
 490|Hervorheben
 491|Laser
-492|Zum Anzeigen die Taste halten. Doppelklick wechselt den Effekt.
+492|Zum Anzeigen die Taste halten.
+493|Auf diesem System nicht verfügbar
+494|Andere Maus-Software schließen und den Empfänger neu einstecken.

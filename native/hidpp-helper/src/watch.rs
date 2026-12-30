@@ -2,9 +2,7 @@
 //! second time, which gets its own copy of every report; the loop still reads them from its own handle.
 
 use crate::hidpp::protocol::{LONG_ID, SHORT_ID};
-use crate::Message;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::Sender;
 use std::sync::Arc;
 
 /// How often a thread with nothing to read looks whether it is still wanted.
@@ -21,24 +19,24 @@ impl Watcher {
     pub fn start(
         api: &hidapi::HidApi,
         path: &str,
-        events: &Sender<Message>,
-        woken: &Arc<AtomicBool>,
+        woken: Arc<AtomicBool>,
+        notify: impl Fn() + Clone + Send + 'static,
     ) -> anyhow::Result<Watcher> {
         let nodes = crate::transport::open(api, &std::ffi::CString::new(path)?)?;
         let watcher = Watcher { stop: Arc::default(), alive: Arc::new(AtomicBool::new(true)) };
         for node in crate::transport::nodes(nodes) {
             let (stop, alive) = (watcher.stop.clone(), watcher.alive.clone());
-            let (events, woken) = (events.clone(), woken.clone());
+            let (notify, woken) = (notify.clone(), woken.clone());
             std::thread::Builder::new().name("watch".into()).spawn(move || {
                 let mut buf = [0u8; 64];
                 while !stop.load(Ordering::Relaxed) {
                     match node.read_timeout(&mut buf, CHECK_MS) {
-                        Ok(n) if n > 0 && is_hidpp(&buf[..n]) => wake(&events, &woken),
+                        Ok(n) if n > 0 && is_hidpp(&buf[..n]) => wake(&notify, &woken),
                         Ok(_) => {}
                         Err(_) => {
                             alive.store(false, Ordering::Relaxed);
                             // The loop finds out for itself that the device has gone.
-                            wake(&events, &woken);
+                            wake(&notify, &woken);
                             break;
                         }
                     }
@@ -59,9 +57,9 @@ impl Drop for Watcher {
     }
 }
 
-fn wake(events: &Sender<Message>, woken: &AtomicBool) {
+fn wake(notify: &impl Fn(), woken: &AtomicBool) {
     if !woken.swap(true, Ordering::SeqCst) {
-        let _ = events.send(Message::Wake);
+        notify();
     }
 }
 
@@ -80,8 +78,9 @@ mod tests {
         assert!(!is_hidpp(&[0x02, 0, 0]) && !is_hidpp(&[]));
         let (events, heard) = std::sync::mpsc::channel();
         let woken = AtomicBool::new(false);
-        wake(&events, &woken);
-        wake(&events, &woken);
+        let notify = move || events.send(()).unwrap();
+        wake(&notify, &woken);
+        wake(&notify, &woken);
         assert_eq!(heard.try_iter().count(), 1);
     }
 }

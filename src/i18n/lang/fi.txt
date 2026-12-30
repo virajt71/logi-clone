@@ -19,7 +19,7 @@
 19|Tämä tiedosto on liian suuri profiilipaketiksi.
 20|Tämä ei ole kelvollinen profiilipaketti.
 21|Tämä profiili on toiselle laitetyypille ({type}).
-22|Tätä profiilia ei ole viety Logi Clonella. Logi Options+ -tiedostojen kehäasettelua ei voi vielä lukea.
+22|Tätä profiilia ei ole viety Tactilella. Logi Options+ -tiedostojen kehäasettelua ei voi vielä lukea.
 23|Tämä profiilipaketti on vioittunut: sen kehäpaikkoja ei voida lukea.
 24|Eleen esiasetus
 25|Pikanäppäin
@@ -234,7 +234,7 @@
 244|Toista ääni
 245|AVAA
 246|Tiedostonhallinta
-247|Logi Clone
+247|Tactile
 248|NAVIGOINTI
 249|Näytä työpöytä
 250|APUTYÖKALUT
@@ -263,7 +263,7 @@
 273|MUKAUTA SOVELLUKSEEN
 274|Mukauta sovellukseen käytössä/pois
 275|Lisää laite
-276|Aktiivinen, kun Logi Clone on käynnissä.
+276|Aktiivinen, kun Tactile on käynnissä.
 277|Pikanäppäintä ei ole asetettu.
 278|Toinen pikanäppäin käyttää jo näitä näppäimiä. Valitse eri näppäimet.
 279|Näitä näppäimiä ei voi käyttää. Käytä kirjaimia, numeroita, näppäimiä F1-F12 tai navigointinäppäimiä.
@@ -343,7 +343,7 @@
 364|Parita
 365|Yritä uudelleen
 366|Lisää tietokone
-367|Avaa Logi Clone toisella tietokoneella samassa verkossa.
+367|Avaa Tactile toisella tietokoneella samassa verkossa.
 368|Vaihda siihen kerran Easy-Switch-painikkeella
 369|Yritä nyt
 370|Lopeta etsiminen
@@ -422,4 +422,6 @@
 489|Käytä koneen {name} lähettämää
 490|Korostus
 491|Laser
-492|Näytä pitämällä painiketta pohjassa. Vaihda tehostetta kaksoisnapsauttamalla.
+492|Näytä pitämällä painiketta pohjassa.
+493|Ei saatavilla tässä järjestelmässä
+494|Sulje muut hiiriohjelmat ja liitä vastaanotin uudelleen.

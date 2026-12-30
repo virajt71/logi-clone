@@ -2,10 +2,10 @@
 import { BrowserWindow, powerMonitor, screen } from 'electron';
 import path from 'node:path';
 import {
-  effectsOf, SPOTLIGHT_CHANNELS, SPOTLIGHT_DEFAULTS, type SpotlightEffect, type SpotlightFrame, type SpotlightSettings
+  SPOTLIGHT_CHANNELS, SPOTLIGHT_DEFAULTS, type SpotlightFrame, type SpotlightSettings
 } from '../../shared/spotlight';
 import { devServerUrl } from '../navigation';
-import { SpotlightState } from './state';
+import type { WaylandSpotlight } from './wayland';
 
 const EVERY_MS = 16;
 /** A release that never arrives must not leave the screen dark. */
@@ -15,46 +15,66 @@ interface Overlay { win: BrowserWindow; bounds: Electron.Rectangle; frame: Spotl
 
 export class Spotlight {
   private settings: SpotlightSettings = SPOTLIGHT_DEFAULTS;
-  private readonly state = new SpotlightState();
   private overlays: Overlay[] = [];
-  private shown: SpotlightEffect | null = null;
+  private shown = false;
   private moving: NodeJS.Timeout | undefined;
   private longest: NodeJS.Timeout | undefined;
   private wanted = false;
   private watching = false;
 
+  /** `wayland` draws in place of the windows here, where they cannot. */
+  constructor(private readonly wayland: WaylandSpotlight | null = null) {}
+
   get active(): boolean {
-    return this.shown !== null;
+    return this.shown;
   }
 
   /** `wanted` when some button has the action: the windows are then made ahead of time. */
   configure(settings: SpotlightSettings, wanted: boolean): void {
-    this.settings = settings;
+    this.change(settings);
     this.wanted = wanted;
     this.ready();
   }
 
+  /** Takes effect at once, on what is being shown too. */
+  change(settings: SpotlightSettings): void {
+    this.settings = settings;
+    this.wayland?.change(settings);
+    this.draw();
+  }
+
   /** Call once Electron is ready. */
   ready(): void {
-    // Only Windows lets the app cover a display and follow the pointer itself; see the plan for Linux.
-    if (process.platform !== 'win32' || !this.isReady()) return;
+    // Only Windows lets the app cover a display and follow the pointer itself.
+    if ((process.platform !== 'win32' && !this.wayland) || !this.isReady()) return;
     if (!this.watching) {
       this.watching = true;
       const rebuild = () => { this.close(); this.ready(); };
-      screen.on('display-added', rebuild);
-      screen.on('display-removed', rebuild);
-      screen.on('display-metrics-changed', rebuild);
+      // The helper follows the monitors by itself.
+      if (!this.wayland) {
+        screen.on('display-added', rebuild);
+        screen.on('display-removed', rebuild);
+        screen.on('display-metrics-changed', rebuild);
+      }
       powerMonitor.on('lock-screen', () => this.release());
       powerMonitor.on('suspend', () => this.release());
     }
     if (!this.wanted) this.close();
+    else if (this.wayland) this.wayland.prepare();
     else if (!this.overlays.length) this.overlays = screen.getAllDisplays().map((d) => this.create(d.bounds));
   }
 
   press(): void {
-    if (!this.overlays.length || this.shown) return;
-    const effects = effectsOf(this.settings);
-    this.shown = effects[this.state.press(Date.now(), screen.getCursorScreenPoint(), effects.length)]!;
+    if (this.shown) return;
+    if (this.wayland) {
+      if (!this.wanted) return;
+      this.shown = true;
+      this.wayland.show(this.settings);
+      this.longest = setTimeout(() => this.release(), LONGEST_MS);
+      return;
+    }
+    if (!this.overlays.length) return;
+    this.shown = true;
     this.draw();
     for (const { win } of this.overlays) {
       win.showInactive();
@@ -66,10 +86,10 @@ export class Spotlight {
 
   release(): void {
     if (!this.shown) return;
-    this.state.release(Date.now(), screen.getCursorScreenPoint());
-    this.shown = null;
+    this.shown = false;
     clearInterval(this.moving);
     clearTimeout(this.longest);
+    this.wayland?.hide();
     for (const overlay of this.overlays) {
       this.send(overlay, null);
       overlay.win.hide();
@@ -78,6 +98,7 @@ export class Spotlight {
 
   close(): void {
     this.release();
+    this.wayland?.close();
     for (const { win } of this.overlays) if (!win.isDestroyed()) win.destroy();
     this.overlays = [];
   }
@@ -92,15 +113,15 @@ export class Spotlight {
   }
 
   private draw(): void {
-    const effect = this.shown;
-    if (!effect) return;
+    if (!this.shown || this.wayland) return;
+    const { effect } = this.settings;
     const cursor = screen.getCursorScreenPoint();
     for (const overlay of this.overlays) {
       const { x, y, width, height } = overlay.bounds;
       const inside = cursor.x >= x && cursor.x < x + width && cursor.y >= y && cursor.y < y + height;
       const pointer = inside ? { x: cursor.x - x, y: cursor.y - y } : null;
       const last = overlay.frame;
-      if (last && last.effect === effect && last.pointer?.x === pointer?.x && last.pointer?.y === pointer?.y) continue;
+      if (last && last.settings === this.settings && last.pointer?.x === pointer?.x && last.pointer?.y === pointer?.y) continue;
       this.send(overlay, { effect, settings: this.settings, pointer });
     }
   }

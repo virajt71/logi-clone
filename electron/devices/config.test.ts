@@ -1,5 +1,6 @@
+import { spotlightSupported } from '../spotlight/support';
 import { describe, expect, it } from 'vitest';
-import { dpiFor, helperConfig, settingsFor } from './config';
+import { dpiFor, helperConfig, settingsFor, unavailableActions, unsupported } from './config';
 
 describe('helperConfig', () => {
   it('asks for nothing when nothing was changed', () => {
@@ -40,7 +41,7 @@ describe('helperConfig', () => {
     expect(mouse.buttons).toEqual({
       back: { action: 'copy' },
       forward: { action: 'custom:ctrl+shift+t' },
-      ...(process.platform === 'win32' ? { middle: { action: 'spotlight' } } : {}),
+      ...(spotlightSupported() ? { middle: { action: 'spotlight' } } : {}),
       gesture: { gestures: { left: 'rotate_left', right: 'rotate_right', up: 'zoom_in', down: 'zoom_out', click: 'zoom_reset' } }
     });
     expect(mouse.thumbwheel).toEqual({ right: 'volume_up', left: 'volume_down' });
@@ -91,4 +92,37 @@ it('sends the keys to switch off, whichever application is in front', () => {
   const saved = { disabledKeys: ['Insert', 'Super (Meta) key'], apps: { Brave: {} } };
   expect(helperConfig(settingsFor(saved, 'Brave')).keyboard).toEqual({ disabled: ['insert', 'super'] });
   expect(helperConfig({ disabledKeys: [] }).keyboard).toEqual({ disabled: [] });
+});
+
+describe('unsupported', () => {
+  it('lists an action there is no way to do, on a button, a key and a gesture', () => {
+    const buttons = {
+      back: { action: 'Dictation' },
+      middle: { action: 'Gestures', preset: 'Custom', custom: ['Open file', 'Copy', 'Do nothing', 'Do nothing', 'Do nothing'] }
+    };
+    expect(unsupported({ buttons, keys: { f1: { action: 'Notifications' } } })).toEqual([
+      { control: 'back', action: 'Dictation' },
+      { control: 'middle', action: 'Open file' },
+      { control: 'f1', action: 'Notifications' }
+    ]);
+  });
+
+  it('ignores a control left doing what it does anyway', () => {
+    const buttons = { back: { action: 'Back' }, thumbwheel: { action: 'Horizontal scroll' }, shift: { action: 'Shift wheel mode' } };
+    expect(unsupported({ buttons })).toEqual([]);
+  });
+
+  it('lists Spotlight where it cannot be drawn', () => {
+    const found = unsupported({ buttons: { back: { action: 'Spotlight Effects' } } });
+    expect(found).toEqual(spotlightSupported() ? [] : [{ control: 'back', action: 'Spotlight Effects' }]);
+    expect(unavailableActions().includes('Spotlight Effects')).toBe(!spotlightSupported());
+  });
+
+  it('names what the pickers offer that cannot be done, and nothing that can', () => {
+    const names = unavailableActions();
+    expect(names).toContain('Dictation');
+    for (const name of ['Copy', 'Gestures', 'Keyboard shortcut', 'Do nothing', 'Horizontal scroll', 'Zoom in/out']) {
+      expect(names).not.toContain(name);
+    }
+  });
 });

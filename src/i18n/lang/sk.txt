@@ -19,7 +19,7 @@
 19|Tento súbor je príliš veľký na balík profilu.
 20|Toto nie je platný balík profilu.
 21|Tento profil je pre iný typ zariadenia ({type}).
-22|Tento profil nebol exportovaný z Logi Clone. Rozloženie kruhu zo súborov Logi Options+ sa zatiaľ nedá prečítať.
+22|Tento profil nebol exportovaný z Tactile. Rozloženie kruhu zo súborov Logi Options+ sa zatiaľ nedá prečítať.
 23|Tento balík profilu je poškodený: jeho sloty kruhu sa nedajú prečítať.
 24|Predvoľba gest
 25|Klávesová skratka
@@ -234,7 +234,7 @@
 244|Prehrať zvuk
 245|OTVORIŤ
 246|Správca súborov
-247|Logi Clone
+247|Tactile
 248|NAVIGÁCIA
 249|Zobraziť plochu
 250|NÁSTROJE
@@ -263,7 +263,7 @@
 273|PRISPÔSOBIŤ APLIKÁCII
 274|Prispôsobiť aplikácii zap./vyp.
 275|Pridať zariadenie
-276|Aktívne, kým beží Logi Clone.
+276|Aktívne, kým beží Tactile.
 277|Nie je nastavená žiadna skratka.
 278|Tieto klávesy už používa iná skratka. Vyberte iné.
 279|Tieto klávesy nemožno použiť. Použite písmená, číslice, F1-F12 alebo navigačné klávesy.
@@ -343,7 +343,7 @@
 364|Spárovať
 365|Skúsiť znova
 366|Pridať počítač
-367|Otvorte Logi Clone na druhom počítači v rovnakej sieti.
+367|Otvorte Tactile na druhom počítači v rovnakej sieti.
 368|Raz naň prepnite cez Easy-Switch
 369|Skúsiť teraz
 370|Zastaviť vyhľadávanie
@@ -422,4 +422,6 @@
 489|Použiť, čo poslal {name}
 490|Zvýraznenie
 491|Laser
-492|Podržaním tlačidla sa efekt zobrazí. Dvojklikom efekt prepnete.
+492|Podržaním tlačidla sa efekt zobrazí.
+493|V tomto systéme nie je dostupné
+494|Zatvorte iný softvér pre myš a znova pripojte prijímač.

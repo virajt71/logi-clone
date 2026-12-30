@@ -45,7 +45,7 @@ const upgrade = (saved: unknown): RingState => {
   };
 };
 
-export const useRing = create<RingState>()(persist(() => INITIAL, { name: 'actions-ring', version: 2, migrate: upgrade, storage: localSettings<RingState>() }));
+export const useRing = create<RingState>()(persist(() => INITIAL, { name: 'actions-ring', version: 3, migrate: (saved, from) => (from < 2 ? upgrade(saved) : renameSaved(saved) as RingState), storage: localSettings<RingState>() }));
 
 /** Which ring is being looked at, for this session. */
 /** `from` is where the editor was opened from, and `back` that place while it is being returned to. */

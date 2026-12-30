@@ -19,7 +19,7 @@
 19|Este ficheiro é grande de máis para ser un paquete de perfil.
 20|Este non é un paquete de perfil válido.
 21|Este perfil é para outro tipo de dispositivo ({type}).
-22|Este perfil non foi exportado por Logi Clone. Aínda non se pode ler a disposición do anel dos ficheiros de Logi Options+.
+22|Este perfil non foi exportado por Tactile. Aínda non se pode ler a disposición do anel dos ficheiros de Logi Options+.
 23|Este paquete de perfil está danado: non se poden ler as ranuras do seu anel.
 24|Preaxuste de xestos
 25|Atallo de teclado
@@ -234,7 +234,7 @@
 244|Reproducir son
 245|ABRIR
 246|Xestor de ficheiros
-247|Logi Clone
+247|Tactile
 248|NAVEGACIÓN
 249|Mostrar escritorio
 250|UTILIDADES
@@ -263,7 +263,7 @@
 273|ADAPTAR Á APLICACIÓN
 274|Activar/desactivar Adaptar á aplicación
 275|Engadir dispositivo
-276|Activo mentres Logi Clone estea en execución.
+276|Activo mentres Tactile estea en execución.
 277|Non hai ningún atallo definido.
 278|Outro atallo xa usa estas teclas. Escolle outras diferentes.
 279|Non se poden usar estas teclas. Usa letras, díxitos, F1-F12 ou as teclas de navegación.
@@ -343,7 +343,7 @@
 364|Emparellar
 365|Tentar de novo
 366|Engadir computador
-367|Abre Logi Clone no outro computador, na mesma rede.
+367|Abre Tactile no outro computador, na mesma rede.
 368|Preme Easy-Switch para cambiar a el unha vez
 369|Probar agora
 370|Deixar de buscar
@@ -422,4 +422,6 @@
 489|Usar o que enviou {name}
 490|Resaltado
 491|Láser
-492|Manteña premido o botón para mostralo. Faga dobre clic para cambiar de efecto.
+492|Manteña premido o botón para mostralo.
+493|Non dispoñible neste sistema
+494|Peche outro software do rato e volva conectar o receptor.
