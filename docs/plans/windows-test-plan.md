@@ -19,8 +19,8 @@ Copy-Item -Recurse "$env:APPDATA\tactile" "$env:APPDATA\tactile.before-test"
 ## 2. Build and install
 
 ```powershell
-git clone -b feature/reliability-plan https://github.com/virajt71/logi-clone.git
-cd logi-clone
+git clone -b feature/reliability-plan https://github.com/virajt71/tactile.git
+cd tactile
 npm ci
 npm run check
 npm run dist:win

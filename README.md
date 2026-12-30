@@ -77,8 +77,8 @@ can [add one yourself](#add-another-device).
 You need `base-devel`, `git`, `nodejs`, `npm` and a Rust toolchain.
 
 ```bash
-git clone https://github.com/virajt71/logi-clone.git
-cd logi-clone/packaging/linux/arch
+git clone https://github.com/virajt71/tactile.git
+cd tactile/packaging/linux/arch
 makepkg -si
 ```
 
@@ -102,8 +102,8 @@ You need [Node.js 22](https://nodejs.org), [Rust](https://rustup.rs) with the MS
 C++ build tools.
 
 ```powershell
-git clone https://github.com/virajt71/logi-clone.git
-cd logi-clone
+git clone https://github.com/virajt71/tactile.git
+cd tactile
 npm ci
 npm run dist:win
 ```
