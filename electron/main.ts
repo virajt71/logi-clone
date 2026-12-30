@@ -1,5 +1,6 @@
 import { HEALTH_CHANNELS } from '../shared/health';
 import { Health } from './health';
+import type { KdeReport } from './platform/linux/kde';
 import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
 import { readSpotlight, SPOTLIGHT_ACTION, SPOTLIGHT_CHANNELS } from '../shared/spotlight';
 import { Spotlight } from './spotlight/overlay';
@@ -127,10 +128,10 @@ function createWindow(engine: FlowEngine): BrowserWindow {
 }
 
 /** The ring shortcut and pop-up. The renderer owns the settings and passes them along. Returns how to open it. */
-function setUpRing(): { open: (link?: string) => void; reload: () => void } {
+function setUpRing(report: KdeReport): { open: (link?: string) => void; reload: () => void } {
   let size = 'Medium (Default)';
   const toggle = () => togglePopup(size);
-  const shortcut = isWindows ? new GlobalShortcut(toggle) : new DesktopShortcut(app.getPath('userData'), toggle);
+  const shortcut = isWindows ? new GlobalShortcut(toggle) : new DesktopShortcut(app.getPath('userData'), toggle, report);
   ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
     if (typeof nextSize === 'string') size = nextSize;
     return shortcut.set(typeof key === 'string' ? key : '');
@@ -172,7 +173,8 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, h
     front = next;
     apply();
   };
-  const focus = new FocusWatcher(app.getPath('userData'), onFocus);
+  const focus = new FocusWatcher(app.getPath('userData'), onFocus,
+    (message) => (message ? health.raise({ id: 'kde-profiles', area: 'desktop', message }) : health.clear('kde-profiles')));
   // Windows has no KWin to ask: the helper says which program is in front.
   helper.onFocus = onFocus;
   const use = (settings: SavedSettings) => {
@@ -306,8 +308,8 @@ function placePointer(helper: DeviceHelper, at: { x: number; y: number }): Promi
 }
 
 /** Watches the shared edges of the computers that are connected and placed. Returns how to reload and stop. */
-function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger): { reload: () => void; dispose: () => void } {
-  const watch = watchPointer(app.getPath('userData'), () => screen.getCursorScreenPoint(), trigger);
+function setUpEdges(engine: FlowEngine, trigger: EdgeTrigger, report: KdeReport): { reload: () => void; dispose: () => void } {
+  const watch = watchPointer(app.getPath('userData'), () => screen.getCursorScreenPoint(), trigger, process.env, report);
   if (!watch) console.warn('[flow] this desktop does not say where the pointer is; use Send mouse');
   let last = '';
   engine.subscribe((s) => {
@@ -370,7 +372,8 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     onCrossed: (peerId) => sharing.crossed(peerId)
   });
   if (engine instanceof NetworkFlowEngine) network = engine;
-  const edges = setUpEdges(engine, trigger);
+  const edges = setUpEdges(engine, trigger, (message) =>
+    (message ? health.raise({ id: 'kde-edges', area: 'desktop', message }) : health.clear('kde-edges')));
   // A keyboard is passed on even when it looks away: idle, it may only be asleep.
   const devicesHere = (devices: ConnectedDevice[]) => engine.setDevices(devices.flatMap((d) =>
     d.host && d.id ? [{
@@ -488,10 +491,11 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', showWindow);
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
-  const ring = setUpRing();
+  const kde = (id: string): KdeReport => (message) => (message ? health.raise({ id, area: 'desktop', message }) : health.clear(id));
+  const ring = setUpRing(kde('kde-ring'));
   const helperFile = helperPath(app.getAppPath());
   const spotlight = new Spotlight(process.platform === 'linux' && spotlightSupported() && helperFile
-    ? new WaylandSpotlight(helperFile, app.getPath('userData'))
+    ? new WaylandSpotlight(helperFile, app.getPath('userData'), kde('kde-spotlight'))
     : null);
   const { helper, reloadFocus } = setUpDevices(ring.open, spotlight, health);
   helper.onProblem = (id, problem) => (problem ? health.raise(problem) : health.clear(id));

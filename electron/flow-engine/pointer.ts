@@ -5,13 +5,15 @@
  * The reports are D-Bus calls to a name nobody owns, read off the bus with dbus-monitor. The journal, which
  * the other KWin scripts use, hands lines over every quarter second: too slow to tell a brush from a push.
  */
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import type { Zone } from '../../shared/flow/edges';
 import type { Point } from '../../shared/flow/layout';
 import { writeFileAtomic } from '../atomic';
-import { isKde, qdbus, qdbusAsync } from '../platform/linux/kde';
+import { isKde, KWIN_UNREACHABLE, qdbus, qdbusAsync, type KdeReport } from '../platform/linux/kde';
+import { keepScript } from '../platform/linux/keep-script';
+import { supervise, type Supervised } from '../supervise';
 
 const POLL_MS = 16;
 const INTERFACE = 'local.logiclone.Flow';
@@ -63,7 +65,8 @@ type Area = Pick<Zone, 'x' | 'y' | 'width' | 'height'>;
 
 /** `name` keeps the script of one watcher apart from another's. */
 export class KWinWatch implements PointerWatch {
-  private monitor: ChildProcess | null = null;
+  private monitor: Supervised | null = null;
+  private stopKeeping: (() => void) | undefined;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private zones: Area[] = [];
   private readonly tag = `LOGIFLOW-${randomUUID()} `;
@@ -71,7 +74,8 @@ export class KWinWatch implements PointerWatch {
   private loading: Promise<void> = Promise.resolve();
   private readonly script: string;
 
-  constructor(private readonly dir: string, private readonly listener: PointerListener, private readonly name = 'flow') {
+  constructor(private readonly dir: string, private readonly listener: PointerListener, private readonly name = 'flow',
+    private readonly report: KdeReport = () => {}) {
     this.script = `logi-clone-${name}`;
   }
 
@@ -108,26 +112,33 @@ export class KWinWatch implements PointerWatch {
   }
 
   private follow(): void {
-    const child = spawn('dbus-monitor', ['--session', `type='method_call',interface='${INTERFACE}'`], { stdio: ['ignore', 'pipe', 'ignore'] });
-    let rest = '';
-    child.stdout?.on('data', (chunk: Buffer) => {
-      const lines = (rest + chunk.toString()).split('\n');
-      rest = lines.pop() ?? '';
-      for (const line of lines) {
-        const p = parsePointer(line, this.tag);
-        if (p === null) this.listener.leave();
-        else if (p) this.listener.at(p);
-      }
+    let again = false;
+    this.monitor = supervise(() => {
+      const child = spawn('dbus-monitor', ['--session', `type='method_call',interface='${INTERFACE}'`], { stdio: ['ignore', 'pipe', 'ignore'] });
+      let rest = '';
+      child.stdout?.on('data', (chunk: Buffer) => {
+        const lines = (rest + chunk.toString()).split('\n');
+        rest = lines.pop() ?? '';
+        for (const line of lines) {
+          const p = parsePointer(line, this.tag);
+          if (p === null) this.listener.leave();
+          else if (p) this.listener.at(p);
+        }
+      });
+      // Loaded again, the script says where the pointer is now.
+      if (again) this.timer = setTimeout(() => this.zones.length && this.queue(() => this.load()), 500);
+      again = true;
+      return child;
+    }, {
+      onMissing: () => this.report('dbus-monitor was not found, so the pointer cannot be followed.'),
+      onDown: () => this.listener.leave()
     });
-    const ended = () => {
-      if (this.monitor !== child) return;
-      this.monitor = null;
-      this.listener.leave();
-      this.timer = setTimeout(() => this.setZones(this.zones), 2000);
-    };
-    child.on('error', ended);
-    child.on('exit', ended);
-    this.monitor = child;
+    this.stopKeeping ??= keepScript(this.script, {
+      wanted: () => this.zones.length > 0,
+      load: () => { this.queue(() => this.load()); return this.loading; },
+      unreachable: () => this.report(KWIN_UNREACHABLE),
+      back: () => this.report(null)
+    });
   }
 
   /** One at a time, or a release could take out the script a later press has just put in. */
@@ -154,8 +165,10 @@ export class KWinWatch implements PointerWatch {
   private stop(): void {
     const monitor = this.monitor;
     this.monitor = null;
+    this.stopKeeping?.();
+    this.stopKeeping = undefined;
     if (!monitor) return;
-    monitor.kill();
+    monitor.stop();
     try {
       qdbus('org.kde.KWin', '/Scripting', 'org.kde.kwin.Scripting.unloadScript', this.script);
     } catch { /* KWin or qdbus6 not available */ }
@@ -181,9 +194,10 @@ class PollWatch implements PointerWatch {
 }
 
 /** Null where the pointer cannot be read: a Wayland desktop other than KDE. */
-export function watchPointer(dir: string, read: () => Point, listener: PointerListener, env = process.env): PointerWatch | null {
+export function watchPointer(dir: string, read: () => Point, listener: PointerListener, env = process.env,
+  report: KdeReport = () => {}): PointerWatch | null {
   if (process.platform === 'linux' && env.XDG_SESSION_TYPE === 'wayland') {
-    return isKde() ? new KWinWatch(dir, listener) : null;
+    return isKde() ? new KWinWatch(dir, listener, 'flow', report) : null;
   }
   return new PollWatch(read, listener);
 }

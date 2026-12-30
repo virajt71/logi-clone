@@ -1,9 +1,11 @@
 /** Tells which application is in front, on KDE, so that its profile can be applied. */
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { writeFileAtomic } from '../../atomic';
-import { isKde, qdbus, qdbusAsync } from './kde';
+import { supervise, type Supervised } from '../../supervise';
+import { isKde, KWIN_UNREACHABLE, qdbus, qdbusAsync, type KdeReport } from './kde';
+import { keepScript } from './keep-script';
 
 const SCRIPT_NAME = 'logi-clone-focus';
 
@@ -30,19 +32,25 @@ export function parseFocus(line: string, tag: string): string[] | null {
 }
 
 export class FocusWatcher {
-  private journal: ChildProcess | null = null;
+  private journal: Supervised | null = null;
   private loadTimer: ReturnType<typeof setTimeout> | undefined;
-  private restartTimer: ReturnType<typeof setTimeout> | undefined;
+  private stopKeeping: (() => void) | undefined;
   private active = false;
   private readonly tag = `LOGIFOCUS-${randomUUID()} `;
 
-  constructor(private readonly dir: string, private readonly onFocus: (ids: string[]) => void) {}
+  constructor(private readonly dir: string, private readonly onFocus: (ids: string[]) => void, private readonly report: KdeReport = () => {}) {}
 
   /** Does nothing when already watching, or away from KDE. */
   start(): void {
     if (this.active || !isKde()) return;
     this.active = true;
     this.spawnJournal();
+    this.stopKeeping = keepScript(SCRIPT_NAME, {
+      wanted: () => this.active,
+      load: () => this.load(),
+      unreachable: () => this.report(KWIN_UNREACHABLE),
+      back: () => this.report(null)
+    });
     // Give journalctl a moment to start following, or the first report is missed.
     clearTimeout(this.loadTimer);
     this.loadTimer = setTimeout(() => void this.load(), 500);
@@ -59,35 +67,25 @@ export class FocusWatcher {
 
   private spawnJournal(): void {
     if (this.journal || !this.active) return;
-    const child = spawn('journalctl', ['--user', '--follow', '--lines=0', '--output=cat', '_COMM=kwin_wayland', '+', '_COMM=kwin_x11'], {
-      stdio: ['ignore', 'pipe', 'ignore']
-    });
-    let rest = '';
-    child.stdout?.on('data', (chunk: Buffer) => {
-      const lines = (rest + chunk.toString()).split('\n');
-      rest = lines.pop() ?? '';
-      for (const line of lines) {
-        const ids = parseFocus(line, this.tag);
-        if (ids) this.onFocus(ids);
-      }
-    });
-    const ended = () => {
-      if (this.journal !== child) return;
-      this.journal = null;
-      if (this.active) {
-        clearTimeout(this.restartTimer);
-        this.restartTimer = setTimeout(() => this.spawnJournal(), 2000);
-      }
-    };
-    child.on('error', ended);
-    child.on('exit', ended);
-    this.journal = child;
+    this.journal = supervise(() => {
+      const child = spawn('journalctl', ['--user', '--follow', '--lines=0', '--output=cat', '_COMM=kwin_wayland', '+', '_COMM=kwin_x11'], {
+        stdio: ['ignore', 'pipe', 'ignore']
+      });
+      let rest = '';
+      child.stdout?.on('data', (chunk: Buffer) => {
+        const lines = (rest + chunk.toString()).split('\n');
+        rest = lines.pop() ?? '';
+        for (const line of lines) {
+          const ids = parseFocus(line, this.tag);
+          if (ids) this.onFocus(ids);
+        }
+      });
+      return child;
+    }, { onMissing: () => this.report('journalctl was not found, so application profiles are off.') });
   }
 
   private stopJournal(): void {
-    clearTimeout(this.restartTimer);
-    this.restartTimer = undefined;
-    this.journal?.kill();
+    this.journal?.stop();
     this.journal = null;
   }
 
@@ -116,6 +114,7 @@ export class FocusWatcher {
   stop(): void {
     if (!this.active) return;
     this.active = false;
+    this.stopKeeping?.();
     clearTimeout(this.loadTimer);
     this.loadTimer = undefined;
     this.stopJournal();

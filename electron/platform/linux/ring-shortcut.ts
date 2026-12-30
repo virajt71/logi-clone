@@ -1,10 +1,12 @@
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { writeFileAtomic } from '../../atomic';
-import { isKde, qdbus, qdbusAsync } from './kde';
+import { supervise, type Supervised } from '../../supervise';
+import { isKde, KWIN_UNREACHABLE, qdbus, qdbusAsync, type KdeReport } from './kde';
+import { keepScript } from './keep-script';
 import type { ShortcutStatus } from '../../../shared/ring/bridge';
 import { kwinScript, SCRIPT_NAME, toKdeKey } from './kwin';
 
@@ -38,8 +40,8 @@ function boundKey(): string | null {
 }
 
 export class DesktopShortcut {
-  private journal: ChildProcess | null = null;
-  private restartTimer: ReturnType<typeof setTimeout> | undefined;
+  private journal: Supervised | null = null;
+  private stopKeeping: (() => void) | undefined;
   private queue: Promise<ShortcutStatus> = Promise.resolve('none');
   private active = false;
   private disposed = false;
@@ -47,11 +49,17 @@ export class DesktopShortcut {
   private lastShortcut: string | null = null;
   private readonly tag = `LOGIRING-${randomUUID()}`;
 
-  constructor(private readonly dir: string, private readonly onTrigger: () => void) {}
+  constructor(private readonly dir: string, private readonly onTrigger: () => void, private readonly report: KdeReport = () => {}) {}
 
   /** Loads the KWin script, with or without a shortcut. Serialized so rapid changes never interleave. */
   set(shortcut: string): Promise<ShortcutStatus> {
     this.lastShortcut = shortcut;
+    this.stopKeeping ??= keepScript(SCRIPT_NAME, {
+      wanted: () => !this.disposed && isKde(),
+      load: () => this.set(this.lastShortcut ?? ''),
+      unreachable: () => this.report(KWIN_UNREACHABLE),
+      back: () => this.report(null)
+    });
     const next = this.queue.then(() => this.applySet(shortcut), () => this.applySet(shortcut));
     this.queue = next;
     return next;
@@ -92,38 +100,29 @@ export class DesktopShortcut {
   /** KWin scripts can only reach us through their log output. */
   private watch(): void {
     if (this.journal || this.disposed || !this.active) return;
-    const child = spawn('journalctl', ['--user', '--follow', '--lines=0', '--output=cat', '_COMM=kwin_wayland', '+', '_COMM=kwin_x11'], {
-      stdio: ['ignore', 'pipe', 'ignore']
-    });
-    let rest = '';
-    child.stdout?.on('data', (chunk: Buffer) => {
-      const lines = (rest + chunk.toString()).split('\n');
-      rest = lines.pop() ?? '';
-      if (lines.some((l) => l.includes(this.tag))) this.onTrigger();
-    });
-    const ended = () => {
-      if (this.journal !== child) return;
-      this.journal = null;
-      if (this.active && !this.disposed) {
-        clearTimeout(this.restartTimer);
-        this.restartTimer = setTimeout(() => this.watch(), 2000);
-      }
-    };
-    child.on('error', ended);
-    child.on('exit', ended);
-    this.journal = child;
+    this.journal = supervise(() => {
+      const child = spawn('journalctl', ['--user', '--follow', '--lines=0', '--output=cat', '_COMM=kwin_wayland', '+', '_COMM=kwin_x11'], {
+        stdio: ['ignore', 'pipe', 'ignore']
+      });
+      let rest = '';
+      child.stdout?.on('data', (chunk: Buffer) => {
+        const lines = (rest + chunk.toString()).split('\n');
+        rest = lines.pop() ?? '';
+        if (lines.some((l) => l.includes(this.tag))) this.onTrigger();
+      });
+      return child;
+    }, { onMissing: () => this.report('journalctl was not found, so the ring shortcut is off.') });
   }
 
   private stopJournal(): void {
-    clearTimeout(this.restartTimer);
-    this.restartTimer = undefined;
-    this.journal?.kill();
+    this.journal?.stop();
     this.journal = null;
   }
 
   dispose(): void {
     this.disposed = true;
     this.active = false;
+    this.stopKeeping?.();
     this.stopJournal();
     if (isKde()) unload();
   }

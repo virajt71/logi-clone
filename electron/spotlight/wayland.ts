@@ -3,6 +3,7 @@
  * pointer, so the helper draws (`hidpp-helper --spotlight`) and a KWin script reports the pointer.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
+import type { KdeReport } from '../platform/linux/kde';
 import type { SpotlightSettings } from '../../shared/spotlight';
 import { KWinWatch } from '../flow-engine/pointer';
 import type { Point } from '../../shared/flow/layout';
@@ -16,8 +17,8 @@ export class WaylandSpotlight {
   private pointer: Point | null = null;
   private readonly watch: KWinWatch;
 
-  constructor(private readonly helper: string, dir: string) {
-    this.watch = new KWinWatch(dir, { at: (p) => { this.pointer = p; this.paint(); }, leave: () => {} }, 'spotlight');
+  constructor(private readonly helper: string, dir: string, report: KdeReport = () => {}) {
+    this.watch = new KWinWatch(dir, { at: (p) => { this.pointer = p; this.paint(); }, leave: () => {} }, 'spotlight', report);
   }
 
   /** Starts what takes a while, so that a press shows at once. */
