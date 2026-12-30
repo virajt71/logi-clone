@@ -423,3 +423,4 @@
 490|Enfasi
 491|Lejżer
 492|Żomm il-buttuna biex turih.
+493|Mhux disponibbli fuq din is-sistema

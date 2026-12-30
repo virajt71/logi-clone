@@ -423,3 +423,4 @@
 490|Resaltado
 491|Láser
 492|Manteña premido o botón para mostralo.
+493|Non dispoñible neste sistema

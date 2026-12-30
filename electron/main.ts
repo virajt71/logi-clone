@@ -34,7 +34,7 @@ import { Notifier } from './notify';
 import { NOTIFY_CHANNEL, type NotifyConfig } from '../shared/notify';
 import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type BacklightPatch, type KeyboardOption, type ConnectedDevice, type SavedSettings } from '../shared/devices';
-import { disabledIds, helperConfig, mouseDefaults, settingsFor } from './devices/config';
+import { disabledIds, helperConfig, mouseDefaults, settingsFor, unavailableActions } from './devices/config';
 import { openBluetooth } from './platform/linux/bluetooth';
 import { FocusWatcher } from './platform/linux/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
@@ -203,6 +203,7 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, h
   use(readSaved(app.getPath('userData'), keeping));
   app.on('will-quit', () => focus.stop());
   ipcMain.handle(DEVICE_CHANNELS.list, () => helper.devices);
+  ipcMain.handle(DEVICE_CHANNELS.unavailable, () => unavailableActions());
   ipcMain.handle(DEVICE_CHANNELS.backlight, (_e, patch: unknown) => {
     // The helper reads each field by its type and ignores a message that does not fit.
     return patch && typeof patch === 'object' ? helper.setBacklight(patch as BacklightPatch) : null;

@@ -423,3 +423,4 @@
 490|Esiletõst
 491|Laser
 492|Näitamiseks hoidke nuppu all.
+493|Pole selles süsteemis saadaval

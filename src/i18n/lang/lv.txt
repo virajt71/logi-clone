@@ -423,3 +423,4 @@
 490|Izcēlums
 491|Lāzers
 492|Turiet pogu, lai parādītu.
+493|Šajā sistēmā nav pieejams

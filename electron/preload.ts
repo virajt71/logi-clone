@@ -45,6 +45,7 @@ const CH = {
   deviceKeyboardOption: 'device:keyboard-option',
   deviceRemove: 'device:remove',
   deviceResetMouse: 'device:reset-mouse',
+  deviceUnavailable: 'device:unavailable',
   deviceReceivers: 'device:receivers',
   deviceReceiversChanged: 'device:receivers-changed',
   devicePair: 'device:pair',
@@ -120,6 +121,7 @@ function subscribe<T>(channel: string, listener: (value: T) => void): () => void
 }
 
 const device: DeviceBridge = {
+  unavailableActions: () => ipcRenderer.invoke(CH.deviceUnavailable),
   apply: (settings) => ipcRenderer.invoke(CH.deviceApply, settings),
   list: () => ipcRenderer.invoke(CH.deviceList),
   setBacklight: (patch) => ipcRenderer.invoke(CH.deviceBacklight, patch),

@@ -423,3 +423,4 @@
 490|Destaque
 491|Laser
 492|Segure o botão para mostrar.
+493|Não disponível neste sistema

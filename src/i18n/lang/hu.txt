@@ -423,3 +423,4 @@
 490|Kiemelés
 491|Lézer
 492|A megjelenítéshez tartsa lenyomva a gombot.
+493|Ezen a rendszeren nem érhető el

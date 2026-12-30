@@ -1,6 +1,6 @@
 /** Turns saved settings into the helper's configuration. Anything left out is not touched on the device. */
 import type { SavedAssignment, SavedProfile, SavedSettings } from '../../shared/devices';
-import { PRESETS } from '../../shared/catalog/buttons';
+import { CONTROLS, GESTURE_ACTIONS, PRESETS } from '../../shared/catalog/buttons';
 import { DISABLEABLE_KEYS, KEYS } from '../../shared/catalog/keyboard';
 import { spotlightSupported } from '../spotlight/support';
 
@@ -214,4 +214,32 @@ export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabl
     keyboard.disabled = disabledIds(disabledKeys);
   }
   return { mouse, keyboard };
+}
+
+/** Names that need no action of ours: they are settings, or what a control does by itself. */
+const CHOICES = new Set(['Do nothing', 'Keyboard shortcut', 'Gestures', 'Horizontal scroll', ...Object.values(NATIVE),
+  ...Object.keys(THUMBWHEEL), ...Object.keys(DIRECTIONAL)]);
+
+const cannot = (name: string) => !CHOICES.has(name) && !ACTIONS[name];
+
+/** The actions the pickers offer that cannot be done on this system. */
+export function unavailableActions(): string[] {
+  const offered = [
+    ...CONTROLS.flatMap((c) => [...c.recommended, ...c.other]),
+    ...GESTURE_ACTIONS,
+    ...Object.values(PRESETS).flat()
+  ];
+  return [...new Set(offered)].filter(cannot);
+}
+
+/** The saved assignments that will do nothing here, so that it can be said rather than left out quietly. */
+export function unsupported({ buttons = {}, keys = {} }: SavedSettings): { control: string; action: string }[] {
+  const defaults = new Map([...CONTROLS, ...KEYS].map((c) => [c.id, c.defaultAction]));
+  return Object.entries({ ...buttons, ...keys }).flatMap(([control, saved]) => {
+    if (!saved) return [];
+    // A control doing what it does anyway is left to the device.
+    if (saved.action === defaults.get(control)) return [];
+    const names = saved.action === 'Gestures' ? PRESETS[saved.preset ?? 'Virtual desktops'] ?? saved.custom ?? [] : [saved.action];
+    return names.filter((name): name is string => Boolean(name) && cannot(name!)).map((action) => ({ control, action }));
+  });
 }

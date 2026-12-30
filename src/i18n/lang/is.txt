@@ -423,3 +423,4 @@
 490|Áhersla
 491|Leysir
 492|Haltu hnappinum niðri til að sýna.
+493|Ekki í boði á þessu kerfi

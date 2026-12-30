@@ -423,3 +423,4 @@
 490|Vurgulama
 491|Lazer
 492|Göstermek için düğmeyi basılı tutun.
+493|Bu sistemde kullanılamıyor

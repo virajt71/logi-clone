@@ -423,3 +423,4 @@
 490|Korostus
 491|Laser
 492|Näytä pitämällä painiketta pohjassa.
+493|Ei saatavilla tässä järjestelmässä

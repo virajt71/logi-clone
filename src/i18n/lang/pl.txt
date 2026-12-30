@@ -423,3 +423,4 @@
 490|Podświetlenie
 491|Laser
 492|Przytrzymaj przycisk, aby pokazać.
+493|Niedostępne w tym systemie

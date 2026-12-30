@@ -423,3 +423,4 @@
 490|Sorot
 491|Laser
 492|Tahan tombol untuk menampilkannya.
+493|Tidak tersedia di sistem ini

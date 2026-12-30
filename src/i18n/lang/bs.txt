@@ -423,3 +423,4 @@
 490|Isticanje
 491|Laser
 492|Držite tipku za prikaz.
+493|Nije dostupno na ovom sistemu

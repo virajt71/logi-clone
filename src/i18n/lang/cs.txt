@@ -423,3 +423,4 @@
 490|Zvýraznění
 491|Laser
 492|Podržením tlačítka se efekt zobrazí.
+493|V tomto systému není dostupné

@@ -423,3 +423,4 @@
 490|Evidențiere
 491|Laser
 492|Țineți apăsat butonul pentru afișare.
+493|Indisponibil pe acest sistem

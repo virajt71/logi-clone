@@ -423,3 +423,4 @@
 490|Theksim
 491|Lazer
 492|Mbajeni shtypur butonin për ta shfaqur.
+493|Nuk ofrohet në këtë sistem

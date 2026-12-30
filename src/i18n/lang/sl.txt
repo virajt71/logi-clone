@@ -423,3 +423,4 @@
 490|Osvetlitev
 491|Laser
 492|Držite gumb za prikaz.
+493|V tem sistemu ni na voljo

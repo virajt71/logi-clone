@@ -467,3 +467,4 @@
 490|Highlight
 491|Laser
 492|Hold the button to show it.
+493|Not available on this system

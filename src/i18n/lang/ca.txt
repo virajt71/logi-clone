@@ -423,3 +423,4 @@
 490|Ressaltat
 491|Làser
 492|Manteniu premut el botó per mostrar-ho.
+493|No disponible en aquest sistema

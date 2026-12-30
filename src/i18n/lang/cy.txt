@@ -423,3 +423,4 @@
 490|Amlygu
 491|Laser
 492|Daliwch y botwm i'w ddangos.
+493|Ddim ar gael ar y system hon

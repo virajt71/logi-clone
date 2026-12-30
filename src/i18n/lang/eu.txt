@@ -423,3 +423,4 @@
 490|Nabarmendu
 491|Laserra
 492|Eduki sakatuta botoia erakusteko.
+493|Ez dago erabilgarri sistema honetan

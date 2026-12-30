@@ -423,3 +423,4 @@
 490|Làm nổi bật
 491|Laser
 492|Giữ nút để hiển thị.
+493|Không khả dụng trên hệ thống này

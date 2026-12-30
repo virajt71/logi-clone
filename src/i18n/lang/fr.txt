@@ -423,3 +423,4 @@
 490|Surbrillance
 491|Laser
 492|Maintenez le bouton pour l'afficher.
+493|Non disponible sur ce système

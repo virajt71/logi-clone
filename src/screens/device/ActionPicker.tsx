@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu } from '../../components/Menu';
 import { DIRECTIONS, GESTURE_ACTIONS, PRESETS, type Control } from '../../../shared/catalog/buttons';
 import { ringLink } from '../../../shared/ring/bridge';
@@ -29,15 +29,27 @@ export function PickerHeader({ title, onReset, onClose }: { title: string; onRes
   );
 }
 
+/** The actions that cannot be done on this system, as the app says. */
+function useUnavailable(): ReadonlySet<string> {
+  const [names, setNames] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    void window.deviceBridge?.unavailableActions?.().then((list) => setNames(new Set(list))).catch(() => {});
+  }, []);
+  return names;
+}
+
 /** Search, a few suggestions as tiles, and everything else on request. */
-export function ActionGrid({ suggested, all, selected, onPick, group = groupOf }:
-  { suggested: readonly string[]; all: readonly string[]; selected: string | null; onPick(a: string): void; group?(a: string): string }) {
+export function ActionGrid({ suggested, all, selected, onPick, group = groupOf, unavailable }:
+  { suggested: readonly string[]; all: readonly string[]; selected: string | null; onPick(a: string): void; group?(a: string): string;
+    unavailable?: ReadonlySet<string> }) {
   const [query, setQuery] = useState('');
   const [more, setMore] = useState(false);
   const q = query.trim().toLowerCase();
   const listed = q ? all.filter((a) => t(a).toLowerCase().includes(q)) : all;
+  const off = (a: string) => unavailable?.has(a) === true;
+  const why = (a: string) => (off(a) ? t('Not available on this system') : undefined);
   const row = (a: string) => (
-    <button key={a} className="action-row" aria-pressed={a === selected} onClick={() => onPick(a)}><ActionIcon name={a} />{t(a)}</button>
+    <button key={a} className="action-row" aria-pressed={a === selected} disabled={off(a)} title={why(a)} onClick={() => onPick(a)}><ActionIcon name={a} />{t(a)}</button>
   );
   return (
     <>
@@ -53,7 +65,7 @@ export function ActionGrid({ suggested, all, selected, onPick, group = groupOf }
       ) : (
         <div className="action-tiles">
           {suggested.map((a) => (
-            <button key={a} aria-pressed={a === selected} onClick={() => onPick(a)}><ActionIcon name={a} /><span>{t(a)}</span></button>
+            <button key={a} aria-pressed={a === selected} disabled={off(a)} title={why(a)} onClick={() => onPick(a)}><ActionIcon name={a} /><span>{t(a)}</span></button>
           ))}
         </div>
       )}
@@ -82,6 +94,9 @@ export function ActionPicker({ store, control, profile, onClose }:
   const { assign, assignmentOf } = store;
   const state = store.use();
   const current = assignmentOf(state, profile, control.id);
+  const unavailable = useUnavailable();
+  // A control's own action is done by the device, whatever we can do.
+  const off = new Set([...unavailable].filter((a) => a !== control.defaultAction));
   // Where the pointer effect cannot be drawn there is nothing to adjust.
   const detailedFor = (action: string) => action === 'Gestures' || action === 'Keyboard shortcut'
     || (action === SPOTLIGHT_ACTION && window.spotlightBridge?.supported() === true);
@@ -110,7 +125,7 @@ export function ActionPicker({ store, control, profile, onClose }:
     <>
       <PickerHeader title={t(control.name)} onReset={current.action === control.defaultAction ? undefined : reset} onClose={onClose} />
       {typeof view === 'number' ? (
-        <ActionGrid suggested={GESTURE_ACTIONS.slice(0, 6)} all={GESTURE_ACTIONS} selected={gestureActions(current)[view]!}
+        <ActionGrid suggested={GESTURE_ACTIONS.slice(0, 6)} all={GESTURE_ACTIONS} selected={gestureActions(current)[view]!} unavailable={off}
           onPick={(a) => {
             const custom = [...gestureActions(current)];
             custom[view] = a;
@@ -154,7 +169,8 @@ export function ActionPicker({ store, control, profile, onClose }:
         </>
       ) : (
         <>
-          <ActionGrid suggested={suggested} all={all} selected={current.action} onPick={pick} />
+          <ActionGrid suggested={suggested} all={all} selected={current.action} onPick={pick} unavailable={off} />
+          {off.has(current.action) && <p>{t('Not available on this system')}</p>}
           {current.action === 'Show Actions Ring' && (
             <button className="primary" onClick={() => {
               // Straight to the ring belonging to this button or key.

@@ -423,3 +423,4 @@
 490|Aibhsiú
 491|Léasar
 492|Coinnigh an cnaipe síos chun é a thaispeáint.
+493|Níl sé ar fáil ar an gcóras seo

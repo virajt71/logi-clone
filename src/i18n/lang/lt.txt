@@ -423,3 +423,4 @@
 490|Paryškinimas
 491|Lazeris
 492|Laikykite nuspaudę mygtuką, kad būtų rodoma.
+493|Šioje sistemoje neprieinama

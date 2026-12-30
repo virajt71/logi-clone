@@ -423,3 +423,4 @@
 490|Hervorheben
 491|Laser
 492|Zum Anzeigen die Taste halten.
+493|Auf diesem System nicht verfügbar

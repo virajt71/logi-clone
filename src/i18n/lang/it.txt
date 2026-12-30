@@ -423,3 +423,4 @@
 490|Evidenziazione
 491|Laser
 492|Tieni premuto il pulsante per mostrarlo.
+493|Non disponibile su questo sistema
