@@ -205,7 +205,7 @@ To report a security problem, contact the repository owner privately rather than
 | --- | --- |
 | No devices, or "Offline" | Replug the receiver; press a key or move the mouse. "On <computer>" means Flow moved it there |
 | Remaps stop working | Is the app still in the tray? On Windows, is Logi Options+ running? |
-| The other computer is not found | Both searching? Ports open? Same network? Run `systemctl is-active firewalld` |
+| The other computer is not found | Both searching? Ports open? Same network? Run `systemctl is-active firewalld`. **Try now** also tries the address the computer was last connected at |
 | "Press Add computer on the other computer" | Pairing needs both computers to be searching |
 | "Update Logi Clone on both" | The two run different pairing versions |
 | Pairing not recognised | Remove the computer on both sides and pair again |

@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import https from 'node:https';
+import { isIPv4 } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import type { TLSSocket } from 'node:tls';
 import WebSocket, { WebSocketServer } from 'ws';
@@ -73,6 +74,7 @@ const REASON_TEXT: Record<Reason, string> = {
   outdated: 'The other computer runs an older version. Update Logi Clone on both, then pair again.',
   'not-searching': 'Press Add computer on the other computer, then try again.'
 };
+const UNREACHABLE = 'Could not reach that computer. Check that it is awake, on this network and running Logi Clone.';
 const CLOSE_CODE: Record<Reason, number> = {
   'certificate-mismatch': 4003, 'pairing-declined': 4004, 'pairing-timeout': 4004, 'pairing-mismatch': 4006,
   timeout: 4005, busy: 4007, protocol: 4002, outdated: 4008, 'not-searching': 4009
@@ -94,6 +96,7 @@ interface Link {
   address?: string;
   /** Where we dialled it, host and port. */
   target?: string;
+  dialled?: { host: string; port: number };
   /** The second connection, for what is copied. */
   share?: WebSocket;
   mode?: 'known' | 'pair';
@@ -553,10 +556,31 @@ export class NetworkFlowEngine implements FlowEngine {
   }
 
   async connect(peerId: string): Promise<void> {
-    const s = this.sightings.get(peerId);
-    if (!s) throw new Error('That computer is not visible on the network right now.');
+    const seen = this.sightings.get(peerId);
     this.refused.delete(peerId);
-    await this.connectTo(s.address, s.port, peerId);
+    if (seen) return this.connectTo(seen.address, seen.port, peerId);
+    // Announcements can be lost on the way while the computer itself is still reachable.
+    const pin = this.pinned.get(peerId);
+    if (!pin?.address || !pin.port) throw new Error(UNREACHABLE);
+    try {
+      await this.connectTo(pin.address, pin.port, peerId);
+    } catch (e) {
+      const failure = e as Error & { code?: string };
+      throw failure.code || failure.message === REASON_TEXT.timeout ? new Error(UNREACHABLE) : failure;
+    }
+  }
+
+  /** Note where a paired computer is, for when it is not heard. */
+  private keepAddress(link: Link): void {
+    const id = link.peerId!;
+    const pin = this.pinned.get(id);
+    if (!pin) return;
+    // One that called in does not say which port it listens on.
+    const host = link.dialled?.host ?? link.address?.replace(/^::ffff:/, '');
+    const port = link.dialled?.port ?? this.sightings.get(id)?.port ?? pin.port ?? 47800;
+    if (!host || !isIPv4(host) || (pin.address === host && pin.port === port)) return;
+    this.pinned.set(id, { ...pin, address: host, port });
+    this.opts.store.savePinned([...this.pinned.values()]);
   }
 
   /** Open a session to host:port directly (also used by tests, bypassing discovery). */
@@ -587,6 +611,7 @@ export class NetworkFlowEngine implements FlowEngine {
     const link = this.addLink(ws, 'guest', raw);
     if (!link) throw new Error('The other computer did not present a certificate.');
     link.target = `${host}:${port}`;
+    link.dialled = { host, port };
     if (expected && expected.fp !== link.peerFp) {
       this.closeLink(link, 'certificate-mismatch');
       throw new Error(REASON_TEXT['certificate-mismatch']);
@@ -938,6 +963,7 @@ export class NetworkFlowEngine implements FlowEngine {
     link.settle?.resolve();
     link.settle = undefined;
     this.error = null;
+    this.keepAddress(link);
     this.sendMice(link);
     this.send(link, { t: 'screens', screens: this.screens });
     this.sendMonitors(link);

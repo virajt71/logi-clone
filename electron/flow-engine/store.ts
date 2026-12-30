@@ -7,6 +7,9 @@ export interface PinnedPeer {
   id: string;
   name: string;
   fp: string;
+  /** Where it was last connected, to try when it has not been heard. */
+  address?: string;
+  port?: number;
 }
 
 function isValidIdentity(value: unknown): value is Identity {

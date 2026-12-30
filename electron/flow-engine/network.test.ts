@@ -90,6 +90,28 @@ describe('NetworkFlowEngine pairing', () => {
     expect(a2.e.getSnapshot().peers[0].connected).toBe(true);
   });
 
+  it('reaches a paired computer that is not heard at its last address', async () => {
+    const a = await make('A');
+    const b = await make('B');
+    const port = await listen(b.e);
+    const first = a.e.connectTo('127.0.0.1', port);
+    await Promise.all([waitFor(a.e, (s) => !!s.pairing), waitFor(b.e, (s) => !!s.pairing)]);
+    a.e.confirmPairing(true);
+    b.e.confirmPairing(true);
+    await first;
+    expect(a.store.loadPinned()[0]).toMatchObject({ address: '127.0.0.1', port });
+    expect(b.store.loadPinned()[0].address).toBe('127.0.0.1');
+    a.e.dispose();
+    await waitFor(b.e, (s) => !s.peers.some((p) => p.connected), 8000);
+    const a2 = await make('A', a.store);
+    await a2.e.connect(b.e.identity.id);
+    expect(a2.e.getSnapshot().peers[0].connected).toBe(true);
+    a2.e.dispose();
+    b.e.dispose();
+    const a3 = await make('A', a.store);
+    await expect(a3.e.connect(b.e.identity.id)).rejects.toThrow(/Could not reach/);
+  });
+
   it('rejects a pinned peer whose certificate changed', async () => {
     const a = await make('A');
     const b = await make('B');

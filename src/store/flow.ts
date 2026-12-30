@@ -8,6 +8,8 @@ interface FlowStore {
   step: FlowStep;
   snapshot: FlowSnapshot;
   connectError: string | null;
+  /** The computer that error is about. */
+  failedPeer: string | null;
   /** Look for computers to add; also tries again after finding none. */
   search(): void;
   setEnabled(on: boolean): void;
@@ -23,20 +25,26 @@ interface FlowStore {
 
 const engine = createFlowClient();
 
-export const useFlow = create<FlowStore>((set) => {
+const connected = (snapshot: FlowSnapshot, id: string) => snapshot.peers.some((p) => p.id === id && p.connected);
+
+export const useFlow = create<FlowStore>((set, get) => {
   engine.subscribe((snapshot) =>
     set((s) => {
+      // What went wrong before is no news once that computer is connected.
+      if (s.failedPeer && connected(snapshot, s.failedPeer)) s = { ...s, connectError: null, failedPeer: null };
+      const next = { snapshot, connectError: s.connectError, failedPeer: s.failedPeer };
       // The engine drives searching -> not-found; the other steps are user navigation.
-      if (snapshot.state === 'not-found' && s.step === 'searching') return { snapshot, step: 'not-found' };
+      if (snapshot.state === 'not-found' && s.step === 'searching') return { ...next, step: 'not-found' };
       // Pairing ends the search by itself.
-      if (snapshot.state === 'idle' && s.step === 'searching') return { snapshot, step: 'welcome' };
-      return { snapshot };
+      if (snapshot.state === 'idle' && s.step === 'searching') return { ...next, step: 'welcome' };
+      return next;
     })
   );
   return {
     step: 'welcome',
     snapshot: engine.getSnapshot() ?? EMPTY_SNAPSHOT,
     connectError: null,
+    failedPeer: null,
     search: () => {
       set({ step: 'searching', connectError: null });
       engine.startDiscovery();
@@ -48,8 +56,13 @@ export const useFlow = create<FlowStore>((set) => {
       set({ step: 'welcome', connectError: null });
     },
     connectPeer: (id) => {
-      set({ connectError: null });
-      engine.connect(id).catch((e: Error) => set({ connectError: e.message }));
+      set({ connectError: null, failedPeer: null });
+      // Electron puts its own wording in front of what the engine said.
+      engine.connect(id).catch((e: Error) => {
+        // It may have found its own way through while this attempt was still waiting.
+        if (connected(get().snapshot, id)) return;
+        set({ connectError: e.message.replace(/^Error invoking remote method '[^']*': (Error: )?/, ''), failedPeer: id });
+      });
     },
     confirmPairing: (accept) => engine.confirmPairing(accept),
     forget: (id) => engine.forget(id),
