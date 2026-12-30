@@ -1,10 +1,10 @@
 plugins { id("com.android.application") }
 
 android {
-    namespace = "local.logiclone.app"
+    namespace = "local.tactile.app"
     compileSdk = 36
     defaultConfig {
-        applicationId = "local.logiclone.app"
+        applicationId = "local.tactile.app"
         minSdk = 31
         targetSdk = 36
         versionCode = 1

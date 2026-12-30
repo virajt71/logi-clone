@@ -11,5 +11,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "logi-clone-android"
+rootProject.name = "tactile-android"
 include(":core", ":app")

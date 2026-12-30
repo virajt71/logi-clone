@@ -1,4 +1,4 @@
-package local.logiclone.hidpp
+package local.tactile.hidpp
 
 /**
  * HID++ 2.0 as carried by Logitech's Bluetooth LE service: a long report without its report id and

@@ -1,4 +1,4 @@
-package local.logiclone.app
+package local.tactile.app
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -18,9 +18,9 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import java.util.concurrent.Executors
-import local.logiclone.hidpp.Device
-import local.logiclone.hidpp.REPROG_CONTROLS_V4
-import local.logiclone.hidpp.heldControls
+import local.tactile.hidpp.Device
+import local.tactile.hidpp.REPROG_CONTROLS_V4
+import local.tactile.hidpp.heldControls
 
 private const val CID_BACK = 0x0053
 private val HOST_KEYS = 0x00D1..0x00D3
@@ -167,6 +167,6 @@ class MainActivity : Activity() {
 
     private fun copyLog() {
         getSystemService(ClipboardManager::class.java)
-            .setPrimaryClip(ClipData.newPlainText("Logi probe log", ProbeLog.text))
+            .setPrimaryClip(ClipData.newPlainText("Tactile probe log", ProbeLog.text))
     }
 }

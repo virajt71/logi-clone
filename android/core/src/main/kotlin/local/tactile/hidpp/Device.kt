@@ -1,4 +1,4 @@
-package local.logiclone.hidpp
+package local.tactile.hidpp
 
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit

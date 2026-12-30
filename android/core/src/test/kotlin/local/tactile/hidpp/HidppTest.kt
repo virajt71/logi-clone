@@ -1,4 +1,4 @@
-package local.logiclone.hidpp
+package local.tactile.hidpp
 
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
