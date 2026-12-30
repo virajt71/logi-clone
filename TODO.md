@@ -18,7 +18,7 @@
 ## Before publishing
 
 - [ ] Say how to report security problems (a `SECURITY.md` with a private contact).
-- [ ] CI that runs `npm run check` on Linux and Windows.
+- [ ] See the CI workflow (`.github/workflows/ci.yml`) pass on Linux and Windows.
 
 ## Not started
 
