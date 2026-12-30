@@ -11,6 +11,8 @@ const STATUS_SW: u8 = 0x07;
 const AWAY: [u8; 3] = [0x04, 0x08, 0x09];
 /// A sleeping device drops a question or two; past this it is taken to be away.
 const PATIENCE: u8 = 3;
+/// This many in a row with nothing back at all, and the handle itself is taken to be no good.
+const STUCK: u8 = 6;
 
 /// "bolt", "unifying", "receiver" (another kind of receiver), "bluetooth" or "usb"; None when it cannot be told.
 pub fn connection(product: u16, bus: BusType, behind_receiver: bool) -> Option<&'static str> {
@@ -86,10 +88,16 @@ impl HidppClient {
             self.lost();
         }
         self.unanswered = self.unanswered.saturating_add(1);
+        self.silent = self.silent.saturating_add(1);
         let (feat, func) = self.status_question();
         if let Err(e) = self.tx(feat, func, STATUS_SW, &[0; 3]) {
             log::debug!("[HID++] could not ask {}: {e}", self.name);
         }
+    }
+
+    /// Whether nothing has come back for so long that the node is to be opened again.
+    pub fn stuck(&self) -> bool {
+        self.silent > STUCK
     }
 
     /// The device has spoken. True when it had been away.

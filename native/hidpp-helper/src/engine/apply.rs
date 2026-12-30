@@ -42,14 +42,13 @@ pub(super) fn evdev_code(button: &str) -> Option<u16> {
     }
 }
 
-/// Writes the configured settings to one device. With `old`, only what changed.
-pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Option<&Config>) {
-    let retrying = old.is_none() && client.retries > 0;
+/// Writes the configured settings to one device. With `old`, only what changed. True when something did not
+/// take, and is worth trying again.
+pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Option<&Config>) -> bool {
     // One that is asleep or on another computer refuses every write. All of it is written again when the
     // device is heard from, so nothing is lost by waiting for that.
     if !client.reachable() {
-        client.retries = 0;
-        return;
+        return false;
     }
     let mut failed = false;
     let mut report = |what: &str, result: anyhow::Result<()>| {
@@ -102,10 +101,5 @@ pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Opt
             }
         }
     }
-    // A device that was waking up may miss a write; try again shortly, a few times.
-    client.retries = match (failed, retrying) {
-        (false, _) => 0,
-        (true, false) => 3,
-        (true, true) => client.retries - 1,
-    };
+    failed
 }

@@ -120,8 +120,10 @@ pub struct HidppClient {
     pub(crate) last_error: AtomicU8,
     /// Status questions sent since the last answer.
     pub(crate) unanswered: u8,
-    /// How many more times to try writing the settings, after a write that failed.
-    pub retries: u8,
+    /// Status questions sent since anything at all came from the device, a refusal included.
+    pub(crate) silent: u8,
+    /// Something has come from it since it was opened.
+    pub(crate) heard_since_open: bool,
     /// Reports received while waiting for a synchronous reply, replayed by `poll_events`.
     pub(crate) pending_reports: Mutex<VecDeque<Vec<u8>>>,
 }
@@ -180,7 +182,8 @@ impl HidppClient {
             link: link::Link::default(),
             unanswered: 0,
             last_error: AtomicU8::new(0),
-            retries: 0,
+            silent: 0,
+            heard_since_open: false,
             pending_reports: Mutex::new(VecDeque::new()),
         }
     }
@@ -297,6 +300,9 @@ impl HidppClient {
         if raw.len() < 5 || (raw[0] != SHORT_ID && raw[0] != LONG_ID) || raw[1] != self.dev_idx {
             return events;
         }
+        // Even a refusal shows that the node still carries this slot.
+        self.silent = 0;
+        self.heard_since_open = true;
         if let Some(reply) = self.status_reply(raw) {
             return reply;
         }

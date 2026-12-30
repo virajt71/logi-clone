@@ -1,13 +1,13 @@
 //! One thread per device. It owns the device's handle, so a slow or sleeping device holds up only itself.
 
 use super::apply::write_settings;
+use super::retry::Retry;
 use super::*;
 use std::sync::mpsc::{Receiver as Inbox, RecvTimeoutError};
 
 /// How long a worker rests with a device whose reports wake it, and with one that cannot be watched.
 const WATCHED: Duration = Duration::from_millis(100);
 const UNWATCHED: Duration = Duration::from_millis(8);
-const RETRY_EVERY: Duration = Duration::from_secs(3);
 const WATCH_AGAIN: Duration = Duration::from_secs(2);
 
 /// What a worker is asked to do. A `serial` of 0 wants no answer.
@@ -45,6 +45,8 @@ pub enum FromDevice {
     },
     /// The node has gone.
     Closed,
+    /// Nothing comes through the handle any more. The thread has left it.
+    Stuck,
 }
 
 /// What the engine needs to know of a device without asking it.
@@ -57,6 +59,10 @@ pub struct DeviceState {
     pub has_smart_shift: bool,
     pub has_backlight: bool,
     pub can_disable_keys: bool,
+    /// Something has come from the device since it was opened.
+    pub answering: bool,
+    /// A setting could not be written, after every retry.
+    pub failing: bool,
 }
 
 impl DeviceState {
@@ -78,6 +84,8 @@ impl DeviceState {
             has_smart_shift: client.has_smart_shift(),
             has_backlight: client.has_backlight(),
             can_disable_keys: client.disable_idx.is_some(),
+            answering: client.heard_since_open,
+            failing: false,
         }
     }
 
@@ -97,7 +105,8 @@ struct Worker {
     watch_tried: Option<Instant>,
     told: Option<DeviceState>,
     last_status: Instant,
-    last_retry: Instant,
+    retry: Retry,
+    retry_at: Option<Instant>,
     last_away_ask: Instant,
 }
 
@@ -121,7 +130,8 @@ pub(super) fn spawn(
         watch_tried: None,
         told: None,
         last_status: Instant::now(),
-        last_retry: Instant::now(),
+        retry: Retry::default(),
+        retry_at: None,
         last_away_ask: Instant::now(),
     };
     std::thread::Builder::new().name("device".into()).spawn(move || {
@@ -139,7 +149,8 @@ impl Worker {
     }
 
     fn publish(&mut self) {
-        let now = DeviceState::of(&self.client);
+        let mut now = DeviceState::of(&self.client);
+        now.failing = self.retry.gave_up();
         if self.told.as_ref() != Some(&now) {
             self.told = Some(now.clone());
             self.send(FromDevice::State(Box::new(now)));
@@ -176,7 +187,7 @@ impl Worker {
         self.publish();
         // One known from before has been shown first, and is only now asked how it is.
         let restored = std::mem::take(&mut self.client.restored);
-        write_settings(&mut self.client, &self.config, None);
+        self.write(None);
         if restored {
             self.client.ask_status();
             // The channels take a dozen requests and do not change by going away.
@@ -205,26 +216,44 @@ impl Worker {
                 self.send(FromDevice::Closed);
                 return;
             }
-            self.timers();
+            if !self.timers() {
+                return;
+            }
         }
     }
 
-    fn timers(&mut self) {
-        if self.last_retry.elapsed() >= RETRY_EVERY {
-            self.last_retry = Instant::now();
-            if self.client.retries > 0 {
-                write_settings(&mut self.client, &self.config, None);
-            }
+    /// Writes the settings, and notes when to try again if something did not take.
+    fn write(&mut self, old: Option<&Config>) {
+        let failed = write_settings(&mut self.client, &self.config, old);
+        self.retry_at = if failed { self.retry.next().map(|wait| Instant::now() + wait) } else { None };
+        if !failed && self.client.reachable() {
+            self.retry = Retry::default();
+        }
+    }
+
+    /// False when the worker is to leave.
+    fn timers(&mut self) -> bool {
+        if self.retry_at.is_some_and(|at| Instant::now() >= at) {
+            self.write(None);
         }
         if self.last_status.elapsed() >= STATUS_EVERY {
             self.last_status = Instant::now();
             self.client.ask_status();
+            if self.client.stuck() {
+                log::warn!("[engine] {} no longer answers; opening it again", self.client.name);
+                // Nothing written now would arrive.
+                self.client.forget_diversions();
+                self.client.device = None;
+                self.send(FromDevice::Stuck);
+                return false;
+            }
         }
         // One that is still listed while away answers as soon as it is back.
         if cfg!(windows) && !self.client.online && self.last_away_ask.elapsed() >= AWAY_EVERY {
             self.last_away_ask = Instant::now();
             self.client.ask_status();
         }
+        true
     }
 
     fn on_event(&mut self, event: HidppEvent) {
@@ -232,7 +261,8 @@ impl Worker {
             HidppEvent::Reconnected => {
                 // The device has forgotten them, so they must be written again.
                 self.client.forget_diversions();
-                write_settings(&mut self.client, &self.config, None);
+                self.retry = Retry::default();
+                self.write(None);
                 self.client.refresh_keyboard();
                 // Its battery was dropped when it went.
                 self.client.ask_status();
@@ -271,8 +301,8 @@ impl Worker {
         }
         if let Some(new) = config {
             let old = std::mem::replace(&mut self.config, new);
-            self.client.retries = 0;
-            write_settings(&mut self.client, &self.config, Some(&old));
+            self.retry = Retry::default();
+            self.write(Some(&old));
         }
         if !backlight.is_empty() {
             let result = self.write_backlight(&patch);

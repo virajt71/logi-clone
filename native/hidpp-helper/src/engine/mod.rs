@@ -26,6 +26,7 @@ mod dispatch;
 mod hooks;
 mod report;
 mod requests;
+mod retry;
 mod scan;
 mod worker;
 
@@ -34,6 +35,7 @@ pub use apply::{key_rules_for, rules_for};
 use dispatch::*;
 pub use report::DeviceReport;
 use requests::{Switching, Waiting};
+use retry::Reopen;
 pub use scan::probe;
 use scan::*;
 pub use worker::FromDevice;
@@ -226,8 +228,15 @@ impl Engine {
         // A known device sees to itself; one that was away when last scanned is looked for at once.
         for listener in &self.listeners {
             for slot in listener.come_back() {
-                if !self.devices.iter().any(|d| d.state.path == listener.path && d.state.dev_idx == slot) {
-                    self.scan_wanted = true;
+                let known = self.devices.iter_mut().find(|d| d.state.path == listener.path && d.state.dev_idx == slot);
+                match known {
+                    None => self.scan_wanted = true,
+                    Some(device) => {
+                        if let Some(reopen) = &mut device.stuck {
+                            reopen.hurry(Instant::now());
+                            self.scan_wanted = true;
+                        }
+                    }
                 }
             }
         }
@@ -240,7 +249,8 @@ impl Engine {
         let away = cfg!(windows) && self.device_away();
         if !self.scanning && scan_due(self.started.elapsed(), since(self.last_scan), since(self.scan_ended), away) {
             self.last_scan = Some(Instant::now());
-            self.scanning = self.scanner.send(self.open_slots()).is_ok();
+            let open = self.open_slots();
+            self.scanning = self.scanner.send(open).is_ok();
         }
         self.flush_due_releases();
         if self.last_hooks.is_none_or(|t| t.elapsed() >= Duration::from_secs(2)) {
@@ -258,6 +268,10 @@ struct Handle {
     key: u64,
     tell: Sender<Command>,
     state: DeviceState,
+    /// Set once its thread has left a handle that answered nothing: when to open the node again.
+    stuck: Option<Reopen>,
+    /// The wait carried over from the handle before, until this one hears something.
+    reopen: Option<Reopen>,
 }
 
 impl Drop for Engine {
@@ -289,5 +303,7 @@ mod tests;
 /// Needs /dev/uinput: `cargo test -- --ignored --test-threads=1`.
 #[cfg(all(test, target_os = "linux"))]
 mod live;
+#[cfg(test)]
+mod retry_tests;
 #[cfg(test)]
 mod worker_tests;

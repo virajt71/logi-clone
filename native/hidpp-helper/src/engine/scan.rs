@@ -122,12 +122,15 @@ impl Engine {
     /// Takes in what a scan found. Devices are matched by unit id (or node+slot if unread), as one can be reached through two nodes.
     pub fn add(&mut self, client: HidppClient) {
         let state = DeviceState::of(&client);
+        let mut reopen = None;
         if let Some(i) = self.devices.iter().position(|d| same_device(&d.state, &state)) {
             if self.devices[i].state.report.online {
                 return;
             }
             // It has come back another way, by Bluetooth, say, while its receiver still lists it.
             let old = self.devices.remove(i);
+            // One that was stuck keeps its growing wait until the new handle hears something.
+            reopen = old.stuck;
             let _ = old.tell.send(Command::Abandon);
             self.give_up_on(old.key);
         }
@@ -146,7 +149,7 @@ impl Engine {
         let key = self.next_key;
         crate::timing::mark(format_args!("ready: {}", client.name));
         match worker::spawn(key, client, self.config.clone(), self.events.clone(), done) {
-            Ok(tell) => self.devices.push(Handle { key, tell, state }),
+            Ok(tell) => self.devices.push(Handle { key, tell, state, stuck: None, reopen }),
             Err(e) => log::warn!("[engine] cannot start a thread for a device: {e}"),
         }
         self.last_hooks = None;
@@ -165,8 +168,16 @@ impl Engine {
         self.release_lost(had_mouse && !has_mouse, had_keyboard && !has_keyboard);
     }
 
-    pub(super) fn open_slots(&self) -> Open {
-        self.devices.iter().map(|d| (d.state.path.clone(), d.state.dev_idx)).collect()
+    /// The slots a scan is to leave alone: all but those due to be opened again.
+    pub(super) fn open_slots(&mut self) -> Open {
+        let now = Instant::now();
+        self.devices
+            .iter_mut()
+            .filter_map(|d| {
+                let again = d.stuck.as_mut().is_some_and(|reopen| reopen.due(now));
+                (!again).then(|| (d.state.path.clone(), d.state.dev_idx))
+            })
+            .collect()
     }
 
     pub fn scan_finished(&mut self) {

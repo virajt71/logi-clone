@@ -35,7 +35,7 @@ impl Engine {
     }
 
     fn keys_where(&self, wanted: impl Fn(&DeviceState) -> bool) -> Vec<u64> {
-        self.devices.iter().filter(|d| wanted(&d.state)).map(|d| d.key).collect()
+        self.devices.iter().filter(|d| d.stuck.is_none() && wanted(&d.state)).map(|d| d.key).collect()
     }
 
     pub(super) fn tell(&self, key: u64, command: Command) {
@@ -198,7 +198,8 @@ impl Engine {
         loop {
             let Some(switch) = self.switching.front_mut() else { return };
             let Some((unit, host)) = switch.moves.front().cloned() else { return self.end_switch(None) };
-            let Some(key) = self.devices.iter().find(|d| d.state.report.id == unit).map(|d| d.key) else {
+            let here = self.devices.iter().find(|d| d.stuck.is_none() && d.state.report.id == unit);
+            let Some(key) = here.map(|d| d.key) else {
                 switch.moves.pop_front();
                 continue;
             };

@@ -24,6 +24,9 @@ impl Engine {
                         self.last_hooks = None;
                     }
                     device.state = *state;
+                    if device.state.answering {
+                        device.reopen = None;
+                    }
                     if !device.state.report.id.is_empty() {
                         self.seen.insert(device.state.report.id.clone());
                     }
@@ -46,6 +49,21 @@ impl Engine {
                     }
                     self.forget(key);
                 }
+                false
+            }
+            FromDevice::Stuck => {
+                let had_mouse = self.devices.iter().any(|d| d.state.is_mouse() && d.stuck.is_none());
+                let had_keyboard = self.devices.iter().any(|d| !d.state.is_mouse() && d.stuck.is_none());
+                if let Some(device) = self.devices.iter_mut().find(|d| d.key == key) {
+                    device.stuck = Some(device.reopen.take().unwrap_or_else(|| Reopen::new(Instant::now())));
+                    // Kept in the list, as away, until it can be opened again.
+                    device.state.report.online = false;
+                    device.state.report.battery = None;
+                }
+                self.give_up_on(key);
+                let has_mouse = self.devices.iter().any(|d| d.state.is_mouse() && d.stuck.is_none());
+                let has_keyboard = self.devices.iter().any(|d| !d.state.is_mouse() && d.stuck.is_none());
+                self.release_lost(had_mouse && !has_mouse, had_keyboard && !has_keyboard);
                 false
             }
             FromDevice::Closed => {
