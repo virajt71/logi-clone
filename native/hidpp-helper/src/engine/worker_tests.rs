@@ -143,3 +143,16 @@ fn a_silent_device_does_not_block_shutdown() {
     drop(engine);
     assert!(began.elapsed() < Duration::from_millis(2600), "{:?}", began.elapsed());
 }
+
+#[test]
+fn a_stuck_device_whose_node_has_gone_is_taken_off_the_list() {
+    let (mut engine, _rx) = engine();
+    let (mut client, _fake) = mouse("m");
+    client.path = "/dev/logi-clone-no-such-node".into();
+    engine.add(client);
+    let key = engine.devices[0].key;
+    engine.on_device(key, FromDevice::Stuck);
+    assert_eq!(engine.devices.len(), 1);
+    engine.drop_vanished();
+    assert!(engine.devices.is_empty());
+}

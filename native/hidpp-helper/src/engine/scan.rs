@@ -168,6 +168,23 @@ impl Engine {
         self.release_lost(had_mouse && !has_mouse, had_keyboard && !has_keyboard);
     }
 
+    /// A device given up on has no thread to notice its node going, so it is looked for here. Only Linux
+    /// names a node by a file.
+    pub(super) fn drop_vanished(&mut self) {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let gone: Vec<u64> = self
+            .devices
+            .iter()
+            .filter(|d| d.stuck.is_some() && !std::path::Path::new(&d.state.path).exists())
+            .map(|d| d.key)
+            .collect();
+        for key in gone {
+            self.forget(key);
+        }
+    }
+
     /// The slots a scan is to leave alone: all but those due to be opened again.
     pub(super) fn open_slots(&mut self) -> Open {
         let now = Instant::now();

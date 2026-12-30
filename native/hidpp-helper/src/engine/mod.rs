@@ -259,6 +259,7 @@ impl Engine {
         }
         self.flush_due_releases();
         if self.last_hooks.is_none_or(|t| t.elapsed() >= Duration::from_secs(2)) {
+            self.drop_vanished();
             self.manage_hooks();
             self.watch();
         }
