@@ -424,3 +424,4 @@
 491|Laser
 492|Näitamiseks hoidke nuppu all.
 493|Pole selles süsteemis saadaval
+494|Sulgege muu hiiretarkvara ja ühendage vastuvõtja uuesti.

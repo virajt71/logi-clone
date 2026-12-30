@@ -424,3 +424,4 @@
 491|Làser
 492|Manteniu premut el botó per mostrar-ho.
 493|No disponible en aquest sistema
+494|Tanqueu l'altre programari del ratolí i torneu a connectar el receptor.

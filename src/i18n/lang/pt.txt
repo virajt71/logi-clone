@@ -424,3 +424,4 @@
 491|Laser
 492|Segure o botão para mostrar.
 493|Não disponível neste sistema
+494|Feche outro software de mouse e reconecte o receptor.

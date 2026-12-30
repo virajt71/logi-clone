@@ -424,3 +424,4 @@
 491|Láser
 492|Manteña premido o botón para mostralo.
 493|Non dispoñible neste sistema
+494|Peche outro software do rato e volva conectar o receptor.

@@ -54,6 +54,8 @@ const POLL_WAIT: Duration = Duration::from_millis(8);
 pub struct Engine {
     scanner: Sender<Open>,
     scanning: bool,
+    /// The nodes the last scan saw.
+    listed: Option<HashSet<String>>,
     config: Arc<Config>,
     /// The devices found, each run by a thread of its own.
     devices: Vec<Handle>,
@@ -114,6 +116,7 @@ impl Engine {
         Ok(Engine {
             scanner: scanner(events.clone())?,
             scanning: false,
+            listed: None,
             config: Arc::default(),
             devices: Vec::new(),
             next_key: 0,

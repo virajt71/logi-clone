@@ -424,3 +424,4 @@
 491|Léasar
 492|Coinnigh an cnaipe síos chun é a thaispeáint.
 493|Níl sé ar fáil ar an gcóras seo
+494|Dún bogearraí luiche eile, ansin cuir an glacadóir isteach arís.

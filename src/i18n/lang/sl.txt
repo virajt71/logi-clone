@@ -424,3 +424,4 @@
 491|Laser
 492|Držite gumb za prikaz.
 493|V tem sistemu ni na voljo
+494|Zaprite drugo programsko opremo za miško in znova priključite sprejemnik.

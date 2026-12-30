@@ -424,3 +424,4 @@
 491|Laser
 492|Maintenez le bouton pour l'afficher.
 493|Non disponible sur ce système
+494|Fermez les autres logiciels de souris, puis rebranchez le récepteur.

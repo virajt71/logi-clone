@@ -1,6 +1,6 @@
 /** What the parts of the network Flow engine share. */
 import WebSocket from 'ws';
-import { type Switched } from '../../shared/flow/types';
+import { type FlowDevice, type Switched } from '../../shared/flow/types';
 import { type Point } from '../../shared/flow/layout';
 import { type FlowStore } from './store';
 import { type Arranger } from './arranger';
@@ -98,6 +98,8 @@ export interface Link {
   caps?: string[];
   /** The host that computer is, by mouse, as it says. */
   mice?: Map<string, number>;
+  /** The devices it has now, by unit id, if it says. */
+  has?: Map<string, FlowDevice['kind']>;
   /** Its monitors, if it lets them be moved from here. */
   monitors?: Monitor[];
   /** Waiting for it to say it has moved them. */
@@ -131,7 +133,7 @@ export const DEFAULT_CONNECT_TIMEOUT_MS = 10_000;
 /** How long to wait before dialling a paired computer again. */
 export const REDIAL_MS = 5000;
 /** What this version can do, told to the other computer. */
-export const CAPS = ['keyboard', 'arrange'];
+export const CAPS = ['keyboard', 'arrange', 'here'];
 /** Where on the same port the second connection goes. */
 export const SHARE_PATH = '/share';
 export const KEEP_MS = 15_000;

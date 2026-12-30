@@ -424,3 +424,4 @@
 491|Laser
 492|Țineți apăsat butonul pentru afișare.
 493|Indisponibil pe acest sistem
+494|Închideți alte programe pentru mouse, apoi reconectați receptorul.

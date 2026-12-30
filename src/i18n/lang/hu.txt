@@ -424,3 +424,4 @@
 491|Lézer
 492|A megjelenítéshez tartsa lenyomva a gombot.
 493|Ezen a rendszeren nem érhető el
+494|Zárja be a többi egérszoftvert, majd csatlakoztassa újra a vevőt.

@@ -158,3 +158,24 @@ fn a_stuck_device_whose_node_has_gone_is_taken_off_the_list() {
     engine.drop_vanished();
     assert!(engine.devices.is_empty());
 }
+
+/// Elsewhere a node is not a file: it has gone when a scan no longer lists it.
+#[cfg(not(target_os = "linux"))]
+#[test]
+fn a_stuck_device_that_is_no_longer_listed_is_taken_off_the_list() {
+    let (mut engine, _rx) = engine();
+    let (client, _fake) = mouse("m");
+    let path = client.path.clone();
+    engine.add(client);
+    let key = engine.devices[0].key;
+    engine.on_device(key, FromDevice::Stuck);
+    // Nothing has been listed yet, then the node is still there, then the listing fails.
+    for listed in [None, Some(HashSet::from([path])), None] {
+        engine.scan_finished(listed);
+        engine.drop_vanished();
+        assert_eq!(engine.devices.len(), 1);
+    }
+    engine.scan_finished(Some(HashSet::new()));
+    engine.drop_vanished();
+    assert!(engine.devices.is_empty());
+}

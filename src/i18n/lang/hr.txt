@@ -424,3 +424,4 @@
 491|Laser
 492|Držite gumb za prikaz.
 493|Nije dostupno na ovom sustavu
+494|Zatvorite drugi softver za miša, zatim ponovno priključite prijamnik.

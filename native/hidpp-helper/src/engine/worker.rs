@@ -187,6 +187,11 @@ impl Worker {
         self.publish();
         // One known from before has been shown first, and is only now asked how it is.
         let restored = std::mem::take(&mut self.client.restored);
+        if restored {
+            // The charge is what is waited for on screen, so it is read ahead of everything else.
+            self.client.battery = self.client.read_battery();
+            self.publish();
+        }
         self.write(None);
         if restored {
             self.client.ask_status();

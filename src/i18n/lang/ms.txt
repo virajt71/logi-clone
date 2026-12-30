@@ -424,3 +424,4 @@
 491|Laser
 492|Tahan butang untuk memaparkannya.
 493|Tidak tersedia pada sistem ini
+494|Tutup perisian tetikus lain, kemudian pasang semula penerima.

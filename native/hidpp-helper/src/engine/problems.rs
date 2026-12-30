@@ -21,7 +21,11 @@ impl Engine {
     pub fn problems(&self) -> Vec<Problem> {
         let mut now = Vec::new();
         if self.no_output {
-            let message = "Remapping is off: the virtual input device cannot be made. Check the udev rule.";
+            let message = if cfg!(windows) {
+                "Remapping is off: the virtual input device cannot be made."
+            } else {
+                "Remapping is off: the virtual input device cannot be made. Check the udev rule."
+            };
             now.push(problem("uinput".into(), "input", message.into()));
         }
         if self.refused.values().any(|since| since.elapsed() >= REFUSED_FOR) {
@@ -29,7 +33,11 @@ impl Engine {
             now.push(problem("grab".into(), "input", message.into()));
         }
         for receiver in self.receivers.iter().flatten().filter(|r| !r.accessible) {
-            let message = "A receiver cannot be opened. Check the udev rule and plug it in again.";
+            let message = if cfg!(windows) {
+                "A receiver cannot be opened. Close other mouse software and plug it in again."
+            } else {
+                "A receiver cannot be opened. Check the udev rule and plug it in again."
+            };
             now.push(problem(format!("receiver:{}", receiver.id), "devices", message.into()));
         }
         for device in &self.devices {

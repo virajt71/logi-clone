@@ -8,9 +8,15 @@ export abstract class FlowHandoff extends FlowArrangement {
   setDevices(devices: FlowDevice[]): void {
     // Only a return counts: a device just sent still reads as here until its link drops.
     for (const d of devices) {
-      if (d.online && this.devices.some((o) => o.id === d.id && !o.online)) this.away.delete(d.id);
+      // Windows takes a Bluetooth device off the list while it is away, so being listed again counts too.
+      if (d.online && !this.devices.some((o) => o.id === d.id && o.online)) this.away.delete(d.id);
     }
+    const had = this.onlineHere();
     this.devices = devices.map((d) => ({ ...d, channelNames: d.channelNames ?? this.devices.find((o) => o.id === d.id)?.channelNames }));
+    // One that has gone from here may be on a computer that has said it has it.
+    for (const l of this.links) this.markAway(l);
+    // Told before anything waiting on these devices answers, so the other computer is not behind.
+    if (JSON.stringify(had) !== JSON.stringify(this.onlineHere())) for (const l of this.links) this.sendHere(l);
     let changed = false;
     for (const d of devices) {
       if (this.channels[d.id] !== d.host) {
@@ -41,6 +47,8 @@ export abstract class FlowHandoff extends FlowArrangement {
     // The keyboard first: if it refuses, the mouse has not moved and the two stay together.
     const moves = [{ unit: mouse.id, host }];
     if (keyboard && theirs !== undefined) moves.unshift({ unit: keyboard.id, host: theirs });
+    // As listed now: the keyboard may be off the list by the time the mouse has been sent.
+    const listed = this.devices;
     const { error, moved } = await this.opts.switchHosts(moves);
     if (!moved.includes(mouse.id)) {
       if (!keyboard || !moved.includes(keyboard.id)) return error ?? 'The mouse did not switch.';
@@ -48,8 +56,8 @@ export abstract class FlowHandoff extends FlowArrangement {
       this.send(link, { t: 'return', units: [keyboard.id] });
       return `${error ?? 'The mouse did not switch'}. The keyboard is being sent back; if it does not come, press its Easy-Switch key.`;
     }
-    for (const d of this.devices) {
-      if (moved.includes(d.id)) this.away.set(d.id, { kind: d.kind, name: link.peerName ?? '' });
+    for (const d of listed) {
+      if (moved.includes(d.id)) this.away.set(d.id, { kind: d.kind, name: link.peerName ?? '', peer: link.peerId! });
     }
     this.publish();
     // Only a version that can answer is asked whether they arrived.
@@ -84,10 +92,13 @@ export abstract class FlowHandoff extends FlowArrangement {
     if (!awaiting) return;
     clearTimeout(awaiting.late);
     link.awaiting = undefined;
-    // What did not get there is not known to be there.
-    for (const unit of awaiting.units) if (!units.includes(unit)) this.away.delete(unit);
+    const missing = awaiting.units.filter((unit) => !units.includes(unit)).flatMap((unit) => {
+      const kind = this.away.get(unit)?.kind ?? this.devices.find((d) => d.id === unit)?.kind;
+      // What did not get there is not known to be there.
+      this.away.delete(unit);
+      return kind ? [kind] : [];
+    });
     this.publish();
-    const missing = this.devices.filter((d) => awaiting.units.includes(d.id) && !units.includes(d.id)).map((d) => d.kind);
     if (missing.length) {
       this.report(`The ${missing.join(' and ')} did not arrive on ${link.peerName}. Press its Easy-Switch button.`);
     }
@@ -187,6 +198,31 @@ export abstract class FlowHandoff extends FlowArrangement {
   protected keyboardFor(link: Link): FlowDevice | undefined {
     const all = this.devices.filter((d) => d.kind === 'keyboard');
     return all.find((k) => link.mice?.has(k.id)) ?? all[0];
+  }
+
+  private onlineHere(): { id: string; kind: FlowDevice['kind'] }[] {
+    return this.devices.filter((d) => d.online).map(({ id, kind }) => ({ id, kind })).sort((a, b) => a.id.localeCompare(b.id));
+  }
+
+  /** Tells a computer which devices are here, if it is one that listens. */
+  protected sendHere(link: Link): void {
+    if (link.connected && link.caps?.includes('here')) this.send(link, { t: 'here', devices: this.onlineHere().slice(0, 8) });
+  }
+
+  /** What that computer has now. A device it had and has no more is no longer known to be there. */
+  protected onHere(link: Link, has: Map<string, FlowDevice['kind']>): void {
+    for (const id of link.has?.keys() ?? []) {
+      if (!has.has(id) && this.away.get(id)?.peer === link.peerId) this.away.delete(id);
+    }
+    link.has = has;
+    this.markAway(link);
+    this.publish();
+  }
+
+  private markAway(link: Link): void {
+    for (const [id, kind] of link.has ?? []) {
+      if (!this.devices.some((d) => d.id === id && d.online)) this.away.set(id, { kind, name: link.peerName ?? '', peer: link.peerId! });
+    }
   }
 
   protected sendMice(link: Link): void {

@@ -424,3 +424,4 @@
 491|Laser
 492|Podržením tlačítka se efekt zobrazí.
 493|V tomto systému není dostupné
+494|Zavřete jiný software pro myš a znovu připojte přijímač.

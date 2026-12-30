@@ -424,3 +424,4 @@
 491|Laser
 492|Hold inne knappen for å vise den.
 493|Ikke tilgjengelig på dette systemet
+494|Lukk annen museprogramvare, og sett inn mottakeren på nytt.

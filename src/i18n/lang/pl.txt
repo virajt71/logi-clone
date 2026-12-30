@@ -424,3 +424,4 @@
 491|Laser
 492|Przytrzymaj przycisk, aby pokazać.
 493|Niedostępne w tym systemie
+494|Zamknij inne programy do myszy i podłącz odbiornik ponownie.

@@ -117,10 +117,8 @@ $l = [System.Net.Sockets.TcpListener]::Create(47800); $l.Start()
 
 ## Known gaps to watch for
 
-- A device that has stopped answering and whose receiver is then unplugged may stay listed on Windows. Clearing it
-  from the list is done on Linux only.
-- The line for a receiver that cannot be opened mentions the udev rule, which does not exist on Windows. If you see it,
-  note it as a wording bug.
+- A device that has stopped answering is taken off the list once a scan no longer finds it. This is covered by a unit
+  test, but has not been tried with a real receiver being unplugged.
 
 ## Reporting a failure
 

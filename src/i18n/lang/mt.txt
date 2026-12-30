@@ -424,3 +424,4 @@
 491|Lejżer
 492|Żomm il-buttuna biex turih.
 493|Mhux disponibbli fuq din is-sistema
+494|Agħlaq softwer ieħor tal-maws, imbagħad erġa' qabbad ir-riċevitur.

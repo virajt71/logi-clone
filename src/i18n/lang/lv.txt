@@ -424,3 +424,4 @@
 491|Lāzers
 492|Turiet pogu, lai parādītu.
 493|Šajā sistēmā nav pieejams
+494|Aizveriet citu peles programmatūru un pievienojiet uztvērēju vēlreiz.

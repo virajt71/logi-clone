@@ -424,3 +424,4 @@
 491|Leysir
 492|Haltu hnappinum niðri til að sýna.
 493|Ekki í boði á þessu kerfi
+494|Lokaðu öðrum músarhugbúnaði og stingdu móttakaranum aftur í samband.

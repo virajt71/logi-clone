@@ -424,3 +424,4 @@
 491|Laser
 492|Tahan tombol untuk menampilkannya.
 493|Tidak tersedia di sistem ini
+494|Tutup perangkat lunak mouse lain, lalu pasang ulang penerima.

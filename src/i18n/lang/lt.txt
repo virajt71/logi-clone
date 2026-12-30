@@ -424,3 +424,4 @@
 491|Lazeris
 492|Laikykite nuspaudę mygtuką, kad būtų rodoma.
 493|Šioje sistemoje neprieinama
+494|Uždarykite kitą pelės programinę įrangą ir iš naujo prijunkite imtuvą.

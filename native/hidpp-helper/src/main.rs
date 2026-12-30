@@ -53,7 +53,7 @@ pub enum Message {
     /// What a device's thread says.
     Device(u64, Box<engine::FromDevice>),
     /// A scan has looked everywhere.
-    Scanned,
+    Scanned(Option<std::collections::HashSet<String>>),
     /// A receiver has sent something; the next turn of the loop reads it.
     Wake,
     /// The app has gone.
@@ -295,7 +295,7 @@ fn main() -> anyhow::Result<()> {
                 Message::Rescan => engine.rescan_soon(),
                 Message::Refresh(hosts) => engine.refresh(hosts),
                 Message::Found(device) => engine.add(*device),
-                Message::Scanned => engine.scan_finished(),
+                Message::Scanned(listed) => engine.scan_finished(listed),
                 Message::Wake => engine.woken(),
                 Message::Quit => return Ok(()),
             }

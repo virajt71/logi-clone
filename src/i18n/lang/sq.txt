@@ -424,3 +424,4 @@
 491|Lazer
 492|Mbajeni shtypur butonin për ta shfaqur.
 493|Nuk ofrohet në këtë sistem
+494|Mbyllni softuerin tjetër të miut, pastaj lidheni sërish marrësin.

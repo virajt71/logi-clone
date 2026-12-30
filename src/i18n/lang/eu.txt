@@ -424,3 +424,4 @@
 491|Laserra
 492|Eduki sakatuta botoia erakusteko.
 493|Ez dago erabilgarri sistema honetan
+494|Itxi saguaren beste softwarea eta konektatu hargailua berriro.

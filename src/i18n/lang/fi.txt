@@ -424,3 +424,4 @@
 491|Laser
 492|Näytä pitämällä painiketta pohjassa.
 493|Ei saatavilla tässä järjestelmässä
+494|Sulje muut hiiriohjelmat ja liitä vastaanotin uudelleen.

@@ -424,3 +424,4 @@
 491|Laser
 492|Giữ nút để hiển thị.
 493|Không khả dụng trên hệ thống này
+494|Đóng phần mềm chuột khác, rồi cắm lại bộ thu.

@@ -51,8 +51,8 @@ export abstract class FlowBase {
 
   protected devices: FlowDevice[] = [];
 
-  /** Devices sent to another computer, by unit id. */
-  protected away = new Map<string, { kind: FlowDevice['kind']; name: string }>();
+  /** Devices that are on another computer, by unit id: as it says, or as last sent there. */
+  protected away = new Map<string, { kind: FlowDevice['kind']; name: string; peer: string }>();
 
   protected readonly watchers = new Set<() => void>();
 

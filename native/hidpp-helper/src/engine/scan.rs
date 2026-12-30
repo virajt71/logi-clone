@@ -3,14 +3,21 @@
 use super::*;
 
 /// Probes every node for devices that are not open yet, separate receivers at the same time, and
-/// hands each device over as it answers.
-pub(super) fn find(api: &mut hidapi::HidApi, open: &Open, known: &Known, found: impl Fn(HidppClient) + Sync) {
+/// hands each device over as it answers. Returns the nodes there are, or nothing if they cannot be listed.
+pub(super) fn find(
+    api: &mut hidapi::HidApi,
+    open: &Open,
+    known: &Known,
+    found: impl Fn(HidppClient) + Sync,
+) -> Option<HashSet<String>> {
     if let Err(e) = api.refresh_devices() {
         log::warn!("[engine] could not list devices: {e}");
-        return;
+        return None;
     }
     let mut interfaces: HashMap<String, Vec<hidapi::DeviceInfo>> = HashMap::new();
+    let mut listed = HashSet::new();
     for info in device::hidpp_nodes(api) {
+        listed.insert(info.path().to_string_lossy().into_owned());
         interfaces.entry(device::interface_of(&info)).or_default().push(info);
     }
     let found = &found;
@@ -43,6 +50,7 @@ pub(super) fn find(api: &mut hidapi::HidApi, open: &Open, known: &Known, found: 
             });
         }
     });
+    Some(listed)
 }
 
 /// Scanning can wait seconds on a sleeping device, so it has a thread of its own.
@@ -53,11 +61,11 @@ pub(super) fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
         let known = Known::default();
         for open in asked {
             crate::timing::mark("scan started");
-            find(&mut api, &open, &known, |client| {
+            let listed = find(&mut api, &open, &known, |client| {
                 let _ = events.send(Message::Found(Box::new(client)));
             });
             crate::timing::mark("scan finished");
-            if events.send(Message::Scanned).is_err() {
+            if events.send(Message::Scanned(listed)).is_err() {
                 break;
             }
         }
@@ -168,18 +176,19 @@ impl Engine {
         self.release_lost(had_mouse && !has_mouse, had_keyboard && !has_keyboard);
     }
 
-    /// A device given up on has no thread to notice its node going, so it is looked for here. Only Linux
-    /// names a node by a file.
+    /// A device given up on has no thread to notice its node going, so it is looked for here: Linux names a
+    /// node by a file, and elsewhere the last scan says which are left.
     pub(super) fn drop_vanished(&mut self) {
-        if !cfg!(target_os = "linux") {
-            return;
-        }
-        let gone: Vec<u64> = self
-            .devices
-            .iter()
-            .filter(|d| d.stuck.is_some() && !std::path::Path::new(&d.state.path).exists())
-            .map(|d| d.key)
-            .collect();
+        let listed = self.listed.as_ref();
+        let there = |path: &str| {
+            if cfg!(target_os = "linux") {
+                std::path::Path::new(path).exists()
+            } else {
+                listed.is_none_or(|nodes| nodes.contains(path))
+            }
+        };
+        let gone: Vec<u64> =
+            self.devices.iter().filter(|d| d.stuck.is_some() && !there(&d.state.path)).map(|d| d.key).collect();
         for key in gone {
             self.forget(key);
         }
@@ -197,7 +206,8 @@ impl Engine {
             .collect()
     }
 
-    pub fn scan_finished(&mut self) {
+    pub fn scan_finished(&mut self, listed: Option<HashSet<String>>) {
+        self.listed = listed;
         self.scanning = false;
         self.scan_ended = Some(Instant::now());
     }

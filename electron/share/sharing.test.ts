@@ -98,7 +98,12 @@ describe('sharing between two computers', () => {
     fs.writeFileSync(path.join(from, 'photos', 'big.bin'), Buffer.alloc(300_000, 3));
     fs.writeFileSync(path.join(from, 'photos', 'zero.txt'), '');
     fs.writeFileSync(path.join(from, 'note.txt'), 'note');
-    fs.symlinkSync('/etc/hostname', path.join(from, 'photos', 'link'));
+    try {
+      fs.symlinkSync('/etc/hostname', path.join(from, 'photos', 'link'));
+    } catch (e) {
+      // Windows lets only administrators and developer mode make links.
+      if (process.platform !== 'win32' || (e as NodeJS.ErrnoException).code !== 'EPERM') throw e;
+    }
     a.copy({ kind: 'files', paths: [path.join(from, 'photos'), path.join(from, 'note.txt')] });
     await new Promise((r) => setTimeout(r, 300));
     expect(b.written).toEqual([]);

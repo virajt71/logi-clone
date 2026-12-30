@@ -87,6 +87,13 @@ export abstract class FlowLinks extends FlowPairing {
         else this.arrived(link, units);
         break;
       }
+      case 'here':
+        if (link.connected && link.caps?.includes('here') && Array.isArray(msg.devices)) {
+          this.onHere(link, new Map(msg.devices.slice(0, 8).flatMap((d: { id?: unknown; kind?: unknown }) =>
+            typeof d?.id === 'string' && d.id.length <= 64 && (d.kind === 'mouse' || d.kind === 'keyboard')
+              ? [[d.id, d.kind] as const] : [])));
+        }
+        break;
       case 'mice':
         if (link.connected && Array.isArray(msg.mice)) {
           link.mice = new Map(msg.mice.slice(0, 8).flatMap((m: { id?: unknown; host?: unknown }) =>
@@ -155,6 +162,7 @@ export abstract class FlowLinks extends FlowPairing {
     this.error = null;
     this.keepAddress(link);
     this.sendMice(link);
+    this.sendHere(link);
     this.send(link, { t: 'screens', screens: this.screens });
     this.sendMonitors(link);
     this.sendLayout(link);
@@ -217,6 +225,10 @@ export abstract class FlowLinks extends FlowPairing {
     // It can no longer keep or undo; what it changed here goes back when the time is up.
     if (link.peerId && this.arranging?.owners.includes(link.peerId)) this.revertArrangement();
     this.links.delete(link);
+    // What a computer that says what it has no longer says cannot be known. An older one is taken at our word.
+    if (link.connected && link.caps?.includes('here')) {
+      for (const [id, a] of this.away) if (a.peer === link.peerId) this.away.delete(id);
+    }
     const relevant = Boolean(link.settle || link.connected || link.mode === 'pair' || link === this.pairingLink);
     this.clearPairingPrompt(link);
     // Only for a computer we dialled: a stranger calling in must not stop us from reaching the real one.

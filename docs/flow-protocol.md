@@ -41,6 +41,12 @@ After `ready`, and when it changes: `{t:"mice", mice:[{id, host}]}`, where `id` 
 Easy-Switch host (from 0) that the sender is for it. Sending the mouse is local: the computer that has it asks it to
 switch to the host the other one reported.
 
+## Devices
+`caps` includes `"here"`. After `ready`, and when it changes: `{t:"here", devices:[{id, kind}]}`, the devices online on
+the sender. The receiver shows one that is not online on its own side as being on the sender, and stops doing so when
+the sender no longer lists it or disconnects. Without `"here"`, a device sent there is shown there until it is seen
+again.
+
 ## Screens
 After `ready`, and when they change: `{t:"screens", screens:[{x, y, width, height, label}]}`, the sender's monitors in
 its own coordinates. `{t:"layout", x, y, at}` says where the receiver's desktop origin is in the sender's coordinates,
