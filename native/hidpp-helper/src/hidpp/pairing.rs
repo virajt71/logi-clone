@@ -1,6 +1,7 @@
 //! Pairing a mouse or keyboard with a Bolt or Unifying receiver: finding the receivers plugged in, and the
 //! HID++ 1.0 exchange that adds a device to one, following Solaar. The pairing runs on its own thread.
 
+use super::port::Port;
 use super::protocol::{LONG_ID, SHORT_ID};
 use super::receiver::*;
 use anyhow::{anyhow, bail, Result};
@@ -131,26 +132,6 @@ pub enum Progress {
         error: String,
     },
     Cancelled,
-}
-
-/// The raw node, apart from the device so that the exchange can be tested.
-pub trait Port {
-    fn write(&self, message: &[u8]) -> Result<()>;
-    /// The next report, or None when none came in time. An error means the receiver has gone.
-    fn read(&self, timeout_ms: i32) -> Result<Option<Vec<u8>>>;
-}
-
-impl Port for crate::transport::Device {
-    fn write(&self, message: &[u8]) -> Result<()> {
-        crate::transport::Device::write(self, message)?;
-        Ok(())
-    }
-
-    fn read(&self, timeout_ms: i32) -> Result<Option<Vec<u8>>> {
-        let mut buf = [0u8; 64];
-        let n = self.read_timeout(&mut buf, timeout_ms)?;
-        Ok((n > 0).then(|| buf[..n].to_vec()))
-    }
 }
 
 /// How long each part may take, from this end; the receiver has its own limit for waiting.

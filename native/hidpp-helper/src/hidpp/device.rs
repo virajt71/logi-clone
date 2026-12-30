@@ -185,7 +185,7 @@ pub fn open_node(
             continue;
         }
         let Ok(dev) = crate::transport::open(api, path) else { break };
-        let mut client = HidppClient::new(dev, dev_idx, info);
+        let mut client = HidppClient::new(crate::hidpp::port::open(dev), dev_idx, info);
         if let Some(known) = known.filter(|_| dev_idx == 0xFF) {
             match client.restore(known) {
                 Ok(true) => {
@@ -275,7 +275,7 @@ impl HidppClient {
     }
 
     /// Reads which features this slot has. False when nothing usable answers. Writes nothing.
-    fn probe(&mut self) -> Result<bool> {
+    pub(crate) fn probe(&mut self) -> Result<bool> {
         self.reprog_idx = self.find_feature_waking(FEAT_REPROG_V4)?;
         if self.reprog_idx.is_none() {
             return Ok(false);

@@ -5,14 +5,20 @@ pub mod keyboard;
 pub mod link;
 pub mod mouse;
 pub mod pairing;
+pub mod port;
 pub mod protocol;
 pub mod receiver;
 pub mod status;
 
+#[cfg(test)]
+pub mod fake;
+#[cfg(test)]
+mod port_tests;
+
 use anyhow::{anyhow, Result};
 use hidapi::DeviceInfo;
 
-use crate::transport::Device;
+use self::port::Port;
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::Mutex;
@@ -62,7 +68,7 @@ pub struct BatteryReading {
 }
 
 pub struct HidppClient {
-    pub(crate) device: Option<Device>,
+    pub(crate) device: Option<Box<dyn Port + Send>>,
     pub dev_idx: u8,
     pub(crate) reprog_idx: Option<u8>,
     pub(crate) dpi_idx: Option<u8>,
@@ -121,7 +127,18 @@ pub struct HidppClient {
 }
 
 impl HidppClient {
-    fn new(device: Device, dev_idx: u8, info: &DeviceInfo) -> Self {
+    fn new(device: Box<dyn Port + Send>, dev_idx: u8, info: &DeviceInfo) -> Self {
+        let mut client = Self::with_port(device, dev_idx);
+        client.receiver = Some(info.product_id()).filter(|pid| receiver::RECEIVERS.contains(pid));
+        client.connection = status::connection(info.product_id(), info.bus_type(), device::behind_a_receiver(info));
+        client.name = info.product_string().unwrap_or("Unknown").to_string();
+        client.path = info.path().to_string_lossy().to_string();
+        client.product_ids = vec![info.product_id()];
+        client
+    }
+
+    /// A device reached over `device`, with nothing known about it yet.
+    pub(crate) fn with_port(device: Box<dyn Port + Send>, dev_idx: u8) -> Self {
         HidppClient {
             device: Some(device),
             dev_idx,
@@ -152,12 +169,12 @@ impl HidppClient {
             held: Vec::new(),
             keyboard: None,
             restored: false,
-            receiver: Some(info.product_id()).filter(|pid| receiver::RECEIVERS.contains(pid)),
-            connection: status::connection(info.product_id(), info.bus_type(), device::behind_a_receiver(info)),
-            name: info.product_string().unwrap_or("Unknown").to_string(),
-            path: info.path().to_string_lossy().to_string(),
+            receiver: None,
+            connection: None,
+            name: "Unknown".to_string(),
+            path: String::new(),
             unit_id: String::new(),
-            product_ids: vec![info.product_id()],
+            product_ids: Vec::new(),
             battery: None,
             online: true,
             link: link::Link::default(),
