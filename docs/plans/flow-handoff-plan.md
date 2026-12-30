@@ -1,10 +1,10 @@
 # Cursor handoff between computers: design and feasibility plan
 
-Status: the manual "send mouse" step of phases 1 and 2 is written (branch `feature/flow`); it has not yet
-been tried between two computers. Edge handoff is written too. On KDE Wayland the pointer is read by a KWin
-script (over D-Bus, read with `dbus-monitor`) and placed with a uinput absolute device (both tried on this machine, which settles A6), in place of the
-InputCapture portal of section 6; Windows polls the pointer and uses `SetCursorPos`, not yet compiled or run.
-Other Wayland desktops have no edge handoff. Written 2026-12-28 on branch `feature/flow-plan`.
+**Status (2026-12-30): built and in use.** Pushing the pointer over a screen edge moves the mouse, and the keyboard with
+it, between Linux (KDE Plasma) and Windows. The separate "Move mouse" button of phases 1 and 2 was removed once the edge
+crossing worked. On KDE Wayland the pointer is read by a KWin script and placed with a uinput device, in place of the
+InputCapture portal of section 6; Windows polls the pointer and uses `SetCursorPos`. Other Wayland desktops have no edge
+handoff. The sections below are the design as written on 2026-12-28, before any of it was built.
 
 Goal: push the pointer across a chosen screen edge and have the **mouse itself** move to the other
 computer's Easy-Switch channel, with the pointer appearing at the matching edge there, and the same
@@ -120,7 +120,7 @@ write uses the resend-while-waking path (sending it twice is harmless).
 
 ### Reuse what exists
 
-`electron/flow-engine/` and `docs/flow-protocol.md` already provide UDP discovery (47801), mutual
+`electron/flow-engine/` and `docs/design/flow-protocol.md` already provide UDP discovery (47801), mutual
 TLS on 47800 with a certificate per computer, a 6-digit code both users confirm, pinned peers and a
 1 s ping. Keep it. Needed additions:
 

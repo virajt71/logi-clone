@@ -1,8 +1,7 @@
 # Flow protocol v1 (our own design)
 
-Shape follows the publicly documented TwinDesk architecture (UDP discovery on 47801, one mutual-TLS WebSocket per
-link on TCP 47800, JSON control messages, 1 s ping / 8 s timeout). **Not wire-compatible** with TwinDesk: its
-discovery, pairing and hello/welcome schemas are only in its GPL source, which this project deliberately does not read.
+UDP discovery on 47801, one mutual-TLS WebSocket per link on TCP 47800, JSON control messages, and a 1 s ping with an
+8 s timeout.
 
 ## Identity
 Each computer has a random `id` (uuid) and a self-signed certificate. Its fingerprint `fp` is the SHA-256 (hex) of the DER cert.

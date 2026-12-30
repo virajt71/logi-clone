@@ -50,6 +50,9 @@ it never does so by itself.
 
 ## Tried on hardware
 
+**2026-12-30:** the maintainer reports Windows 11 fully tested and working. The notes below are the record of the earlier,
+itemised runs; what they list as not tried has not been written up since.
+
 On Windows 11 with an MX Master 3 and an MX Mechanical, both over Bluetooth:
 
 - Read: battery, DPI, SmartShift, backlight, Easy-Switch names, disabled keys.

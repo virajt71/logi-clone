@@ -1,6 +1,7 @@
 # Flow sharing and display arrangement
 
-Branch `feature/flow-share`. Planned 2026-12-29. All four steps are built and done. Monitors have been moved on Linux and Windows.
+**Status (2026-12-30): built.** Planned 2026-12-29 on `feature/flow-share`; all four steps are done. Monitors have been
+moved on Linux and Windows.
 
 ## Decisions
 

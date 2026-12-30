@@ -2,7 +2,10 @@
 
 ## Try on real hardware
 
-- [ ] Windows: work through [docs/windows-test-plan.md](docs/windows-test-plan.md).
+On 2026-12-30 the maintainer reported Arch Linux with KDE Plasma and Windows 11 fully tested and working. The items
+below were not recorded one by one.
+
+- [ ] Windows: work through [docs/plans/windows-test-plan.md](docs/plans/windows-test-plan.md).
 - [ ] Linux: pair a device to a receiver under the narrowed udev rule.
 - [ ] Windows: check the installer's shortcuts and uninstalling.
 - [ ] Windows: thumb button, opening the ring from a mouse button, thumb wheel direction.

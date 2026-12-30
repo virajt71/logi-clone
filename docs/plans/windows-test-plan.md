@@ -1,7 +1,8 @@
-# Windows test plan: reliability and architecture update
+# Windows test plan
 
-Branch: `feature/reliability-plan`. CI runs type checks and unit tests on Windows, but **the built app has not been run
-on a real Windows computer**, and no device has been tried there. This plan is for that.
+**Status (2026-12-30): the maintainer reports Windows 11 fully tested and working.** The results below were not recorded
+one by one, so the boxes are left empty. Use this list to check again after a change, on `feature/reliability-plan` or
+later. CI runs the type checks and unit tests on Windows, but builds no installer and tries no device.
 
 ## 1. Before you start
 

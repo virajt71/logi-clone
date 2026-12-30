@@ -1,11 +1,16 @@
 # Flow v2: screen, pairing, keyboard follow and clipboard
 
-Status: written 2026-12-28 against `feature/flow` at `cbe9965`. Section 4 (keyboard follow) has since been
-built; it has automated tests only and has not moved a real keyboard through the app. Built differently from the
-plan: a held key stops the crossing at once (no 800 ms wait), there is no "don't cross" setting, and there is no
-test step in setup. The layout of section 2 and the Flow on/off switch are built too (without clipboard
-status or last-seen time). Everything else is still a plan.
-It builds on [flow-handoff-plan.md](flow-handoff-plan.md) and [flow-protocol.md](../flow-protocol.md).
+**Status (2026-12-30): mostly built.** Written 2026-12-28 against `feature/flow` at `cbe9965`.
+
+| Section | State |
+| --- | --- |
+| 2. Flow screen | Built, with the on/off switch; no last-seen time |
+| 3. Pairing and trust | Six-digit code on both sides, with protection against a machine in between |
+| 4. Keyboard follows the mouse | Built. A held key stops the crossing at once (no 800 ms wait) and there is no "don't cross" setting |
+| 5. Clipboard | Replaced by [flow-share-plan.md](flow-share-plan.md), which is built |
+| Test step in setup | Not built |
+
+It builds on [flow-handoff-plan.md](flow-handoff-plan.md) and [flow-protocol.md](../design/flow-protocol.md).
 
 ## 0. Summary
 
@@ -39,7 +44,7 @@ It builds on [flow-handoff-plan.md](flow-handoff-plan.md) and [flow-protocol.md]
 | Keyboard: ChangeHost present, 3 channels, currently channel 2 here | Verified, read-only, Bolt |
 | Keyboard: all three channels paired (two Bluetooth, one Bolt) | Verified, read-only (HostsInfo) |
 | Keyboard switched by software from Linux to Windows | Verified on hardware (one run, 2026-12-28) |
-| Keyboard Easy-Switch names readable on Windows over Bluetooth | Recorded in [windows.md](../windows.md) |
+| Keyboard Easy-Switch names readable on Windows over Bluetooth | Recorded in [windows.md](../design/windows.md) |
 
 ### 1.3 Findings
 

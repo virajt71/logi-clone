@@ -38,7 +38,7 @@ export function broadcastAddresses(interfaces = os.networkInterfaces()): string[
   return found.size ? [...found] : ['255.255.255.255'];
 }
 
-/** UDP beacons: announce ourselves and report others. Beacons are hints only (see docs/flow-protocol.md). */
+/** UDP beacons: announce ourselves and report others. Beacons are hints only (see docs/design/flow-protocol.md). */
 export class Discovery {
   private socket: dgram.Socket | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;

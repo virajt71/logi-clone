@@ -1,7 +1,8 @@
 # Spotlight Effects: plan
 
-Written 2026-12-30 on `feature/spotlight`, from `origin/main` at `45f1cc1`. Steps 1 to 4 are built for
-Windows, without Magnify; see section 8. Section 2 describes the project before that.
+**Status (2026-12-30): built for Windows and KDE Wayland, without Magnify.** Written on `feature/spotlight`, from
+`origin/main` at `45f1cc1`. Section 8 has the detail; section 2 describes the project before this work. Left to do:
+Magnify, X11 and other desktops.
 
 ## 1. What it is
 
@@ -119,7 +120,7 @@ minutes. While it shows, Flow does not hand the pointer to the other computer.
 | 4 | Settings panel, saving, translations, export/import | Changes apply to the next press and survive a restart |
 | 5 | Magnify | Picture is aligned at 100 % and 150 % scaling |
 | 6 | Double-click switching with two or three effects | Works on the real mouse without false switches |
-| 7 | Edge cases, docs (`windows.md`, `README.md`, `TODO.md`), installer | `npm run check` and the manual list below pass |
+| 7 | Edge cases, docs (`design/windows.md`, `README.md`, `TODO.md`), installer | `npm run check` and the manual list below pass |
 | 8 | Linux (KDE Wayland) as its own piece of work | Same manual list on the Arch machine |
 
 Steps 1 to 4 already give a usable feature.
