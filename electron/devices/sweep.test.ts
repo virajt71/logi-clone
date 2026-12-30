@@ -1,4 +1,5 @@
 /** Every action and shortcut the app can save must become something the helper understands. */
+import { spotlightSupported } from '../spotlight/support';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CONTROLS, PRESETS } from '../../shared/catalog/buttons';
@@ -17,7 +18,7 @@ const ids = (value: unknown): string[] =>
 
 /** No Linux equivalent yet: the control is left as it is. */
 const UNSUPPORTED = [
-  ...(process.platform === 'win32' ? [] : ['Spotlight Effects']), 'Notifications', 'Add desktop', 'Change pointer speed', 'Close desktop', 'Dictation', 'Input language',
+  ...(spotlightSupported() ? [] : ['Spotlight Effects']), 'Notifications', 'Add desktop', 'Change pointer speed', 'Close desktop', 'Dictation', 'Input language',
   'Open application', 'Open file', 'Open folder', 'Open web page', 'Set screen brightness'
 ];
 

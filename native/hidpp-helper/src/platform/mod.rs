@@ -4,7 +4,7 @@
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(target_os = "linux")]
-pub use linux::{hook, inject, transport, tray};
+pub use linux::{hook, inject, spotlight, transport, tray};
 
 #[cfg(windows)]
 mod windows;

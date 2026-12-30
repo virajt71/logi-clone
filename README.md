@@ -77,6 +77,7 @@ These need **KDE Plasma** on Linux:
 | --- | --- |
 | Per-application profiles | Not applied |
 | Actions Ring keyboard shortcut | Not available; buttons and keys still open the ring |
+| Spotlight Effects | X11 and other desktops: the button keeps its own function |
 | Flow by screen edge | Wayland: not available. X11: the pointer is polled |
 | Moving monitors | Shown, but cannot be moved |
 

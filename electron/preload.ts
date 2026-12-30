@@ -58,7 +58,8 @@ const CH = {
   shareTake: 'share:take',
   shareSnapshot: 'share:snapshot',
   spotlightShow: 'spotlight:show',
-  spotlightChange: 'spotlight:change'
+  spotlightChange: 'spotlight:change',
+  spotlightSupported: 'spotlight:supported'
 } as const;
 
 const bridge: FlowBridge = {
@@ -158,6 +159,7 @@ const share: ShareBridge = {
 contextBridge.exposeInMainWorld('shareBridge', share);
 
 const spotlight: SpotlightBridge = {
+  supported: () => ipcRenderer.sendSync(CH.spotlightSupported) === true,
   change: (settings) => ipcRenderer.send(CH.spotlightChange, settings),
   onShow: (listener) => subscribe<SpotlightFrame | null>(CH.spotlightShow, listener)
 };

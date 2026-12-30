@@ -1,6 +1,8 @@
 import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
 import { readSpotlight, SPOTLIGHT_ACTION, SPOTLIGHT_CHANNELS } from '../shared/spotlight';
 import { Spotlight } from './spotlight/overlay';
+import { spotlightSupported } from './spotlight/support';
+import { WaylandSpotlight } from './spotlight/wayland';
 import os from 'node:os';
 import path from 'node:path';
 import { FLOW_CHANNELS } from '../shared/flow/bridge';
@@ -153,6 +155,7 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight): 
   const apply = () => helper.apply(helperConfig(settingsFor(saved, front)));
   helper.onSpotlight = (down) => (down ? spotlight.press() : spotlight.release());
   // The settings as a whole arrive only once they come to rest; the effect on screen follows each change.
+  ipcMain.on(SPOTLIGHT_CHANNELS.supported, (e) => { e.returnValue = spotlightSupported(); });
   ipcMain.on(SPOTLIGHT_CHANNELS.change, (_e, settings: unknown) => spotlight.change(readSpotlight(settings)));
   let lastFocus: string[] = [];
   const onFocus = (ids: string[]) => {
@@ -472,7 +475,10 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
   const ring = setUpRing();
-  const spotlight = new Spotlight();
+  const helperFile = helperPath(app.getAppPath());
+  const spotlight = new Spotlight(process.platform === 'linux' && spotlightSupported() && helperFile
+    ? new WaylandSpotlight(helperFile, app.getPath('userData'))
+    : null);
   const { helper, reloadFocus } = setUpDevices(ring.open, spotlight);
   const onResume = () => {
     ring.reload();

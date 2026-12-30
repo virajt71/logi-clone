@@ -1,7 +1,7 @@
 /** The pointer effect shown while a button assigned to "Spotlight Effects" is held. See docs/spotlight-plan.md. */
 
 export const SPOTLIGHT_ACTION = 'Spotlight Effects';
-export const SPOTLIGHT_CHANNELS = { show: 'spotlight:show', change: 'spotlight:change' } as const;
+export const SPOTLIGHT_CHANNELS = { show: 'spotlight:show', change: 'spotlight:change', supported: 'spotlight:supported' } as const;
 
 export type SpotlightEffect = 'highlight' | 'laser';
 
@@ -44,6 +44,8 @@ export interface SpotlightFrame {
 }
 
 export interface SpotlightBridge {
+  /** Whether the effect can be drawn on this system, and so has settings to show. */
+  supported(): boolean;
   /** Tell the overlay of a changed setting at once, so that it shows while a slider is dragged. */
   change(settings: SpotlightSettings): void;
   /** null clears the window. Returns how to stop listening. */
