@@ -1,6 +1,6 @@
 pkgname=tactile
 pkgver=0.1.0
-pkgrel=80
+pkgrel=82
 pkgdesc="Configure Logitech MX devices and share them between computers"
 arch=('x86_64')
 url="file://$startdir"
@@ -15,8 +15,8 @@ optdepends=('wl-clipboard: copy and paste between computers' 'libkscreen: move a
 makedepends=('nodejs' 'npm' 'cargo')
 # !lto: makepkg's C flags would hand the Rust linker objects it cannot read.
 options=('!strip' '!debug' '!lto')
-source=('tactile' 'tactile.desktop')
-sha256sums=('SKIP' 'SKIP')
+source=('tactile' 'tactile.desktop' 'tactile-lens.desktop')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
 
 prepare() {
   # Build from a clean copy of the checkout, so its node_modules are left alone.
@@ -58,4 +58,5 @@ package() {
   install -Dm644 "$startdir/../69-tactile.rules" "$pkgdir/usr/lib/udev/rules.d/69-tactile.rules"
   install -Dm755 "$srcdir/tactile" "$pkgdir/usr/bin/tactile"
   install -Dm644 "$srcdir/tactile.desktop" "$pkgdir/usr/share/applications/tactile.desktop"
+  install -Dm644 "$srcdir/tactile-lens.desktop" "$pkgdir/usr/share/applications/tactile-lens.desktop"
 }
