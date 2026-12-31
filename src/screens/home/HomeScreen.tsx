@@ -33,15 +33,15 @@ export function HomeScreen() {
             aria-expanded={settings} onClick={() => setSettings(!settings)}>{Icons.gear}</button>
         </nav>
       </header>
-      {/* An ordinary wheel moves the row of cards sideways, as a thumb wheel does. */}
+      {/* An ordinary wheel moves the row of cards sideways, as a thumb wheel does: onwards, which is leftwards right to left. */}
       <ul className={`devices ${view}`} style={{ '--columns': Math.min(3, Math.max(1, shown.length)) } as React.CSSProperties}
-        onWheel={(e) => { if (view === 'cards' && !e.deltaX) e.currentTarget.scrollLeft += e.deltaY; }}>
+        onWheel={(e) => { if (view === 'cards' && !e.deltaX) e.currentTarget.scrollLeft += document.documentElement.dir === 'rtl' ? -e.deltaY : e.deltaY; }}>
         {shown.map((d) => (
           <li key={d.id} className={d.id}>
             <button className="device-card" aria-label={d.name} onClick={() => open({ screen: 'device', id: d.id })}>
               <span className="device-picture"><DeviceArt id={d.id} /></span>
               <span className="device-line">
-                <strong>{d.name}</strong>
+                <strong><bdi>{d.name}</bdi></strong>
                 <Badge device={d} />
               </span>
             </button>

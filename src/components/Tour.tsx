@@ -56,8 +56,10 @@ export function Tour() {
     if (index === null) return;
     const onKey = (e: KeyboardEvent) => {
       // The arrows stop at the finish panel, which offers its own choices.
-      if (e.key === 'ArrowRight' && index < tourSteps(useDeviceSettings.getState().removed).length - 1) nextTour();
-      else if (e.key === 'ArrowLeft') backTour();
+      // Right to left, onwards is to the left.
+      const rtl = document.documentElement.dir === 'rtl';
+      if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') && index < tourSteps(useDeviceSettings.getState().removed).length - 1) nextTour();
+      else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) backTour();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

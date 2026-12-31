@@ -468,3 +468,202 @@
 539|Zaženi v ozadju ob prijavi
 540|Povečevalo
 541|Povečava
+413|Preveri posodobitve
+414|Zaklep Caps/Num/Scroll
+415|Nizka raven baterije ({name}): {charge}
+416|Caps Lock vklopljen
+417|Caps Lock izklopljen
+418|Num Lock vklopljen
+419|Num Lock izklopljen
+420|Scroll Lock vklopljen
+421|Scroll Lock izklopljen
+422|Mikrofon izklopljen
+423|Mikrofon vklopljen
+424|Velikost obroča
+425|Privzete nastavitve obnovljene
+426|Za aplikacijo
+427|Uvozi iz datoteke
+428|Ime obroča
+429|Razporeditev tipkovnice
+430|Išči razporeditve
+431|Oblika tipkovnice
+432|Ameriška oblika
+433|Evropska oblika
+434|Varnostna kopija
+435|Shrani kopijo
+436|Obnovi iz kopije
+437|Obnovim varnostno kopijo?
+438|Vaše trenutne nastavitve bodo zamenjane.
+439|Obnovi
+440|Ta datoteka ni varnostna kopija.
+441|V računalniku {name}
+442|Videz
+443|Tema
+444|Barva poudarkov
+445|Pogled začetka
+446|Kartice
+447|Mreža
+448|Seznam
+449|Moje teme
+450|Ozadje
+451|Temna
+452|Mehka svetloba
+453|Barva
+454|Jakost
+455|Koda barve
+456|Ime teme
+542|Potrdilo tega računalnika se je spremenilo. Pozabite ga in znova seznanite le, če zaupate novi napravi.
+543|Seznanjanje je bilo zavrnjeno.
+544|Čas za seznanjanje je potekel.
+545|Drugi računalnik tega seznanjanja ne prepozna. Na obeh straneh pozabite ta računalnik in poskusite znova.
+546|Povezava z drugim računalnikom je potekla.
+547|Drugo seznanjanje že poteka.
+548|Drugi računalnik je poslal nekaj nepričakovanega.
+549|Drugi računalnik ima starejšo različico. Posodobite Tactile na obeh in ju znova seznanite.
+550|Na drugem računalniku pritisnite Dodaj računalnik in poskusite znova.
+551|Tega računalnika ni bilo mogoče doseči. Preverite, ali je buden, v tem omrežju in ali na njem teče Tactile.
+552|Iskanja ni bilo mogoče začeti: {reason}
+553|Seznanjenih računalnikov ni bilo mogoče poslušati: {reason}
+554|Flow ne more poslušati na vratih {port} ali {other}. Morda jih uporablja drug program.
+555|S tem računalnikom ste že povezani.
+556|Drugi računalnik ni predložil potrdila.
+557|Drugi računalnik je prekinil povezavo.
+558|Povezava je bila zaprta.
+559|Ta računalnik ni povezan.
+560|Tu ni miške, ki bi jo bilo mogoče preklopiti.
+561|Miško enkrat z njenim gumbom preklopite na ta računalnik, da bo njen kanal znan.
+562|Oba računalnika sporočata isti kanal.
+563|Preklapljanje ni na voljo.
+564|Miška ni preklopila.
+565|Miška ni preklopila
+566|{reason}. Tipkovnica se pošilja nazaj; če ne pride, pritisnite njeno tipko Easy-Switch.
+567|Tipkovnice ni bilo mogoče doseči, zato tipkanje ostane, kjer je.
+568|Miška ni prispela na {computer}. Pritisnite njen gumb Easy-Switch.
+569|Tipkovnica ni prispela na {computer}. Pritisnite njeno tipko Easy-Switch.
+570|Miška in tipkovnica nista prispeli na {computer}. Pritisnite gumb Easy-Switch.
+571|Tipkovnica in miška nista prispeli na {computer}. Pritisnite gumb Easy-Switch.
+572|Predaja že poteka.
+573|Ta računalnik ne more postaviti kazalca.
+574|Flow je izklopljen.
+575|Flow je v tistem računalniku izklopljen.
+576|Drugi računalnik ni odgovoril.
+577|Na vrsti čaka druga sprememba monitorjev.
+578|To namizno okolje ne dovoli premikanja monitorjev.
+579|Monitorji so se spremenili. Poglejte znova in poskusite ponovno.
+580|Te postavitve ni mogoče prebrati.
+581|Windows je zavrnil spremembo zaslona {screen} ({code})
+582|Windows ni uveljavil spremembe ({code})
+583|Shranjena datoteka Flow je bila poškodovana. Kopija je shranjena kot {file}.
+584|Shranjene datoteke Flow ni mogoče prebrati: {reason}
+585|Nastavitve naprav je shranila novejša različica in ostanejo, kakršne so. Posodobite aplikacijo.
+586|Nastavitve naprav so bile poškodovane. Kopija je shranjena kot {file}.
+587|Nastavitev naprav ni mogoče prebrati: {reason}
+588|Nastavitev naprav ni bilo mogoče ohraniti: {reason}
+589|Pomožni program za naprave se kar naprej ustavlja.
+590|Pomožni program za naprave se je ustavil
+591|Znova zgradite pomožni program za naprave: ne ujema se s to različico aplikacije.
+592|Sprejemnik ni odgovoril
+593|Miška ni odgovorila
+594|Naprave niso odgovorile
+595|Kazalca ni bilo mogoče postaviti
+596|Tipkovnica ni odgovorila
+597|Nobena naprava ni bila navedena
+598|Nobena miška ni bila navedena
+599|Noben sprejemnik ni bil naveden
+600|Nastavitev Bluetooth ni bilo mogoče odpreti
+601|V tem računalniku ni bilo najdenega upravitelja Bluetooth
+602|Upravitelja Bluetooth ni bilo mogoče zagnati
+603|V aplikaciji je šlo nekaj narobe. Če je katera funkcija nehala delovati, jo znova zaženite.
+604|Za skupno rabo je potrebna seja Wayland.
+605|Za skupno rabo kopiranega namestite wl-clipboard.
+606|PowerShell ni bil najden, zato kopirano ni v skupni rabi.
+607|KWin se ne odziva, zato so funkcije KDE začasno ustavljene.
+608|journalctl ni bil najden, zato so profili aplikacij izklopljeni.
+609|journalctl ni bil najden, zato je bližnjica za obroč izklopljena.
+610|dbus-monitor ni bil najden, zato kazalcu ni mogoče slediti.
+611|Sistemske bližnjice ni bilo mogoče nastaviti.
+612|odložišče tega ni sprejelo
+613|tam tega ni bilo mogoče zapisati
+614|nič več ni prispelo
+615|povezava je bila prekinjena
+616|skupna raba je tam izklopljena
+617|preveliko za odložišče
+618|preveč datotek
+619|datoteka je prispela poškodovana
+620|ni prispelo vse
+621|prispelo je več, kot je bilo navedeno
+622|neberljiv seznam
+623|na disku ni dovolj prostora
+624|imena „{name}“ ni mogoče uporabiti
+625|dve datoteki imata ime „{name}“
+626|„{path}“ se je med pošiljanjem spremenila
+627|Preslikava je izklopljena: navidezne vhodne naprave ni mogoče ustvariti.
+628|Preslikava je izklopljena: navidezne vhodne naprave ni mogoče ustvariti. Preverite pravilo udev.
+629|Naprave ni mogoče preslikati. Morda jo zaseda drug program.
+630|Sprejemnika ni mogoče odpreti. Zaprite drugo programsko opremo za miško in ga znova priključite.
+631|Sprejemnika ni mogoče odpreti. Preverite pravilo udev in ga znova priključite.
+632|Naprava {name} ni sprejela nastavitve.
+633|Naprava {name} se je nehala odzivati.
+634|Naprava ni več povezana
+635|Ni kazalca, ki bi ga premaknili
+636|Gumb miške je pritisnjen
+637|Tipka je pritisnjena
+638|Windows ni premaknil kazalca: {reason}
+639|Miška ni sprejela privzete hitrosti kazalca
+640|Miška ni sprejela privzetega kolesca
+641|Miška ni sprejela privzetih gumbov
+642|Miška ni sprejela privzetih nastavitev: hitrost kazalca, kolešček
+643|Miška ni sprejela privzetih nastavitev: hitrost kazalca, gumbi
+644|Miška ni sprejela privzetih nastavitev: kolešček, gumbi
+645|Miška ni sprejela privzetih nastavitev: hitrost kazalca, kolešček, gumbi
+646|Ta tipkovnica nima nadzora osvetlitve
+647|Tipkovnica ni odgovorila. Morda spi: pritisnite tipko na njej in poskusite znova
+648|Tipkovnica je zavrnila to nastavitev osvetlitve
+649|Tipkovnica ni vklopila ali izklopila osvetlitve
+650|Tipkovnica ni spremenila samodejne svetlosti osvetlitve
+651|Tipkovnica ni spremenila svetlosti osvetlitve
+652|Tipkovnica ni spremenila trajanja osvetlitve
+653|Tipkovnica ni spremenila varčevanja z baterijo pri osvetlitvi
+654|Tipkovnica ni spremenila učinka osvetlitve
+655|Ta tipkovnica ne more onemogočiti tipk
+656|Tipkovnica ni hotela onemogočiti teh tipk
+657|Tipkovnica ni spremenila, katere tipke so onemogočene
+658|Ta tipkovnica ne more zamenjati tipk F
+659|Tipkovnica ni hotela spremeniti tipk F
+660|Tipkovnica ni spremenila tipk F
+661|Ta tipkovnica ne more spremeniti razporeditve
+662|Tipkovnica ni hotela spremeniti razporeditve
+663|Tipkovnica ni spremenila razporeditve
+664|Ta naprava ne more preklapljati med računalniki
+665|Naprava ne more preklopiti na kanal {channel}
+666|Naprava ni povezana
+667|Naprava ni preklopila
+668|Naprava je zaprta
+669|Ta naprava ni seznanjena s sprejemnikom
+670|Sprejemnik te naprave ne navaja tam, kjer je bila najdena, zato ni bilo nič spremenjeno
+671|Sprejemnik je zavrnil razdružitev naprave (napaka {code})
+672|Sprejemnik napravo še vedno navaja
+673|Sprejemnik je pri preverjanju reže {slot} vrnil napako {code}
+674|Sprejemnik je zavrnil zahtevo (napaka {code})
+675|Sprejemnik je zavrnil zahtevo (napaka {code}). Morda nima prostega mesta
+676|Sprejemnik je zavrnil zahtevo ({code})
+677|Sprejemnik te naprave ne podpira
+678|Sprejemnik nima prostega mesta za še eno napravo
+679|Naprava se je ustavila sredi seznanjanja
+680|Sprejemnik je sporočil napako pri seznanjanju
+681|Sprejemnik ni ohranil seznanitve. Izklopite napravo in poskusite znova
+682|Sprejemnik ni mogel iskati naprav
+683|Naprava ni sprejela seznanitve. Preverite geslo za seznanitev
+684|Sprejemnik je bil odklopljen ali se je nehal odzivati
+685|Ta sprejemnik ni več priključen
+686|Sprejemnika ni mogoče odpreti. Preverite njegova dovoljenja
+687|Sistemska dejanja
+688|Odpri {name}
+689|Izhod
+690|Dodaj drugo aplikacijo
+691|Programi
+692|Vse datoteke
+693|Izvozi izbrani profil
+694|Izberite datoteko profila za uvoz
+695|Uporabi sistemsko razporeditev
+696|Išči jezike

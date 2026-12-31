@@ -13,6 +13,8 @@ import { RingPopup } from './screens/popup/RingPopup';
 import { SpotlightOverlay } from './screens/spotlight/SpotlightOverlay';
 import { keepRingsLinked } from './store/ringLinks';
 import { keepNotificationsTold } from './store/notifications';
+import { keepNativeWordsTold } from './store/nativeWords';
+import { readSystemLayout } from './store/keyboardLayout';
 import { keepSharingTold } from './store/share';
 import { ShareNotices } from './components/ShareNotices';
 import './styles/tokens.css';
@@ -22,6 +24,7 @@ window.addEventListener('unhandledrejection', (e) => {
   console.error('[ui] unhandled rejection:', e.reason);
 });
 
+const RIGHT_TO_LEFT = new Set(['ar', 'fa', 'he', 'ur']);
 const popup = window.location.hash === '#ring';
 const overlay = window.location.hash === '#spotlight';
 if (popup) document.documentElement.classList.add('popup');
@@ -30,6 +33,10 @@ else if (overlay) document.documentElement.classList.add('overlay');
 else {
   keepRingsLinked();
   keepNotificationsTold();
+  keepNativeWordsTold();
+  // The computer's layout may have been switched while the window was in the background.
+  readSystemLayout();
+  window.addEventListener('focus', readSystemLayout);
   keepSharingTold();
 }
 
@@ -48,6 +55,8 @@ function InLanguage({ children }: { children: ReactNode }) {
   useLanguage((s) => s.choice);
   const code = currentLanguage();
   document.documentElement.lang = code;
+  // The overlay has no words, only places on the screen.
+  document.documentElement.dir = !overlay && RIGHT_TO_LEFT.has(code) ? 'rtl' : 'ltr';
   return <Fragment key={code}>{children}</Fragment>;
 }
 

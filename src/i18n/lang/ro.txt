@@ -468,3 +468,202 @@
 539|Pornește în fundal la autentificare
 540|Lupă
 541|Mărire
+413|Caută actualizări
+414|Blocare Caps/Num/Scroll
+415|Bateria pentru {name} este descărcată {charge}
+416|Caps Lock activat
+417|Caps Lock dezactivat
+418|Num Lock activat
+419|Num Lock dezactivat
+420|Scroll Lock activat
+421|Scroll Lock dezactivat
+422|Microfon dezactivat
+423|Microfon activat
+424|Dimensiunea inelului
+425|Valorile implicite au fost restaurate
+426|Pentru o aplicație
+427|Importă dintr-un fișier
+428|Numele inelului
+429|Aranjament tastatură
+430|Caută aranjamente
+431|Forma tastaturii
+432|Formă SUA
+433|Formă Europa
+434|Copie de rezervă
+435|Salvează copia
+436|Restaurează copia
+437|Restaurați copia de rezervă?
+438|Setările actuale vor fi înlocuite.
+439|Restaurează
+440|Acel fișier nu este o copie de rezervă.
+441|Pe {name}
+442|Aspect
+443|Temă
+444|Culoare de accent
+445|Vizualizare principală
+446|Carduri
+447|Grilă
+448|Listă
+449|Temele mele
+450|Fundal
+451|Întunecat
+452|Lumină blândă
+453|Culoare
+454|Intensitate
+455|Codul culorii
+456|Numele temei
+542|Certificatul acestui computer s-a schimbat. Uitați-l și asociați din nou doar dacă aveți încredere în noul dispozitiv.
+543|Asocierea a fost refuzată.
+544|Asocierea a expirat.
+545|Celălalt computer nu recunoaște această asociere. Uitați acest computer pe ambele părți și încercați din nou.
+546|Conexiunea cu celălalt computer a expirat.
+547|O altă asociere este deja în curs.
+548|Celălalt computer a trimis ceva neașteptat.
+549|Celălalt computer rulează o versiune mai veche. Actualizați Tactile pe ambele, apoi asociați din nou.
+550|Apăsați Adaugă computer pe celălalt computer, apoi încercați din nou.
+551|Nu s-a putut contacta acel computer. Verificați că este pornit, în această rețea și că rulează Tactile.
+552|Căutarea nu a putut fi pornită: {reason}
+553|Nu s-a putut asculta după computerele asociate: {reason}
+554|Flow nu poate asculta pe portul {port} sau {other}. Este posibil ca alt program să îl folosească.
+555|Sunteți deja conectat la acel computer.
+556|Celălalt computer nu a prezentat un certificat.
+557|Celălalt computer s-a deconectat.
+558|Conexiunea a fost închisă.
+559|Acel computer nu este conectat.
+560|Niciun mouse de aici nu poate fi comutat.
+561|Comutați mouse-ul pe acel computer o dată cu butonul său, pentru ca să fie cunoscut canalul.
+562|Ambele computere raportează același canal.
+563|Comutarea nu este disponibilă.
+564|Mouse-ul nu a comutat.
+565|Mouse-ul nu a comutat
+566|{reason}. Tastatura este trimisă înapoi; dacă nu revine, apăsați tasta Easy-Switch de pe ea.
+567|Tastatura nu a putut fi contactată, așa că tastarea rămâne unde este.
+568|Mouse-ul nu a ajuns pe {computer}. Apăsați butonul său Easy-Switch.
+569|Tastatura nu a ajuns pe {computer}. Apăsați butonul său Easy-Switch.
+570|Mouse-ul și tastatura nu au ajuns pe {computer}. Apăsați butonul lor Easy-Switch.
+571|Tastatura și mouse-ul nu au ajuns pe {computer}. Apăsați butonul lor Easy-Switch.
+572|O transferare este deja în curs.
+573|Acest computer nu poate poziționa cursorul.
+574|Flow este dezactivat.
+575|Flow este dezactivat pe acel computer.
+576|Celălalt computer nu a răspuns.
+577|O altă modificare a monitoarelor este în așteptare.
+578|Acest mediu desktop nu permite mutarea monitoarelor.
+579|Monitoarele s-au schimbat. Verificați din nou și reîncercați.
+580|Acea aranjare nu poate fi citită.
+581|Windows a refuzat modificarea pentru {screen} ({code})
+582|Windows nu a aplicat modificarea ({code})
+583|Un fișier Flow salvat era deteriorat. O copie a fost păstrată ca {file}.
+584|Un fișier Flow salvat nu poate fi citit: {reason}
+585|Setările dispozitivului au fost salvate de o versiune mai nouă și au fost lăsate neschimbate. Actualizați aplicația.
+586|Setările dispozitivului erau deteriorate. O copie a fost păstrată ca {file}.
+587|Setările dispozitivului nu pot fi citite: {reason}
+588|Setările dispozitivului nu au putut fi păstrate: {reason}
+589|Asistentul pentru dispozitive se tot oprește.
+590|Asistentul pentru dispozitive s-a oprit
+591|Recompilați asistentul pentru dispozitive: nu se potrivește cu această versiune a aplicației.
+592|Receptorul nu a răspuns
+593|Mouse-ul nu a răspuns
+594|Dispozitivele nu au răspuns
+595|Cursorul nu a putut fi poziționat
+596|Tastatura nu a răspuns
+597|Nu a fost specificat niciun dispozitiv
+598|Nu a fost specificat niciun mouse
+599|Nu a fost specificat niciun receptor
+600|Setările Bluetooth nu au putut fi deschise
+601|Nu s-a găsit niciun manager Bluetooth pe acest computer
+602|Managerul Bluetooth nu a putut fi pornit
+603|Ceva nu a funcționat în aplicație. Reporniți-o dacă o funcție a încetat să meargă.
+604|Partajarea necesită o sesiune Wayland.
+605|Instalați wl-clipboard pentru a partaja ce copiați.
+606|PowerShell nu a fost găsit, deci ce copiați nu este partajat.
+607|KWin nu răspunde, așa că funcțiile KDE sunt suspendate.
+608|journalctl nu a fost găsit, deci profilurile pe aplicație sunt dezactivate.
+609|journalctl nu a fost găsit, deci scurtătura inelului este dezactivată.
+610|dbus-monitor nu a fost găsit, deci cursorul nu poate fi urmărit.
+611|Scurtătura la nivel de sistem nu a putut fi setată.
+612|clipboardul nu l-a preluat
+613|nu a putut fi scris acolo
+614|nu a mai sosit nimic
+615|conexiunea s-a pierdut
+616|partajarea este dezactivată acolo
+617|prea mare pentru clipboard
+618|prea multe fișiere
+619|un fișier a sosit deteriorat
+620|nu a sosit totul
+621|a sosit mai mult decât era listat
+622|listă care nu poate fi citită
+623|nu există suficient spațiu pe disc
+624|numele „{name}” nu poate fi folosit
+625|două fișiere se numesc „{name}”
+626|„{path}” s-a modificat în timpul trimiterii
+627|Remaparea este dezactivată: dispozitivul virtual de intrare nu poate fi creat.
+628|Remaparea este dezactivată: dispozitivul virtual de intrare nu poate fi creat. Verificați regula udev.
+629|Un dispozitiv nu poate fi remapat. Este posibil ca alt program să îl ocupe.
+630|Un receptor nu poate fi deschis. Închideți alte programe pentru mouse și conectați-l din nou.
+631|Un receptor nu poate fi deschis. Verificați regula udev și conectați-l din nou.
+632|{name} nu a acceptat o setare.
+633|{name} nu mai răspunde.
+634|Dispozitivul nu mai este conectat
+635|Nu există niciun cursor de mutat
+636|Un buton al mouse-ului este ținut apăsat
+637|O tastă este ținută apăsată
+638|Windows nu a permis mutarea cursorului: {reason}
+639|Mouse-ul nu a acceptat viteza implicită a cursorului
+640|Mouse-ul nu a acceptat rotița de derulare implicită
+641|Mouse-ul nu a acceptat butoanele implicite
+642|Mouse-ul nu a acceptat viteza implicită a cursorului, rotița de derulare
+643|Mouse-ul nu a acceptat viteza implicită a cursorului, butoanele
+644|Mouse-ul nu a acceptat rotița de derulare implicită, butoanele
+645|Mouse-ul nu a acceptat viteza implicită a cursorului, rotița de derulare, butoanele
+646|Această tastatură nu are control al iluminării de fundal
+647|Tastatura nu a răspuns. Poate este în repaus: apăsați o tastă de pe ea și încercați din nou
+648|Tastatura a refuzat acea setare de iluminare
+649|Tastatura nu a pornit sau oprit iluminarea de fundal
+650|Tastatura nu a modificat luminozitatea automată a iluminării
+651|Tastatura nu a modificat luminozitatea iluminării
+652|Tastatura nu a modificat durata iluminării
+653|Tastatura nu a modificat economisirea bateriei pentru iluminare
+654|Tastatura nu a modificat efectul iluminării
+655|Această tastatură nu poate dezactiva taste
+656|Tastatura a refuzat să dezactiveze acele taste
+657|Tastatura nu a modificat tastele dezactivate
+658|Această tastatură nu își poate inversa tastele F
+659|Tastatura a refuzat să își modifice tastele F
+660|Tastatura nu și-a modificat tastele F
+661|Această tastatură nu își poate schimba aranjamentul
+662|Tastatura a refuzat să își schimbe aranjamentul
+663|Tastatura nu și-a schimbat aranjamentul
+664|Acest dispozitiv nu poate comuta între computere
+665|Dispozitivul nu poate comuta pe canalul {channel}
+666|Dispozitivul nu este conectat
+667|Dispozitivul nu a comutat
+668|Dispozitiv închis
+669|Acest dispozitiv nu este asociat cu un receptor
+670|Receptorul nu listează acest dispozitiv acolo unde a fost găsit, așa că nu s-a modificat nimic
+671|Receptorul a refuzat să îl disocieze (eroare {code})
+672|Receptorul încă listează dispozitivul
+673|Receptorul a returnat eroarea {code} la verificarea poziției {slot}
+674|Receptorul a refuzat (eroare {code})
+675|Receptorul a refuzat (eroare {code}). Este posibil să nu mai aibă loc liber
+676|Receptorul a refuzat ({code})
+677|Acest dispozitiv nu este acceptat de receptor
+678|Receptorul nu mai are loc liber pentru alt dispozitiv
+679|Dispozitivul s-a oprit în timpul asocierii
+680|Receptorul a raportat o eroare de asociere
+681|Receptorul nu a păstrat asocierea. Opriți dispozitivul și încercați din nou
+682|Receptorul nu a putut căuta dispozitive
+683|Dispozitivul nu a acceptat asocierea. Verificați codul de acces
+684|Receptorul a fost deconectat sau nu mai răspunde
+685|Acel receptor nu mai este conectat
+686|Receptorul nu poate fi deschis. Verificați permisiunile sale
+687|Acțiuni de sistem
+688|Deschide {name}
+689|Ieșire
+690|Adaugă altă aplicație
+691|Programe
+692|Toate fișierele
+693|Exportă profilul selectat
+694|Selectați fișierul de profil de importat
+695|Folosește aranjamentul sistemului
+696|Caută limbi

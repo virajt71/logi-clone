@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { Menu, Tray, nativeImage } from 'electron';
 import { stopChild } from './devices/helper';
+import { words } from './words';
 
 export const APP_NAME = 'Tactile';
 
@@ -15,24 +16,31 @@ function icon() {
   return process.platform === 'win32' ? APP_ICON : nativeImage.createFromPath(APP_ICON).resize({ width: 32, height: 32 });
 }
 
+const openLabel = () => words().open.replace('{name}', APP_NAME);
+
+function setMenu(tray: Tray, onOpen: () => void, onExit: () => void): void {
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: openLabel(), click: onOpen },
+    { label: words().exit, click: onExit }
+  ]));
+}
+
 /** Electron's own tray, for when the helper cannot show one. Its menu opens on right click only under KDE. */
 function electronTray(onOpen: () => void, onExit: () => void): Tray {
   const tray = new Tray(icon());
   tray.setToolTip(APP_NAME);
-  tray.setContextMenu(Menu.buildFromTemplate([
-    { label: `Open ${APP_NAME}`, click: onOpen },
-    { label: 'Exit', click: onExit }
-  ]));
+  setMenu(tray, onOpen, onExit);
   // Either click opens the menu, as on Linux.
   if (process.platform === 'win32') tray.on('click', () => tray.popUpContextMenu());
   return tray;
 }
 
-/** Shows the tray icon. Returns how to remove it. */
-export function createTray(helper: string | null, onOpen: () => void, onExit: () => void): () => Promise<void> {
+/** Shows the tray icon. Returns how to relabel its menu once the words change, and how to remove it. */
+export function createTray(helper: string | null, onOpen: () => void, onExit: () => void): { relabel: () => void; remove: () => Promise<void> } {
   let child: ChildProcessWithoutNullStreams | null = null;
   let fallback: Tray | null = null;
   let removed = false;
+  const tellHelper = () => child?.stdin.write(`${JSON.stringify({ type: 'labels', open: openLabel(), exit: words().exit })}\n`);
   const useFallback = () => {
     child = null;
     if (!removed) fallback ??= electronTray(onOpen, onExit);
@@ -52,14 +60,21 @@ export function createTray(helper: string | null, onOpen: () => void, onExit: ()
     // It only ends by itself when it could not put the icon up, or crashed.
     child.on('error', useFallback);
     child.on('exit', useFallback);
+    tellHelper();
   } else {
     useFallback();
   }
 
-  return () => {
-    removed = true;
-    fallback?.destroy();
-    fallback = null;
-    return stopChild(child);
+  return {
+    relabel: () => {
+      if (fallback) setMenu(fallback, onOpen, onExit);
+      else tellHelper();
+    },
+    remove: () => {
+      removed = true;
+      fallback?.destroy();
+      fallback = null;
+      return stopChild(child);
+    }
   };
 }

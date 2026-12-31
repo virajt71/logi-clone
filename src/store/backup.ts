@@ -285,7 +285,7 @@ function readAppSettings(value: unknown): Backup['appSettings'] {
   const sharing = object(v.sharing);
   return {
     language: text(v.language) ? v.language : 'system',
-    layout: { id: text(layout.id) ? layout.id : 'us', shape: oneOf(layout.shape, ['auto', 'ansi', 'iso'] as const, 'auto') },
+    layout: { id: text(layout.id) ? layout.id : 'system', shape: oneOf(layout.shape, ['auto', 'ansi', 'iso'] as const, 'auto') },
     theme: text(v.theme) ? v.theme : DEFAULT_LOOK.theme,
     ownThemes,
     sharing: { on: flag(sharing.on, true), text: flag(sharing.text, true), images: flag(sharing.images, true), files: flag(sharing.files, true) },

@@ -468,3 +468,202 @@
 539|Inicia en segon pla en entrar
 540|Lupa
 541|Augment
+413|Cerca actualitzacions
+414|Bloqueig Caps/Num/Scroll
+415|Bateria de {name} baixa {charge}
+416|Bloqueig de majúscules activat
+417|Bloqueig de majúscules desactivat
+418|Bloqueig numèric activat
+419|Bloqueig numèric desactivat
+420|Bloqueig de desplaçament activat
+421|Bloqueig de desplaçament desactivat
+422|Micròfon silenciat
+423|Micròfon activat
+424|Mida de l'anell
+425|S'han restaurat els valors per defecte
+426|Per a una aplicació
+427|Importa d'un fitxer
+428|Nom de l'anell
+429|Disposició del teclat
+430|Cerca disposicions
+431|Forma del teclat
+432|Forma EUA
+433|Forma Europa
+434|Còpia de seguretat
+435|Desa la còpia
+436|Restaura la còpia
+437|Voleu restaurar la còpia?
+438|La configuració actual se substituirà.
+439|Restaura
+440|Aquest fitxer no és una còpia de seguretat.
+441|A {name}
+442|Aparença
+443|Tema
+444|Color d'èmfasi
+445|Vista d'inici
+446|Targetes
+447|Graella
+448|Llista
+449|Els meus temes
+450|Fons
+451|Fosc
+452|Llum suau
+453|Color
+454|Intensitat
+455|Codi de color
+456|Nom del tema
+542|El certificat d'aquest ordinador ha canviat. Oblideu-lo i torneu-lo a emparellar només si confieu en el dispositiu nou.
+543|S'ha rebutjat l'emparellament.
+544|L'emparellament ha excedit el temps d'espera.
+545|L'altre ordinador no reconeix aquest emparellament. Oblideu aquest ordinador a tots dos costats i torneu-ho a provar.
+546|La connexió amb l'altre ordinador ha excedit el temps d'espera.
+547|Ja hi ha un altre emparellament en curs.
+548|L'altre ordinador ha enviat una cosa inesperada.
+549|L'altre ordinador té una versió més antiga. Actualitzeu Tactile a tots dos i torneu-los a emparellar.
+550|Premeu «Afegeix un ordinador» a l'altre ordinador i torneu-ho a provar.
+551|No s'ha pogut arribar a aquell ordinador. Comproveu que estigui despert, en aquesta xarxa i executant Tactile.
+552|No s'ha pogut iniciar la cerca: {reason}
+553|No s'ha pogut escoltar els ordinadors emparellats: {reason}
+554|Flow no pot escoltar al port {port} ni al {other}. Potser l'està fent servir un altre programa.
+555|Ja hi ha connexió amb aquell ordinador.
+556|L'altre ordinador no ha presentat cap certificat.
+557|L'altre ordinador s'ha desconnectat.
+558|La connexió s'ha tancat.
+559|Aquell ordinador no està connectat.
+560|Aquí no es pot canviar cap ratolí.
+561|Canvieu el ratolí a aquell ordinador un cop amb el seu botó perquè se'n conegui el canal.
+562|Tots dos ordinadors indiquen el mateix canal.
+563|El canvi no està disponible.
+564|El ratolí no ha canviat.
+565|El ratolí no ha canviat
+566|{reason}. El teclat s'està tornant; si no torna, premeu-ne la tecla Easy-Switch.
+567|No s'ha pogut arribar al teclat, per tant l'escriptura es queda on és.
+568|El ratolí no ha arribat a {computer}. Premeu-ne el botó Easy-Switch.
+569|El teclat no ha arribat a {computer}. Premeu-ne el botó Easy-Switch.
+570|El ratolí i el teclat no han arribat a {computer}. Premeu-ne el botó Easy-Switch.
+571|El teclat i el ratolí no han arribat a {computer}. Premeu-ne el botó Easy-Switch.
+572|Ja hi ha un traspàs en curs.
+573|Aquest ordinador no pot col·locar el punter.
+574|Flow està desactivat.
+575|Flow està desactivat en aquell ordinador.
+576|L'altre ordinador no ha respost.
+577|Hi ha un altre canvi de monitors pendent.
+578|Aquest escriptori no permet moure els monitors.
+579|Els monitors han canviat. Torneu a mirar i reintenteu-ho.
+580|Aquesta disposició no es pot llegir.
+581|El Windows ha rebutjat el canvi a {screen} ({code})
+582|El Windows no ha aplicat el canvi ({code})
+583|Un fitxer desat del Flow estava malmès. S'ha conservat una còpia com a {file}.
+584|No es pot llegir un fitxer desat del Flow: {reason}
+585|La configuració dels dispositius l'ha desada una versió més nova i es deixa tal com està. Actualitzeu l'aplicació.
+586|La configuració dels dispositius estava malmesa. S'ha conservat una còpia com a {file}.
+587|No es pot llegir la configuració dels dispositius: {reason}
+588|No s'ha pogut conservar la configuració dels dispositius: {reason}
+589|El servei auxiliar del dispositiu s'atura repetidament.
+590|El servei auxiliar del dispositiu s'ha aturat
+591|Recompileu el servei auxiliar del dispositiu: no coincideix amb aquesta versió de l'aplicació.
+592|El receptor no ha respost
+593|El ratolí no ha respost
+594|Els dispositius no han respost
+595|No s'ha pogut col·locar el punter
+596|El teclat no ha respost
+597|No s'ha indicat cap dispositiu
+598|No s'ha indicat cap ratolí
+599|No s'ha indicat cap receptor
+600|No s'ha pogut obrir la configuració del Bluetooth
+601|No s'ha trobat cap gestor de Bluetooth en aquest ordinador
+602|No s'ha pogut iniciar el gestor de Bluetooth
+603|Alguna cosa ha anat malament dins de l'aplicació. Reinicieu-la si alguna funció ha deixat de funcionar.
+604|La compartició necessita una sessió Wayland.
+605|Instal·leu wl-clipboard per compartir el que copieu.
+606|No s'ha trobat el PowerShell, per tant el que copieu no es comparteix.
+607|El KWin no respon, per tant les funcions del KDE estan en pausa.
+608|No s'ha trobat journalctl, per tant els perfils d'aplicació estan desactivats.
+609|No s'ha trobat journalctl, per tant la drecera de l'anell està desactivada.
+610|No s'ha trobat dbus-monitor, per tant no es pot seguir el punter.
+611|No s'ha pogut definir la drecera global del sistema.
+612|el porta-retalls no ho ha acceptat
+613|no s'hi ha pogut escriure
+614|no ha arribat res més
+615|s'ha perdut la connexió
+616|allà la compartició està desactivada
+617|massa gran per al porta-retalls
+618|massa fitxers
+619|un fitxer ha arribat malmès
+620|no ha arribat tot
+621|n'ha arribat més del que hi havia a la llista
+622|llista il·legible
+623|no hi ha prou espai al disc
+624|el nom “{name}” no es pot fer servir
+625|dos fitxers es diuen “{name}”
+626|“{path}” ha canviat mentre s'enviava
+627|La reassignació està desactivada: no es pot crear el dispositiu d'entrada virtual.
+628|La reassignació està desactivada: no es pot crear el dispositiu d'entrada virtual. Comproveu la regla udev.
+629|No es pot reassignar un dispositiu. Potser el reté un altre programa.
+630|No es pot obrir un receptor. Tanqueu l'altre programari del ratolí i torneu-lo a connectar.
+631|No es pot obrir un receptor. Comproveu la regla udev i torneu-lo a connectar.
+632|{name} no ha acceptat un paràmetre.
+633|{name} ha deixat de respondre.
+634|El dispositiu ja no està connectat
+635|No hi ha cap punter per moure
+636|Hi ha un botó del ratolí premut
+637|Hi ha una tecla premuda
+638|El Windows no ha mogut el punter: {reason}
+639|El ratolí no ha acceptat la velocitat del punter per defecte
+640|El ratolí no ha acceptat la roda de desplaçament per defecte
+641|El ratolí no ha acceptat els botons per defecte
+642|El ratolí no ha acceptat la velocitat del punter i la roda de desplaçament per defecte
+643|El ratolí no ha acceptat la velocitat del punter i els botons per defecte
+644|El ratolí no ha acceptat la roda de desplaçament i els botons per defecte
+645|El ratolí no ha acceptat la velocitat del punter, la roda de desplaçament i els botons per defecte
+646|Aquest teclat no té control de retroil·luminació
+647|El teclat no ha respost. Pot ser que estigui en repòs: premeu-ne una tecla i torneu-ho a provar
+648|El teclat ha rebutjat aquest paràmetre de retroil·luminació
+649|El teclat no ha activat ni desactivat la retroil·luminació
+650|El teclat no ha canviat la brillantor automàtica de la retroil·luminació
+651|El teclat no ha canviat la brillantor de la retroil·luminació
+652|El teclat no ha canviat la durada de la retroil·luminació
+653|El teclat no ha canviat l'estalvi de bateria de la retroil·luminació
+654|El teclat no ha canviat l'efecte de la retroil·luminació
+655|Aquest teclat no pot desactivar tecles
+656|El teclat ha refusat desactivar aquestes tecles
+657|El teclat no ha canviat quines tecles estan desactivades
+658|Aquest teclat no pot intercanviar les tecles F
+659|El teclat ha refusat canviar les tecles F
+660|El teclat no ha canviat les tecles F
+661|Aquest teclat no pot canviar la disposició
+662|El teclat ha refusat canviar la disposició
+663|El teclat no ha canviat la disposició
+664|Aquest dispositiu no pot canviar d'ordinador
+665|El dispositiu no pot canviar al canal {channel}
+666|El dispositiu no està connectat
+667|El dispositiu no ha canviat
+668|Dispositiu tancat
+669|Aquest dispositiu no està emparellat amb cap receptor
+670|El receptor no mostra aquest dispositiu on s'ha trobat, per tant no s'ha canviat res
+671|El receptor ha refusat desemparellar-lo (error {code})
+672|El receptor encara mostra el dispositiu
+673|El receptor ha retornat l'error {code} en comprovar la ranura {slot}
+674|El receptor ho ha refusat (error {code})
+675|El receptor ho ha refusat (error {code}). Potser no té cap lloc lliure
+676|El receptor ho ha refusat ({code})
+677|El receptor no admet aquest dispositiu
+678|El receptor no té cap lloc lliure per a un altre dispositiu
+679|El dispositiu s'ha aturat a mig emparellament
+680|El receptor ha informat d'un error d'emparellament
+681|El receptor no ha conservat l'emparellament. Apagueu el dispositiu i torneu-ho a provar
+682|El receptor no ha pogut cercar dispositius
+683|El dispositiu no ha acceptat l'emparellament. Comproveu la clau
+684|S'ha desconnectat el receptor o ha deixat de respondre
+685|Aquell receptor ja no està connectat
+686|No es pot obrir el receptor. Comproveu-ne els permisos
+687|Accions del sistema
+688|Obre {name}
+689|Surt
+690|Afegeix una altra aplicació
+691|Programes
+692|Tots els fitxers
+693|Exporta el perfil seleccionat
+694|Seleccioneu el fitxer de perfil que voleu importar
+695|Usa la disposició del sistema
+696|Cerca idiomes

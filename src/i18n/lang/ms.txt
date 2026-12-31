@@ -468,3 +468,202 @@
 539|Mulakan di latar belakang semasa log masuk
 540|Kanta pembesar
 541|Pembesaran
+413|Semak kemas kini
+414|Caps/Num/Scroll Lock
+415|Bateri {name} lemah {charge}
+416|Caps Lock dihidupkan
+417|Caps Lock dimatikan
+418|Num Lock dihidupkan
+419|Num Lock dimatikan
+420|Scroll Lock dihidupkan
+421|Scroll Lock dimatikan
+422|Mikrofon diredam
+423|Mikrofon dihidupkan
+424|Saiz gelang
+425|Lalai dipulihkan
+426|Untuk aplikasi
+427|Import daripada fail
+428|Nama gelang
+429|Susun atur papan kekunci
+430|Cari susun atur
+431|Bentuk papan kekunci
+432|Bentuk AS
+433|Bentuk Eropah
+434|Sandaran
+435|Simpan sandaran
+436|Pulihkan sandaran
+437|Pulihkan sandaran?
+438|Tetapan semasa anda akan digantikan.
+439|Pulihkan
+440|Fail itu bukan sandaran.
+441|Pada {name}
+442|Penampilan
+443|Tema
+444|Warna aksen
+445|Paparan utama
+446|Kad
+447|Grid
+448|Senarai
+449|Tema saya
+450|Latar belakang
+451|Gelap
+452|Cerah lembut
+453|Warna
+454|Kekuatan
+455|Kod warna
+456|Nama tema
+542|Sijil komputer ini telah berubah. Lupakannya dan gandingkan semula hanya jika anda mempercayai peranti baharu itu.
+543|Gandingan ditolak.
+544|Masa gandingan tamat.
+545|Komputer lain tidak mengecam gandingan ini. Lupakan komputer ini pada kedua-dua belah dan cuba lagi.
+546|Sambungan ke komputer lain tamat masa.
+547|Gandingan lain sedang dijalankan.
+548|Komputer lain menghantar sesuatu yang tidak dijangka.
+549|Komputer lain menjalankan versi yang lebih lama. Kemas kini Tactile pada kedua-duanya, kemudian gandingkan semula.
+550|Tekan Tambah komputer pada komputer lain, kemudian cuba lagi.
+551|Tidak dapat mencapai komputer itu. Pastikan ia terjaga, berada pada rangkaian ini dan menjalankan Tactile.
+552|Tidak dapat mula mencari: {reason}
+553|Tidak dapat mendengar komputer yang digandingkan: {reason}
+554|Flow tidak dapat mendengar pada port {port} atau {other}. Program lain mungkin sedang menggunakannya.
+555|Sudah disambungkan ke komputer itu.
+556|Komputer lain tidak mengemukakan sijil.
+557|Komputer lain memutuskan sambungan.
+558|Sambungan telah ditutup.
+559|Komputer itu tidak disambungkan.
+560|Tiada tetikus di sini yang boleh ditukar.
+561|Tukar tetikus ke komputer itu sekali dengan butangnya, supaya salurannya diketahui.
+562|Kedua-dua komputer melaporkan saluran yang sama.
+563|Pertukaran tidak tersedia.
+564|Tetikus tidak bertukar.
+565|Tetikus tidak bertukar
+566|{reason}. Papan kekunci sedang dihantar kembali; jika ia tidak muncul, tekan kekunci Easy-Switch padanya.
+567|Papan kekunci tidak dapat dicapai, jadi taipan kekal di tempatnya.
+568|Tetikus tidak tiba di {computer}. Tekan butang Easy-Switch padanya.
+569|Papan kekunci tidak tiba di {computer}. Tekan butang Easy-Switch padanya.
+570|Tetikus dan papan kekunci tidak tiba di {computer}. Tekan butang Easy-Switch padanya.
+571|Papan kekunci dan tetikus tidak tiba di {computer}. Tekan butang Easy-Switch padanya.
+572|Penyerahan sedang berlangsung.
+573|Komputer ini tidak dapat meletakkan penuding.
+574|Flow dimatikan.
+575|Flow dimatikan pada komputer itu.
+576|Komputer lain tidak menjawab.
+577|Perubahan monitor yang lain sedang menunggu.
+578|Desktop ini tidak membenarkan monitornya dialihkan.
+579|Monitor telah berubah. Lihat semula dan cuba lagi.
+580|Susunan itu tidak dapat dibaca.
+581|Windows menolak perubahan pada {screen} ({code})
+582|Windows tidak menggunakan perubahan itu ({code})
+583|Fail Flow yang disimpan telah rosak. Salinan disimpan sebagai {file}.
+584|Fail Flow yang disimpan tidak dapat dibaca: {reason}
+585|Tetapan peranti disimpan oleh versi yang lebih baharu dan dibiarkan seperti sedia ada. Kemas kini aplikasi.
+586|Tetapan peranti telah rosak. Salinan disimpan sebagai {file}.
+587|Tetapan peranti tidak dapat dibaca: {reason}
+588|Tetapan peranti tidak dapat disimpan: {reason}
+589|Pembantu peranti asyik berhenti.
+590|Pembantu peranti berhenti
+591|Bina semula pembantu peranti: ia tidak sepadan dengan versi aplikasi ini.
+592|Penerima tidak menjawab
+593|Tetikus tidak menjawab
+594|Peranti tidak menjawab
+595|Penuding tidak dapat diletakkan
+596|Papan kekunci tidak menjawab
+597|Tiada peranti dinamakan
+598|Tiada tetikus dinamakan
+599|Tiada penerima dinamakan
+600|Tetapan Bluetooth tidak dapat dibuka
+601|Tiada pengurus Bluetooth ditemui pada komputer ini
+602|Pengurus Bluetooth tidak dapat dimulakan
+603|Ralat berlaku di dalam aplikasi. Mulakan semula jika ada ciri yang berhenti berfungsi.
+604|Perkongsian memerlukan sesi Wayland.
+605|Pasang wl-clipboard untuk berkongsi apa yang anda salin.
+606|PowerShell tidak ditemui, jadi apa yang anda salin tidak dikongsi.
+607|KWin tidak menjawab, jadi ciri KDE dijeda.
+608|journalctl tidak ditemui, jadi profil aplikasi dimatikan.
+609|journalctl tidak ditemui, jadi pintasan gelang dimatikan.
+610|dbus-monitor tidak ditemui, jadi penuding tidak dapat diikuti.
+611|Pintasan seluruh sistem tidak dapat ditetapkan.
+612|papan keratan tidak menerimanya
+613|ia tidak dapat ditulis di sana
+614|tiada lagi yang tiba
+615|sambungan terputus
+616|perkongsian dimatikan di sana
+617|terlalu besar untuk papan keratan
+618|terlalu banyak fail
+619|sebuah fail tiba dalam keadaan rosak
+620|tidak semuanya tiba
+621|lebih banyak yang tiba daripada yang disenaraikan
+622|senarai tidak boleh dibaca
+623|ruang pada cakera tidak mencukupi
+624|nama “{name}” tidak boleh digunakan
+625|dua fail kedua-duanya bernama “{name}”
+626|“{path}” berubah semasa ia dihantar
+627|Pemetaan semula dimatikan: peranti input maya tidak dapat dibuat.
+628|Pemetaan semula dimatikan: peranti input maya tidak dapat dibuat. Semak peraturan udev.
+629|Sebuah peranti tidak dapat dipetakan semula. Program lain mungkin sedang memegangnya.
+630|Sebuah penerima tidak dapat dibuka. Tutup perisian tetikus lain dan pasang semula.
+631|Sebuah penerima tidak dapat dibuka. Semak peraturan udev dan pasang semula.
+632|{name} tidak menerima satu tetapan.
+633|{name} telah berhenti menjawab.
+634|Peranti tidak lagi disambungkan
+635|Tiada penuding untuk digerakkan
+636|Butang tetikus sedang ditahan
+637|Satu kekunci sedang ditahan
+638|Windows tidak mahu menggerakkan penuding: {reason}
+639|Tetikus tidak menerima kelajuan penuding lalai
+640|Tetikus tidak menerima roda tatal lalai
+641|Tetikus tidak menerima butang lalai
+642|Tetikus tidak menerima kelajuan penuding dan roda tatal lalai
+643|Tetikus tidak menerima kelajuan penuding dan butang lalai
+644|Tetikus tidak menerima roda tatal dan butang lalai
+645|Tetikus tidak menerima kelajuan penuding, roda tatal dan butang lalai
+646|Papan kekunci ini tiada kawalan lampu latar
+647|Papan kekunci tidak menjawab. Ia mungkin sedang tidur: tekan satu kekunci padanya dan cuba lagi
+648|Papan kekunci menolak tetapan lampu latar itu
+649|Papan kekunci tidak menukar hidup atau mati lampu latarnya
+650|Papan kekunci tidak menukar kecerahan automatik lampu latarnya
+651|Papan kekunci tidak menukar kecerahan lampu latarnya
+652|Papan kekunci tidak menukar tempoh lampu latarnya
+653|Papan kekunci tidak menukar penjimatan bateri lampu latarnya
+654|Papan kekunci tidak menukar kesan lampu latarnya
+655|Papan kekunci ini tidak boleh melumpuhkan kekunci
+656|Papan kekunci enggan melumpuhkan kekunci tersebut
+657|Papan kekunci tidak menukar kekunci mana yang dilumpuhkan
+658|Papan kekunci ini tidak boleh menukar ganti kekunci F
+659|Papan kekunci enggan menukar kekunci F
+660|Papan kekunci tidak menukar kekunci F
+661|Papan kekunci ini tidak boleh menukar susun aturnya
+662|Papan kekunci enggan menukar susun aturnya
+663|Papan kekunci tidak menukar susun aturnya
+664|Peranti ini tidak boleh bertukar komputer
+665|Peranti tidak boleh bertukar ke saluran {channel}
+666|Peranti tidak disambungkan
+667|Peranti tidak bertukar
+668|Peranti ditutup
+669|Peranti ini tidak digandingkan dengan penerima
+670|Penerima tidak menyenaraikan peranti ini di tempat ia ditemui, jadi tiada apa-apa diubah
+671|Penerima enggan menyahgandingkannya (ralat {code})
+672|Penerima masih menyenaraikan peranti itu
+673|Penerima mengembalikan ralat {code} semasa memeriksa slot {slot}
+674|Penerima menolak (ralat {code})
+675|Penerima menolak (ralat {code}). Ia mungkin tiada tempat kosong
+676|Penerima menolak ({code})
+677|Peranti ini tidak disokong oleh penerima
+678|Penerima tiada tempat kosong untuk peranti lain
+679|Peranti berhenti separuh jalan semasa gandingan
+680|Penerima melaporkan ralat gandingan
+681|Penerima tidak menyimpan gandingan. Matikan peranti dan cuba lagi
+682|Penerima tidak dapat mencari peranti
+683|Peranti tidak menerima gandingan. Semak kunci laluan
+684|Penerima dicabut atau berhenti bertindak balas
+685|Penerima itu tidak lagi dipasang
+686|Penerima tidak dapat dibuka. Semak kebenarannya
+687|Tindakan Sistem
+688|Buka {name}
+689|Keluar
+690|Tambah aplikasi lain
+691|Program
+692|Semua fail
+693|Eksport profil dipilih
+694|Pilih fail profil untuk diimport
+695|Guna susun atur sistem
+696|Cari bahasa

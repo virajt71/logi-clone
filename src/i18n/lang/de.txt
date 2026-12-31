@@ -468,3 +468,202 @@
 539|Beim Anmelden im Hintergrund starten
 540|Vergrößern
 541|Vergrößerung
+413|Nach Updates suchen
+414|Feststell-/Num-/Rollen-Sperre
+415|Akku von {name} ist schwach {charge}
+416|Feststelltaste ein
+417|Feststelltaste aus
+418|Num-Sperre ein
+419|Num-Sperre aus
+420|Rollen-Sperre ein
+421|Rollen-Sperre aus
+422|Mikrofon stummgeschaltet
+423|Mikrofon ein
+424|Ring-Größe
+425|Standardwerte wiederhergestellt
+426|Für eine Anwendung
+427|Aus Datei importieren
+428|Ring-Name
+429|Tastaturlayout
+430|Layouts suchen
+431|Tastaturform
+432|US-Form
+433|Europa-Form
+434|Sicherung
+435|Sicherung speichern
+436|Sicherung laden
+437|Sicherung wiederherstellen?
+438|Ihre aktuellen Einstellungen werden ersetzt.
+439|Wiederherstellen
+440|Diese Datei ist keine Sicherung.
+441|Auf {name}
+442|Darstellung
+443|Design
+444|Akzentfarbe
+445|Startansicht
+446|Karten
+447|Raster
+448|Liste
+449|Meine Designs
+450|Hintergrund
+451|Dunkel
+452|Sanftes Hell
+453|Farbe
+454|Stärke
+455|Farbcode
+456|Designname
+542|Das Zertifikat dieses Computers hat sich geändert. Entfernen Sie ihn und koppeln Sie nur dann erneut, wenn Sie dem neuen Gerät vertrauen.
+543|Die Kopplung wurde abgelehnt.
+544|Zeitüberschreitung bei der Kopplung.
+545|Der andere Computer erkennt diese Kopplung nicht. Entfernen Sie diesen Computer auf beiden Seiten und versuchen Sie es erneut.
+546|Zeitüberschreitung bei der Verbindung zum anderen Computer.
+547|Eine andere Kopplung läuft bereits.
+548|Der andere Computer hat etwas Unerwartetes gesendet.
+549|Auf dem anderen Computer läuft eine ältere Version. Aktualisieren Sie Tactile auf beiden und koppeln Sie dann erneut.
+550|Drücken Sie auf dem anderen Computer „Computer hinzufügen“ und versuchen Sie es dann erneut.
+551|Dieser Computer ist nicht erreichbar. Prüfen Sie, ob er wach ist, sich in diesem Netzwerk befindet und Tactile ausführt.
+552|Die Suche konnte nicht gestartet werden: {reason}
+553|Es kann nicht auf gekoppelte Computer gewartet werden: {reason}
+554|Flow kann Port {port} oder {other} nicht verwenden. Möglicherweise belegt ihn ein anderes Programm.
+555|Mit diesem Computer besteht bereits eine Verbindung.
+556|Der andere Computer hat kein Zertifikat vorgelegt.
+557|Der andere Computer hat die Verbindung getrennt.
+558|Die Verbindung wurde geschlossen.
+559|Dieser Computer ist nicht verbunden.
+560|Keine Maus hier kann umgeschaltet werden.
+561|Schalten Sie die Maus einmal mit ihrer Taste auf diesen Computer um, damit ihr Kanal bekannt ist.
+562|Beide Computer melden denselben Kanal.
+563|Das Umschalten ist nicht verfügbar.
+564|Die Maus hat nicht umgeschaltet.
+565|Die Maus hat nicht umgeschaltet
+566|{reason}. Die Tastatur wird zurückgeschickt; falls sie nicht ankommt, drücken Sie ihre Easy-Switch-Taste.
+567|Die Tastatur ist nicht erreichbar, daher bleibt die Eingabe, wo sie ist.
+568|Die Maus ist nicht auf {computer} angekommen. Drücken Sie ihre Easy-Switch-Taste.
+569|Die Tastatur ist nicht auf {computer} angekommen. Drücken Sie ihre Easy-Switch-Taste.
+570|Maus und Tastatur sind nicht auf {computer} angekommen. Drücken Sie die Easy-Switch-Taste.
+571|Tastatur und Maus sind nicht auf {computer} angekommen. Drücken Sie die Easy-Switch-Taste.
+572|Eine Übergabe läuft bereits.
+573|Dieser Computer kann den Zeiger nicht platzieren.
+574|Flow ist aus.
+575|Flow ist auf diesem Computer aus.
+576|Der andere Computer hat nicht geantwortet.
+577|Eine andere Änderung der Bildschirme steht noch aus.
+578|Diese Desktop-Umgebung erlaubt nicht, ihre Bildschirme zu verschieben.
+579|Die Bildschirme haben sich geändert. Prüfen Sie sie und versuchen Sie es erneut.
+580|Diese Anordnung kann nicht gelesen werden.
+581|Windows hat die Änderung an {screen} abgelehnt ({code})
+582|Windows hat die Änderung nicht übernommen ({code})
+583|Eine gespeicherte Flow-Datei war beschädigt. Eine Kopie wurde als {file} aufbewahrt.
+584|Eine gespeicherte Flow-Datei kann nicht gelesen werden: {reason}
+585|Die Geräteeinstellungen wurden von einer neueren Version gespeichert und bleiben unverändert. Aktualisieren Sie die App.
+586|Die Geräteeinstellungen waren beschädigt. Eine Kopie wurde als {file} aufbewahrt.
+587|Die Geräteeinstellungen können nicht gelesen werden: {reason}
+588|Die Geräteeinstellungen konnten nicht gespeichert werden: {reason}
+589|Der Geräte-Helper wird immer wieder beendet.
+590|Der Geräte-Helper wurde beendet
+591|Bauen Sie den Geräte-Helper neu: Er passt nicht zu dieser Version der App.
+592|Der Empfänger hat nicht geantwortet
+593|Die Maus hat nicht geantwortet
+594|Die Geräte haben nicht geantwortet
+595|Der Zeiger konnte nicht platziert werden
+596|Die Tastatur hat nicht geantwortet
+597|Kein Gerät angegeben
+598|Keine Maus angegeben
+599|Kein Empfänger angegeben
+600|Die Bluetooth-Einstellungen konnten nicht geöffnet werden
+601|Auf diesem Computer wurde kein Bluetooth-Manager gefunden
+602|Der Bluetooth-Manager konnte nicht gestartet werden
+603|In der App ist etwas schiefgelaufen. Starten Sie sie neu, falls eine Funktion nicht mehr funktioniert.
+604|Zum Teilen ist eine Wayland-Sitzung erforderlich.
+605|Installieren Sie wl-clipboard, um Kopiertes zu teilen.
+606|PowerShell wurde nicht gefunden, daher wird Kopiertes nicht geteilt.
+607|KWin antwortet nicht, daher sind die KDE-Funktionen angehalten.
+608|journalctl wurde nicht gefunden, daher sind die Anwendungsprofile aus.
+609|journalctl wurde nicht gefunden, daher ist das Ring-Tastenkürzel aus.
+610|dbus-monitor wurde nicht gefunden, daher kann dem Zeiger nicht gefolgt werden.
+611|Das systemweite Tastenkürzel konnte nicht festgelegt werden.
+612|die Zwischenablage hat es nicht angenommen
+613|es konnte dort nicht geschrieben werden
+614|es kam nichts mehr an
+615|die Verbindung ging verloren
+616|das Teilen ist dort aus
+617|zu groß für die Zwischenablage
+618|zu viele Dateien
+619|eine Datei kam beschädigt an
+620|nicht alles ist angekommen
+621|es kam mehr an als aufgelistet
+622|unlesbare Liste
+623|auf dem Datenträger ist nicht genug Platz
+624|der Name „{name}“ kann nicht verwendet werden
+625|zwei Dateien heißen beide „{name}“
+626|„{path}“ wurde während des Sendens geändert
+627|Die Neubelegung ist aus: Das virtuelle Eingabegerät kann nicht erstellt werden.
+628|Die Neubelegung ist aus: Das virtuelle Eingabegerät kann nicht erstellt werden. Prüfen Sie die udev-Regel.
+629|Ein Gerät kann nicht neu belegt werden. Möglicherweise wird es von einem anderen Programm blockiert.
+630|Ein Empfänger kann nicht geöffnet werden. Schließen Sie andere Maus-Software und stecken Sie ihn erneut ein.
+631|Ein Empfänger kann nicht geöffnet werden. Prüfen Sie die udev-Regel und stecken Sie ihn erneut ein.
+632|{name} hat eine Einstellung nicht übernommen.
+633|{name} antwortet nicht mehr.
+634|Das Gerät ist nicht mehr verbunden
+635|Es gibt keinen Zeiger zum Bewegen
+636|Eine Maustaste wird gedrückt gehalten
+637|Eine Taste wird gedrückt gehalten
+638|Windows wollte den Zeiger nicht bewegen: {reason}
+639|Die Maus hat die Standard-Zeigergeschwindigkeit nicht übernommen
+640|Die Maus hat die Standardeinstellung des Scrollrads nicht übernommen
+641|Die Maus hat die Standard-Maustasten nicht übernommen
+642|Die Maus hat die Standardwerte für Zeigergeschwindigkeit und Scrollrad nicht übernommen
+643|Die Maus hat die Standardwerte für Zeigergeschwindigkeit und Maustasten nicht übernommen
+644|Die Maus hat die Standardwerte für Scrollrad und Maustasten nicht übernommen
+645|Die Maus hat die Standardwerte für Zeigergeschwindigkeit, Scrollrad und Maustasten nicht übernommen
+646|Diese Tastatur hat keine Steuerung der Hintergrundbeleuchtung
+647|Die Tastatur hat nicht geantwortet. Vielleicht ist sie im Ruhezustand: Drücken Sie eine Taste darauf und versuchen Sie es erneut
+648|Die Tastatur hat diese Beleuchtungseinstellung abgelehnt
+649|Die Tastatur hat die Hintergrundbeleuchtung nicht ein- oder ausgeschaltet
+650|Die Tastatur hat die automatische Helligkeit der Beleuchtung nicht geändert
+651|Die Tastatur hat die Helligkeit der Beleuchtung nicht geändert
+652|Die Tastatur hat die Dauer der Beleuchtung nicht geändert
+653|Die Tastatur hat den Energiesparmodus der Beleuchtung nicht geändert
+654|Die Tastatur hat den Beleuchtungseffekt nicht geändert
+655|Diese Tastatur kann keine Tasten deaktivieren
+656|Die Tastatur hat das Deaktivieren dieser Tasten abgelehnt
+657|Die Tastatur hat die deaktivierten Tasten nicht geändert
+658|Diese Tastatur kann ihre F-Tasten nicht umschalten
+659|Die Tastatur hat es abgelehnt, ihre F-Tasten zu ändern
+660|Die Tastatur hat ihre F-Tasten nicht geändert
+661|Diese Tastatur kann ihr Layout nicht ändern
+662|Die Tastatur hat es abgelehnt, ihr Layout zu ändern
+663|Die Tastatur hat ihr Layout nicht geändert
+664|Dieses Gerät kann nicht zwischen Computern wechseln
+665|Das Gerät kann nicht auf Kanal {channel} wechseln
+666|Das Gerät ist nicht verbunden
+667|Das Gerät hat nicht umgeschaltet
+668|Gerät geschlossen
+669|Dieses Gerät ist mit keinem Empfänger gekoppelt
+670|Der Empfänger führt dieses Gerät nicht dort, wo es gefunden wurde, daher wurde nichts geändert
+671|Der Empfänger hat das Entkoppeln abgelehnt (Fehler {code})
+672|Der Empfänger führt das Gerät weiterhin
+673|Der Empfänger hat beim Prüfen von Platz {slot} den Fehler {code} zurückgegeben
+674|Der Empfänger hat abgelehnt (Fehler {code})
+675|Der Empfänger hat abgelehnt (Fehler {code}). Möglicherweise ist kein Platz mehr frei
+676|Der Empfänger hat abgelehnt ({code})
+677|Dieses Gerät wird vom Empfänger nicht unterstützt
+678|Der Empfänger hat keinen freien Platz für ein weiteres Gerät
+679|Das Gerät hat mitten in der Kopplung aufgehört
+680|Der Empfänger hat einen Kopplungsfehler gemeldet
+681|Der Empfänger hat die Kopplung nicht gespeichert. Schalten Sie das Gerät aus und versuchen Sie es erneut
+682|Der Empfänger konnte nicht nach Geräten suchen
+683|Das Gerät hat die Kopplung nicht akzeptiert. Prüfen Sie den Code
+684|Der Empfänger wurde abgezogen oder reagiert nicht mehr
+685|Dieser Empfänger ist nicht mehr eingesteckt
+686|Der Empfänger kann nicht geöffnet werden. Prüfen Sie seine Berechtigungen
+687|Systemaktionen
+688|{name} öffnen
+689|Beenden
+690|Andere Anwendung hinzufügen
+691|Programme
+692|Alle Dateien
+693|Ausgewähltes Profil exportieren
+694|Zu importierende Profildatei auswählen
+695|Systemlayout verwenden
+696|Sprachen suchen

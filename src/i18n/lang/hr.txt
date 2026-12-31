@@ -468,3 +468,202 @@
 539|Pokreni u pozadini pri prijavi
 540|Povećalo
 541|Povećanje
+413|Provjeri ažuriranje
+414|Zaključavanje Caps/Num/Scroll
+415|Slaba baterija uređaja {name}: {charge}
+416|Caps Lock uključen
+417|Caps Lock isključen
+418|Num Lock uključen
+419|Num Lock isključen
+420|Scroll Lock uključen
+421|Scroll Lock isključen
+422|Mikrofon isključen
+423|Mikrofon uključen
+424|Veličina prstena
+425|Zadane postavke vraćene
+426|Za aplikaciju
+427|Uvezi iz datoteke
+428|Naziv prstena
+429|Raspored tipkovnice
+430|Pretraži rasporede
+431|Oblik tipkovnice
+432|Američki oblik
+433|Europski oblik
+434|Sigurnosna kopija
+435|Spremi kopiju
+436|Vrati iz kopije
+437|Vratiti sigurnosnu kopiju?
+438|Vaše trenutačne postavke bit će zamijenjene.
+439|Vrati
+440|Ta datoteka nije sigurnosna kopija.
+441|Na računalu {name}
+442|Izgled
+443|Tema
+444|Boja isticanja
+445|Prikaz početne
+446|Kartice
+447|Mreža
+448|Popis
+449|Moje teme
+450|Pozadina
+451|Tamna
+452|Meko svjetlo
+453|Boja
+454|Jačina
+455|Kôd boje
+456|Naziv teme
+542|Certifikat ovog računala se promijenio. Zaboravite ga i ponovno uparite samo ako vjerujete novom uređaju.
+543|Uparivanje je odbijeno.
+544|Vrijeme za uparivanje je isteklo.
+545|Drugo računalo ne prepoznaje ovo uparivanje. Zaboravite ovo računalo na obje strane i pokušajte ponovno.
+546|Veza s drugim računalom je istekla.
+547|Drugo uparivanje već je u tijeku.
+548|Drugo računalo poslalo je nešto neočekivano.
+549|Drugo računalo ima stariju verziju. Ažurirajte Tactile na oba računala, zatim ih ponovno uparite.
+550|Pritisnite Dodaj računalo na drugom računalu, zatim pokušajte ponovno.
+551|Nije moguće doći do tog računala. Provjerite je li budno, na ovoj mreži i je li Tactile pokrenut.
+552|Nije moguće pokrenuti traženje: {reason}
+553|Nije moguće slušati uparena računala: {reason}
+554|Flow ne može slušati na portu {port} ili {other}. Možda ga koristi drugi program.
+555|Već ste povezani s tim računalom.
+556|Drugo računalo nije predočilo certifikat.
+557|Drugo računalo prekinulo je vezu.
+558|Veza je zatvorena.
+559|To računalo nije povezano.
+560|Ovdje nema miša koji se može prebaciti.
+561|Jednom prebacite miš na to računalo njegovim gumbom da bi se znao njegov kanal.
+562|Oba računala javljaju isti kanal.
+563|Prebacivanje nije dostupno.
+564|Miš se nije prebacio.
+565|Miš se nije prebacio
+566|{reason}. Tipkovnica se vraća; ako ne dođe, pritisnite njezinu tipku Easy-Switch.
+567|Nije moguće doći do tipkovnice pa tipkanje ostaje gdje je.
+568|Miš nije stigao na {computer}. Pritisnite njegov gumb Easy-Switch.
+569|Tipkovnica nije stigla na {computer}. Pritisnite njezinu tipku Easy-Switch.
+570|Miš i tipkovnica nisu stigli na {computer}. Pritisnite tipku Easy-Switch.
+571|Tipkovnica i miš nisu stigli na {computer}. Pritisnite tipku Easy-Switch.
+572|Prijelaz je već u tijeku.
+573|Ovo računalo ne može postaviti pokazivač.
+574|Flow je isključen.
+575|Flow je isključen na tom računalu.
+576|Drugo računalo nije odgovorilo.
+577|Druga promjena monitora čeka.
+578|Ova radna okolina ne dopušta pomicanje monitora.
+579|Monitori su se promijenili. Pogledajte ponovno i pokušajte opet.
+580|Taj raspored nije moguće pročitati.
+581|Windows je odbio promjenu zaslona {screen} ({code})
+582|Windows nije primijenio promjenu ({code})
+583|Spremljena datoteka značajke Flow bila je oštećena. Kopija je sačuvana kao {file}.
+584|Spremljenu datoteku značajke Flow nije moguće pročitati: {reason}
+585|Postavke uređaja spremila je novija verzija i ostavljene su kakve jesu. Ažurirajte aplikaciju.
+586|Postavke uređaja bile su oštećene. Kopija je sačuvana kao {file}.
+587|Postavke uređaja nije moguće pročitati: {reason}
+588|Postavke uređaja nije bilo moguće sačuvati: {reason}
+589|Pomoćnik za uređaje stalno se zaustavlja.
+590|Pomoćnik za uređaje zaustavio se
+591|Ponovno izgradite pomoćnika za uređaje: ne odgovara ovoj verziji aplikacije.
+592|Prijemnik nije odgovorio
+593|Miš nije odgovorio
+594|Uređaji nisu odgovorili
+595|Pokazivač nije bilo moguće postaviti
+596|Tipkovnica nije odgovorila
+597|Nije naveden nijedan uređaj
+598|Nije naveden nijedan miš
+599|Nije naveden nijedan prijemnik
+600|Bluetooth postavke nije bilo moguće otvoriti
+601|Na ovom računalu nije pronađen Bluetooth upravitelj
+602|Bluetooth upravitelj nije bilo moguće pokrenuti
+603|Nešto je pošlo po zlu unutar aplikacije. Ponovno je pokrenite ako je neka značajka prestala raditi.
+604|Za dijeljenje je potrebna Wayland sesija.
+605|Instalirajte wl-clipboard da biste dijelili ono što kopirate.
+606|PowerShell nije pronađen pa se ono što kopirate ne dijeli.
+607|KWin ne odgovara pa su KDE značajke pauzirane.
+608|journalctl nije pronađen pa su profili aplikacija isključeni.
+609|journalctl nije pronađen pa je prečac prstena isključen.
+610|dbus-monitor nije pronađen pa nije moguće pratiti pokazivač.
+611|Prečac na razini sustava nije bilo moguće postaviti.
+612|međuspremnik to nije prihvatio
+613|ondje to nije bilo moguće zapisati
+614|ništa više nije stiglo
+615|veza je izgubljena
+616|dijeljenje je ondje isključeno
+617|preveliko za međuspremnik
+618|previše datoteka
+619|datoteka je stigla oštećena
+620|nije sve stiglo
+621|stiglo je više nego što je navedeno
+622|nečitljiv popis
+623|nema dovoljno mjesta na disku
+624|naziv „{name}” ne može se koristiti
+625|dvije datoteke imaju naziv „{name}”
+626|„{path}” promijenio se tijekom slanja
+627|Preslikavanje je isključeno: virtualni ulazni uređaj nije moguće stvoriti.
+628|Preslikavanje je isključeno: virtualni ulazni uređaj nije moguće stvoriti. Provjerite udev pravilo.
+629|Uređaj nije moguće preslikati. Možda ga zadržava drugi program.
+630|Prijemnik nije moguće otvoriti. Zatvorite drugi softver za miša i ponovno ga priključite.
+631|Prijemnik nije moguće otvoriti. Provjerite udev pravilo i ponovno ga priključite.
+632|{name} nije prihvatio postavku.
+633|{name} prestao je odgovarati.
+634|Uređaj više nije povezan
+635|Nema pokazivača za pomicanje
+636|Gumb miša je pritisnut
+637|Tipka je pritisnuta
+638|Windows nije htio pomaknuti pokazivač: {reason}
+639|Miš nije prihvatio zadanu brzinu pokazivača
+640|Miš nije prihvatio zadani kotačić
+641|Miš nije prihvatio zadane gumbe
+642|Miš nije prihvatio zadano: brzinu pokazivača, kotačić
+643|Miš nije prihvatio zadano: brzinu pokazivača, gumbe
+644|Miš nije prihvatio zadano: kotačić, gumbe
+645|Miš nije prihvatio zadano: brzinu pokazivača, kotačić, gumbe
+646|Ova tipkovnica nema upravljanje pozadinskim osvjetljenjem
+647|Tipkovnica nije odgovorila. Možda spava: pritisnite neku tipku na njoj i pokušajte ponovno
+648|Tipkovnica je odbila tu postavku pozadinskog osvjetljenja
+649|Tipkovnica nije uključila ili isključila pozadinsko osvjetljenje
+650|Tipkovnica nije promijenila automatsku svjetlinu pozadinskog osvjetljenja
+651|Tipkovnica nije promijenila svjetlinu pozadinskog osvjetljenja
+652|Tipkovnica nije promijenila trajanje pozadinskog osvjetljenja
+653|Tipkovnica nije promijenila uštedu baterije za pozadinsko osvjetljenje
+654|Tipkovnica nije promijenila efekt pozadinskog osvjetljenja
+655|Ova tipkovnica ne može onemogućiti tipke
+656|Tipkovnica je odbila onemogućiti te tipke
+657|Tipkovnica nije promijenila koje su tipke onemogućene
+658|Ova tipkovnica ne može zamijeniti F tipke
+659|Tipkovnica je odbila promijeniti F tipke
+660|Tipkovnica nije promijenila F tipke
+661|Ova tipkovnica ne može promijeniti raspored
+662|Tipkovnica je odbila promijeniti raspored
+663|Tipkovnica nije promijenila raspored
+664|Ovaj uređaj ne može mijenjati računala
+665|Uređaj se ne može prebaciti na kanal {channel}
+666|Uređaj nije povezan
+667|Uređaj se nije prebacio
+668|Uređaj je zatvoren
+669|Ovaj uređaj nije uparen s prijemnikom
+670|Prijemnik ne navodi ovaj uređaj ondje gdje je pronađen pa ništa nije promijenjeno
+671|Prijemnik je odbio razdvojiti uređaj (pogreška {code})
+672|Prijemnik i dalje navodi uređaj
+673|Prijemnik je vratio pogrešku {code} pri provjeri utora {slot}
+674|Prijemnik je odbio (pogreška {code})
+675|Prijemnik je odbio (pogreška {code}). Možda nema slobodnog mjesta
+676|Prijemnik je odbio ({code})
+677|Prijemnik ne podržava ovaj uređaj
+678|Prijemnik nema slobodnog mjesta za još jedan uređaj
+679|Uređaj je stao usred uparivanja
+680|Prijemnik je prijavio pogrešku uparivanja
+681|Prijemnik nije zadržao uparivanje. Isključite uređaj i pokušajte ponovno
+682|Prijemnik nije mogao tražiti uređaje
+683|Uređaj nije prihvatio uparivanje. Provjerite pristupni ključ
+684|Prijemnik je isključen ili je prestao odgovarati
+685|Taj prijemnik više nije priključen
+686|Prijemnik nije moguće otvoriti. Provjerite njegova dopuštenja
+687|Radnje sustava
+688|Otvori {name}
+689|Izlaz
+690|Dodaj drugu aplikaciju
+691|Programi
+692|Sve datoteke
+693|Izvezi odabrani profil
+694|Odaberite datoteku profila za uvoz
+695|Koristi raspored sustava
+696|Pretraži jezike

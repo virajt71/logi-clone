@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { RING_CHANNELS } from '../../shared/ring/bridge';
 import { writeFileAtomic } from '../atomic';
+import { words } from '../words';
 
 const MAX_EXPORT_BYTES = 2 * 1024 * 1024;
 const MAX_IMPORT_BYTES = 1024 * 1024;
@@ -14,9 +15,9 @@ export function setUpProfileFiles(win: BrowserWindow): void {
       throw new Error('bad export request');
     }
     const { filePath } = await dialog.showSaveDialog(win, {
-      title: 'Export selected profile',
+      title: words().exportProfile,
       defaultPath: path.basename(name),
-      filters: [{ name: 'Profiles', extensions: ['lp5'] }]
+      filters: [{ name: words().profiles, extensions: ['lp5'] }]
     });
     if (filePath) writeFileAtomic(filePath, bytes);
   });
@@ -24,9 +25,9 @@ export function setUpProfileFiles(win: BrowserWindow): void {
   // Returns null when cancelled. An oversized file comes back cut off just past the limit, which the reader rejects.
   ipcMain.handle(RING_CHANNELS.openProfile, async () => {
     const { filePaths } = await dialog.showOpenDialog(win, {
-      title: 'Select profile file to be imported',
+      title: words().importProfile,
       properties: ['openFile'],
-      filters: [{ name: 'Profiles', extensions: ['lp5'] }, { name: 'All files', extensions: ['*'] }]
+      filters: [{ name: words().profiles, extensions: ['lp5'] }, { name: words().allFiles, extensions: ['*'] }]
     });
     if (!filePaths[0]) return null;
     const stats = await fs.stat(filePaths[0]);

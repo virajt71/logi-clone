@@ -468,3 +468,202 @@
 539|Starta i bakgrunden vid inloggning
 540|Förstora
 541|Förstoring
+413|Sök efter uppdatering
+414|Caps/Num/Scroll Lock
+415|Batterinivån för {name} är låg {charge}
+416|Caps Lock på
+417|Caps Lock av
+418|Num Lock på
+419|Num Lock av
+420|Scroll Lock på
+421|Scroll Lock av
+422|Mikrofonen avstängd
+423|Mikrofonen på
+424|Ringstorlek
+425|Standardvärden återställda
+426|För en app
+427|Importera från fil
+428|Ringens namn
+429|Tangentbordslayout
+430|Sök layouter
+431|Tangentbordsform
+432|USA-form
+433|Europeisk form
+434|Säkerhetskopia
+435|Spara säkerhetskopia
+436|Återställ säkerhetskopia
+437|Återställa säkerhetskopian?
+438|Dina nuvarande inställningar ersätts.
+439|Återställ
+440|Filen är inte en säkerhetskopia.
+441|På {name}
+442|Utseende
+443|Tema
+444|Accentfärg
+445|Startvy
+446|Kort
+447|Rutnät
+448|Lista
+449|Mina teman
+450|Bakgrund
+451|Mörkt
+452|Mjukt ljust
+453|Färg
+454|Styrka
+455|Färgkod
+456|Temanamn
+542|Den här datorns certifikat har ändrats. Glöm den och parkoppla igen endast om du litar på den nya enheten.
+543|Parkopplingen nekades.
+544|Parkopplingen tog för lång tid.
+545|Den andra datorn känner inte igen den här parkopplingen. Glöm datorn på båda sidor och försök igen.
+546|Anslutningen till den andra datorn tog för lång tid.
+547|En annan parkoppling pågår redan.
+548|Den andra datorn skickade något oväntat.
+549|Den andra datorn kör en äldre version. Uppdatera Tactile på båda och parkoppla sedan igen.
+550|Tryck på Lägg till dator på den andra datorn och försök sedan igen.
+551|Det gick inte att nå den datorn. Kontrollera att den är vaken, på det här nätverket och kör Tactile.
+552|Det gick inte att börja söka: {reason}
+553|Det gick inte att lyssna efter parkopplade datorer: {reason}
+554|Flow kan inte lyssna på port {port} eller {other}. Ett annat program kanske använder den.
+555|Redan ansluten till den datorn.
+556|Den andra datorn visade inget certifikat.
+557|Den andra datorn kopplade från.
+558|Anslutningen stängdes.
+559|Den datorn är inte ansluten.
+560|Ingen mus här kan växlas.
+561|Växla musen till den datorn en gång med dess knapp, så att kanalen blir känd.
+562|Båda datorerna rapporterar samma kanal.
+563|Växling är inte tillgänglig.
+564|Musen växlade inte.
+565|Musen växlade inte
+566|{reason}. Tangentbordet skickas tillbaka; om det inte kommer, tryck på dess Easy-Switch-tangent.
+567|Tangentbordet kunde inte nås, så skrivandet stannar där det är.
+568|Musen kom inte fram till {computer}. Tryck på dess Easy-Switch-knapp.
+569|Tangentbordet kom inte fram till {computer}. Tryck på dess Easy-Switch-knapp.
+570|Musen och tangentbordet kom inte fram till {computer}. Tryck på Easy-Switch-knappen.
+571|Tangentbordet och musen kom inte fram till {computer}. Tryck på Easy-Switch-knappen.
+572|En överlämning pågår redan.
+573|Den här datorn kan inte placera pekaren.
+574|Flow är av.
+575|Flow är av på den datorn.
+576|Den andra datorn svarade inte.
+577|En annan ändring av bildskärmarna väntar.
+578|Det här skrivbordet tillåter inte att bildskärmarna flyttas.
+579|Bildskärmarna har ändrats. Titta igen och försök på nytt.
+580|Den uppställningen kan inte läsas.
+581|Windows nekade ändringen av {screen} ({code})
+582|Windows verkställde inte ändringen ({code})
+583|En sparad Flow-fil var skadad. En kopia sparades som {file}.
+584|En sparad Flow-fil kan inte läsas: {reason}
+585|Enhetsinställningarna sparades av en nyare version och lämnas som de är. Uppdatera appen.
+586|Enhetsinställningarna var skadade. En kopia sparades som {file}.
+587|Enhetsinställningarna kan inte läsas: {reason}
+588|Enhetsinställningarna kunde inte sparas: {reason}
+589|Enhetshjälparen slutar gång på gång att köra.
+590|Enhetshjälparen har stannat
+591|Bygg om enhetshjälparen: den matchar inte den här versionen av appen.
+592|Mottagaren svarade inte
+593|Musen svarade inte
+594|Enheterna svarade inte
+595|Pekaren kunde inte placeras
+596|Tangentbordet svarade inte
+597|Ingen enhet angavs
+598|Ingen mus angavs
+599|Ingen mottagare angavs
+600|Bluetooth-inställningarna kunde inte öppnas
+601|Ingen Bluetooth-hanterare hittades på den här datorn
+602|Bluetooth-hanteraren kunde inte startas
+603|Något gick fel inuti appen. Starta om den om en funktion har slutat fungera.
+604|Delning kräver en Wayland-session.
+605|Installera wl-clipboard för att dela det du kopierar.
+606|PowerShell hittades inte, så det du kopierar delas inte.
+607|KWin svarar inte, så KDE-funktionerna är pausade.
+608|journalctl hittades inte, så appprofiler är av.
+609|journalctl hittades inte, så ringens kortkommando är av.
+610|dbus-monitor hittades inte, så pekaren kan inte följas.
+611|Det systemomfattande kortkommandot kunde inte ställas in.
+612|urklipp tog inte emot det
+613|det gick inte att skriva dit
+614|inget mer kom fram
+615|anslutningen förlorades
+616|delningen är av där
+617|för stort för urklipp
+618|för många filer
+619|en fil kom fram skadad
+620|allt kom inte fram
+621|mer kom fram än vad som listades
+622|oläsbar lista
+623|det finns inte tillräckligt med utrymme på disken
+624|namnet ”{name}” kan inte användas
+625|två filer heter båda ”{name}”
+626|”{path}” ändrades medan den skickades
+627|Ommappning är av: den virtuella inmatningsenheten kan inte skapas.
+628|Ommappning är av: den virtuella inmatningsenheten kan inte skapas. Kontrollera udev-regeln.
+629|En enhet kan inte mappas om. Ett annat program kanske håller den upptagen.
+630|En mottagare kan inte öppnas. Stäng andra musprogram och sätt i den igen.
+631|En mottagare kan inte öppnas. Kontrollera udev-regeln och sätt i den igen.
+632|{name} tog inte emot en inställning.
+633|{name} har slutat svara.
+634|Enheten är inte längre ansluten
+635|Det finns ingen pekare att flytta
+636|En musknapp hålls nedtryckt
+637|En tangent hålls nedtryckt
+638|Windows ville inte flytta pekaren: {reason}
+639|Musen tog inte emot standardhastigheten för pekaren
+640|Musen tog inte emot standardinställningen för rullhjulet
+641|Musen tog inte emot standardknapparna
+642|Musen tog inte emot standardvärdena för pekarhastighet, rullhjul
+643|Musen tog inte emot standardvärdena för pekarhastighet, knappar
+644|Musen tog inte emot standardvärdena för rullhjul, knappar
+645|Musen tog inte emot standardvärdena för pekarhastighet, rullhjul, knappar
+646|Det här tangentbordet har ingen styrning av bakgrundsbelysning
+647|Tangentbordet svarade inte. Det kan vara i viloläge: tryck på en tangent och försök igen
+648|Tangentbordet avvisade den inställningen för bakgrundsbelysning
+649|Tangentbordet slog inte på eller av bakgrundsbelysningen
+650|Tangentbordet ändrade inte den automatiska ljusstyrkan för bakgrundsbelysningen
+651|Tangentbordet ändrade inte bakgrundsbelysningens ljusstyrka
+652|Tangentbordet ändrade inte bakgrundsbelysningens varaktighet
+653|Tangentbordet ändrade inte batterisparläget för bakgrundsbelysningen
+654|Tangentbordet ändrade inte bakgrundsbelysningens effekt
+655|Det här tangentbordet kan inte inaktivera tangenter
+656|Tangentbordet vägrade inaktivera de tangenterna
+657|Tangentbordet ändrade inte vilka tangenter som är inaktiverade
+658|Det här tangentbordet kan inte byta F-tangenternas funktion
+659|Tangentbordet vägrade ändra sina F-tangenter
+660|Tangentbordet ändrade inte sina F-tangenter
+661|Det här tangentbordet kan inte byta layout
+662|Tangentbordet vägrade byta layout
+663|Tangentbordet bytte inte layout
+664|Den här enheten kan inte växla dator
+665|Enheten kan inte växla till kanal {channel}
+666|Enheten är inte ansluten
+667|Enheten växlade inte
+668|Enheten stängd
+669|Den här enheten är inte parkopplad med en mottagare
+670|Mottagaren listar inte enheten där den hittades, så inget ändrades
+671|Mottagaren vägrade ta bort parkopplingen (fel {code})
+672|Mottagaren listar fortfarande enheten
+673|Mottagaren returnerade fel {code} vid kontroll av plats {slot}
+674|Mottagaren nekade (fel {code})
+675|Mottagaren nekade (fel {code}). Den kanske inte har någon ledig plats
+676|Mottagaren nekade ({code})
+677|Den här enheten stöds inte av mottagaren
+678|Mottagaren har ingen ledig plats för en till enhet
+679|Enheten avbröt mitt i parkopplingen
+680|Mottagaren rapporterade ett parkopplingsfel
+681|Mottagaren sparade inte parkopplingen. Stäng av enheten och försök igen
+682|Mottagaren kunde inte söka efter enheter
+683|Enheten godtog inte parkopplingen. Kontrollera koden
+684|Mottagaren drogs ur eller slutade svara
+685|Den mottagaren är inte längre inkopplad
+686|Mottagaren kan inte öppnas. Kontrollera dess behörigheter
+687|Systemåtgärder
+688|Öppna {name}
+689|Avsluta
+690|Lägg till annan app
+691|Program
+692|Alla filer
+693|Exportera vald profil
+694|Välj profilfil att importera
+695|Använd systemets layout
+696|Sök språk

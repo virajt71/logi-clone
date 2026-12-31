@@ -28,7 +28,7 @@ export function AppTabs({ store, profile, adding, onSelect, onAdd, onDone }:
       {apps.map((a) => (
         <span key={a} className="tab-wrap">
           <button className="profile" aria-label={a} title={a} aria-current={!adding && profile === a} onClick={() => onSelect(a)}>
-            <span className="round"><AppTile name={a} /></span><small>{a}</small>
+            <span className="round"><AppTile name={a} /></span><small dir="auto">{a}</small>
           </button>
           <button className="remove" aria-label={t('Remove {name}', { name: a })} onClick={() => {
             const undo = store.removeApp(a);
@@ -58,7 +58,7 @@ function AddApplication({ store, onDone }: { store: AppStore; onDone(): void }) 
       <input className="search" type="search" autoFocus aria-label={t('Search applications')} placeholder={t('Search')} value={query}
         onChange={(e) => setQuery(e.target.value)} />
       <div className="action-list">
-        {shown.map(({ name }) => <button key={name} className="action-row" onClick={() => add(name)}><AppTile name={name} />{name}</button>)}
+        {shown.map(({ name }) => <button key={name} className="action-row" onClick={() => add(name)}><AppTile name={name} /><bdi>{name}</bdi></button>)}
         {!shown.length && <p>{t('No results')}</p>}
       </div>
       <button className="more" onClick={() => void pickOtherApp().then((name) => { if (name && !added.includes(name)) add(name); })}>

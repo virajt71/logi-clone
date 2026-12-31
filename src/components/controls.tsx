@@ -31,7 +31,7 @@ export function Slider({ label, value, onChange, min = 0, max = 100, format = (v
   { label: string; value: number; onChange(v: number): void; min?: number; max?: number; format?(v: number): string; disabled?: boolean }) {
   return (
     <label className={disabled ? 'slider disabled' : 'slider'}>
-      <span><span>{label}</span><output>{format(value)}</output></span>
+      <span><span>{label}</span><output dir="auto">{format(value)}</output></span>
       <input type="range" min={min} max={max} step={1} value={value} disabled={disabled} aria-label={label} aria-valuetext={format(value)}
         style={{ '--fill': `${((value - min) / (max - min)) * 100}%` } as CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
     </label>

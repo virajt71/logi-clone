@@ -468,3 +468,202 @@
 539|Palaist fonā pēc pierakstīšanās
 540|Palielinātājs
 541|Palielinājums
+413|Meklēt atjauninājumus
+414|Caps/Num/Scroll lock
+415|{name} akumulators gandrīz tukšs {charge}
+416|Caps Lock ieslēgts
+417|Caps Lock izslēgts
+418|Num Lock ieslēgts
+419|Num Lock izslēgts
+420|Scroll Lock ieslēgts
+421|Scroll Lock izslēgts
+422|Mikrofons izslēgts
+423|Mikrofons ieslēgts
+424|Gredzena lielums
+425|Noklusējumi atjaunoti
+426|Lietotnei
+427|Importēt no faila
+428|Gredzena nosaukums
+429|Tastatūras izkārtojums
+430|Meklēt izkārtojumus
+431|Tastatūras forma
+432|ASV forma
+433|Eiropas forma
+434|Dublējums
+435|Saglabāt dublējumu
+436|Atjaunot dublējumu
+437|Atjaunot dublējumu?
+438|Pašreizējie iestatījumi tiks aizstāti.
+439|Atjaunot
+440|Šis fails nav dublējums.
+441|Datorā {name}
+442|Izskats
+443|Motīvs
+444|Akcenta krāsa
+445|Sākuma skats
+446|Kartītes
+447|Režģis
+448|Saraksts
+449|Mani motīvi
+450|Fons
+451|Tumšs
+452|Maigi gaišs
+453|Krāsa
+454|Intensitāte
+455|Krāsas kods
+456|Motīva nosaukums
+542|Šī datora sertifikāts ir mainījies. Aizmirstiet to un sapārojiet vēlreiz tikai tad, ja uzticaties jaunajai ierīcei.
+543|Sapārošana tika noraidīta.
+544|Sapārošanai iestājās noildze.
+545|Otrs dators neatpazīst šo sapārojumu. Aizmirstiet šo datoru abās pusēs un mēģiniet vēlreiz.
+546|Savienojumam ar otru datoru iestājās noildze.
+547|Jau notiek cita sapārošana.
+548|Otrs dators nosūtīja kaut ko negaidītu.
+549|Otrā datorā darbojas vecāka versija. Atjauniniet Tactile abos un sapārojiet vēlreiz.
+550|Otrā datorā nospiediet "Pievienot datoru" un mēģiniet vēlreiz.
+551|Neizdevās sasniegt šo datoru. Pārbaudiet, vai tas ir nomodā, šajā tīklā un tajā darbojas Tactile.
+552|Neizdevās sākt meklēšanu: {reason}
+553|Neizdevās klausīties sapārotos datorus: {reason}
+554|Flow nevar klausīties portā {port} vai {other}. Iespējams, to izmanto cita programma.
+555|Savienojums ar šo datoru jau ir izveidots.
+556|Otrs dators neuzrādīja sertifikātu.
+557|Otrs dators atvienojās.
+558|Savienojums tika aizvērts.
+559|Šis dators nav savienots.
+560|Šeit nevienu peli nevar pārslēgt.
+561|Vienreiz ar pogu pārslēdziet peli uz šo datoru, lai būtu zināms tā kanāls.
+562|Abi datori ziņo vienu un to pašu kanālu.
+563|Pārslēgšana nav pieejama.
+564|Pele nepārslēdzās.
+565|Pele nepārslēdzās
+566|{reason}. Tastatūra tiek sūtīta atpakaļ; ja tā neatgriežas, nospiediet tās Easy-Switch taustiņu.
+567|Tastatūru neizdevās sasniegt, tāpēc rakstīšana paliek tur, kur ir.
+568|Pele neieradās datorā {computer}. Nospiediet tās Easy-Switch pogu.
+569|Tastatūra neieradās datorā {computer}. Nospiediet tās Easy-Switch pogu.
+570|Pele un tastatūra neieradās datorā {computer}. Nospiediet to Easy-Switch pogu.
+571|Tastatūra un pele neieradās datorā {computer}. Nospiediet to Easy-Switch pogu.
+572|Nodošana jau notiek.
+573|Šis dators nevar novietot rādītāju.
+574|Flow ir izslēgts.
+575|Flow ir izslēgts tajā datorā.
+576|Otrs dators neatbildēja.
+577|Tiek gaidīta cita monitoru maiņa.
+578|Šī darbvirsmas vide neļauj pārvietot monitorus.
+579|Monitori ir mainījušies. Apskatiet vēlreiz un mēģiniet no jauna.
+580|Šo izvietojumu nevar nolasīt.
+581|Windows noraidīja izmaiņas ekrānam {screen} ({code})
+582|Windows nelietoja izmaiņas ({code})
+583|Saglabāts Flow fails bija bojāts. Kopija saglabāta kā {file}.
+584|Saglabātu Flow failu nevar nolasīt: {reason}
+585|Ierīces iestatījumus saglabāja jaunāka versija, un tie netiek mainīti. Atjauniniet lietotni.
+586|Ierīces iestatījumi bija bojāti. Kopija saglabāta kā {file}.
+587|Ierīces iestatījumus nevar nolasīt: {reason}
+588|Ierīces iestatījumus neizdevās saglabāt: {reason}
+589|Ierīču palīgprogramma nepārtraukti apstājas.
+590|Ierīču palīgprogramma apstājās
+591|Pārbūvējiet ierīču palīgprogrammu: tā neatbilst šīs lietotnes versijai.
+592|Uztvērējs neatbildēja
+593|Pele neatbildēja
+594|Ierīces neatbildēja
+595|Rādītāju neizdevās novietot
+596|Tastatūra neatbildēja
+597|Netika norādīta neviena ierīce
+598|Netika norādīta neviena pele
+599|Netika norādīts neviens uztvērējs
+600|Neizdevās atvērt Bluetooth iestatījumus
+601|Šajā datorā netika atrasts Bluetooth pārvaldnieks
+602|Neizdevās palaist Bluetooth pārvaldnieku
+603|Lietotnē radās kļūda. Ja kāda funkcija vairs nedarbojas, restartējiet lietotni.
+604|Koplietošanai nepieciešama Wayland sesija.
+605|Instalējiet wl-clipboard, lai koplietotu nokopēto.
+606|PowerShell netika atrasts, tāpēc nokopētais netiek koplietots.
+607|KWin neatbild, tāpēc KDE funkcijas ir apturētas.
+608|journalctl netika atrasts, tāpēc lietotņu profili ir izslēgti.
+609|journalctl netika atrasts, tāpēc gredzena saīsne ir izslēgta.
+610|dbus-monitor netika atrasts, tāpēc nevar sekot rādītājam.
+611|Neizdevās iestatīt vispārējo sistēmas saīsni.
+612|starpliktuve to nepieņēma
+613|tur to neizdevās ierakstīt
+614|nekas vairāk nepienāca
+615|savienojums tika zaudēts
+616|tur koplietošana ir izslēgta
+617|pārāk liels starpliktuvei
+618|pārāk daudz failu
+619|fails pienāca bojāts
+620|pienāca ne viss
+621|pienāca vairāk, nekā bija norādīts
+622|nenolasāms saraksts
+623|diskā nepietiek vietas
+624|nosaukumu “{name}” nevar izmantot
+625|diviem failiem ir nosaukums “{name}”
+626|“{path}” mainījās sūtīšanas laikā
+627|Pārkartēšana ir izslēgta: nevar izveidot virtuālo ievades ierīci.
+628|Pārkartēšana ir izslēgta: nevar izveidot virtuālo ievades ierīci. Pārbaudiet udev kārtulu.
+629|Ierīci nevar pārkartēt. Iespējams, to aizņēmusi cita programma.
+630|Uztvērēju nevar atvērt. Aizveriet citas peles programmas un pievienojiet to vēlreiz.
+631|Uztvērēju nevar atvērt. Pārbaudiet udev kārtulu un pievienojiet to vēlreiz.
+632|{name} nepieņēma iestatījumu.
+633|{name} vairs neatbild.
+634|Ierīce vairs nav pievienota
+635|Nav rādītāja, ko pārvietot
+636|Tiek turēta nospiesta peles poga
+637|Tiek turēts nospiests taustiņš
+638|Windows neļāva pārvietot rādītāju: {reason}
+639|Pele nepieņēma noklusējuma rādītāja ātrumu
+640|Pele nepieņēma noklusējuma ritenīti
+641|Pele nepieņēma noklusējuma pogas
+642|Pele nepieņēma noklusējumus: rādītāja ātrums, ritenītis
+643|Pele nepieņēma noklusējumus: rādītāja ātrums, pogas
+644|Pele nepieņēma noklusējumus: ritenītis, pogas
+645|Pele nepieņēma noklusējumus: rādītāja ātrums, ritenītis, pogas
+646|Šai tastatūrai nav fona apgaismojuma vadības
+647|Tastatūra neatbildēja. Iespējams, tā ir miega režīmā: nospiediet kādu taustiņu un mēģiniet vēlreiz
+648|Tastatūra noraidīja šo apgaismojuma iestatījumu
+649|Tastatūra neieslēdza vai neizslēdza fona apgaismojumu
+650|Tastatūra nemainīja automātisko apgaismojuma spilgtumu
+651|Tastatūra nemainīja apgaismojuma spilgtumu
+652|Tastatūra nemainīja apgaismojuma ilgumu
+653|Tastatūra nemainīja apgaismojuma enerģijas taupīšanu
+654|Tastatūra nemainīja apgaismojuma efektu
+655|Šī tastatūra nevar atspējot taustiņus
+656|Tastatūra atteicās atspējot šos taustiņus
+657|Tastatūra nemainīja atspējotos taustiņus
+658|Šī tastatūra nevar apmainīt F taustiņus
+659|Tastatūra atteicās mainīt F taustiņus
+660|Tastatūra nemainīja F taustiņus
+661|Šī tastatūra nevar mainīt izkārtojumu
+662|Tastatūra atteicās mainīt izkārtojumu
+663|Tastatūra nemainīja izkārtojumu
+664|Šī ierīce nevar pārslēgties starp datoriem
+665|Ierīce nevar pārslēgties uz kanālu {channel}
+666|Ierīce nav pievienota
+667|Ierīce nepārslēdzās
+668|Ierīce aizvērta
+669|Šī ierīce nav sapārota ar uztvērēju
+670|Uztvērējs nerāda šo ierīci tur, kur tā tika atrasta, tāpēc nekas netika mainīts
+671|Uztvērējs atteicās to atsaistīt (kļūda {code})
+672|Uztvērējs joprojām rāda šo ierīci
+673|Pārbaudot vietu {slot}, uztvērējs atgrieza kļūdu {code}
+674|Uztvērējs atteicās (kļūda {code})
+675|Uztvērējs atteicās (kļūda {code}). Iespējams, tajā nav brīvas vietas
+676|Uztvērējs atteicās ({code})
+677|Uztvērējs šo ierīci neatbalsta
+678|Uztvērējā nav brīvas vietas vēl vienai ierīcei
+679|Ierīce apstājās sapārošanas vidū
+680|Uztvērējs ziņoja par sapārošanas kļūdu
+681|Uztvērējs nesaglabāja sapārojumu. Izslēdziet ierīci un mēģiniet vēlreiz
+682|Uztvērējs nevarēja meklēt ierīces
+683|Ierīce nepieņēma sapārošanu. Pārbaudiet piekļuves atslēgu
+684|Uztvērējs tika atvienots vai pārstāja atbildēt
+685|Šis uztvērējs vairs nav pievienots
+686|Uztvērēju nevar atvērt. Pārbaudiet tā atļaujas
+687|Sistēmas darbības
+688|Atvērt {name}
+689|Iziet
+690|Pievienot citu lietotni
+691|Programmas
+692|Visi faili
+693|Eksportēt atlasīto profilu
+694|Izvēlieties importējamo profila failu
+695|Izmantot sistēmas izkārtojumu
+696|Meklēt valodas

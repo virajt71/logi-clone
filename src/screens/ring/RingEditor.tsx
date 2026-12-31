@@ -42,7 +42,7 @@ function RingSettings({ profile, onClose }: { profile: string; onClose(): void }
         ))}
       </div>
       <div className="field">
-        <input className="recorder small" aria-label={t('Ring keyboard shortcut')} readOnly placeholder={t('Shortcut')} value={shortcut}
+        <input className="recorder small" dir={shortcut ? 'ltr' : undefined} aria-label={t('Ring keyboard shortcut')} readOnly placeholder={t('Shortcut')} value={shortcut}
           onKeyDown={(e) => {
             if (e.key === 'Tab' || e.key === 'Escape') return;
             e.preventDefault();
@@ -86,7 +86,7 @@ export function RingEditor({ onClose }: { onClose(): void }) {
   return (
     <main className="ring-editor">
       <header className="topbar">
-        <button className="round" aria-label={from ? t('Back to {name}', { name: DEVICES[from.device].name }) : t('Back to Home')}
+        <button className="round back" aria-label={from ? t('Back to {name}', { name: DEVICES[from.device].name }) : t('Back to Home')}
           onClick={from ? done : onClose}>{Icons.back}</button>
         <h1 className="larger">{t('Actions Ring')}</h1>
         <div className="topbar-end">
