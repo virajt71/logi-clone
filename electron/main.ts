@@ -50,6 +50,7 @@ import type { AppInfo } from '../shared/apps';
 import { APP_ICON, APP_NAME, createTray } from './tray';
 import { raiseWindows, unloadRaise } from './platform/linux/raise';
 import { devServerUrl, lockNavigation } from './navigation';
+import { refreshIcons } from './platform/linux/icon-refresh';
 import { HIDDEN, linuxAutostart, turnOnOnce, windowsAutostart, type Autostart } from './autostart';
 
 const isWindows = process.platform === 'win32';
@@ -469,6 +470,11 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     win.hide();
   });
   setUpAutostart();
+  // Before the tray appears, so that it is drawn with this version's icon.
+  if (process.platform === 'linux') {
+    const icons = ['icon.svg', 'icon-symbolic.svg'].map((name) => path.join(app.getAppPath(), 'assets', name));
+    refreshIcons(icons, path.join(app.getPath('userData'), 'icons.seen'));
+  }
   const removeTray = createTray(helperPath(app.getAppPath()), showWindow, () => app.quit());
 
   // Re-sync devices, KWin scripts, and journal watchers after suspend/resume.
