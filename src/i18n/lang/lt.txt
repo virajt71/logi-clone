@@ -468,3 +468,5 @@
 539|Paleisti fone prisijungus
 540|Didintuvas
 541|Didinimas
+542|Pagreitis
+543|„SmartShift“ jautrumas

@@ -468,3 +468,5 @@
 539|Pokreni u pozadini pri prijavi
 540|Povećalo
 541|Uvećanje
+542|Ubrzanje
+543|Osjetljivost SmartShifta

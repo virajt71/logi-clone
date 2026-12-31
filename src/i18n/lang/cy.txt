@@ -468,3 +468,5 @@
 539|Cychwyn yn y cefndir wrth fewngofnodi
 540|Chwyddo
 541|Chwyddhad
+542|Cyflymiad
+543|Sensitifrwydd SmartShift

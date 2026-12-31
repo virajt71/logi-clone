@@ -468,3 +468,5 @@
 539|Käivita sisselogimisel taustal
 540|Suurendusklaas
 541|Suurendus
+542|Kiirendus
+543|SmartShifti tundlikkus

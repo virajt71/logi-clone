@@ -468,3 +468,5 @@
 539|Indítás a háttérben bejelentkezéskor
 540|Nagyító
 541|Nagyítás
+542|Gyorsítás
+543|SmartShift érzékenysége

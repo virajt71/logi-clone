@@ -512,3 +512,5 @@
 539|Start in background at sign-in
 540|Magnify
 541|Magnification
+542|Acceleration
+543|SmartShift sensitivity

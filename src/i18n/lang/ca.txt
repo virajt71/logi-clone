@@ -468,3 +468,5 @@
 539|Inicia en segon pla en entrar
 540|Lupa
 541|Augment
+542|Acceleració
+543|Sensibilitat del SmartShift

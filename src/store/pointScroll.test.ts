@@ -7,7 +7,7 @@ describe('point and scroll', () => {
   beforeEach(() => usePointScroll.setState(INITIAL));
 
   it('starts with the observed values', () => {
-    expect(lines('scroll')).toEqual(['Scroll direction: Standard', 'Smooth scrolling: Off', 'SmartShift: On']);
+    expect(lines('scroll')).toEqual(['Speed: 50%', 'Acceleration: On', 'Scroll direction: Standard', 'Smooth scrolling: On', 'SmartShift: On']);
     expect(lines('thumb')).toEqual(['Speed: 50%', 'Scroll direction: Default']);
     expect(lines('pointer')).toEqual(['Speed: 50%']);
   });

@@ -40,6 +40,10 @@ export interface SavedSettings {
     scrollMode?: 'Free spin' | 'Ratchet';
     thumbDirection?: 'Default' | 'Inverted';
     pointerSpeed?: number;
+    wheelSpeed?: number;
+    acceleration?: boolean;
+    smoothScrolling?: boolean;
+    thumbSpeed?: number;
   };
   /** The global button profile, by control id. */
   buttons?: Partial<Record<string, SavedAssignment>>;

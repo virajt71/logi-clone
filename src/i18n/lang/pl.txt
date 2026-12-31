@@ -468,3 +468,5 @@
 539|Uruchamiaj w tle po zalogowaniu
 540|Lupa
 541|Powiększenie
+542|Przyspieszenie
+543|Czułość SmartShift

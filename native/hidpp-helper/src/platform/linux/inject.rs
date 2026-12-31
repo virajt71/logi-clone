@@ -43,6 +43,26 @@ pub fn key(output: &Output, key: Key, down: bool) {
     emit(output, &[InputEvent::new(EventType::KEY, key.0, down as i32)]);
 }
 
+fn turn(output: &Output, fine_axis: RelativeAxisType, notch_axis: RelativeAxisType, fine: i32, notches: i32) {
+    let events: Vec<_> = [(fine_axis, fine), (notch_axis, notches)]
+        .into_iter()
+        .filter(|&(_, value)| value != 0)
+        .map(|(axis, value)| InputEvent::new(EventType::RELATIVE, axis.0, value))
+        .collect();
+    if !events.is_empty() {
+        emit(output, &events);
+    }
+}
+
+/// Scrolls the main wheel's way: fine steps in 120ths of a notch, and the whole notches among them.
+pub fn scroll(output: &Output, fine: i32, notches: i32) {
+    turn(output, RelativeAxisType::REL_WHEEL_HI_RES, RelativeAxisType::REL_WHEEL, fine, notches);
+}
+
+pub fn sideways(output: &Output, fine: i32, notches: i32) {
+    turn(output, RelativeAxisType::REL_HWHEEL_HI_RES, RelativeAxisType::REL_HWHEEL, fine, notches);
+}
+
 /// Presses a key combination and returns the keys in release order so callers can release without blocking.
 pub fn press_combo(output: &Output, keys: &[Key]) -> Vec<Key> {
     let press: Vec<_> = keys.iter().map(|k| InputEvent::new(EventType::KEY, k.0, 1)).collect();

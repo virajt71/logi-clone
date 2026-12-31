@@ -468,3 +468,5 @@
 539|Starta i bakgrunden vid inloggning
 540|Förstora
 541|Förstoring
+542|Acceleration
+543|SmartShift-känslighet

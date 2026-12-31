@@ -468,3 +468,5 @@
 539|Nisu në sfond gjatë hyrjes
 540|Zmadhim
 541|Zmadhimi
+542|Përshpejtimi
+543|Ndjeshmëria e SmartShift

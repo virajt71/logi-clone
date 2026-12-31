@@ -468,3 +468,5 @@
 539|Jalankan di latar belakang saat masuk
 540|Kaca pembesar
 541|Perbesaran
+542|Akselerasi
+543|Sensitivitas SmartShift

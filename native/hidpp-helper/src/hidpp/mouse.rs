@@ -11,6 +11,9 @@ pub const FEAT_THUMBWHEEL: u16 = 0x2150;
 const BUTTONS: [(u16, &str); 3] = [(0x0052, "middle"), (0x0053, "back"), (0x0056, "forward")];
 /// The invert bit of the scroll wheel's mode.
 const INVERT: u8 = 0x04;
+/// Its other bits: turns are reported to us, and in fine steps.
+const TO_US: u8 = 0x01;
+const FINE: u8 = 0x02;
 
 pub fn button_control(name: &str) -> Option<u16> {
     BUTTONS.iter().find(|(_, n)| *n == name).map(|(cid, _)| *cid)
@@ -25,12 +28,17 @@ pub struct MouseState {
     /// Diverted buttons, and whether each also reports the movement while held.
     pub buttons: Vec<(u16, bool)>,
     pub wheel_inverted: bool,
+    /// The main wheel is reported to us instead of scrolling.
+    pub wheel_diverted: bool,
+    /// Fine steps to one notch of the main wheel.
+    multiplier: i32,
     /// Whether the thumb wheel is diverted, and reversed. None while it is as the mouse had it.
     pub thumb: Option<(bool, bool)>,
     /// Diverted steps to one notch of ordinary scrolling.
     per_notch: i32,
     /// Whether a positive rotation is to the right.
     right_positive: bool,
+    /// What a turn has come to short of a whole unit.
     turned: i32,
 }
 
@@ -43,14 +51,15 @@ impl MouseState {
         self.right_positive = info.get(4).is_some_and(|d| d & 1 == 1);
     }
 
-    /// Whole notches from a turn, positive to the right.
-    fn notches(&mut self, rotation: i16) -> i32 {
+    /// How far a turn went, in 120ths of one notch of ordinary scrolling, positive to the right.
+    fn units(&mut self, rotation: i16) -> i32 {
         let Some((true, reversed)) = self.thumb else { return 0 };
         let way = if self.right_positive != reversed { 1 } else { -1 };
-        self.turned += i32::from(rotation) * way;
-        let notches = self.turned / self.per_notch.max(1);
-        self.turned -= notches * self.per_notch.max(1);
-        notches
+        let per_notch = self.per_notch.max(1);
+        self.turned += i32::from(rotation) * way * crate::scroll::NOTCH;
+        let units = self.turned / per_notch;
+        self.turned -= units * per_notch;
+        units
     }
 }
 
@@ -77,18 +86,41 @@ impl HidppClient {
         Ok(())
     }
 
-    /// A wheel never inverted here is never written to.
-    pub fn set_wheel_inverted(&mut self, inverted: bool) -> Result<()> {
-        if inverted == self.mouse.wheel_inverted {
+    /// `diverted` hands the main wheel's turns to us, in fine steps; `inverted` has the mouse scroll the other
+    /// way. A wheel never changed here is never written to.
+    pub fn set_wheel(&mut self, diverted: bool, inverted: bool) -> Result<()> {
+        // While we have the turns, their way is turned round here instead.
+        let inverted = inverted && !diverted;
+        if (diverted, inverted) == (self.mouse.wheel_diverted, self.mouse.wheel_inverted) {
             return Ok(());
         }
-        let idx = self.wheel_idx.ok_or_else(|| anyhow!("This mouse cannot reverse its own wheel"))?;
+        let idx = self.wheel_idx.ok_or_else(|| anyhow!("This mouse has no wheel control"))?;
+        if diverted {
+            let steps = self.request(idx, 0, &[], 1000)?.and_then(|r| r.first().copied());
+            self.mouse.multiplier = steps.ok_or_else(|| anyhow!("Could not read the wheel"))?.max(1).into();
+        }
         let mode = self.request(idx, 1, &[], 1000)?.and_then(|r| r.first().copied());
         let mode = mode.ok_or_else(|| anyhow!("Could not read the wheel's mode"))?;
-        let next = if inverted { mode | INVERT } else { mode & !INVERT };
-        self.request(idx, 2, &[next], 1000)?.ok_or_else(|| anyhow!("Failed to set the wheel's direction"))?;
-        self.mouse.wheel_inverted = inverted;
+        let mut next = mode & !(INVERT | TO_US);
+        if inverted {
+            next |= INVERT;
+        }
+        if diverted {
+            next |= TO_US | FINE;
+        }
+        self.request(idx, 2, &[next], 1000)?.ok_or_else(|| anyhow!("Failed to set the wheel's mode"))?;
+        (self.mouse.wheel_diverted, self.mouse.wheel_inverted) = (diverted, inverted);
         Ok(())
+    }
+
+    pub(super) fn wheel_turned(&mut self, params: &[u8]) -> Option<HidppEvent> {
+        if !self.mouse.wheel_diverted {
+            return None;
+        }
+        let fine = params.first()? & 0x10 != 0;
+        let delta = i32::from(i16::from_be_bytes([*params.get(1)?, *params.get(2)?]));
+        let steps = if fine { self.mouse.multiplier.max(1) } else { 1 };
+        Some(delta * crate::scroll::NOTCH / steps).filter(|&units| units != 0).map(HidppEvent::Wheel)
     }
 
     /// `diverted` hands the turns to us; `reversed` turns them the other way. Neither leaves the wheel alone.
@@ -112,13 +144,13 @@ impl HidppClient {
     /// Gives the buttons and wheels back to the mouse.
     pub fn release_mouse(&mut self) -> Result<()> {
         self.set_mouse_buttons(&[])?;
-        self.set_wheel_inverted(false)?;
+        self.set_wheel(false, false)?;
         self.set_thumb_wheel(false, false)
     }
 
     pub(super) fn thumb_turned(&mut self, params: &[u8]) -> Option<HidppEvent> {
         let rotation = i16::from_be_bytes([*params.first()?, *params.get(1)?]);
-        Some(self.mouse.notches(rotation)).filter(|&n| n != 0).map(HidppEvent::Thumb)
+        Some(self.mouse.units(rotation)).filter(|&n| n != 0).map(HidppEvent::Thumb)
     }
 
     /// Presses and releases of the diverted buttons, going by the list of controls held now.
@@ -145,18 +177,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn thumb_wheel_steps_add_up_to_notches() {
+    fn a_thumb_wheel_turn_is_counted_in_120ths_of_a_notch() {
         let mut state = MouseState { thumb: Some((true, false)), ..MouseState::default() };
-        // 18 notches a turn, 120 steps diverted: six steps to a notch, positive to the right.
+        // 18 notches a turn, 120 steps diverted, as an MX Master 3 says: twenty units a step, right positive.
         state.describe_thumb(&[0, 18, 0, 120, 1]);
-        assert_eq!((state.notches(4), state.notches(4), state.notches(-14)), (0, 1, -2));
+        assert_eq!((state.units(1), state.units(6), state.units(-14)), (20, 120, -280));
         state.thumb = Some((true, true));
-        state.turned = 0;
-        assert_eq!(state.notches(12), -2);
+        assert_eq!(state.units(12), -240);
     }
 
     #[test]
-    fn a_wheel_that_is_not_diverted_reports_no_notches() {
-        assert_eq!(MouseState::default().notches(50), 0);
+    fn a_wheel_that_is_not_diverted_reports_no_turns() {
+        assert_eq!(MouseState::default().units(50), 0);
     }
 }

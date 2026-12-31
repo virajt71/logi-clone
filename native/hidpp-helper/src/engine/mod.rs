@@ -12,6 +12,7 @@ use crate::hidpp::{device, BatteryReading, HidppClient, HidppEvent};
 use crate::hook::{self, Hook, HookEvent, Rules};
 use crate::inject;
 use crate::keys::Key;
+use crate::scroll::{Scaler, Steps, NOTCH};
 use crate::watch::Watcher;
 use crate::Message;
 use serde::Serialize;
@@ -84,7 +85,10 @@ pub struct Engine {
     pressed: HashMap<&'static str, Key>,
     /// Key combinations pressed by `Action::Keys` awaiting non-blocking release.
     scheduled_releases: Vec<(Instant, Vec<Key>)>,
-    last_thumb: Option<Instant>,
+    thumb_steps: Steps,
+    /// The thumb wheel scrolling sideways, and the main wheel while the mouse reports it to us.
+    sideways: Scaler,
+    main_wheel: Scaler,
     last_scan: Option<Instant>,
     scan_ended: Option<Instant>,
     started: Instant,
@@ -137,7 +141,9 @@ impl Engine {
             gestures: HashMap::new(),
             pressed: HashMap::new(),
             scheduled_releases: Vec::new(),
-            last_thumb: None,
+            thumb_steps: Steps::default(),
+            sideways: Scaler::default(),
+            main_wheel: Scaler::default(),
             last_scan: None,
             scan_ended: None,
             started: Instant::now(),

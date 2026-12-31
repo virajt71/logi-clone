@@ -468,3 +468,5 @@
 539|Beim Anmelden im Hintergrund starten
 540|Vergrößern
 541|Vergrößerung
+542|Beschleunigung
+543|SmartShift-Empfindlichkeit

@@ -468,3 +468,5 @@
 539|Ibda fl-isfond meta tidħol
 540|Kabbar
 541|Tkabbir
+542|Aċċellerazzjoni
+543|Sensittività tas-SmartShift

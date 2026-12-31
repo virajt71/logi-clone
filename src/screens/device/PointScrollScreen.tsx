@@ -26,7 +26,7 @@ export function PointScrollScreen() {
 
   const speed = (value: number) => `${t('Speed')} ${value}%`;
   const summary: Record<PanelId, string> = {
-    scroll: [settings.smoothScrolling && t('Smooth scrolling'), settings.smartShift && 'SmartShift'].filter(Boolean).join(' · ') || t(settings.scrollDirection),
+    scroll: speed(settings.wheelSpeed),
     thumb: speed(settings.thumbSpeed),
     pointer: speed(settings.pointerSpeed)
   };
@@ -50,12 +50,14 @@ export function PointScrollScreen() {
           <PickerHeader title={t(TITLES[open])} onClose={close} />
           {open === 'scroll' && (
             <>
+              <Slider label={t('Speed')} value={settings.wheelSpeed} onChange={(wheelSpeed) => set({ wheelSpeed })} />
+              <Toggle label={t('Acceleration')} checked={settings.acceleration} onChange={(acceleration) => set({ acceleration })} />
               <Radios name="scroll-direction" legend={t('Direction')} options={['Inverted', 'Standard'] as const}
                 value={settings.scrollDirection} onChange={(scrollDirection) => set({ scrollDirection })} />
               <Toggle label={t('Smooth scrolling')} checked={settings.smoothScrolling} onChange={(smoothScrolling) => set({ smoothScrolling })} />
               <Toggle label="SmartShift" checked={settings.smartShift} onChange={(smartShift) => set({ smartShift })} />
               {settings.smartShift
-                ? <Slider label={t('Sensitivity')} value={settings.sensitivity} onChange={(sensitivity) => set({ sensitivity })} />
+                ? <Slider label={t('SmartShift sensitivity')} value={settings.sensitivity} onChange={(sensitivity) => set({ sensitivity })} />
                 : <Radios name="scroll-mode" legend={t('Mode')} options={['Free spin', 'Ratchet'] as const}
                     value={settings.scrollMode} onChange={(scrollMode) => set({ scrollMode })} />}
             </>

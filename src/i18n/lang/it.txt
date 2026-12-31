@@ -468,3 +468,5 @@
 539|Avvia in background all’accesso
 540|Lente
 541|Ingrandimento
+542|Accelerazione
+543|Sensibilità SmartShift

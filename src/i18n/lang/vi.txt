@@ -468,3 +468,5 @@
 539|Khởi động ngầm khi đăng nhập
 540|Kính lúp
 541|Độ phóng đại
+542|Tăng tốc
+543|Độ nhạy SmartShift

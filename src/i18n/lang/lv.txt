@@ -468,3 +468,5 @@
 539|Palaist fonā pēc pierakstīšanās
 540|Palielinātājs
 541|Palielinājums
+542|Paātrinājums
+543|SmartShift jutīgums

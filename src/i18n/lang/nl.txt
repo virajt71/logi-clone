@@ -468,3 +468,5 @@
 539|Bij aanmelden op de achtergrond starten
 540|Vergrootglas
 541|Vergroting
+542|Versnelling
+543|Gevoeligheid van SmartShift

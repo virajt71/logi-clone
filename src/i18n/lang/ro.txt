@@ -468,3 +468,5 @@
 539|Pornește în fundal la autentificare
 540|Lupă
 541|Mărire
+542|Accelerare
+543|Sensibilitate SmartShift

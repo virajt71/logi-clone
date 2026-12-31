@@ -468,3 +468,5 @@
 539|Démarrer en arrière-plan à la connexion
 540|Loupe
 541|Grossissement
+542|Accélération
+543|Sensibilité SmartShift

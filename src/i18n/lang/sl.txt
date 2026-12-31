@@ -468,3 +468,5 @@
 539|Zaženi v ozadju ob prijavi
 540|Povečevalo
 541|Povečava
+542|Pospeševanje
+543|Občutljivost SmartShift

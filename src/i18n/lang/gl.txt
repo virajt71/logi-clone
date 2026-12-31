@@ -468,3 +468,5 @@
 539|Iniciar en segundo plano ao entrar
 540|Lupa
 541|Ampliación
+542|Aceleración
+543|Sensibilidade de SmartShift

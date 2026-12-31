@@ -8,6 +8,8 @@ use std::collections::HashSet;
 pub struct Rules {
     pub invert_wheel: bool,
     pub invert_thumb: bool,
+    /// The main wheel is scaled on its way through.
+    pub scroll: Option<crate::scroll::Wheel>,
     /// The thumb wheel has actions, so its scrolling is not passed on.
     pub take_thumb: bool,
     /// Buttons with their own action.
@@ -18,7 +20,7 @@ pub struct Rules {
 
 impl Rules {
     pub fn needs_grab(&self) -> bool {
-        self.invert_wheel || self.invert_thumb || self.take_thumb || !self.taken.is_empty()
+        self.invert_wheel || self.scroll.is_some() || self.invert_thumb || self.take_thumb || !self.taken.is_empty()
     }
 }
 

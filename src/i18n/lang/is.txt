@@ -468,3 +468,5 @@
 539|Ræsa í bakgrunni við innskráningu
 540|Stækkunargler
 541|Stækkun
+542|Hröðun
+543|Næmi SmartShift

@@ -9,6 +9,7 @@ below were not recorded one by one.
 - [ ] Linux: pair a device to a receiver under the narrowed udev rule.
 - [ ] Windows: check the installer's shortcuts and uninstalling.
 - [ ] Windows: thumb button, opening the ring from a mouse button, thumb wheel direction.
+- [ ] Windows: wheel speed, acceleration and sideways scrolling are built but untried on a PC.
 - [ ] Windows: Bolt and Unifying receivers, USB cables, Insert/Home/End/Page remapping, sleep and resume, tray menu.
 - [ ] After the reliability work: remap, gesture, ring, profile switch, Flow crossing and a sleeping keyboard with the helper's per-device threads.
 - [ ] After the reliability work: the problems line and greyed actions on screen; `kwin_wayland --replace` brings the KDE features back.

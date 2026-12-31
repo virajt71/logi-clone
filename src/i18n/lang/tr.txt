@@ -468,3 +468,5 @@
 539|Oturum açınca arka planda başlat
 540|Büyüteç
 541|Büyütme
+542|İvmelenme
+543|SmartShift hassasiyeti

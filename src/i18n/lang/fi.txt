@@ -468,3 +468,5 @@
 539|Käynnistä taustalle kirjauduttaessa
 540|Suurenna
 541|Suurennus
+542|Kiihdytys
+543|SmartShift-herkkyys

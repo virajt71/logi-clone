@@ -468,3 +468,5 @@
 539|Mulakan di latar belakang semasa log masuk
 540|Kanta pembesar
 541|Pembesaran
+542|Pecutan
+543|Kepekaan SmartShift

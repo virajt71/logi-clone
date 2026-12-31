@@ -468,3 +468,5 @@
 539|Abiarazi atzeko planoan saioa hastean
 540|Lupa
 541|Handitzea
+542|Azelerazioa
+543|SmartShift-en sentikortasuna

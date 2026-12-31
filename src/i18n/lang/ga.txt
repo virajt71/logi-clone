@@ -468,3 +468,5 @@
 539|Tosaigh sa chúlra ag logáil isteach
 540|Formhéadaigh
 541|Formhéadú
+542|Luasghéarú
+543|Íogaireacht SmartShift

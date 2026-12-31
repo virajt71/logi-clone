@@ -468,3 +468,5 @@
 539|Spouštět na pozadí po přihlášení
 540|Lupa
 541|Zvětšení
+542|Zrychlení
+543|Citlivost SmartShift
