@@ -9,8 +9,9 @@ import { GLOBAL, type AppStore } from '../../store/profiles';
 /** The application's own icon, or its initial when none was found. */
 export function AppTile({ name }: { name: string }) {
   const icon = useAppIcon(name);
+  // Lazy: the list has an icon per installed application, and loading them all holds up opening it.
   return icon
-    ? <img className="app-icon" src={icon} alt="" />
+    ? <img className="app-icon" src={icon} alt="" loading="lazy" decoding="async" />
     : <span className="app-tile" aria-hidden="true">{name[0]}</span>;
 }
 

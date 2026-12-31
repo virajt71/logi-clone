@@ -137,8 +137,36 @@ function kdeIconTheme(env: Env, home: string): string {
   return 'hicolor';
 }
 
+/** Changes when an application is installed, removed or edited, or another icon theme is chosen. */
+function appsStamp(desktops: string[], theme: string, dirs: string[]): string {
+  const changed = (file: string) => {
+    try {
+      return fs.statSync(file).mtimeMs;
+    } catch {
+      return 0;
+    }
+  };
+  return JSON.stringify([desktops, theme, ...dirs.map((dir) => {
+    const root = path.join(dir, 'applications');
+    return [
+      root, changed(path.join(dir, 'icons/hicolor')), changed(path.join(dir, 'pixmaps')),
+      ...filesUnder(root).filter((f) => f.endsWith('.desktop')).map((f) => [f, changed(path.join(root, f))])
+    ];
+  })]);
+}
+
+let lastList: { stamp: string; apps: AppInfo[] } | null = null;
+
+/** Reading the icon theme takes a few hundred milliseconds, so the last list is reused until something changes. */
 export function listApps(env: Env = process.env, home = os.homedir(), dirs = dataDirs(env, home)): AppInfo[] {
   const desktops = (env.XDG_CURRENT_DESKTOP ?? '').split(':');
+  const theme = kdeIconTheme(env, home);
+  const stamp = appsStamp(desktops, theme, dirs);
+  if (lastList?.stamp !== stamp) lastList = { stamp, apps: readApps(desktops, theme, dirs) };
+  return lastList.apps;
+}
+
+function readApps(desktops: string[], theme: string, dirs: string[]): AppInfo[] {
   const seen = new Set<string>();
   const apps = new Map<string, string>();
   for (const dir of dirs) {
@@ -155,7 +183,7 @@ export function listApps(env: Env = process.env, home = os.homedir(), dirs = dat
       } catch { /* unreadable entry */ }
     }
   }
-  const find = iconFinder(kdeIconTheme(env, home), dirs);
+  const find = iconFinder(theme, dirs);
   return [...apps].map(([name, icon]) => ({ name, icon: dataUrl(find(icon)) })).sort((a, b) => a.name.localeCompare(b.name));
 }
 

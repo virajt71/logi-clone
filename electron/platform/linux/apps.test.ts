@@ -48,6 +48,27 @@ describe('installed applications', () => {
     expect(apps.find((a) => a.name === 'Amp')?.icon).toBeDefined();
   });
 
+  it.skipIf(process.platform === 'win32')('reads the icons again only when an application or the theme changed', () => {
+    write('cached/applications/one.desktop', entry('One'));
+    const env = { XDG_CONFIG_HOME: path.join(root, 'cached-config') };
+    const dirs = [path.join(root, 'cached')];
+    const list = () => listApps(env, root, dirs);
+    const first = list();
+    expect(list()).toBe(first);
+
+    write('cached/applications/two.desktop', entry('Two'));
+    const added = list();
+    expect(added.map((a) => a.name)).toEqual(['One', 'Two']);
+
+    write('cached/applications/two.desktop', entry('Renamed'));
+    fs.utimesSync(path.join(root, 'cached/applications/two.desktop'), new Date(), new Date(Date.now() + 5000));
+    const renamed = list();
+    expect(renamed.map((a) => a.name)).toEqual(['One', 'Renamed']);
+
+    write('cached-config/kdeglobals', '[Icons]\nTheme=fancy\n');
+    expect(list()).not.toBe(renamed);
+  });
+
   it('names a picked program after its file', () => {
     expect(appFromFile('/opt/Tool.AppImage')).toEqual({ name: 'Tool' });
   });
