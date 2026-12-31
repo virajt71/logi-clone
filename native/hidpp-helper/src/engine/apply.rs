@@ -7,6 +7,7 @@ pub fn rules_for(config: &Config) -> Rules {
     let mut rules = Rules {
         invert_wheel: m.invert_scroll,
         invert_thumb: m.invert_thumb,
+        scroll: m.scroll,
         take_thumb: m.thumbwheel.is_some(),
         ..Rules::default()
     };
@@ -67,15 +68,6 @@ pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Opt
                 report("SmartShift", client.set_smart_shift(ss.mode, ss.threshold));
             }
         }
-        // Linux does these by taking the mouse over; on Windows the mouse does them itself.
-        if cfg!(windows) {
-            if client.wheel_idx.is_some() {
-                report("scroll direction", client.set_wheel_inverted(m.invert_scroll));
-            }
-            if client.thumb_idx.is_some() {
-                report("thumb wheel", client.set_thumb_wheel(m.thumbwheel.is_some(), m.invert_thumb));
-            }
-        }
     }
     for (what, result) in write_buttons(client, config) {
         report(what, result);
@@ -106,12 +98,25 @@ fn write_buttons(client: &mut HidppClient, config: &Config) -> Vec<(&'static str
     let buttons = &config.mouse.buttons;
     let (gesture, mode_shift) = (buttons.contains_key("gesture"), buttons.contains_key("shift"));
     let mut done = vec![("buttons", client.set_diversion(gesture, mode_shift))];
+    let m = &config.mouse;
+    // The thumb wheel is read through HID++ on both systems, which is seven times finer than its plain input.
+    if client.thumb_idx.is_some() {
+        let take = m.thumbwheel.is_some() || m.thumb_speed.is_some();
+        // Left alone, Linux reverses the wheel on the way through instead.
+        let reverse = m.invert_thumb && (take || cfg!(windows));
+        done.push(("thumb wheel", client.set_thumb_wheel(take, reverse)));
+    }
     if cfg!(windows) {
         let wanted: Vec<(u16, bool)> = buttons
             .iter()
             .filter_map(|(name, b)| Some((button_control(name)?, matches!(b, Binding::Gestures { .. }))))
             .collect();
         done.push(("buttons", client.set_mouse_buttons(&wanted)));
+        // Linux scales and reverses the main wheel on the way through; here the mouse reports it to us, or
+        // reverses it itself.
+        if client.wheel_idx.is_some() {
+            done.push(("scroll wheel", client.set_wheel(m.scroll.is_some(), m.invert_scroll)));
+        }
     }
     done
 }

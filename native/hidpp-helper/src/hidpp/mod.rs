@@ -47,6 +47,8 @@ pub enum HidppEvent {
     },
     /// Notches of a diverted thumb wheel, positive to the right.
     Thumb(i32),
+    /// The main wheel turned, while it is reported to us. In 120ths of a notch, as `Thumb` is.
+    Wheel(i32),
     /// A diverted keyboard key or mouse button, by the app's id for it.
     Key {
         id: &'static str,
@@ -354,6 +356,9 @@ impl HidppClient {
         }
         if Some(feat) == self.backlight_idx {
             events.push(HidppEvent::BacklightChanged);
+        }
+        if Some(feat) == self.wheel_idx && func == 0 {
+            events.extend(self.wheel_turned(params));
         }
         if Some(feat) == self.thumb_idx && func == 0 {
             events.extend(self.thumb_turned(params));

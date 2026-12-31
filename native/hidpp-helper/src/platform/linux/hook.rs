@@ -3,6 +3,7 @@
 
 use crate::inject::{self, Output};
 pub use crate::rules::{HookEvent, Rules};
+use crate::scroll::{Scaler, NOTCH};
 use anyhow::{Context, Result};
 use evdev::{Device, EventType, InputEvent, Key, LedType, PropType, RelativeAxisType};
 use nix::fcntl::{fcntl, FcntlArg, OFlag};
@@ -13,15 +14,43 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
+use std::time::Instant;
 
 /// The filtering itself, kept apart from the device so it can be tested.
 #[derive(Default)]
 pub struct Filter {
     held_taken: HashSet<u16>,
     held_passed: HashSet<u16>,
+    scaler: Scaler,
+    /// The device counts its wheel in fine steps, so whole notches are made from those.
+    fine_wheel: bool,
 }
 
 impl Filter {
+    /// What to send in place of a turn of the main wheel, or None where this event is not one to change.
+    pub fn scrolled(&mut self, rules: &Rules, event: &InputEvent, now: Instant) -> Option<Vec<InputEvent>> {
+        let settings = rules.scroll?;
+        if event.event_type() != EventType::RELATIVE {
+            return None;
+        }
+        let units = match RelativeAxisType(event.code()) {
+            RelativeAxisType::REL_WHEEL_HI_RES => event.value(),
+            // Its notches are rebuilt from the fine steps.
+            RelativeAxisType::REL_WHEEL if self.fine_wheel => return Some(Vec::new()),
+            RelativeAxisType::REL_WHEEL => event.value() * NOTCH,
+            _ => return None,
+        };
+        let out = self.scaler.feed(if rules.invert_wheel { -units } else { units }, now, settings);
+        let turn =
+            |axis: RelativeAxisType, value| (value != 0).then(|| InputEvent::new(EventType::RELATIVE, axis.0, value));
+        Some(
+            [turn(RelativeAxisType::REL_WHEEL_HI_RES, out.fine), turn(RelativeAxisType::REL_WHEEL, out.notches)]
+                .into_iter()
+                .flatten()
+                .collect(),
+        )
+    }
+
     /// Returns the event to pass on, if any.
     pub fn apply(&mut self, rules: &Rules, event: InputEvent, send: &mut impl FnMut(HookEvent)) -> Option<InputEvent> {
         let (kind, code, value) = (event.event_type(), event.code(), event.value());
@@ -185,7 +214,8 @@ impl Drop for Hook {
 }
 
 fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<crate::Message>, running: &AtomicBool) {
-    let mut filter = Filter::default();
+    let fine_wheel = dev.supported_relative_axes().is_some_and(|a| a.contains(RelativeAxisType::REL_WHEEL_HI_RES));
+    let mut filter = Filter { fine_wheel, ..Filter::default() };
     let mut frame = Vec::new();
     // The desktop cannot light a grabbed keyboard's lock lights, so they are kept here.
     let mut lit: Option<HashSet<u16>> = is_keyboard(dev)
@@ -229,6 +259,10 @@ fn run(dev: &mut Device, rules: &Mutex<Rules>, output: &Output, events: &Sender<
                         log::debug!("[keyboard] lock light: {e}");
                     }
                 }
+            }
+            if let Some(instead) = filter.scrolled(&rules, &event, Instant::now()) {
+                frame.extend(instead);
+                continue;
             }
             let mut send = |e| {
                 let _ = events.send(crate::Message::Hook(e));
@@ -280,6 +314,30 @@ pub fn button_held(products: &HashSet<u16>) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::scroll::Wheel;
+
+    #[test]
+    fn a_scaled_wheel_sends_fine_steps_and_the_notches_they_make() {
+        let wheel = Wheel { speed: 100, acceleration: false, smooth: true };
+        let rules = Rules { scroll: Some(wheel), ..Rules::default() };
+        assert!(rules.needs_grab());
+        let mut filter = Filter { fine_wheel: true, ..Filter::default() };
+        let rel = |axis: RelativeAxisType, v| InputEvent::new(EventType::RELATIVE, axis.0, v);
+        let values =
+            |out: Option<Vec<InputEvent>>| out.map(|o| o.iter().map(|e| (e.code(), e.value())).collect::<Vec<_>>());
+        let fine = RelativeAxisType::REL_WHEEL_HI_RES;
+        let notch = RelativeAxisType::REL_WHEEL;
+        let now = Instant::now();
+        // Five times a step of eight, three times over, comes to one notch.
+        for _ in 0..2 {
+            assert_eq!(values(filter.scrolled(&rules, &rel(fine, 8), now)), Some(vec![(fine.0, 40)]));
+        }
+        assert_eq!(values(filter.scrolled(&rules, &rel(fine, 8), now)), Some(vec![(fine.0, 40), (notch.0, 1)]));
+        // The mouse's own notch is dropped, and movement is none of its business.
+        assert_eq!(values(filter.scrolled(&rules, &rel(notch, 1), now)), Some(vec![]));
+        assert_eq!(values(filter.scrolled(&rules, &rel(RelativeAxisType::REL_X, 3), now)), None);
+        assert_eq!(values(filter.scrolled(&Rules::default(), &rel(fine, 8), now)), None);
+    }
 
     fn key(k: Key, value: i32) -> InputEvent {
         InputEvent::new(EventType::KEY, k.0, value)

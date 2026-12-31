@@ -20,6 +20,10 @@ pub struct Mouse {
     /// Keyed by "middle", "shift", "forward", "back", "gesture".
     pub buttons: HashMap<String, Binding>,
     pub thumbwheel: Option<Thumbwheel>,
+    /// The main wheel's speed, where it is not the mouse's own.
+    pub scroll: Option<crate::scroll::Wheel>,
+    /// The thumb wheel's, from 0 to 100. Set, the wheel is taken over, which reads it far more finely.
+    pub thumb_speed: Option<u8>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]

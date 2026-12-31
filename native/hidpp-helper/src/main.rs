@@ -9,6 +9,7 @@ mod keys;
 mod pairing_session;
 mod platform;
 mod rules;
+mod scroll;
 mod timing;
 mod watch;
 

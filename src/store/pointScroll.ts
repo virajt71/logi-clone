@@ -13,17 +13,22 @@ export interface PointScrollSettings {
   thumbSpeed: number;
   thumbDirection: 'Default' | 'Inverted';
   pointerSpeed: number;
+  /** The main wheel: 50 is the speed the mouse has by itself. */
+  wheelSpeed: number;
+  acceleration: boolean;
 }
 
 export const DEFAULTS: PointScrollSettings = {
   scrollDirection: 'Standard',
-  smoothScrolling: false,
+  smoothScrolling: true,
   smartShift: true,
-  sensitivity: 83,
+  sensitivity: 80,
   scrollMode: 'Ratchet',
   thumbSpeed: 50,
   thumbDirection: 'Default',
-  pointerSpeed: 50
+  pointerSpeed: 50,
+  wheelSpeed: 50,
+  acceleration: true
 };
 
 interface PointScrollState {
@@ -72,7 +77,7 @@ const onOff = (v: boolean) => (v ? 'On' : 'Off');
 /** Live values shown on the device image. The scroll mode is deliberately not listed (spec 3.6). */
 export function calloutLines(id: PanelId, s: PointScrollSettings): string[] {
   if (id === 'scroll') {
-    return [`Scroll direction: ${s.scrollDirection}`, `Smooth scrolling: ${onOff(s.smoothScrolling)}`, `SmartShift: ${onOff(s.smartShift)}`];
+    return [`Speed: ${s.wheelSpeed}%`, `Acceleration: ${onOff(s.acceleration)}`, `Scroll direction: ${s.scrollDirection}`, `Smooth scrolling: ${onOff(s.smoothScrolling)}`, `SmartShift: ${onOff(s.smartShift)}`];
   }
   if (id === 'thumb') return [`Speed: ${s.thumbSpeed}%`, `Scroll direction: ${s.thumbDirection}`];
   return [`Speed: ${s.pointerSpeed}%`];

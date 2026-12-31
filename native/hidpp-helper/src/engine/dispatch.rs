@@ -1,6 +1,7 @@
 //! Acts on what the buttons, keys and wheels do.
 
 use super::*;
+use crate::scroll::{self, Wheel};
 
 pub(super) fn button_of(code: u16) -> Option<&'static str> {
     ["middle", "back", "forward"].into_iter().chain(SOFTWARE_KEYS).find(|b| evdev_code(b) == Some(code))
@@ -79,7 +80,8 @@ impl Engine {
             HidppEvent::GestureUp => self.press("gesture", false),
             HidppEvent::GestureMove { dx, dy } => self.motion(Some("gesture"), dx.into(), dy.into()),
             HidppEvent::ButtonMove { dx, dy } => self.motion(None, dx.into(), dy.into()),
-            HidppEvent::Thumb(ticks) => self.thumb(ticks),
+            HidppEvent::Thumb(units) => self.thumb(units),
+            HidppEvent::Wheel(units) => self.wheel(units),
             // Other actions are a tap; only the pointer effect lasts as long as the button is down.
             HidppEvent::ModeShiftDown => {
                 let ring = self.press("shift", true);
@@ -122,7 +124,8 @@ impl Engine {
         match event {
             HookEvent::Button { key, down } => button_of(key).is_some_and(|b| self.press(b, down)),
             HookEvent::Motion { dx, dy } => self.motion(None, dx, dy),
-            HookEvent::Thumb(ticks) => self.thumb(ticks),
+            // Where the mouse cannot be asked for its thumb wheel, the notches of its plain input.
+            HookEvent::Thumb(ticks) => self.thumb(ticks * NOTCH),
         }
     }
 
@@ -198,17 +201,33 @@ impl Engine {
         self.ring_from_control(ring, button)
     }
 
-    pub(super) fn thumb(&mut self, ticks: i32) -> bool {
-        log::debug!("[engine] thumb wheel {ticks}");
-        let Some(wheel) = self.config.mouse.thumbwheel.clone() else { return false };
-        let action = if ticks > 0 { wheel.right } else { wheel.left };
-        // Volume follows the wheel closely; anything else is once per turn of it.
-        let wait = if action.starts_with("volume") { 60 } else { 350 };
-        if self.last_thumb.is_some_and(|t| t.elapsed() < Duration::from_millis(wait)) {
+    /// The thumb wheel turned, in 120ths of a notch: its action is run, or it scrolls sideways at its speed.
+    pub(super) fn thumb(&mut self, units: i32) -> bool {
+        log::debug!("[engine] thumb wheel {units}");
+        let speed = self.config.mouse.thumb_speed.unwrap_or(50);
+        let Some(wheel) = self.config.mouse.thumbwheel.clone() else {
+            let settings = Wheel { speed, acceleration: false, smooth: true };
+            let turned = self.sideways.feed(units, Instant::now(), settings);
+            if let Some(out) = self.output() {
+                inject::sideways(&out, turned.fine, turned.notches);
+            }
             return false;
+        };
+        let action = if units > 0 { wheel.right } else { wheel.left };
+        let goes = self.thumb_steps.feed(units, scroll::step(&action, speed));
+        // Each must be run, so none is skipped once one has asked for the ring.
+        (0..goes).fold(false, |ring, _| self.run(&action, None) || ring)
+    }
+
+    /// The main wheel turned while the mouse reports it to us, which only Windows has it do.
+    pub(super) fn wheel(&mut self, units: i32) -> bool {
+        let Some(settings) = self.config.mouse.scroll else { return false };
+        let units = if self.config.mouse.invert_scroll { -units } else { units };
+        let turned = self.main_wheel.feed(units, Instant::now(), settings);
+        if let Some(out) = self.output() {
+            inject::scroll(&out, turned.fine, turned.notches);
         }
-        self.last_thumb = Some(Instant::now());
-        self.run(&action, None)
+        false
     }
 
     /// Performs an action. `holder` is the button that keeps a mouse-button action pressed.

@@ -14,6 +14,10 @@ export interface HelperConfig {
     invertThumb?: boolean;
     buttons?: Record<string, Binding>;
     thumbwheel?: { right: string; left: string };
+    /** How the main wheel scrolls, where that is not how the mouse does it by itself. */
+    scroll?: { speed: number; acceleration: boolean; smooth: boolean };
+    /** From 0 to 100, for scrolling sideways and for how little a turn does the wheel's action. */
+    thumbSpeed?: number;
   };
   keyboard: { keys?: Record<string, string>; disabled?: string[] };
 }
@@ -142,10 +146,14 @@ export function dpiFor(speed: number): number {
 const DEFAULTS: Required<NonNullable<SavedProfile['pointScroll']>> = {
   scrollDirection: 'Standard',
   smartShift: true,
-  sensitivity: 83,
+  sensitivity: 80,
   scrollMode: 'Ratchet',
   thumbDirection: 'Default',
-  pointerSpeed: 50
+  pointerSpeed: 50,
+  wheelSpeed: 50,
+  acceleration: true,
+  smoothScrolling: true,
+  thumbSpeed: 50
 };
 
 /** What a reset writes to the mouse itself. */
@@ -177,11 +185,20 @@ export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabl
   const mouse: HelperConfig['mouse'] = {};
   const { pointerSpeed, smartShift, sensitivity, scrollMode } = pointScroll;
   if (typeof pointerSpeed === 'number') mouse.dpi = dpiFor(pointerSpeed);
-  if (smartShift !== undefined || sensitivity !== undefined || scrollMode !== undefined) {
-    // A lower threshold lets the wheel spin free sooner; 255 never does.
-    const threshold = smartShift === false ? 255 : Math.round(1 + (100 - clamp(sensitivity ?? 83)) * 0.49);
-    mouse.smartShift = { mode: scrollMode === 'Free spin' ? 1 : 2, threshold };
+  // Sent even when nothing is set, so that a mouse starts out with momentum. A lower threshold lets the wheel
+  // spin free sooner; 255 never does.
+  const threshold = smartShift === false ? 255 : Math.round(1 + (100 - clamp(sensitivity ?? DEFAULTS.sensitivity)) * 0.49);
+  mouse.smartShift = { mode: scrollMode === 'Free spin' ? 1 : 2, threshold };
+  const {
+    wheelSpeed = DEFAULTS.wheelSpeed,
+    acceleration = DEFAULTS.acceleration,
+    smoothScrolling = DEFAULTS.smoothScrolling,
+    thumbSpeed = DEFAULTS.thumbSpeed
+  } = pointScroll;
+  if (wheelSpeed !== 50 || acceleration || !smoothScrolling) {
+    mouse.scroll = { speed: clamp(wheelSpeed), acceleration, smooth: smoothScrolling };
   }
+  mouse.thumbSpeed = clamp(thumbSpeed);
   if (pointScroll.scrollDirection === 'Inverted') mouse.invertScroll = true;
   if (pointScroll.thumbDirection === 'Inverted') mouse.invertThumb = true;
 

@@ -340,11 +340,13 @@ impl HidppClient {
             }
         }
         self.wireless_idx = self.find_feature(FEAT_WIRELESS_STATUS)?;
-        // Only Windows has the mouse do this itself.
-        if cfg!(windows) && self.dpi_idx.is_some() {
+        if self.dpi_idx.is_some() {
             self.wheel_idx = self.find_feature(FEAT_HIRES_WHEEL)?;
             self.thumb_idx = self.find_feature(FEAT_THUMBWHEEL)?;
-            self.divertible = self.read_divertible()?;
+            // Only Windows has the mouse hand over its ordinary buttons.
+            if cfg!(windows) {
+                self.divertible = self.read_divertible()?;
+            }
         }
         // Mice have DPI; what is left is asked what a keyboard can do.
         if self.dpi_idx.is_none() {

@@ -210,7 +210,8 @@ function readPointerValues(value: unknown): Partial<PointScrollSettings> {
   if (v.thumbDirection === 'Default' || v.thumbDirection === 'Inverted') found.thumbDirection = v.thumbDirection;
   if (typeof v.smoothScrolling === 'boolean') found.smoothScrolling = v.smoothScrolling;
   if (typeof v.smartShift === 'boolean') found.smartShift = v.smartShift;
-  for (const key of ['sensitivity', 'thumbSpeed', 'pointerSpeed'] as const) {
+  if (typeof v.acceleration === 'boolean') found.acceleration = v.acceleration;
+  for (const key of ['sensitivity', 'thumbSpeed', 'pointerSpeed', 'wheelSpeed'] as const) {
     if (typeof v[key] === 'number') found[key] = percent(v[key], POINTER[key]);
   }
   return found;

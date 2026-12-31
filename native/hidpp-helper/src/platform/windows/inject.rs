@@ -164,6 +164,23 @@ pub fn key(_: &Output, code: Key, down: bool) {
     send(&input(code, down).into_iter().collect::<Vec<_>>());
 }
 
+/// Windows counts in the same 120ths, and makes notches of them itself where a program wants those.
+pub fn scroll(_: &Output, fine: i32, _notches: i32) {
+    turn(MOUSEEVENTF_WHEEL, fine);
+}
+
+pub fn sideways(_: &Output, fine: i32, _notches: i32) {
+    turn(MOUSEEVENTF_HWHEEL, fine);
+}
+
+fn turn(flags: u32, amount: i32) {
+    if amount != 0 {
+        // A turn the other way is a negative number in an unsigned field.
+        let mi = MOUSEINPUT { dx: 0, dy: 0, mouseData: amount as u32, dwFlags: flags, time: 0, dwExtraInfo: SIGNATURE };
+        send(&[INPUT { r#type: INPUT_MOUSE, Anonymous: INPUT_0 { mi } }]);
+    }
+}
+
 /// Presses a key combination and returns the keys in release order so callers can release without blocking.
 pub fn press_combo(_: &Output, keys: &[Key]) -> Vec<Key> {
     // Win+L is reserved by Windows and cannot be typed for the user.

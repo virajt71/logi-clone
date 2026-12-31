@@ -5,18 +5,20 @@ import { dpiFor, helperConfig, settingsFor, unavailableActions, unsupported } fr
 /** What the screen shows on the two controls whose default the mouse does not do by itself. */
 const desktops = { gestures: { left: 'desktop_left', right: 'desktop_right', up: 'start_menu', down: 'show_desktop', click: 'task_view' } };
 const zoom = { right: 'zoom_in', left: 'zoom_out' };
+// What the wheels are sent when nothing is set.
+const wheels = { thumbSpeed: 50, scroll: { speed: 50, acceleration: true, smooth: true }, smartShift: { mode: 2, threshold: 11 } };
 
 describe('helperConfig', () => {
   // A reset saves no assignments at all, and the screen goes on showing the defaults.
   it('asks for the defaults the screen shows where nothing is assigned', () => {
     for (const saved of [{}, { pointScroll: {}, buttons: {} }]) {
-      expect(helperConfig(saved)).toEqual({ mouse: { buttons: { gesture: desktops }, thumbwheel: zoom }, keyboard: {} });
+      expect(helperConfig(saved)).toEqual({ mouse: { buttons: { gesture: desktops }, thumbwheel: zoom, ...wheels }, keyboard: {} });
     }
   });
 
   it('leaves a control alone when its assignment is what it does anyway', () => {
     const buttons = { back: { action: 'Back' }, shift: { action: 'Shift wheel mode' }, thumbwheel: { action: 'Horizontal scroll' } };
-    expect(helperConfig({ buttons }).mouse).toEqual({ buttons: { gesture: desktops } });
+    expect(helperConfig({ buttons }).mouse).toEqual({ buttons: { gesture: desktops }, ...wheels });
   });
 
   it('leaves a button alone while its custom gestures are empty', () => {
@@ -53,14 +55,16 @@ describe('helperConfig', () => {
     expect(mouse.thumbwheel).toEqual({ right: 'volume_up', left: 'volume_down' });
   });
 
-  it('writes pointer and wheel settings only once they are set', () => {
+  it('writes the pointer speed only once it is set, and the wheel settings always', () => {
     const pointer = (pointScroll: object) => {
-      const { buttons: _, thumbwheel: __, ...rest } = helperConfig({ pointScroll }).mouse;
+      const { buttons: _, thumbwheel: __, thumbSpeed: ___, scroll: ____, ...rest } = helperConfig({ pointScroll }).mouse;
       return rest;
     };
-    expect(pointer({ pointerSpeed: 50 })).toEqual({ dpi: 1000 });
+    const smartShift = { mode: 2, threshold: 11 };
+    expect(pointer({})).toEqual({ smartShift });
+    expect(pointer({ pointerSpeed: 50 })).toEqual({ dpi: 1000, smartShift });
     expect(pointer({ smartShift: false })).toEqual({ smartShift: { mode: 2, threshold: 255 } });
-    expect(pointer({ scrollDirection: 'Inverted' })).toEqual({ invertScroll: true });
+    expect(pointer({ scrollDirection: 'Inverted' })).toEqual({ smartShift, invertScroll: true });
     expect([dpiFor(0), dpiFor(100), dpiFor(-5)]).toEqual([200, 4000, 200]);
   });
 
@@ -75,6 +79,33 @@ describe('helperConfig', () => {
   });
 });
 
+describe('the wheels', () => {
+  const sent = (pointScroll: object) => helperConfig({ pointScroll }).mouse;
+
+  it('starts with momentum: acceleration on, the middle speed, and a wheel that frees itself with a light flick', () => {
+    expect(sent({}).scroll).toEqual({ speed: 50, acceleration: true, smooth: true });
+    expect(sent({}).smartShift).toEqual({ mode: 2, threshold: 11 });
+  });
+
+  it('leaves the main wheel alone once nothing is to be done to it', () => {
+    expect(sent({ acceleration: false }).scroll).toBeUndefined();
+    expect(sent({ acceleration: false, wheelSpeed: 80 }).scroll).toEqual({ speed: 80, acceleration: false, smooth: true });
+    expect(sent({ acceleration: false, smoothScrolling: false }).scroll).toEqual({ speed: 50, acceleration: false, smooth: false });
+  });
+
+  it('sends the thumb wheel speed, for scrolling sideways and for its actions', () => {
+    expect(sent({ thumbSpeed: 90 }).thumbSpeed).toBe(90);
+    expect(helperConfig({ pointScroll: { thumbSpeed: 20 }, buttons: { thumbwheel: { action: 'Horizontal scroll' } } }).mouse)
+      .toMatchObject({ thumbSpeed: 20 });
+  });
+
+  it('goes back to the default speed in an application that does not set its own', () => {
+    const saved = { apps: { Brave: { pointScroll: { wheelSpeed: 90, thumbSpeed: 80 } } } };
+    expect(helperConfig(settingsFor(saved, 'Brave')).mouse).toMatchObject({ scroll: { speed: 90 }, thumbSpeed: 80 });
+    expect(helperConfig(settingsFor(saved, null)).mouse.scroll).toEqual({ speed: 50, acceleration: true, smooth: true });
+  });
+});
+
 describe('settingsFor', () => {
   const saved = {
     buttons: { back: { action: 'Volume down' } },
@@ -82,12 +113,12 @@ describe('settingsFor', () => {
   };
 
   it('gives an application its own buttons and pointer values', () => {
-    expect(helperConfig(settingsFor(saved, 'Brave')).mouse).toEqual({ dpi: 2800, buttons: { back: { action: 'copy' }, gesture: desktops }, thumbwheel: zoom });
+    expect(helperConfig(settingsFor(saved, 'Brave')).mouse).toEqual({ dpi: 2800, buttons: { back: { action: 'copy' }, gesture: desktops }, thumbwheel: zoom, ...wheels });
   });
 
   it('goes back to global, and to the default speed, elsewhere', () => {
     for (const app of [null, 'Kate']) {
-      expect(helperConfig(settingsFor(saved, app)).mouse).toEqual({ dpi: 1000, buttons: { back: { action: 'volume_down' }, gesture: desktops }, thumbwheel: zoom });
+      expect(helperConfig(settingsFor(saved, app)).mouse).toEqual({ dpi: 1000, buttons: { back: { action: 'volume_down' }, gesture: desktops }, thumbwheel: zoom, ...wheels });
     }
   });
 

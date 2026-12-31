@@ -66,11 +66,29 @@ impl HidppClient {
                 self.diverted.retain(|&c| c != cid);
             }
         }
+        // The wheels say for themselves whether they still report to us.
+        if self.mouse.thumb.is_some_and(|(diverted, _)| diverted) && self.wheel_dropped(self.thumb_idx) {
+            self.mouse.thumb = None;
+        }
+        if self.mouse.wheel_diverted && self.wheel_dropped(self.wheel_idx) {
+            self.mouse.wheel_diverted = false;
+        }
         for (cid, _) in self.mouse.buttons.clone() {
             if self.dropped(cid) {
                 self.mouse.buttons.retain(|b| b.0 != cid);
             }
         }
+    }
+
+    /// The first byte of either wheel's mode is odd while its turns come to us.
+    fn wheel_dropped(&self, feature: Option<u8>) -> bool {
+        let Some(feat) = feature else { return false };
+        let Ok(Some(mode)) = self.request(feat, 1, &[], 1000) else { return false };
+        let gone = mode.first().is_some_and(|m| m & 0x01 == 0);
+        if gone {
+            log::warn!("[HID++] {} took back a wheel", self.name);
+        }
+        gone
     }
 
     /// True only when the device says so; no answer changes nothing.

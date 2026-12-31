@@ -20,6 +20,8 @@ Logitech software and no account, and it sends nothing to the internet.
 **Mouse**
 - Give the buttons new actions, set gestures on a held button, and choose what the thumb wheel does.
 - Set pointer speed, scroll direction, SmartShift and wheel mode.
+- Set how fast each wheel scrolls, with acceleration for a fast spin of the main wheel. The thumb wheel is read
+  through HID++, about seven times finer than its plain input.
 
 **Keyboard**
 - Remap the function and navigation keys, and switch off keys you do not want.
@@ -136,6 +138,26 @@ Settings are kept in `~/.config/tactile` (Windows: `%APPDATA%\tactile`).
 On Arch, pacman asks to remove `logi-clone`; say yes. Quit the old app first. The Windows installer puts Tactile beside
 the old app, so uninstall Logi Clone yourself.
 
+## Scrolling with momentum
+
+The MX Master 3's metal wheel can spin on by itself. These settings, on the mouse's **Point & Scroll** page under the
+wheel, let it. These are the defaults; anything you have already changed stays as you set it.
+
+| Setting | Default | Why |
+| --- | --- | --- |
+| **Smooth scrolling** | On | Off sends whole notches only, which makes the page jump |
+| **Speed** | 50 | The mouse's own speed; lower settings move the page only a fraction per notch |
+| **SmartShift sensitivity** | 80 | A light flick releases the wheel into free spin |
+| **Acceleration** | On | A fast flick travels much further, while slow scrolling stays precise |
+
+The first two matter most. To get momentum, flick the wheel once, briskly, until the ratchet clicking stops, let it
+coast, and touch it to stop the page. To have it spin freely all the time, switch **SmartShift** off and set **Mode** to
+**Free spin**. If a Chromium browser such as Brave still scrolls in steps, enable "Smooth scrolling" in its
+`flags` page and restart it.
+
+The thumb wheel has its own **Speed**, which sets how far it scrolls sideways and how far you turn it for each zoom,
+volume or tab step. How both wheels work is in [docs/design/scrolling.md](docs/design/scrolling.md).
+
 ## Using it
 
 | To | Do this |
@@ -190,7 +212,8 @@ that, the system's input is intercepted:
 | Remapping | Linux | Windows |
 | --- | --- | --- |
 | Gesture and wheel-mode buttons | HID++ | HID++ |
-| Middle, back and forward, wheel direction, thumb wheel | The input device is grabbed (evdev) | HID++ |
+| Middle, back and forward, wheel direction and speed | The input device is grabbed (evdev) | HID++ |
+| Thumb wheel | HID++ | HID++ |
 | Function keys and other keys HID++ knows | HID++ | HID++ |
 | Insert, Home, End, Page up and down | The input device is grabbed (evdev) | Keyboard hook |
 | Sending the new key or click | `uinput` | `SendInput` |
