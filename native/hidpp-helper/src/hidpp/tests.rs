@@ -108,3 +108,35 @@ fn reports_cut_short_are_passed_over() {
         assert_eq!(super::keyboard::layouts_of(&[cut], true), None);
     }
 }
+
+#[cfg(test)]
+mod identity {
+    use crate::hidpp::fake::Fake;
+    use crate::hidpp::protocol::*;
+    use crate::hidpp::HidppClient;
+
+    fn client(fake: &Fake) -> HidppClient {
+        HidppClient::with_port(Box::new(fake.clone()), 1)
+    }
+
+    /// Seen with a keyboard waking while the mouse was being read: it was taken to have a pointer speed.
+    #[test]
+    fn a_late_repeat_of_an_answer_is_not_taken_for_the_next() {
+        let keyboard = Fake::new(&[FEAT_REPROG_V4]);
+        keyboard.state().repeats = true;
+        let (first, other) = (client(&keyboard), client(&Fake::new(&[])));
+        assert_eq!(first.find_feature(FEAT_REPROG_V4).unwrap(), Some(1));
+        // Another device's thread asks just often enough for the numbering to come round again.
+        for _ in 0..7 {
+            other.find_feature(FEAT_ADJ_DPI).unwrap();
+        }
+        assert_eq!(first.find_feature(FEAT_ADJ_DPI).unwrap(), None);
+    }
+
+    #[test]
+    fn a_device_reporting_two_features_in_one_place_is_read_again() {
+        let fake = Fake::new(&[FEAT_REPROG_V4]);
+        fake.state().replies.insert((FEAT_IROOT, 0), vec![1]);
+        assert!(client(&fake).probe().is_err());
+    }
+}

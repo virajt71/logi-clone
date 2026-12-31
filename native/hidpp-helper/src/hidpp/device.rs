@@ -316,12 +316,39 @@ impl HidppClient {
             self.divertible = self.read_divertible()?;
         }
         self.change_host_idx = self.find_feature(super::change_host::FEAT_CHANGE_HOST)?;
+        self.check_places()?;
         self.host = self.read_host()?;
         if let Some(name) = self.read_name()? {
             self.name = name;
         }
         self.read_identity()?;
         Ok(true)
+    }
+
+    /// No two features share a place, so two that seem to mean an answer was taken for the wrong question.
+    fn check_places(&self) -> Result<()> {
+        let places = [
+            self.reprog_idx,
+            self.dpi_idx,
+            self.smart_shift_idx,
+            self.backlight_idx,
+            self.battery_idx,
+            self.battery_legacy_idx,
+            self.battery_voltage_idx,
+            self.wireless_idx,
+            self.wheel_idx,
+            self.thumb_idx,
+            self.hosts_idx,
+            self.disable_idx,
+            self.fn_swap.map(|(_, idx)| idx),
+            self.platform_idx,
+            self.change_host_idx,
+        ];
+        let mut seen = std::collections::HashSet::new();
+        match places.into_iter().flatten().find(|&idx| !seen.insert(idx)) {
+            Some(idx) => Err(anyhow::anyhow!("two features answered as number {idx}")),
+            None => Ok(()),
+        }
     }
 
     fn read_name(&self) -> Result<Option<String>> {

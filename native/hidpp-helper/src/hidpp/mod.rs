@@ -118,6 +118,8 @@ pub struct HidppClient {
     pub(crate) link: link::Link,
     /// The code of the last refusal, for the log.
     pub(crate) last_error: AtomicU8,
+    /// Numbers this handle's requests, so that each answer can be told from the ones before it.
+    pub(crate) next_sw: AtomicU8,
     /// Status questions sent since the last answer.
     pub(crate) unanswered: u8,
     /// Status questions sent since anything at all came from the device, a refusal included.
@@ -127,6 +129,9 @@ pub struct HidppClient {
     /// Reports received while waiting for a synchronous reply, replayed by `poll_events`.
     pub(crate) pending_reports: Mutex<VecDeque<Vec<u8>>>,
 }
+
+/// How many handles have been made.
+static HANDLES: AtomicU8 = AtomicU8::new(0);
 
 impl HidppClient {
     fn new(device: Box<dyn Port + Send>, dev_idx: u8, info: &DeviceInfo) -> Self {
@@ -180,6 +185,8 @@ impl HidppClient {
             battery: None,
             online: true,
             link: link::Link::default(),
+            // Each handle starts elsewhere in the eight, so two on one node seldom agree.
+            next_sw: AtomicU8::new(HANDLES.fetch_add(3, Ordering::Relaxed)),
             unanswered: 0,
             last_error: AtomicU8::new(0),
             silent: 0,
