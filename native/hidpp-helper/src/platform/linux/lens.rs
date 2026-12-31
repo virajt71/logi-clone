@@ -138,7 +138,7 @@ fn picture(bytes: &[u8], width: u32, height: u32, stride: u32, format: u32) -> O
     let (row, stride) = (width as usize * 4, stride as usize);
     let mut bgra = Vec::with_capacity(row * height as usize);
     for y in 0..height as usize {
-        for pixel in bytes.get(y * stride..y * stride + row)?.chunks_exact(4) {
+        for pixel in bytes.get(y * stride..y * stride + row)?.as_chunks::<4>().0 {
             bgra.extend_from_slice(&[pixel[order[0]], pixel[order[1]], pixel[order[2]], 255]);
         }
     }
