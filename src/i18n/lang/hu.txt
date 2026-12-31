@@ -466,3 +466,5 @@
 537|Állítsa be a billentyűparancsát
 538|Bármikor megnézheti újra: Beállítások → Bemutató megjelenítése
 539|Indítás a háttérben bejelentkezéskor
+540|Nagyító
+541|Nagyítás

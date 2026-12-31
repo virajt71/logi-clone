@@ -466,3 +466,5 @@
 537|Postavite prečicu
 538|Pogledajte ponovo bilo kada: Postavke → Prikaži obilazak
 539|Pokreni u pozadini pri prijavi
+540|Povećalo
+541|Uvećanje

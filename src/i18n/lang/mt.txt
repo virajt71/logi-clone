@@ -466,3 +466,5 @@
 537|Issettja x-shortcut
 538|Erġa’ ara meta trid: Settings → Uri d-dawra
 539|Ibda fl-isfond meta tidħol
+540|Kabbar
+541|Tkabbir

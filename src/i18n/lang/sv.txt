@@ -466,3 +466,5 @@
 537|Ange kortkommandot
 538|Visa igen när du vill: Inställningar → Visa rundturen
 539|Starta i bakgrunden vid inloggning
+540|Förstora
+541|Förstoring

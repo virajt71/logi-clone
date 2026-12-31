@@ -466,3 +466,5 @@
 537|Nustatykite spartųjį klavišą
 538|Peržiūrėkite bet kada: Nustatymai → Rodyti apžvalgą
 539|Paleisti fone prisijungus
+540|Didintuvas
+541|Didinimas

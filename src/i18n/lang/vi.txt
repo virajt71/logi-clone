@@ -466,3 +466,5 @@
 537|Đặt phím tắt cho vòng
 538|Xem lại bất cứ lúc nào: Cài đặt → Xem chuyến tham quan
 539|Khởi động ngầm khi đăng nhập
+540|Kính lúp
+541|Độ phóng đại

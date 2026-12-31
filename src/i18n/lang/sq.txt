@@ -466,3 +466,5 @@
 537|Caktoni shkurtoren
 538|Shiheni sërish kur të doni: Cilësimet → Shfaq udhërrëfyesin
 539|Nisu në sfond gjatë hyrjes
+540|Zmadhim
+541|Zmadhimi

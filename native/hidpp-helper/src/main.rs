@@ -177,6 +177,11 @@ fn say(value: serde_json::Value) -> bool {
 fn main() -> anyhow::Result<()> {
     timing::start();
     let _ = log::set_logger(&Stderr);
+    log::set_max_level(if std::env::var_os("HIDPP_DEBUG").is_some() {
+        log::LevelFilter::Debug
+    } else {
+        log::LevelFilter::Info
+    });
     // The tray is a process of its own, so that it stays while the device side restarts.
     #[cfg(target_os = "linux")]
     let mut args = std::env::args().skip(1);
@@ -186,11 +191,6 @@ fn main() -> anyhow::Result<()> {
         Some("--spotlight") => return spotlight::run(),
         _ => {}
     }
-    log::set_max_level(if std::env::var_os("HIDPP_DEBUG").is_some() {
-        log::LevelFilter::Debug
-    } else {
-        log::LevelFilter::Info
-    });
     if std::env::args().any(|a| a == "--probe") {
         say(serde_json::json!(engine::probe()?));
         return Ok(());

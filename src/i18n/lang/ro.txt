@@ -466,3 +466,5 @@
 537|Stabiliți scurtătura
 538|Reluați oricând: Setări → Arată turul
 539|Pornește în fundal la autentificare
+540|Lupă
+541|Mărire

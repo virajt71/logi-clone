@@ -34,7 +34,9 @@ Logitech software and no account, and it sends nothing to the internet.
 - Make rings for single applications, buttons or keys, and export or import them.
 
 **Spotlight Effects**
-- Hold a button to dim the screen around the pointer, or to point with a laser dot.
+- Hold a button to dim the screen around the pointer, to point with a laser dot, or to magnify what is there.
+- The magnifier is a live round lens beside the pointer, 1.5 to 4 times. It reads the screen only while the button is
+  held. On Linux it needs the installed package.
 
 **Flow: one mouse and keyboard for up to three computers**
 - Push the pointer over the edge of a screen and the mouse and keyboard move to the next computer.
@@ -266,7 +268,6 @@ Please report a security problem to the repository owner privately, not in a pub
 
 - macOS and Android.
 - Updating from inside the app: "Check for update" only says to rebuild.
-- The Magnify effect of Spotlight.
 - Screens for Logitech devices other than the two above.
 
 ## Contributing

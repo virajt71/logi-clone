@@ -1,5 +1,5 @@
 /** The see-through windows, one over each display, that draw the effect. Clicks go through them. */
-import { BrowserWindow, powerMonitor, screen } from 'electron';
+import { BrowserWindow, desktopCapturer, powerMonitor, screen } from 'electron';
 import path from 'node:path';
 import {
   SPOTLIGHT_CHANNELS, SPOTLIGHT_DEFAULTS, type SpotlightFrame, type SpotlightSettings
@@ -27,6 +27,20 @@ export class Spotlight {
 
   get active(): boolean {
     return this.shown;
+  }
+
+  /** Whether this page may read the screen: an overlay of ours, while the magnifier is being shown. */
+  mayCapture(contents: Electron.WebContents | null): boolean {
+    return this.shown && this.settings.effect === 'magnify' && this.overlays.some((o) => !o.win.isDestroyed() && o.win.webContents === contents);
+  }
+
+  /** The screen the overlay asking covers, or null when it may not read it. */
+  async sourceFor(contents: Electron.WebContents): Promise<string | null> {
+    const overlay = this.mayCapture(contents) ? this.overlays.find((o) => o.win.webContents === contents) : undefined;
+    if (!overlay) return null;
+    const display = String(screen.getDisplayMatching(overlay.bounds).id);
+    const screens = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 0, height: 0 } });
+    return screens.find((s) => s.display_id === display)?.id ?? null;
   }
 
   /** `wanted` when some button has the action: the windows are then made ahead of time. */

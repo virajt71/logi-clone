@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tactile magnifier
+Comment=Lets Spotlight's magnifier read the screen while its button is held
+NoDisplay=true
+Exec=/usr/lib/tactile/hidpp-helper --spotlight
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2

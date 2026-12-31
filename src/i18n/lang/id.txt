@@ -466,3 +466,5 @@
 537|Atur pintasannya
 538|Putar ulang kapan saja: Pengaturan → Tampilkan tur
 539|Jalankan di latar belakang saat masuk
+540|Kaca pembesar
+541|Perbesaran
