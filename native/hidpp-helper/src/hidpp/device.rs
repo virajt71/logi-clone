@@ -137,10 +137,11 @@ fn is_receiver(info: &DeviceInfo) -> bool {
     RECEIVERS.contains(&info.product_id())
 }
 
-/// What was read from a device with a node of its own, to know it by when it comes back. Reading it all again
-/// takes dozens of requests, which over Bluetooth is seconds.
-#[derive(Clone)]
+/// What was read from a device, to know it by when it is seen again. Reading it all takes dozens of requests,
+/// which over a receiver or Bluetooth is a second or more.
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct Profile {
+    device_info_idx: Option<u8>,
     reprog_idx: Option<u8>,
     dpi_idx: Option<u8>,
     smart_shift_idx: Option<u8>,
@@ -161,17 +162,50 @@ pub struct Profile {
     name: String,
     unit_id: String,
     product_ids: Vec<u16>,
+    /// Not saved to disk: it changes, and is read again as soon as the device is shown.
+    #[serde(skip)]
     keyboard: Option<super::keyboard::KeyboardState>,
+}
+
+impl Profile {
+    /// No two features share a place.
+    pub fn distinct(&self) -> bool {
+        twice([
+            self.reprog_idx,
+            self.dpi_idx,
+            self.smart_shift_idx,
+            self.backlight_idx,
+            self.battery_idx,
+            self.battery_legacy_idx,
+            self.battery_voltage_idx,
+            self.wireless_idx,
+            self.wheel_idx,
+            self.thumb_idx,
+            self.hosts_idx,
+            self.disable_idx,
+            self.fn_swap.map(|(_, idx)| idx),
+            self.platform_idx,
+            self.change_host_idx,
+            self.device_info_idx,
+        ])
+        .is_none()
+    }
+}
+
+/// The first place named a second time.
+fn twice(places: [Option<u8>; 16]) -> Option<u8> {
+    let mut seen = std::collections::HashSet::new();
+    places.into_iter().flatten().find(|&idx| !seen.insert(idx))
 }
 
 /// Every device answering behind one node: the node itself (direct or Bluetooth) or a receiver's paired slots.
 /// Each is handed over as soon as it is known, as a silent slot takes a while to give up on.
-/// `known` is the device last found on this node, if it is one with a node of its own.
+/// `known` holds what was read of devices before, by `cache::key`.
 pub fn open_node(
     api: &HidApi,
     info: &DeviceInfo,
     skip: &[u8],
-    known: Option<&Profile>,
+    known: &std::collections::HashMap<String, Profile>,
     mut found: impl FnMut(HidppClient),
 ) {
     let path: &CStr = info.path();
@@ -186,7 +220,7 @@ pub fn open_node(
         }
         let Ok(dev) = crate::transport::open(api, path) else { break };
         let mut client = HidppClient::new(crate::hidpp::port::open(dev), dev_idx, info);
-        if let Some(known) = known.filter(|_| dev_idx == 0xFF) {
+        if let Some(known) = known.get(&super::cache::key(info.product_id(), dev_idx)) {
             match client.restore(known) {
                 Ok(true) => {
                     found(client);
@@ -195,8 +229,12 @@ pub fn open_node(
                 // Something else is on the node now: read it from the start.
                 Ok(false) => {}
                 Err(e) => {
-                    log::debug!("[HID++] {path:?} not back yet: {e}");
-                    break;
+                    log::debug!("[HID++] slot {dev_idx} on {path:?} not back yet: {e}");
+                    // A node of its own has no other slot to try.
+                    if dev_idx == 0xFF {
+                        break;
+                    }
+                    continue;
                 }
             }
         }
@@ -215,9 +253,10 @@ pub fn open_node(
 }
 
 impl HidppClient {
-    /// What to remember of a device. None for one behind a receiver, which stays open.
+    /// What to remember of a device. None for one that could not be told from another later.
     pub fn profile(&self) -> Option<Profile> {
-        (self.dev_idx == 0xFF).then(|| Profile {
+        (self.device_info_idx.is_some() && !self.unit_id.is_empty()).then(|| Profile {
+            device_info_idx: self.device_info_idx,
             reprog_idx: self.reprog_idx,
             dpi_idx: self.dpi_idx,
             smart_shift_idx: self.smart_shift_idx,
@@ -243,10 +282,16 @@ impl HidppClient {
     }
 
     /// Takes a device back from its profile once it answers as it did. False when it answers otherwise.
-    fn restore(&mut self, known: &Profile) -> Result<bool> {
+    pub(crate) fn restore(&mut self, known: &Profile) -> Result<bool> {
         if self.find_feature_waking(FEAT_REPROG_V4)? != known.reprog_idx {
             return Ok(false);
         }
+        // The same model, or another of it, may sit where this one was.
+        let Some(idx) = known.device_info_idx else { return Ok(false) };
+        if self.request(idx, 0, &[], 1000)?.and_then(|info| unit_of(&info)) != Some(known.unit_id.clone()) {
+            return Ok(false);
+        }
+        self.device_info_idx = Some(idx);
         let known = known.clone();
         self.reprog_idx = known.reprog_idx;
         self.dpi_idx = known.dpi_idx;
@@ -316,6 +361,7 @@ impl HidppClient {
             self.divertible = self.read_divertible()?;
         }
         self.change_host_idx = self.find_feature(super::change_host::FEAT_CHANGE_HOST)?;
+        self.device_info_idx = self.find_feature(FEAT_DEVICE_INFO)?;
         self.check_places()?;
         self.host = self.read_host()?;
         if let Some(name) = self.read_name()? {
@@ -343,9 +389,9 @@ impl HidppClient {
             self.fn_swap.map(|(_, idx)| idx),
             self.platform_idx,
             self.change_host_idx,
+            self.device_info_idx,
         ];
-        let mut seen = std::collections::HashSet::new();
-        match places.into_iter().flatten().find(|&idx| !seen.insert(idx)) {
+        match twice(places) {
             Some(idx) => Err(anyhow::anyhow!("two features answered as number {idx}")),
             None => Ok(()),
         }
@@ -369,10 +415,10 @@ impl HidppClient {
 
     /// DeviceInformation: a unit id (the same through any node) and the model's product ids.
     fn read_identity(&mut self) -> Result<()> {
-        let Some(idx) = self.find_feature(FEAT_DEVICE_INFO)? else { return Ok(()) };
+        let Some(idx) = self.device_info_idx else { return Ok(()) };
         let Some(info) = self.request(idx, 0, &[], 1000)? else { return Ok(()) };
         if info.len() >= 13 {
-            self.unit_id = info[1..5].iter().map(|b| format!("{b:02x}")).collect();
+            self.unit_id = unit_of(&info).unwrap_or_default();
             for pair in info[7..13].chunks(2) {
                 let pid = u16::from_be_bytes([pair[0], pair[1]]);
                 if pid != 0 && !self.product_ids.contains(&pid) {
@@ -382,6 +428,11 @@ impl HidppClient {
         }
         Ok(())
     }
+}
+
+/// The unit id in a DeviceInformation answer.
+fn unit_of(info: &[u8]) -> Option<String> {
+    Some(info.get(1..5)?.iter().map(|b| format!("{b:02x}")).collect())
 }
 
 #[cfg(all(test, target_os = "linux"))]

@@ -1,6 +1,7 @@
 //! Finds devices and receivers, on a thread of its own.
 
 use super::*;
+use crate::hidpp::cache;
 
 /// Probes every node for devices that are not open yet, separate receivers at the same time, and
 /// hands each device over as it answers. Returns the nodes there are, or nothing if they cannot be listed.
@@ -32,8 +33,8 @@ pub(super) fn find(
                     let path = info.path().to_string_lossy();
                     let skip: Vec<u8> = open.iter().filter(|(p, _)| *p == path).map(|(_, slot)| *slot).collect();
                     let lock = || known.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-                    let before = lock().get(path.as_ref()).cloned();
-                    device::open_node(&api, info, &skip, before.as_ref(), |mut client| {
+                    let before = lock().clone();
+                    device::open_node(&api, info, &skip, &before, |mut client| {
                         crate::timing::mark(format_args!("features read: {}", client.name));
                         // A device known from before is shown first and asked the rest afterwards.
                         if !client.restored {
@@ -41,8 +42,8 @@ pub(super) fn find(
                             client.refresh_keyboard();
                         }
                         crate::timing::mark(format_args!("state read: {}", client.name));
-                        if let Some(profile) = client.profile().filter(|_| cfg!(windows)) {
-                            lock().insert(path.to_string(), profile);
+                        if let Some(profile) = client.profile() {
+                            lock().insert(cache::key(info.product_id(), client.dev_idx), profile);
                         }
                         found(client);
                     });
@@ -58,13 +59,29 @@ pub(super) fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
     let mut api = hidapi::HidApi::new()?;
     let (ask, asked) = channel::<Open>();
     std::thread::Builder::new().name("scan".into()).spawn(move || {
-        let known = Known::default();
+        let (file, stamp) = (cache::path(), cache::stamp());
+        let known = Known::new(file.as_deref().map(|f| cache::load(f, &stamp)).unwrap_or_default());
+        let mut saved = String::new();
         for open in asked {
             crate::timing::mark("scan started");
             let listed = find(&mut api, &open, &known, |client| {
                 let _ = events.send(Message::Found(Box::new(client)));
             });
             crate::timing::mark("scan finished");
+            if let Some(file) = &file {
+                let now = known.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                // Keyboard state is not written, so only a device newly read changes what would be.
+                let mut ids: Vec<String> = now.keys().cloned().collect();
+                ids.sort();
+                let fingerprint = serde_json::to_string(&ids.iter().map(|k| &now[k]).collect::<Vec<_>>());
+                let fingerprint = fingerprint.unwrap_or_default();
+                if fingerprint != saved {
+                    match cache::save(file, &stamp, &now) {
+                        Ok(()) => saved = fingerprint,
+                        Err(e) => log::warn!("[engine] could not remember the devices: {e}"),
+                    }
+                }
+            }
             if events.send(Message::Scanned(listed)).is_err() {
                 break;
             }
@@ -93,7 +110,7 @@ pub(super) const STARTING_PAUSE: Duration = Duration::from_secs(1);
 /// The device slots already open, which a scan leaves alone.
 pub(super) type Open = Vec<(String, u8)>;
 
-/// Bluetooth and cabled devices found before, by node. Only Windows drops such a node while the device is away.
+/// What was read of the devices found before, by `cache::key`; kept in a file between starts.
 pub(super) type Known = Mutex<HashMap<String, device::Profile>>;
 
 /// Windows says nothing when a Bluetooth device comes back from another computer, so one that is away is

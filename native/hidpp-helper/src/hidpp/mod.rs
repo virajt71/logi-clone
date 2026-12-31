@@ -1,3 +1,4 @@
+pub mod cache;
 pub mod change_host;
 pub mod device;
 pub mod diversion;
@@ -100,6 +101,8 @@ pub struct HidppClient {
     pub(crate) held: Vec<u16>,
     /// Set for keyboards, once read.
     pub keyboard: Option<keyboard::KeyboardState>,
+    /// Where DeviceInformation is, which says which device this is.
+    pub(crate) device_info_idx: Option<u8>,
     /// Taken from what was read last time, so its state is still to be read again.
     pub restored: bool,
     /// The receiver this device is paired to, by product id.
@@ -175,6 +178,7 @@ impl HidppClient {
             diverted: Vec::new(),
             held: Vec::new(),
             keyboard: None,
+            device_info_idx: None,
             restored: false,
             receiver: None,
             connection: None,
