@@ -208,7 +208,7 @@ export function ArrangeScreens({ name, screens, monitors, peers, enabled, notice
 
   return (
     <div className="flow-stage">
-      <svg ref={svg} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} role="group" aria-label={t('Screen arrangement')}
+      <svg ref={svg} direction="ltr" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} role="group" aria-label={t('Screen arrangement')}
         onPointerDown={(e) => { if (e.target === e.currentTarget) setPicked(null); }}>
         {items.map((s) => (
           <g key={s.key} className={`display ${s.tone}${movable(s) ? ' peer' : ''}${s.key === picked ? ' picked' : ''}`} tabIndex={0} role="button"
@@ -234,7 +234,7 @@ export function ArrangeScreens({ name, screens, monitors, peers, enabled, notice
       </svg>
       {turnable && (
         <div className="turn-bar">
-          <strong>{turnable.title}{turnable.owner === '' ? '' : ` · ${turnable.width} × ${turnable.height}`}</strong>
+          <strong><bdi>{turnable.title}</bdi>{turnable.owner !== '' && <> · <bdi dir="ltr">{turnable.width} × {turnable.height}</bdi></>}</strong>
           <div className="segmented" role="radiogroup">
             <button role="radio" aria-checked={!isUpright(turnable.rot)} onClick={() => { if (isUpright(turnable.rot)) rotate(((turnable.rot + 270) % 360) as Rotation); }}>{t('Landscape')}</button>
             <button role="radio" aria-checked={isUpright(turnable.rot)} onClick={() => { if (!isUpright(turnable.rot)) rotate(((turnable.rot + 90) % 360) as Rotation); }}>{t('Portrait')}</button>

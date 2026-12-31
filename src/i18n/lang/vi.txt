@@ -468,5 +468,202 @@
 539|Khởi động ngầm khi đăng nhập
 540|Kính lúp
 541|Độ phóng đại
-542|Tăng tốc
-543|Độ nhạy SmartShift
+413|Kiểm tra cập nhật
+414|Caps/Num/Scroll Lock
+415|Pin của {name} yếu {charge}
+416|Caps Lock đang bật
+417|Caps Lock đã tắt
+418|Num Lock đang bật
+419|Num Lock đã tắt
+420|Scroll Lock đang bật
+421|Scroll Lock đã tắt
+422|Đã tắt tiếng micrô
+423|Micrô đang bật
+424|Kích thước vòng
+425|Đã khôi phục mặc định
+426|Cho một ứng dụng
+427|Nhập từ tệp
+428|Tên vòng
+429|Bố cục bàn phím
+430|Tìm bố cục
+431|Kiểu dáng bàn phím
+432|Kiểu Mỹ
+433|Kiểu châu Âu
+434|Sao lưu
+435|Lưu bản sao lưu
+436|Khôi phục bản sao lưu
+437|Khôi phục bản sao lưu?
+438|Cài đặt hiện tại của bạn sẽ bị thay thế.
+439|Khôi phục
+440|Tệp đó không phải bản sao lưu.
+441|Trên {name}
+442|Giao diện
+443|Chủ đề
+444|Màu nhấn
+445|Kiểu màn hình chính
+446|Thẻ
+447|Lưới
+448|Danh sách
+449|Chủ đề của tôi
+450|Nền
+451|Tối
+452|Sáng dịu
+453|Màu
+454|Độ đậm
+455|Mã màu
+456|Tên chủ đề
+542|Chứng chỉ của máy tính này đã thay đổi. Chỉ quên máy và ghép đôi lại nếu bạn tin tưởng thiết bị mới.
+543|Việc ghép đôi đã bị từ chối.
+544|Hết thời gian ghép đôi.
+545|Máy tính kia không nhận ra lần ghép đôi này. Hãy quên máy tính này ở cả hai phía rồi thử lại.
+546|Kết nối đến máy tính kia đã hết thời gian chờ.
+547|Một lần ghép đôi khác đang diễn ra.
+548|Máy tính kia đã gửi dữ liệu không mong đợi.
+549|Máy tính kia đang chạy phiên bản cũ hơn. Hãy cập nhật Tactile trên cả hai máy rồi ghép đôi lại.
+550|Hãy bấm Thêm máy tính trên máy tính kia rồi thử lại.
+551|Không thể kết nối đến máy tính đó. Hãy kiểm tra máy đang thức, cùng mạng này và đang chạy Tactile.
+552|Không thể bắt đầu tìm kiếm: {reason}
+553|Không thể chờ kết nối từ các máy tính đã ghép đôi: {reason}
+554|Flow không thể lắng nghe trên cổng {port} hoặc {other}. Có thể một chương trình khác đang dùng cổng này.
+555|Đã kết nối với máy tính đó.
+556|Máy tính kia không xuất trình chứng chỉ.
+557|Máy tính kia đã ngắt kết nối.
+558|Kết nối đã bị đóng.
+559|Máy tính đó chưa được kết nối.
+560|Không có chuột nào ở đây có thể chuyển.
+561|Hãy dùng nút trên chuột chuyển sang máy tính đó một lần để biết kênh của nó.
+562|Cả hai máy tính đều báo cùng một kênh.
+563|Không thể chuyển.
+564|Chuột không chuyển được.
+565|Chuột không chuyển được
+566|{reason}. Bàn phím đang được gửi trả lại; nếu không thấy, hãy nhấn phím Easy-Switch trên bàn phím.
+567|Không thể liên lạc với bàn phím, nên việc gõ phím vẫn ở nguyên chỗ.
+568|Chuột chưa đến {computer}. Hãy nhấn nút Easy-Switch trên chuột.
+569|Bàn phím chưa đến {computer}. Hãy nhấn nút Easy-Switch trên bàn phím.
+570|Chuột và bàn phím chưa đến {computer}. Hãy nhấn nút Easy-Switch trên chúng.
+571|Bàn phím và chuột chưa đến {computer}. Hãy nhấn nút Easy-Switch trên chúng.
+572|Một lần chuyển giao đang diễn ra.
+573|Máy tính này không thể đặt vị trí con trỏ.
+574|Flow đang tắt.
+575|Flow đang tắt trên máy tính đó.
+576|Máy tính kia không phản hồi.
+577|Một thay đổi màn hình khác đang chờ.
+578|Môi trường máy tính này không cho phép di chuyển màn hình.
+579|Các màn hình đã thay đổi. Hãy xem lại rồi thử lại.
+580|Không thể đọc cách sắp xếp đó.
+581|Windows từ chối thay đổi cho {screen} ({code})
+582|Windows không áp dụng thay đổi ({code})
+583|Một tệp Flow đã lưu bị hỏng. Một bản sao được giữ lại là {file}.
+584|Không thể đọc một tệp Flow đã lưu: {reason}
+585|Cài đặt thiết bị được lưu bởi phiên bản mới hơn và được giữ nguyên. Hãy cập nhật ứng dụng.
+586|Cài đặt thiết bị bị hỏng. Một bản sao được giữ lại là {file}.
+587|Không thể đọc cài đặt thiết bị: {reason}
+588|Không thể lưu cài đặt thiết bị: {reason}
+589|Trình hỗ trợ thiết bị liên tục bị dừng.
+590|Trình hỗ trợ thiết bị đã dừng
+591|Hãy dựng lại trình hỗ trợ thiết bị: nó không khớp với phiên bản ứng dụng này.
+592|Đầu thu không phản hồi
+593|Chuột không phản hồi
+594|Các thiết bị không phản hồi
+595|Không thể đặt vị trí con trỏ
+596|Bàn phím không phản hồi
+597|Chưa chỉ định thiết bị nào
+598|Chưa chỉ định chuột nào
+599|Chưa chỉ định đầu thu nào
+600|Không thể mở cài đặt Bluetooth
+601|Không tìm thấy trình quản lý Bluetooth trên máy tính này
+602|Không thể khởi động trình quản lý Bluetooth
+603|Đã xảy ra lỗi trong ứng dụng. Hãy khởi động lại nếu một tính năng ngừng hoạt động.
+604|Chia sẻ cần có phiên Wayland.
+605|Cài đặt wl-clipboard để chia sẻ những gì bạn sao chép.
+606|Không tìm thấy PowerShell, nên những gì bạn sao chép không được chia sẻ.
+607|KWin không phản hồi, nên các tính năng KDE bị tạm dừng.
+608|Không tìm thấy journalctl, nên hồ sơ ứng dụng đang tắt.
+609|Không tìm thấy journalctl, nên phím tắt mở vòng đang tắt.
+610|Không tìm thấy dbus-monitor, nên không thể theo dõi con trỏ.
+611|Không thể đặt phím tắt toàn hệ thống.
+612|bảng tạm không nhận dữ liệu
+613|không thể ghi vào đó
+614|không nhận được thêm dữ liệu
+615|đã mất kết nối
+616|bên đó đang tắt chia sẻ
+617|quá lớn so với bảng tạm
+618|quá nhiều tệp
+619|có tệp đến bị hỏng
+620|chưa nhận được đầy đủ
+621|nhận được nhiều hơn danh sách
+622|không đọc được danh sách
+623|không đủ dung lượng trên ổ đĩa
+624|không thể dùng tên “{name}”
+625|có hai tệp cùng tên “{name}”
+626|“{path}” đã thay đổi trong khi đang gửi
+627|Gán lại phím đang tắt: không thể tạo thiết bị nhập ảo.
+628|Gán lại phím đang tắt: không thể tạo thiết bị nhập ảo. Hãy kiểm tra quy tắc udev.
+629|Không thể gán lại cho một thiết bị. Có thể một chương trình khác đang giữ nó.
+630|Không thể mở đầu thu. Đóng phần mềm chuột khác rồi cắm lại.
+631|Không thể mở đầu thu. Kiểm tra quy tắc udev rồi cắm lại.
+632|{name} không nhận một cài đặt.
+633|{name} đã ngừng phản hồi.
+634|Thiết bị không còn được kết nối
+635|Không có con trỏ để di chuyển
+636|Một nút chuột đang được giữ
+637|Một phím đang được giữ
+638|Windows không di chuyển được con trỏ: {reason}
+639|Chuột không nhận tốc độ con trỏ mặc định
+640|Chuột không nhận cài đặt con lăn mặc định
+641|Chuột không nhận cài đặt nút mặc định
+642|Chuột không nhận cài đặt mặc định của tốc độ con trỏ, con lăn
+643|Chuột không nhận cài đặt mặc định của tốc độ con trỏ, nút
+644|Chuột không nhận cài đặt mặc định của con lăn, nút
+645|Chuột không nhận cài đặt mặc định của tốc độ con trỏ, con lăn, nút
+646|Bàn phím này không điều khiển được đèn nền
+647|Bàn phím không phản hồi. Có thể nó đang ngủ: hãy nhấn một phím rồi thử lại
+648|Bàn phím từ chối cài đặt đèn nền đó
+649|Bàn phím không bật hoặc tắt được đèn nền
+650|Bàn phím không đổi độ sáng tự động của đèn nền
+651|Bàn phím không đổi độ sáng đèn nền
+652|Bàn phím không đổi thời lượng đèn nền
+653|Bàn phím không đổi chế độ tiết kiệm pin của đèn nền
+654|Bàn phím không đổi hiệu ứng đèn nền
+655|Bàn phím này không thể vô hiệu hóa phím
+656|Bàn phím từ chối vô hiệu hóa các phím đó
+657|Bàn phím không thay đổi danh sách phím bị vô hiệu hóa
+658|Bàn phím này không thể hoán đổi các phím F
+659|Bàn phím từ chối thay đổi các phím F
+660|Bàn phím không thay đổi các phím F
+661|Bàn phím này không thể đổi bố cục
+662|Bàn phím từ chối đổi bố cục
+663|Bàn phím không đổi bố cục
+664|Thiết bị này không thể chuyển máy tính
+665|Thiết bị không thể chuyển sang kênh {channel}
+666|Thiết bị chưa được kết nối
+667|Thiết bị không chuyển được
+668|Thiết bị đã đóng
+669|Thiết bị này chưa được ghép nối với đầu thu
+670|Đầu thu không liệt kê thiết bị này ở vị trí đã tìm thấy, nên không có gì thay đổi
+671|Đầu thu từ chối hủy ghép nối (lỗi {code})
+672|Đầu thu vẫn còn liệt kê thiết bị
+673|Đầu thu trả về lỗi {code} khi kiểm tra khe {slot}
+674|Đầu thu từ chối (lỗi {code})
+675|Đầu thu từ chối (lỗi {code}). Có thể không còn chỗ trống
+676|Đầu thu từ chối ({code})
+677|Đầu thu không hỗ trợ thiết bị này
+678|Đầu thu không còn chỗ trống cho thiết bị khác
+679|Thiết bị dừng giữa chừng khi đang ghép nối
+680|Đầu thu báo lỗi ghép nối
+681|Đầu thu không lưu được việc ghép nối. Hãy tắt thiết bị rồi thử lại
+682|Đầu thu không thể tìm thiết bị
+683|Thiết bị không chấp nhận ghép nối. Hãy kiểm tra mã khóa
+684|Đầu thu đã bị rút ra hoặc ngừng phản hồi
+685|Đầu thu đó không còn được cắm
+686|Không thể mở đầu thu. Hãy kiểm tra quyền truy cập
+687|Thao tác hệ thống
+688|Mở {name}
+689|Thoát
+690|Thêm ứng dụng khác
+691|Chương trình
+692|Tất cả tệp
+693|Xuất hồ sơ đã chọn
+694|Chọn tệp hồ sơ cần nhập
+695|Dùng bố cục hệ thống
+696|Tìm ngôn ngữ

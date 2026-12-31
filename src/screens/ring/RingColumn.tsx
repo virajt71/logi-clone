@@ -71,7 +71,7 @@ export function RingColumn({ app, onApp }: { app: string; onApp(a: string): void
             <button className="profile" data-anchor={`ring-${p.id}`} aria-current={p.id === chosen}
               title={p.link ? `${p.name}: ${links.get(p.link)}` : nameOf(p)} onClick={() => pick(p)}>
               <span className="round">{p.app ? <AppTile name={p.app} /> : p.link ? <span className="app-tile" aria-hidden="true">{p.name.charAt(0)}</span> : Icons.grid}</span>
-              <small>{nameOf(p)}</small>
+              <small dir="auto">{nameOf(p)}</small>
             </button>
             {/* The same hover cross as the mouse and keyboard profiles. The default ring always stays. */}
             {p.id !== 'default' && (p.link || canRemove(state, p)) && (
@@ -174,7 +174,7 @@ function AddRing({ onClose, onAdded }: { onClose(): void; onAdded(tab: string): 
           <input className="search" type="search" aria-label={t('Search applications')} placeholder={t('Search')} value={query} autoFocus onChange={(e) => setQuery(e.target.value)} />
           <div className="action-list">
             {found.length === 0 && <p>{t('No supported applications found')}</p>}
-            {found.map((a) => <button key={a} className="action-row" onClick={() => add(a, `${a} Profile`)}><AppTile name={a} />{a}</button>)}
+            {found.map((a) => <button key={a} className="action-row" onClick={() => add(a, `${a} Profile`)}><AppTile name={a} /><bdi>{a}</bdi></button>)}
           </div>
         </>
       )}

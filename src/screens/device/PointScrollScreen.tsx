@@ -35,7 +35,7 @@ export function PointScrollScreen() {
     <div className="device-stage">
       <AppTabs store={pointScrollApps} profile={profile} adding={open === 'apps'} onAdd={() => setOpen('apps')} onDone={close}
         onSelect={(p) => { setProfile(p); close(); }} />
-      <div className="stage">
+      <div className="stage" dir="ltr">
         <MouseAngled />
         {PANELS.map((id) => <span key={`dot-${id}`} className="dot" style={dotStyle(PLACES[id][0])} />)}
         {PANELS.map((id) => (

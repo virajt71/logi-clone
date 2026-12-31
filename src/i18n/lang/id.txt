@@ -468,5 +468,202 @@
 539|Jalankan di latar belakang saat masuk
 540|Kaca pembesar
 541|Perbesaran
-542|Akselerasi
-543|Sensitivitas SmartShift
+413|Periksa pembaruan
+414|Caps/Num/Scroll Lock
+415|Baterai {name} lemah {charge}
+416|Caps Lock aktif
+417|Caps Lock nonaktif
+418|Num Lock aktif
+419|Num Lock nonaktif
+420|Scroll Lock aktif
+421|Scroll Lock nonaktif
+422|Mikrofon dibisukan
+423|Mikrofon aktif
+424|Ukuran Ring
+425|Default dipulihkan
+426|Untuk aplikasi
+427|Impor dari file
+428|Nama Ring
+429|Tata letak keyboard
+430|Cari tata letak
+431|Bentuk keyboard
+432|Bentuk AS
+433|Bentuk Eropa
+434|Cadangan
+435|Simpan cadangan
+436|Pulihkan cadangan
+437|Pulihkan cadangan?
+438|Pengaturan Anda saat ini akan diganti.
+439|Pulihkan
+440|File itu bukan cadangan.
+441|Di {name}
+442|Tampilan
+443|Tema
+444|Warna aksen
+445|Tampilan beranda
+446|Kartu
+447|Kisi
+448|Daftar
+449|Tema saya
+450|Latar belakang
+451|Gelap
+452|Terang lembut
+453|Warna
+454|Kekuatan
+455|Kode warna
+456|Nama tema
+542|Sertifikat komputer ini berubah. Lupakan dan sandingkan lagi hanya jika Anda memercayai perangkat baru itu.
+543|Penyandingan ditolak.
+544|Waktu penyandingan habis.
+545|Komputer lain tidak mengenali penyandingan ini. Lupakan komputer ini di kedua sisi dan coba lagi.
+546|Waktu sambungan ke komputer lain habis.
+547|Penyandingan lain sedang berlangsung.
+548|Komputer lain mengirim sesuatu yang tidak terduga.
+549|Komputer lain menjalankan versi yang lebih lama. Perbarui Tactile di keduanya, lalu sandingkan lagi.
+550|Tekan Tambah komputer di komputer lain, lalu coba lagi.
+551|Tidak dapat menjangkau komputer itu. Pastikan komputer menyala, berada di jaringan ini, dan menjalankan Tactile.
+552|Tidak dapat mulai mencari: {reason}
+553|Tidak dapat mendengarkan komputer yang disandingkan: {reason}
+554|Flow tidak dapat mendengarkan di port {port} atau {other}. Program lain mungkin sedang memakainya.
+555|Sudah tersambung ke komputer itu.
+556|Komputer lain tidak menunjukkan sertifikat.
+557|Komputer lain memutuskan sambungan.
+558|Sambungan ditutup.
+559|Komputer itu tidak tersambung.
+560|Tidak ada mouse di sini yang dapat dialihkan.
+561|Alihkan mouse ke komputer itu sekali dengan tombolnya, agar salurannya diketahui.
+562|Kedua komputer melaporkan saluran yang sama.
+563|Pengalihan tidak tersedia.
+564|Mouse tidak beralih.
+565|Mouse tidak beralih
+566|{reason}. Keyboard sedang dikirim kembali; jika tidak muncul, tekan tombol Easy-Switch-nya.
+567|Keyboard tidak dapat dijangkau, jadi pengetikan tetap di tempatnya.
+568|Mouse tidak tiba di {computer}. Tekan tombol Easy-Switch-nya.
+569|Keyboard tidak tiba di {computer}. Tekan tombol Easy-Switch-nya.
+570|Mouse dan keyboard tidak tiba di {computer}. Tekan tombol Easy-Switch-nya.
+571|Keyboard dan mouse tidak tiba di {computer}. Tekan tombol Easy-Switch-nya.
+572|Serah terima sedang berlangsung.
+573|Komputer ini tidak dapat menempatkan penunjuk.
+574|Flow nonaktif.
+575|Flow nonaktif di komputer itu.
+576|Komputer lain tidak menjawab.
+577|Perubahan monitor lain sedang menunggu.
+578|Desktop ini tidak mengizinkan monitornya dipindahkan.
+579|Monitor telah berubah. Periksa lagi dan coba ulang.
+580|Susunan itu tidak dapat dibaca.
+581|Windows menolak perubahan pada {screen} ({code})
+582|Windows tidak menerapkan perubahan ({code})
+583|File Flow tersimpan rusak. Salinannya disimpan sebagai {file}.
+584|File Flow tersimpan tidak dapat dibaca: {reason}
+585|Pengaturan perangkat disimpan oleh versi yang lebih baru dan dibiarkan apa adanya. Perbarui aplikasi.
+586|Pengaturan perangkat rusak. Salinannya disimpan sebagai {file}.
+587|Pengaturan perangkat tidak dapat dibaca: {reason}
+588|Pengaturan perangkat tidak dapat disimpan: {reason}
+589|Pembantu perangkat terus berhenti.
+590|Pembantu perangkat berhenti
+591|Bangun ulang pembantu perangkat: tidak cocok dengan versi aplikasi ini.
+592|Penerima tidak menjawab
+593|Mouse tidak menjawab
+594|Perangkat tidak menjawab
+595|Penunjuk tidak dapat ditempatkan
+596|Keyboard tidak menjawab
+597|Tidak ada perangkat yang disebutkan
+598|Tidak ada mouse yang disebutkan
+599|Tidak ada penerima yang disebutkan
+600|Pengaturan Bluetooth tidak dapat dibuka
+601|Pengelola Bluetooth tidak ditemukan di komputer ini
+602|Pengelola Bluetooth tidak dapat dijalankan
+603|Terjadi kesalahan di dalam aplikasi. Mulai ulang jika ada fitur yang berhenti berfungsi.
+604|Berbagi memerlukan sesi Wayland.
+605|Pasang wl-clipboard untuk membagikan yang Anda salin.
+606|PowerShell tidak ditemukan, sehingga yang Anda salin tidak dibagikan.
+607|KWin tidak menjawab, sehingga fitur KDE dijeda.
+608|journalctl tidak ditemukan, sehingga profil aplikasi nonaktif.
+609|journalctl tidak ditemukan, sehingga pintasan Ring nonaktif.
+610|dbus-monitor tidak ditemukan, sehingga penunjuk tidak dapat diikuti.
+611|Pintasan seluruh sistem tidak dapat diatur.
+612|papan klip tidak menerimanya
+613|tidak dapat ditulis di sana
+614|tidak ada lagi yang tiba
+615|sambungan terputus
+616|berbagi nonaktif di sana
+617|terlalu besar untuk papan klip
+618|terlalu banyak file
+619|sebuah file tiba dalam keadaan rusak
+620|tidak semuanya tiba
+621|yang tiba lebih banyak daripada yang terdaftar
+622|daftar tidak terbaca
+623|ruang di disk tidak cukup
+624|nama “{name}” tidak dapat digunakan
+625|dua file sama-sama bernama “{name}”
+626|“{path}” berubah saat sedang dikirim
+627|Pemetaan ulang nonaktif: perangkat input virtual tidak dapat dibuat.
+628|Pemetaan ulang nonaktif: perangkat input virtual tidak dapat dibuat. Periksa aturan udev.
+629|Sebuah perangkat tidak dapat dipetakan ulang. Program lain mungkin sedang menguasainya.
+630|Sebuah penerima tidak dapat dibuka. Tutup perangkat lunak mouse lain dan colokkan lagi.
+631|Sebuah penerima tidak dapat dibuka. Periksa aturan udev dan colokkan lagi.
+632|{name} tidak menerima sebuah pengaturan.
+633|{name} berhenti menjawab.
+634|Perangkat tidak lagi tersambung
+635|Tidak ada penunjuk untuk dipindahkan
+636|Sebuah tombol mouse sedang ditekan
+637|Sebuah tombol keyboard sedang ditekan
+638|Windows tidak mau memindahkan penunjuk: {reason}
+639|Mouse tidak menerima kecepatan penunjuk default
+640|Mouse tidak menerima roda gulir default
+641|Mouse tidak menerima tombol default
+642|Mouse tidak menerima kecepatan penunjuk dan roda gulir default
+643|Mouse tidak menerima kecepatan penunjuk dan tombol default
+644|Mouse tidak menerima roda gulir dan tombol default
+645|Mouse tidak menerima kecepatan penunjuk, roda gulir, dan tombol default
+646|Keyboard ini tidak memiliki kontrol lampu latar
+647|Keyboard tidak menjawab. Mungkin sedang tidur: tekan salah satu tombolnya dan coba lagi
+648|Keyboard menolak pengaturan lampu latar itu
+649|Keyboard tidak mengubah hidup-matinya lampu latar
+650|Keyboard tidak mengubah kecerahan otomatis lampu latar
+651|Keyboard tidak mengubah kecerahan lampu latar
+652|Keyboard tidak mengubah durasi lampu latar
+653|Keyboard tidak mengubah penghematan baterai lampu latar
+654|Keyboard tidak mengubah efek lampu latar
+655|Keyboard ini tidak dapat menonaktifkan tombol
+656|Keyboard menolak menonaktifkan tombol-tombol itu
+657|Keyboard tidak mengubah tombol mana yang dinonaktifkan
+658|Keyboard ini tidak dapat menukar tombol F-nya
+659|Keyboard menolak mengubah tombol F-nya
+660|Keyboard tidak mengubah tombol F-nya
+661|Keyboard ini tidak dapat mengubah tata letaknya
+662|Keyboard menolak mengubah tata letaknya
+663|Keyboard tidak mengubah tata letaknya
+664|Perangkat ini tidak dapat beralih komputer
+665|Perangkat tidak dapat beralih ke saluran {channel}
+666|Perangkat tidak tersambung
+667|Perangkat tidak beralih
+668|Perangkat ditutup
+669|Perangkat ini tidak disandingkan dengan penerima
+670|Penerima tidak mencantumkan perangkat ini di tempat ia ditemukan, jadi tidak ada yang diubah
+671|Penerima menolak melepas sandingannya (error {code})
+672|Penerima masih mencantumkan perangkat tersebut
+673|Penerima mengembalikan error {code} saat memeriksa slot {slot}
+674|Penerima menolak (error {code})
+675|Penerima menolak (error {code}). Mungkin tidak ada tempat kosong
+676|Penerima menolak ({code})
+677|Perangkat ini tidak didukung oleh penerima
+678|Penerima tidak memiliki tempat kosong untuk perangkat lain
+679|Perangkat berhenti di tengah proses penyandingan
+680|Penerima melaporkan kesalahan penyandingan
+681|Penerima tidak menyimpan penyandingan. Matikan perangkat dan coba lagi
+682|Penerima tidak dapat mencari perangkat
+683|Perangkat tidak menerima penyandingan. Periksa kunci sandinya
+684|Penerima dicabut atau berhenti merespons
+685|Penerima itu tidak lagi tercolok
+686|Penerima tidak dapat dibuka. Periksa izinnya
+687|Tindakan Sistem
+688|Buka {name}
+689|Keluar
+690|Tambah aplikasi lain
+691|Program
+692|Semua file
+693|Ekspor profil terpilih
+694|Pilih file profil yang akan diimpor
+695|Gunakan tata letak sistem
+696|Cari bahasa

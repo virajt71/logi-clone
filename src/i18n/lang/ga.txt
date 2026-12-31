@@ -468,5 +468,202 @@
 539|Tosaigh sa chúlra ag logáil isteach
 540|Formhéadaigh
 541|Formhéadú
-542|Luasghéarú
-543|Íogaireacht SmartShift
+413|Lorg nuashonrú
+414|Glas Caps/Num/Scroll
+415|Tá ceallra {name} íseal {charge}
+416|Caps Lock air
+417|Caps Lock as
+418|Num Lock air
+419|Num Lock as
+420|Scroll Lock air
+421|Scroll Lock as
+422|Micreafón balbhaithe
+423|Micreafón air
+424|Méid an fháinne
+425|Aischuireadh na réamhshocruithe
+426|D’fheidhmchlár
+427|Iompórtáil ó chomhad
+428|Ainm an fháinne
+429|Leagan amach an mhéarchláir
+430|Cuardaigh leagain amach
+431|Cruth an mhéarchláir
+432|Cruth SAM
+433|Cruth na hEorpa
+434|Cúltaca
+435|Sábháil cúltaca
+436|Aischuir cúltaca
+437|Aischuir an cúltaca?
+438|Cuirfear na socruithe reatha as áit.
+439|Aischuir
+440|Ní cúltaca é an comhad sin.
+441|Ar {name}
+442|Cuma
+443|Téama
+444|Dath béime
+445|Amharc baile
+446|Cártaí
+447|Greille
+448|Liosta
+449|Mo théamaí
+450|Cúlra
+451|Dorcha
+452|Solas bog
+453|Dath
+454|Neart
+455|Cód datha
+456|Ainm an téama
+542|D’athraigh teastas an ríomhaire seo. Déan dearmad air agus péireáil arís ach amháin má tá muinín agat as an ngléas nua.
+543|Diúltaíodh don phéireáil.
+544|Chuaigh an phéireáil thar am.
+545|Ní aithníonn an ríomhaire eile an phéireáil seo. Déan dearmad ar an ríomhaire seo ar an dá thaobh agus bain triail eile as.
+546|Chuaigh an ceangal leis an ríomhaire eile thar am.
+547|Tá péireáil eile ar siúl cheana.
+548|Sheol an ríomhaire eile rud éigin gan choinne.
+549|Tá leagan níos sine ar an ríomhaire eile. Nuashonraigh Tactile ar an dá cheann, ansin péireáil arís.
+550|Brúigh Cuir ríomhaire leis ar an ríomhaire eile, ansin bain triail eile as.
+551|Níorbh fhéidir an ríomhaire sin a bhaint amach. Seiceáil go bhfuil sé ina dhúiseacht, ar an líonra seo agus go bhfuil Tactile ag rith air.
+552|Níorbh fhéidir tosú ag cuardach: {reason}
+553|Níorbh fhéidir éisteacht le haghaidh ríomhairí péireáilte: {reason}
+554|Ní féidir le Flow éisteacht ar phort {port} ná {other}. Seans go bhfuil clár eile á úsáid.
+555|Ceangailte leis an ríomhaire sin cheana.
+556|Níor thaispeáin an ríomhaire eile teastas.
+557|Dhícheangail an ríomhaire eile.
+558|Dúnadh an ceangal.
+559|Níl an ríomhaire sin ceangailte.
+560|Ní féidir luch ar bith anseo a athrú.
+561|Athraigh an luch go dtí an ríomhaire sin uair amháin lena cnaipe, ionas go mbeidh a cainéal ar eolas.
+562|Tuairiscíonn an dá ríomhaire an cainéal céanna.
+563|Níl athrú ar fáil.
+564|Níor athraigh an luch.
+565|Níor athraigh an luch
+566|{reason}. Tá an méarchlár á sheoladh ar ais; mura dtagann sé, brúigh a eochair Easy-Switch.
+567|Níorbh fhéidir an méarchlár a bhaint amach, mar sin fanann an chlóscríobh san áit a bhfuil sí.
+568|Níor shroich an luch {computer}. Brúigh a cnaipe Easy-Switch.
+569|Níor shroich an méarchlár {computer}. Brúigh a chnaipe Easy-Switch.
+570|Níor shroich an luch agus an méarchlár {computer}. Brúigh a chnaipe Easy-Switch.
+571|Níor shroich an méarchlár agus an luch {computer}. Brúigh a chnaipe Easy-Switch.
+572|Tá aistriú ar siúl cheana.
+573|Ní féidir leis an ríomhaire seo an pointeoir a shuíomh.
+574|Tá Flow múchta.
+575|Tá Flow múchta ar an ríomhaire sin.
+576|Níor fhreagair an ríomhaire eile.
+577|Tá athrú eile ar na monatóirí ag fanacht.
+578|Ní ligeann an deasc seo a monatóirí a bhogadh.
+579|Tá na monatóirí athraithe. Féach arís agus bain triail eile as.
+580|Ní féidir an leagan amach sin a léamh.
+581|Dhiúltaigh Windows don athrú ar {screen} ({code})
+582|Níor chuir Windows an t-athrú i bhfeidhm ({code})
+583|Bhí comhad Flow sábháilte millte. Coinníodh cóip mar {file}.
+584|Ní féidir comhad Flow sábháilte a léamh: {reason}
+585|Shábháil leagan níos nuaí socruithe an ghléis agus fágtar mar atá siad. Nuashonraigh an aip.
+586|Bhí socruithe an ghléis millte. Coinníodh cóip mar {file}.
+587|Ní féidir socruithe an ghléis a léamh: {reason}
+588|Níorbh fhéidir socruithe an ghléis a choinneáil: {reason}
+589|Stopann cúntóir na ngléasanna arís agus arís eile.
+590|Stop cúntóir na ngléasanna
+591|Atóg cúntóir na ngléasanna: ní mheaitseálann sé leis an leagan seo den aip.
+592|Níor fhreagair an glacadóir
+593|Níor fhreagair an luch
+594|Níor fhreagair na gléasanna
+595|Níorbh fhéidir an pointeoir a shuíomh
+596|Níor fhreagair an méarchlár
+597|Níor ainmníodh gléas ar bith
+598|Níor ainmníodh luch ar bith
+599|Níor ainmníodh glacadóir ar bith
+600|Níorbh fhéidir socruithe Bluetooth a oscailt
+601|Níor aimsíodh bainisteoir Bluetooth ar an ríomhaire seo
+602|Níorbh fhéidir bainisteoir Bluetooth a thosú
+603|Chuaigh rud éigin mícheart taobh istigh den aip. Atosaigh í má stop gné ag obair.
+604|Teastaíonn seisiún Wayland don chomhroinnt.
+605|Suiteáil wl-clipboard chun an rud a chóipeálann tú a chomhroinnt.
+606|Níor aimsíodh PowerShell, mar sin ní chomhroinntear an rud a chóipeálann tú.
+607|Níl KWin ag freagairt, mar sin tá gnéithe KDE ar sos.
+608|Níor aimsíodh journalctl, mar sin tá próifílí feidhmchláir múchta.
+609|Níor aimsíodh journalctl, mar sin tá aicearra an fháinne múchta.
+610|Níor aimsíodh dbus-monitor, mar sin ní féidir an pointeoir a leanúint.
+611|Níorbh fhéidir an t-aicearra ar fud an chórais a shocrú.
+612|níor ghlac an ghearrthaisce leis
+613|níorbh fhéidir é a scríobh ansin
+614|níor tháinig a thuilleadh
+615|cailleadh an ceangal
+616|tá an chomhroinnt múchta ansin
+617|rómhór don ghearrthaisce
+618|an iomarca comhad
+619|tháinig comhad millte
+620|níor tháinig gach rud
+621|tháinig níos mó ná mar a liostaíodh
+622|liosta doléite
+623|níl go leor spáis ar an diosca
+624|ní féidir an t-ainm “{name}” a úsáid
+625|tá an t-ainm “{name}” ar dhá chomhad
+626|d’athraigh “{path}” agus é á sheoladh
+627|Tá athmhapáil múchta: ní féidir an gléas ionchuir fíorúil a chruthú.
+628|Tá athmhapáil múchta: ní féidir an gléas ionchuir fíorúil a chruthú. Seiceáil an riail udev.
+629|Ní féidir gléas a athmhapáil. Seans go bhfuil clár eile á choinneáil.
+630|Ní féidir glacadóir a oscailt. Dún bogearraí luiche eile agus plugáil isteach arís é.
+631|Ní féidir glacadóir a oscailt. Seiceáil an riail udev agus plugáil isteach arís é.
+632|Níor ghlac {name} le socrú.
+633|Stop {name} de bheith ag freagairt.
+634|Níl an gléas ceangailte a thuilleadh
+635|Níl pointeoir ar bith le bogadh
+636|Tá cnaipe luiche á choinneáil síos
+637|Tá eochair á coinneáil síos
+638|Ní bhogfadh Windows an pointeoir: {reason}
+639|Níor ghlac an luch le luas réamhshocraithe an phointeora
+640|Níor ghlac an luch leis an roth scrollaithe réamhshocraithe
+641|Níor ghlac an luch leis na cnaipí réamhshocraithe
+642|Níor ghlac an luch le luas an phointeora ná leis an roth scrollaithe réamhshocraithe
+643|Níor ghlac an luch le luas an phointeora ná leis na cnaipí réamhshocraithe
+644|Níor ghlac an luch leis an roth scrollaithe ná leis na cnaipí réamhshocraithe
+645|Níor ghlac an luch le luas an phointeora, leis an roth scrollaithe ná leis na cnaipí réamhshocraithe
+646|Níl rialú cúlshoilsithe ar an méarchlár seo
+647|Níor fhreagair an méarchlár. Seans go bhfuil sé ina chodladh: brúigh eochair air agus bain triail eile as
+648|Dhiúltaigh an méarchlár don socrú cúlshoilsithe sin
+649|Níor chuir an méarchlár a chúlshoilsiú air ná as
+650|Níor athraigh an méarchlár gile uathoibríoch a chúlshoilsithe
+651|Níor athraigh an méarchlár gile a chúlshoilsithe
+652|Níor athraigh an méarchlár fad a chúlshoilsithe
+653|Níor athraigh an méarchlár coigilt ceallra a chúlshoilsithe
+654|Níor athraigh an méarchlár éifeacht a chúlshoilsithe
+655|Ní féidir leis an méarchlár seo eochracha a dhíchumasú
+656|Dhiúltaigh an méarchlár na heochracha sin a dhíchumasú
+657|Níor athraigh an méarchlár cé na heochracha atá díchumasaithe
+658|Ní féidir leis an méarchlár seo a eochracha F a mhalartú
+659|Dhiúltaigh an méarchlár a eochracha F a athrú
+660|Níor athraigh an méarchlár a eochracha F
+661|Ní féidir leis an méarchlár seo a leagan amach a athrú
+662|Dhiúltaigh an méarchlár a leagan amach a athrú
+663|Níor athraigh an méarchlár a leagan amach
+664|Ní féidir leis an ngléas seo ríomhairí a athrú
+665|Ní féidir leis an ngléas athrú go cainéal {channel}
+666|Níl an gléas ceangailte
+667|Níor athraigh an gléas
+668|Dúnadh an gléas
+669|Níl an gléas seo péireáilte le glacadóir
+670|Ní liostaíonn an glacadóir an gléas seo san áit a bhfuarthas é, mar sin níor athraíodh dada
+671|Dhiúltaigh an glacadóir é a dhíphéireáil (earráid {code})
+672|Tá an gléas fós ar liosta an ghlacadóra
+673|Thug an glacadóir earráid {code} ar ais agus sliotán {slot} á sheiceáil
+674|Dhiúltaigh an glacadóir (earráid {code})
+675|Dhiúltaigh an glacadóir (earráid {code}). Seans nach bhfuil áit shaor aige
+676|Dhiúltaigh an glacadóir ({code})
+677|Ní thacaíonn an glacadóir leis an ngléas seo
+678|Níl áit shaor ag an nglacadóir do ghléas eile
+679|Stop an gléas leath bealaigh tríd an bpéireáil
+680|Thuairiscigh an glacadóir earráid phéireála
+681|Níor choinnigh an glacadóir an phéireáil. Múch an gléas agus bain triail eile as
+682|Níorbh fhéidir leis an nglacadóir gléasanna a chuardach
+683|Níor ghlac an gléas leis an bpéireáil. Seiceáil an eochair phasála
+684|Díphlugáladh an glacadóir nó stop sé de bheith ag freagairt
+685|Níl an glacadóir sin plugáilte isteach a thuilleadh
+686|Ní féidir an glacadóir a oscailt. Seiceáil a cheadanna
+687|Gníomhartha córais
+688|Oscail {name}
+689|Scoir
+690|Cuir feidhmchlár eile leis
+691|Cláir
+692|Gach comhad
+693|Easpórtáil an phróifíl roghnaithe
+694|Roghnaigh comhad próifíle le hiompórtáil
+695|Úsáid leagan amach an chórais
+696|Cuardaigh teangacha

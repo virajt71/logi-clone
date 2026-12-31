@@ -468,5 +468,202 @@
 539|Iniciar en segundo plano al entrar
 540|Lupa
 541|Aumento
-542|Aceleración
-543|Sensibilidad de SmartShift
+413|Buscar actualizaciones
+414|Bloq Mayús/Num/Despl
+415|La batería de {name} está baja {charge}
+416|Bloq Mayús activado
+417|Bloq Mayús desactivado
+418|Bloq Num activado
+419|Bloq Num desactivado
+420|Bloq Despl activado
+421|Bloq Despl desactivado
+422|Micrófono silenciado
+423|Micrófono activado
+424|Tamaño del anillo
+425|Valores predeterminados restaurados
+426|Para una aplicación
+427|Importar desde un archivo
+428|Nombre del anillo
+429|Distribución del teclado
+430|Buscar distribuciones
+431|Forma del teclado
+432|Forma estadounidense
+433|Forma europea
+434|Copia de seguridad
+435|Guardar copia
+436|Restaurar copia
+437|¿Restaurar la copia?
+438|Se reemplazará tu configuración actual.
+439|Restaurar
+440|Ese archivo no es una copia de seguridad.
+441|En {name}
+442|Apariencia
+443|Tema
+444|Color de acento
+445|Vista de inicio
+446|Tarjetas
+447|Cuadrícula
+448|Lista
+449|Mis temas
+450|Fondo
+451|Oscuro
+452|Luz suave
+453|Color
+454|Intensidad
+455|Código de color
+456|Nombre del tema
+542|El certificado de este ordenador ha cambiado. Olvídalo y vuelve a emparejar solo si confías en el nuevo dispositivo.
+543|Se rechazó el emparejamiento.
+544|El emparejamiento ha caducado.
+545|El otro ordenador no reconoce este emparejamiento. Olvida este ordenador en ambos lados e inténtalo de nuevo.
+546|Se agotó el tiempo de conexión con el otro ordenador.
+547|Ya hay otro emparejamiento en curso.
+548|El otro ordenador envió algo inesperado.
+549|El otro ordenador usa una versión más antigua. Actualiza Tactile en ambos y vuelve a emparejar.
+550|Pulsa Añadir equipo en el otro ordenador e inténtalo de nuevo.
+551|No se pudo acceder a ese ordenador. Comprueba que esté encendido, en esta red y con Tactile en ejecución.
+552|No se pudo iniciar la búsqueda: {reason}
+553|No se pudo escuchar a los equipos emparejados: {reason}
+554|Flow no puede escuchar en el puerto {port} ni en el {other}. Puede que otro programa lo esté usando.
+555|Ya está conectado a ese ordenador.
+556|El otro ordenador no presentó un certificado.
+557|El otro ordenador se desconectó.
+558|Se cerró la conexión.
+559|Ese ordenador no está conectado.
+560|Ningún ratón de aquí se puede cambiar de equipo.
+561|Cambia el ratón a ese ordenador una vez con su botón, para que se conozca su canal.
+562|Ambos ordenadores indican el mismo canal.
+563|El cambio de equipo no está disponible.
+564|El ratón no cambió de equipo.
+565|El ratón no cambió de equipo
+566|{reason}. Se está devolviendo el teclado; si no llega, pulsa su tecla Easy-Switch.
+567|No se pudo acceder al teclado, así que se sigue escribiendo donde estaba.
+568|El ratón no llegó a {computer}. Pulsa su botón Easy-Switch.
+569|El teclado no llegó a {computer}. Pulsa su botón Easy-Switch.
+570|El ratón y el teclado no llegaron a {computer}. Pulsa su botón Easy-Switch.
+571|El teclado y el ratón no llegaron a {computer}. Pulsa su botón Easy-Switch.
+572|Ya hay un traspaso en curso.
+573|Este ordenador no puede colocar el puntero.
+574|Flow está desactivado.
+575|Flow está desactivado en ese ordenador.
+576|El otro ordenador no respondió.
+577|Hay otro cambio de los monitores pendiente.
+578|Este escritorio no permite mover sus monitores.
+579|Los monitores han cambiado. Vuelve a mirar e inténtalo de nuevo.
+580|No se puede leer esa disposición.
+581|Windows rechazó el cambio en {screen} ({code})
+582|Windows no aplicó el cambio ({code})
+583|Un archivo de Flow guardado estaba dañado. Se conservó una copia como {file}.
+584|No se puede leer un archivo de Flow guardado: {reason}
+585|La configuración de dispositivos la guardó una versión más reciente y se deja como está. Actualiza la aplicación.
+586|La configuración de dispositivos estaba dañada. Se conservó una copia como {file}.
+587|No se puede leer la configuración de dispositivos: {reason}
+588|No se pudo conservar la configuración de dispositivos: {reason}
+589|El asistente de dispositivos se detiene una y otra vez.
+590|El asistente de dispositivos se detuvo
+591|Vuelve a compilar el asistente de dispositivos: no coincide con esta versión de la aplicación.
+592|El receptor no respondió
+593|El ratón no respondió
+594|Los dispositivos no respondieron
+595|No se pudo colocar el puntero
+596|El teclado no respondió
+597|No se indicó ningún dispositivo
+598|No se indicó ningún ratón
+599|No se indicó ningún receptor
+600|No se pudo abrir la configuración de Bluetooth
+601|No se encontró ningún gestor de Bluetooth en este ordenador
+602|No se pudo iniciar el gestor de Bluetooth
+603|Algo salió mal dentro de la aplicación. Reiníciala si alguna función ha dejado de funcionar.
+604|Para compartir se necesita una sesión de Wayland.
+605|Instala wl-clipboard para compartir lo que copias.
+606|No se encontró PowerShell, así que lo que copias no se comparte.
+607|KWin no responde, así que las funciones de KDE están en pausa.
+608|No se encontró journalctl, así que los perfiles por aplicación están desactivados.
+609|No se encontró journalctl, así que el atajo del anillo está desactivado.
+610|No se encontró dbus-monitor, así que no se puede seguir el puntero.
+611|No se pudo definir el atajo del sistema.
+612|el portapapeles no lo aceptó
+613|no se pudo escribir allí
+614|no llegó nada más
+615|se perdió la conexión
+616|allí el uso compartido está desactivado
+617|demasiado grande para el portapapeles
+618|demasiados archivos
+619|un archivo llegó dañado
+620|no llegó todo
+621|llegó más de lo que se anunció
+622|lista ilegible
+623|no hay suficiente espacio en el disco
+624|no se puede usar el nombre «{name}»
+625|dos archivos se llaman «{name}»
+626|«{path}» cambió mientras se enviaba
+627|La reasignación está desactivada: no se puede crear el dispositivo de entrada virtual.
+628|La reasignación está desactivada: no se puede crear el dispositivo de entrada virtual. Revisa la regla udev.
+629|No se puede reasignar un dispositivo. Puede que otro programa lo esté reteniendo.
+630|No se puede abrir un receptor. Cierra otros programas del ratón y vuelve a conectarlo.
+631|No se puede abrir un receptor. Revisa la regla udev y vuelve a conectarlo.
+632|{name} no aceptó un ajuste.
+633|{name} ha dejado de responder.
+634|El dispositivo ya no está conectado
+635|No hay ningún puntero que mover
+636|Hay un botón del ratón pulsado
+637|Hay una tecla pulsada
+638|Windows no quiso mover el puntero: {reason}
+639|El ratón no aceptó la velocidad de puntero predeterminada
+640|El ratón no aceptó la rueda de desplazamiento predeterminada
+641|El ratón no aceptó los botones predeterminados
+642|El ratón no aceptó la velocidad de puntero ni la rueda de desplazamiento predeterminadas
+643|El ratón no aceptó la velocidad de puntero ni los botones predeterminados
+644|El ratón no aceptó la rueda de desplazamiento ni los botones predeterminados
+645|El ratón no aceptó la velocidad de puntero, la rueda de desplazamiento ni los botones predeterminados
+646|Este teclado no tiene control de retroiluminación
+647|El teclado no respondió. Puede que esté en reposo: pulsa una tecla e inténtalo de nuevo
+648|El teclado rechazó ese ajuste de retroiluminación
+649|El teclado no encendió ni apagó su retroiluminación
+650|El teclado no cambió el brillo automático de la retroiluminación
+651|El teclado no cambió el brillo de la retroiluminación
+652|El teclado no cambió la duración de la retroiluminación
+653|El teclado no cambió el ahorro de batería de la retroiluminación
+654|El teclado no cambió el efecto de la retroiluminación
+655|Este teclado no puede desactivar teclas
+656|El teclado se negó a desactivar esas teclas
+657|El teclado no cambió las teclas desactivadas
+658|Este teclado no puede intercambiar sus teclas F
+659|El teclado se negó a cambiar sus teclas F
+660|El teclado no cambió sus teclas F
+661|Este teclado no puede cambiar su distribución
+662|El teclado se negó a cambiar su distribución
+663|El teclado no cambió su distribución
+664|Este dispositivo no puede cambiar de ordenador
+665|El dispositivo no puede cambiar al canal {channel}
+666|El dispositivo no está conectado
+667|El dispositivo no cambió de equipo
+668|Dispositivo cerrado
+669|Este dispositivo no está emparejado con un receptor
+670|El receptor no muestra este dispositivo donde se encontró, así que no se cambió nada
+671|El receptor se negó a desemparejarlo (error {code})
+672|El receptor sigue mostrando el dispositivo
+673|El receptor devolvió el error {code} al comprobar la ranura {slot}
+674|El receptor lo rechazó (error {code})
+675|El receptor lo rechazó (error {code}). Puede que no tenga ningún hueco libre
+676|El receptor lo rechazó ({code})
+677|El receptor no es compatible con este dispositivo
+678|El receptor no tiene hueco libre para otro dispositivo
+679|El dispositivo se detuvo a mitad del emparejamiento
+680|El receptor informó de un error de emparejamiento
+681|El receptor no conservó el emparejamiento. Apaga el dispositivo e inténtalo de nuevo
+682|El receptor no pudo buscar dispositivos
+683|El dispositivo no aceptó el emparejamiento. Comprueba la clave de acceso
+684|El receptor se desconectó o dejó de responder
+685|Ese receptor ya no está conectado
+686|No se puede abrir el receptor. Comprueba sus permisos
+687|Acciones del sistema
+688|Abrir {name}
+689|Salir
+690|Añadir otra aplicación
+691|Programas
+692|Todos los archivos
+693|Exportar el perfil seleccionado
+694|Selecciona el archivo de perfil que quieres importar
+695|Usar la distribución del sistema
+696|Buscar idiomas

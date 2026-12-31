@@ -468,5 +468,202 @@
 539|Uruchamiaj w tle po zalogowaniu
 540|Lupa
 541|Powiększenie
-542|Przyspieszenie
-543|Czułość SmartShift
+413|Sprawdź aktualizacje
+414|Caps/Num/Scroll Lock
+415|Niski poziom baterii urządzenia {name} {charge}
+416|Caps Lock włączony
+417|Caps Lock wyłączony
+418|Num Lock włączony
+419|Num Lock wyłączony
+420|Scroll Lock włączony
+421|Scroll Lock wyłączony
+422|Mikrofon wyciszony
+423|Mikrofon włączony
+424|Rozmiar pierścienia
+425|Przywrócono ustawienia domyślne
+426|Dla aplikacji
+427|Importuj z pliku
+428|Nazwa pierścienia
+429|Układ klawiatury
+430|Szukaj układów
+431|Kształt klawiatury
+432|Kształt US
+433|Kształt europejski
+434|Kopia zapasowa
+435|Zapisz kopię
+436|Przywróć kopię
+437|Przywrócić kopię zapasową?
+438|Obecne ustawienia zostaną zastąpione.
+439|Przywróć
+440|Ten plik nie jest kopią zapasową.
+441|Na komputerze {name}
+442|Wygląd
+443|Motyw
+444|Kolor akcentu
+445|Widok główny
+446|Karty
+447|Siatka
+448|Lista
+449|Moje motywy
+450|Tło
+451|Ciemny
+452|Łagodny jasny
+453|Kolor
+454|Intensywność
+455|Kod koloru
+456|Nazwa motywu
+542|Certyfikat tego komputera się zmienił. Zapomnij go i sparuj ponownie tylko, jeśli ufasz nowemu urządzeniu.
+543|Parowanie odrzucono.
+544|Upłynął limit czasu parowania.
+545|Drugi komputer nie rozpoznaje tego sparowania. Usuń ten komputer po obu stronach i spróbuj ponownie.
+546|Upłynął limit czasu połączenia z drugim komputerem.
+547|Trwa już inne parowanie.
+548|Drugi komputer wysłał coś nieoczekiwanego.
+549|Na drugim komputerze działa starsza wersja. Zaktualizuj Tactile na obu i sparuj ponownie.
+550|Naciśnij Dodaj komputer na drugim komputerze, a potem spróbuj ponownie.
+551|Nie można połączyć się z tym komputerem. Sprawdź, czy nie jest uśpiony, czy jest w tej sieci i czy działa na nim Tactile.
+552|Nie można rozpocząć wyszukiwania: {reason}
+553|Nie można nasłuchiwać sparowanych komputerów: {reason}
+554|Flow nie może nasłuchiwać na porcie {port} ani {other}. Być może używa go inny program.
+555|Z tym komputerem już nawiązano połączenie.
+556|Drugi komputer nie przedstawił certyfikatu.
+557|Drugi komputer się rozłączył.
+558|Połączenie zostało zamknięte.
+559|Ten komputer nie jest połączony.
+560|Żadnej myszy tutaj nie można przełączyć.
+561|Przełącz raz mysz na tamten komputer jej przyciskiem, aby jej kanał był znany.
+562|Oba komputery zgłaszają ten sam kanał.
+563|Przełączanie jest niedostępne.
+564|Mysz się nie przełączyła.
+565|Mysz się nie przełączyła
+566|{reason}. Klawiatura jest odsyłana z powrotem; jeśli nie wróci, naciśnij na niej przycisk Easy-Switch.
+567|Nie można połączyć się z klawiaturą, więc pisanie pozostaje tam, gdzie jest.
+568|Mysz nie dotarła do komputera {computer}. Naciśnij jej przycisk Easy-Switch.
+569|Klawiatura nie dotarła do komputera {computer}. Naciśnij jej przycisk Easy-Switch.
+570|Mysz i klawiatura nie dotarły do komputera {computer}. Naciśnij ich przycisk Easy-Switch.
+571|Klawiatura i mysz nie dotarły do komputera {computer}. Naciśnij ich przycisk Easy-Switch.
+572|Przekazywanie już trwa.
+573|Ten komputer nie może ustawić wskaźnika.
+574|Flow jest wyłączony.
+575|Flow jest wyłączony na tamtym komputerze.
+576|Drugi komputer nie odpowiedział.
+577|Inna zmiana monitorów czeka na zakończenie.
+578|To środowisko pulpitu nie pozwala przesuwać monitorów.
+579|Monitory się zmieniły. Sprawdź ponownie i spróbuj jeszcze raz.
+580|Nie można odczytać tego rozmieszczenia.
+581|Windows odrzucił zmianę ekranu {screen} ({code})
+582|Windows nie zastosował zmiany ({code})
+583|Zapisany plik Flow był uszkodzony. Kopię zachowano jako {file}.
+584|Nie można odczytać zapisanego pliku Flow: {reason}
+585|Ustawienia urządzeń zapisała nowsza wersja i pozostają bez zmian. Zaktualizuj aplikację.
+586|Ustawienia urządzeń były uszkodzone. Kopię zachowano jako {file}.
+587|Nie można odczytać ustawień urządzeń: {reason}
+588|Nie można było zachować ustawień urządzeń: {reason}
+589|Usługa pomocnicza urządzeń ciągle się zatrzymuje.
+590|Usługa pomocnicza urządzeń zatrzymała się
+591|Przebuduj usługę pomocniczą urządzeń: nie pasuje do tej wersji aplikacji.
+592|Odbiornik nie odpowiedział
+593|Mysz nie odpowiedziała
+594|Urządzenia nie odpowiedziały
+595|Nie można było ustawić wskaźnika
+596|Klawiatura nie odpowiedziała
+597|Nie podano urządzenia
+598|Nie podano myszy
+599|Nie podano odbiornika
+600|Nie można było otworzyć ustawień Bluetooth
+601|Na tym komputerze nie znaleziono menedżera Bluetooth
+602|Nie można było uruchomić menedżera Bluetooth
+603|Coś poszło nie tak wewnątrz aplikacji. Uruchom ją ponownie, jeśli któraś funkcja przestała działać.
+604|Udostępnianie wymaga sesji Wayland.
+605|Zainstaluj wl-clipboard, aby udostępniać to, co kopiujesz.
+606|Nie znaleziono PowerShell, więc to, co kopiujesz, nie jest udostępniane.
+607|KWin nie odpowiada, więc funkcje KDE są wstrzymane.
+608|Nie znaleziono journalctl, więc profile aplikacji są wyłączone.
+609|Nie znaleziono journalctl, więc skrót pierścienia jest wyłączony.
+610|Nie znaleziono dbus-monitor, więc nie można śledzić wskaźnika.
+611|Nie można było ustawić skrótu systemowego.
+612|schowek tego nie przyjął
+613|nie można było tego tam zapisać
+614|nic więcej nie dotarło
+615|utracono połączenie
+616|udostępnianie jest tam wyłączone
+617|zbyt duże dla schowka
+618|zbyt wiele plików
+619|plik dotarł uszkodzony
+620|nie wszystko dotarło
+621|dotarło więcej, niż było na liście
+622|nieczytelna lista
+623|na dysku jest za mało miejsca
+624|nie można użyć nazwy „{name}”
+625|dwa pliki mają tę samą nazwę „{name}”
+626|„{path}” zmienił się podczas wysyłania
+627|Zmiana przypisań jest wyłączona: nie można utworzyć wirtualnego urządzenia wejściowego.
+628|Zmiana przypisań jest wyłączona: nie można utworzyć wirtualnego urządzenia wejściowego. Sprawdź regułę udev.
+629|Nie można zmienić przypisań urządzenia. Być może używa go inny program.
+630|Nie można otworzyć odbiornika. Zamknij inne programy do obsługi myszy i podłącz go ponownie.
+631|Nie można otworzyć odbiornika. Sprawdź regułę udev i podłącz go ponownie.
+632|Urządzenie {name} nie przyjęło ustawienia.
+633|Urządzenie {name} przestało odpowiadać.
+634|Urządzenie nie jest już połączone
+635|Nie ma wskaźnika do przesunięcia
+636|Przycisk myszy jest przytrzymany
+637|Klawisz jest przytrzymany
+638|Windows nie pozwolił przesunąć wskaźnika: {reason}
+639|Mysz nie przyjęła domyślnej szybkości wskaźnika
+640|Mysz nie przyjęła domyślnego ustawienia kółka przewijania
+641|Mysz nie przyjęła domyślnych przycisków
+642|Mysz nie przyjęła domyślnych ustawień: szybkość wskaźnika, kółko przewijania
+643|Mysz nie przyjęła domyślnych ustawień: szybkość wskaźnika, przyciski
+644|Mysz nie przyjęła domyślnych ustawień: kółko przewijania, przyciski
+645|Mysz nie przyjęła domyślnych ustawień: szybkość wskaźnika, kółko przewijania, przyciski
+646|Ta klawiatura nie ma sterowania podświetleniem
+647|Klawiatura nie odpowiedziała. Może być uśpiona: naciśnij na niej klawisz i spróbuj ponownie
+648|Klawiatura odrzuciła to ustawienie podświetlenia
+649|Klawiatura nie włączyła ani nie wyłączyła podświetlenia
+650|Klawiatura nie zmieniła automatycznej jasności podświetlenia
+651|Klawiatura nie zmieniła jasności podświetlenia
+652|Klawiatura nie zmieniła czasu trwania podświetlenia
+653|Klawiatura nie zmieniła oszczędzania baterii przez podświetlenie
+654|Klawiatura nie zmieniła efektu podświetlenia
+655|Ta klawiatura nie pozwala wyłączać klawiszy
+656|Klawiatura odmówiła wyłączenia tych klawiszy
+657|Klawiatura nie zmieniła listy wyłączonych klawiszy
+658|Ta klawiatura nie pozwala zamieniać działania klawiszy F
+659|Klawiatura odmówiła zmiany klawiszy F
+660|Klawiatura nie zmieniła klawiszy F
+661|Ta klawiatura nie pozwala zmienić układu
+662|Klawiatura odmówiła zmiany układu
+663|Klawiatura nie zmieniła układu
+664|To urządzenie nie może przełączać komputerów
+665|Urządzenie nie może przełączyć się na kanał {channel}
+666|Urządzenie nie jest połączone
+667|Urządzenie się nie przełączyło
+668|Urządzenie zamknięte
+669|To urządzenie nie jest sparowane z odbiornikiem
+670|Odbiornik nie pokazuje tego urządzenia tam, gdzie je znaleziono, więc nic nie zmieniono
+671|Odbiornik odmówił rozparowania (błąd {code})
+672|Odbiornik nadal pokazuje to urządzenie
+673|Odbiornik zwrócił błąd {code} podczas sprawdzania gniazda {slot}
+674|Odbiornik odmówił (błąd {code})
+675|Odbiornik odmówił (błąd {code}). Być może nie ma wolnego miejsca
+676|Odbiornik odmówił ({code})
+677|Odbiornik nie obsługuje tego urządzenia
+678|Odbiornik nie ma wolnego miejsca na kolejne urządzenie
+679|Urządzenie przerwało w trakcie parowania
+680|Odbiornik zgłosił błąd parowania
+681|Odbiornik nie zachował sparowania. Wyłącz urządzenie i spróbuj ponownie
+682|Odbiornik nie mógł wyszukać urządzeń
+683|Urządzenie nie zaakceptowało parowania. Sprawdź klucz dostępu
+684|Odbiornik został odłączony lub przestał odpowiadać
+685|Ten odbiornik nie jest już podłączony
+686|Nie można otworzyć odbiornika. Sprawdź jego uprawnienia
+687|Działania systemowe
+688|Otwórz: {name}
+689|Zakończ
+690|Dodaj inną aplikację
+691|Programy
+692|Wszystkie pliki
+693|Eksportuj wybrany profil
+694|Wybierz plik profilu do importu
+695|Użyj układu systemowego
+696|Szukaj języków

@@ -468,5 +468,202 @@
 539|Nisu në sfond gjatë hyrjes
 540|Zmadhim
 541|Zmadhimi
-542|Përshpejtimi
-543|Ndjeshmëria e SmartShift
+413|Kontrollo për përditësim
+414|Kyçje Caps/Num/Scroll
+415|Bateria e {name} është e ulët {charge}
+416|Caps Lock aktiv
+417|Caps Lock joaktiv
+418|Num Lock aktiv
+419|Num Lock joaktiv
+420|Scroll Lock aktiv
+421|Scroll Lock joaktiv
+422|Mikrofoni i heshtur
+423|Mikrofoni aktiv
+424|Madhësia e unazës
+425|Parazgjedhjet u rikthyen
+426|Për një aplikacion
+427|Importo nga skedar
+428|Emri i unazës
+429|Struktura e tastierës
+430|Kërko struktura
+431|Forma e tastierës
+432|Forma SHBA
+433|Forma Evropë
+434|Kopje rezervë
+435|Ruaj kopjen
+436|Rikthe kopjen
+437|Të rikthehet kopja?
+438|Cilësimet tuaja aktuale do të zëvendësohen.
+439|Rikthe
+440|Ai skedar nuk është kopje rezervë.
+441|Në {name}
+442|Pamja
+443|Tema
+444|Ngjyra e theksit
+445|Pamja kryesore
+446|Karta
+447|Rrjetë
+448|Listë
+449|Temat e mia
+450|Sfondi
+451|E errët
+452|Dritë e butë
+453|Ngjyra
+454|Intensiteti
+455|Kodi i ngjyrës
+456|Emri i temës
+542|Certifikata e këtij kompjuteri ndryshoi. Harrojeni dhe çiftojeni sërish vetëm nëse i besoni pajisjes së re.
+543|Çiftimi u refuzua.
+544|Koha për çiftim skadoi.
+545|Kompjuteri tjetër nuk e njeh këtë çiftim. Harrojeni këtë kompjuter në të dyja anët dhe provoni përsëri.
+546|Lidhja me kompjuterin tjetër skadoi.
+547|Një çiftim tjetër është tashmë në vazhdim.
+548|Kompjuteri tjetër dërgoi diçka të papritur.
+549|Kompjuteri tjetër përdor një version më të vjetër. Përditësoni Tactile në të dy, pastaj çiftoni sërish.
+550|Shtypni Shto kompjuter në kompjuterin tjetër, pastaj provoni përsëri.
+551|Nuk u arrit dot ai kompjuter. Kontrolloni që të jetë zgjuar, në këtë rrjet dhe duke ekzekutuar Tactile.
+552|Kërkimi nuk mund të fillonte: {reason}
+553|Nuk mund të dëgjohej për kompjuterë të çiftuar: {reason}
+554|Flow nuk mund të dëgjojë në portin {port} ose {other}. Ndoshta po e përdor një program tjetër.
+555|Jeni tashmë i lidhur me atë kompjuter.
+556|Kompjuteri tjetër nuk paraqiti certifikatë.
+557|Kompjuteri tjetër u shkëput.
+558|Lidhja u mbyll.
+559|Ai kompjuter nuk është i lidhur.
+560|Asnjë mi këtu nuk mund të kalohet.
+561|Kaloni një herë miun te ai kompjuter me butonin e tij, që të njihet kanali i tij.
+562|Të dy kompjuterët raportojnë të njëjtin kanal.
+563|Ndërrimi nuk është i disponueshëm.
+564|Miu nuk ndërroi.
+565|Miu nuk ndërroi
+566|{reason}. Tastiera po kthehet mbrapsht; nëse nuk vjen, shtypni tastin e saj Easy-Switch.
+567|Tastiera nuk u arrit dot, ndaj shkrimi mbetet aty ku është.
+568|Miu nuk mbërriti në {computer}. Shtypni butonin e tij Easy-Switch.
+569|Tastiera nuk mbërriti në {computer}. Shtypni butonin e saj Easy-Switch.
+570|Miu dhe tastiera nuk mbërritën në {computer}. Shtypni butonin e tyre Easy-Switch.
+571|Tastiera dhe miu nuk mbërritën në {computer}. Shtypni butonin e tyre Easy-Switch.
+572|Një kalim është tashmë në vazhdim.
+573|Ky kompjuter nuk mund ta vendosë treguesin.
+574|Flow është joaktiv.
+575|Flow është joaktiv në atë kompjuter.
+576|Kompjuteri tjetër nuk u përgjigj.
+577|Një ndryshim tjetër i monitorëve është në pritje.
+578|Ky desktop nuk lejon që monitorët e tij të zhvendosen.
+579|Monitorët kanë ndryshuar. Shikoni sërish dhe riprovoni.
+580|Ai rregullim nuk mund të lexohet.
+581|Windows e refuzoi ndryshimin për {screen} ({code})
+582|Windows nuk e zbatoi ndryshimin ({code})
+583|Një skedar i ruajtur i Flow ishte i dëmtuar. Një kopje u ruajt si {file}.
+584|Një skedar i ruajtur i Flow nuk mund të lexohet: {reason}
+585|Cilësimet e pajisjeve u ruajtën nga një version më i ri dhe janë lënë siç janë. Përditësoni aplikacionin.
+586|Cilësimet e pajisjeve ishin të dëmtuara. Një kopje u ruajt si {file}.
+587|Cilësimet e pajisjeve nuk mund të lexohen: {reason}
+588|Cilësimet e pajisjeve nuk u mbajtën dot: {reason}
+589|Ndihmësi i pajisjeve po ndalet vazhdimisht.
+590|Ndihmësi i pajisjeve u ndal
+591|Rindërtoni ndihmësin e pajisjeve: nuk përputhet me këtë version të aplikacionit.
+592|Marrësi nuk u përgjigj
+593|Miu nuk u përgjigj
+594|Pajisjet nuk u përgjigjën
+595|Treguesi nuk u vendos dot
+596|Tastiera nuk u përgjigj
+597|Nuk u përcaktua asnjë pajisje
+598|Nuk u përcaktua asnjë mi
+599|Nuk u përcaktua asnjë marrës
+600|Cilësimet e Bluetooth nuk u hapën dot
+601|Nuk u gjet asnjë menaxher Bluetooth në këtë kompjuter
+602|Menaxheri i Bluetooth nuk u nis dot
+603|Diçka shkoi keq brenda aplikacionit. Rinisni atë nëse një veçori ka ndaluar së punuari.
+604|Ndarja kërkon një sesion Wayland.
+605|Instaloni wl-clipboard për të ndarë atë që kopjoni.
+606|PowerShell nuk u gjet, ndaj ajo që kopjoni nuk ndahet.
+607|KWin nuk po përgjigjet, ndaj veçoritë e KDE janë pezulluar.
+608|journalctl nuk u gjet, ndaj profilet e aplikacioneve janë joaktive.
+609|journalctl nuk u gjet, ndaj shkurtorja e unazës është joaktive.
+610|dbus-monitor nuk u gjet, ndaj treguesi nuk mund të ndiqet.
+611|Shkurtorja për gjithë sistemin nuk u vendos dot.
+612|kujtesa e fragmenteve nuk e pranoi
+613|nuk mund të shkruhej atje
+614|nuk mbërriti asgjë tjetër
+615|lidhja humbi
+616|ndarja është joaktive atje
+617|shumë i madh për kujtesën e fragmenteve
+618|shumë skedarë
+619|një skedar mbërriti i dëmtuar
+620|nuk mbërriti i gjithi
+621|mbërriti më shumë sesa ishte në listë
+622|listë e palexueshme
+623|nuk ka vend të mjaftueshëm në disk
+624|emri “{name}” nuk mund të përdoret
+625|dy skedarë quhen të dy “{name}”
+626|“{path}” ndryshoi ndërsa po dërgohej
+627|Rihartëzimi është joaktiv: pajisja virtuale e hyrjes nuk mund të krijohet.
+628|Rihartëzimi është joaktiv: pajisja virtuale e hyrjes nuk mund të krijohet. Kontrolloni rregullin udev.
+629|Një pajisje nuk mund të rihartëzohet. Ndoshta po e mban një program tjetër.
+630|Një marrës nuk mund të hapet. Mbyllni softuerin tjetër të miut dhe lidheni sërish.
+631|Një marrës nuk mund të hapet. Kontrolloni rregullin udev dhe lidheni sërish.
+632|{name} nuk e pranoi një cilësim.
+633|{name} ka ndaluar së përgjigjuri.
+634|Pajisja nuk është më e lidhur
+635|Nuk ka tregues për të lëvizur
+636|Një buton i miut mbahet i shtypur
+637|Një tast mbahet i shtypur
+638|Windows nuk lejoi lëvizjen e treguesit: {reason}
+639|Miu nuk pranoi shpejtësinë e parazgjedhur të treguesit
+640|Miu nuk pranoi rrotën e parazgjedhur të rrëshqitjes
+641|Miu nuk pranoi butonat e parazgjedhur
+642|Miu nuk pranoi parazgjedhjet: shpejtësia e treguesit, rrota e rrëshqitjes
+643|Miu nuk pranoi parazgjedhjet: shpejtësia e treguesit, butonat
+644|Miu nuk pranoi parazgjedhjet: rrota e rrëshqitjes, butonat
+645|Miu nuk pranoi parazgjedhjet: shpejtësia e treguesit, rrota e rrëshqitjes, butonat
+646|Kjo tastierë nuk ka kontroll të ndriçimit të pasmë
+647|Tastiera nuk u përgjigj. Mund të jetë në gjumë: shtypni një tast në të dhe provoni përsëri
+648|Tastiera e refuzoi atë cilësim të ndriçimit
+649|Tastiera nuk e ndezi apo fiku ndriçimin e pasmë
+650|Tastiera nuk e ndryshoi ndriçimin automatik të pasmë
+651|Tastiera nuk e ndryshoi shkëlqimin e ndriçimit të pasmë
+652|Tastiera nuk e ndryshoi kohëzgjatjen e ndriçimit të pasmë
+653|Tastiera nuk e ndryshoi kursimin e baterisë së ndriçimit të pasmë
+654|Tastiera nuk e ndryshoi efektin e ndriçimit të pasmë
+655|Kjo tastierë nuk mund të çaktivizojë tasta
+656|Tastiera refuzoi t'i çaktivizojë ata tasta
+657|Tastiera nuk ndryshoi cilët tasta janë të çaktivizuar
+658|Kjo tastierë nuk mund t'i shkëmbejë tastat F
+659|Tastiera refuzoi të ndryshojë tastat F
+660|Tastiera nuk i ndryshoi tastat F
+661|Kjo tastierë nuk mund ta ndryshojë strukturën
+662|Tastiera refuzoi të ndryshojë strukturën
+663|Tastiera nuk e ndryshoi strukturën
+664|Kjo pajisje nuk mund të ndërrojë kompjuter
+665|Pajisja nuk mund të kalojë në kanalin {channel}
+666|Pajisja nuk është e lidhur
+667|Pajisja nuk ndërroi
+668|Pajisja u mbyll
+669|Kjo pajisje nuk është e çiftuar me një marrës
+670|Marrësi nuk e rendit këtë pajisje aty ku u gjet, ndaj asgjë nuk u ndryshua
+671|Marrësi refuzoi ta shçiftojë (gabim {code})
+672|Marrësi ende e rendit pajisjen
+673|Marrësi ktheu gabimin {code} gjatë kontrollit të vendit {slot}
+674|Marrësi refuzoi (gabim {code})
+675|Marrësi refuzoi (gabim {code}). Mund të mos ketë vend të lirë
+676|Marrësi refuzoi ({code})
+677|Kjo pajisje nuk mbështetet nga marrësi
+678|Marrësi nuk ka vend të lirë për një pajisje tjetër
+679|Pajisja u ndal në mes të çiftimit
+680|Marrësi raportoi një gabim çiftimi
+681|Marrësi nuk e mbajti çiftimin. Fikeni pajisjen dhe provoni përsëri
+682|Marrësi nuk mundi të kërkonte pajisje
+683|Pajisja nuk e pranoi çiftimin. Kontrolloni kodin e kalimit
+684|Marrësi u hoq ose ndaloi së përgjigjuri
+685|Ai marrës nuk është më i lidhur
+686|Marrësi nuk mund të hapet. Kontrolloni lejet e tij
+687|Veprimet e sistemit
+688|Hap {name}
+689|Dil
+690|Shto aplikacion tjetër
+691|Programe
+692|Të gjithë skedarët
+693|Eksporto profilin e zgjedhur
+694|Zgjidhni skedarin e profilit për import
+695|Përdor strukturën e sistemit
+696|Kërko gjuhë

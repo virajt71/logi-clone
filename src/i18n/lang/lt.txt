@@ -468,5 +468,202 @@
 539|Paleisti fone prisijungus
 540|Didintuvas
 541|Didinimas
-542|Pagreitis
-543|„SmartShift“ jautrumas
+413|Tikrinti naujinius
+414|Caps/Num/Scroll lock
+415|{name} baterija senka {charge}
+416|Caps Lock įjungtas
+417|Caps Lock išjungtas
+418|Num Lock įjungtas
+419|Num Lock išjungtas
+420|Scroll Lock įjungtas
+421|Scroll Lock išjungtas
+422|Mikrofonas nutildytas
+423|Mikrofonas įjungtas
+424|Žiedo dydis
+425|Numatytieji atkurti
+426|Programai
+427|Importuoti iš failo
+428|Žiedo pavadinimas
+429|Klaviatūros išdėstymas
+430|Ieškoti išdėstymų
+431|Klaviatūros forma
+432|JAV forma
+433|Europos forma
+434|Atsarginė kopija
+435|Įrašyti kopiją
+436|Atkurti kopiją
+437|Atkurti atsarginę kopiją?
+438|Dabartiniai nustatymai bus pakeisti.
+439|Atkurti
+440|Tas failas nėra atsarginė kopija.
+441|Kompiuteryje {name}
+442|Išvaizda
+443|Tema
+444|Akcento spalva
+445|Pradžios rodinys
+446|Kortelės
+447|Tinklelis
+448|Sąrašas
+449|Mano temos
+450|Fonas
+451|Tamsi
+452|Švelni šviesi
+453|Spalva
+454|Stiprumas
+455|Spalvos kodas
+456|Temos pavadinimas
+542|Šio kompiuterio sertifikatas pasikeitė. Pamirškite jį ir suporuokite iš naujo tik tada, jei pasitikite nauju įrenginiu.
+543|Suporavimas buvo atmestas.
+544|Baigėsi suporavimo laikas.
+545|Kitas kompiuteris neatpažįsta šio suporavimo. Pamirškite šį kompiuterį abiejose pusėse ir bandykite dar kartą.
+546|Baigėsi ryšio su kitu kompiuteriu laikas.
+547|Jau vyksta kitas suporavimas.
+548|Kitas kompiuteris atsiuntė kažką netikėto.
+549|Kitame kompiuteryje veikia senesnė versija. Atnaujinkite Tactile abiejuose ir suporuokite iš naujo.
+550|Kitame kompiuteryje paspauskite „Pridėti kompiuterį“ ir bandykite dar kartą.
+551|Nepavyko pasiekti to kompiuterio. Patikrinkite, ar jis pabudęs, prijungtas prie šio tinklo ir jame veikia Tactile.
+552|Nepavyko pradėti paieškos: {reason}
+553|Nepavyko klausytis suporuotų kompiuterių: {reason}
+554|Flow negali klausytis per prievadą {port} ar {other}. Galbūt jį naudoja kita programa.
+555|Prie to kompiuterio jau prisijungta.
+556|Kitas kompiuteris nepateikė sertifikato.
+557|Kitas kompiuteris atsijungė.
+558|Ryšys buvo nutrauktas.
+559|Tas kompiuteris neprijungtas.
+560|Čia nėra pelės, kurią būtų galima perjungti.
+561|Vieną kartą mygtuku perjunkite pelę į tą kompiuterį, kad jo kanalas taptų žinomas.
+562|Abu kompiuteriai praneša tą patį kanalą.
+563|Perjungimas negalimas.
+564|Pelė nepersijungė.
+565|Pelė nepersijungė
+566|{reason}. Klaviatūra siunčiama atgal; jei ji negrįš, paspauskite jos Easy-Switch klavišą.
+567|Klaviatūros pasiekti nepavyko, todėl rašymas lieka ten, kur yra.
+568|Pelė neatvyko į {computer}. Paspauskite jos Easy-Switch mygtuką.
+569|Klaviatūra neatvyko į {computer}. Paspauskite jos Easy-Switch mygtuką.
+570|Pelė ir klaviatūra neatvyko į {computer}. Paspauskite jų Easy-Switch mygtuką.
+571|Klaviatūra ir pelė neatvyko į {computer}. Paspauskite jų Easy-Switch mygtuką.
+572|Perdavimas jau vyksta.
+573|Šis kompiuteris negali nustatyti žymeklio vietos.
+574|Flow išjungtas.
+575|Flow išjungtas tame kompiuteryje.
+576|Kitas kompiuteris neatsakė.
+577|Laukiama kito monitorių pakeitimo.
+578|Ši darbalaukio aplinka neleidžia perkelti monitorių.
+579|Monitoriai pasikeitė. Patikrinkite dar kartą ir bandykite iš naujo.
+580|To išdėstymo nepavyksta nuskaityti.
+581|Windows atmetė {screen} pakeitimą ({code})
+582|Windows nepritaikė pakeitimo ({code})
+583|Įrašytas Flow failas buvo sugadintas. Kopija išsaugota kaip {file}.
+584|Įrašyto Flow failo nepavyksta nuskaityti: {reason}
+585|Įrenginio nustatymus įrašė naujesnė versija, todėl jie paliekami nepakeisti. Atnaujinkite programą.
+586|Įrenginio nustatymai buvo sugadinti. Kopija išsaugota kaip {file}.
+587|Įrenginio nustatymų nepavyksta nuskaityti: {reason}
+588|Įrenginio nustatymų nepavyko išsaugoti: {reason}
+589|Įrenginių pagalbinė programa nuolat sustoja.
+590|Įrenginių pagalbinė programa sustojo
+591|Iš naujo sukompiliuokite įrenginių pagalbinę programą: ji neatitinka šios programos versijos.
+592|Imtuvas neatsakė
+593|Pelė neatsakė
+594|Įrenginiai neatsakė
+595|Nepavyko nustatyti žymeklio vietos
+596|Klaviatūra neatsakė
+597|Nenurodytas joks įrenginys
+598|Nenurodyta jokia pelė
+599|Nenurodytas joks imtuvas
+600|Nepavyko atverti Bluetooth nustatymų
+601|Šiame kompiuteryje nerasta Bluetooth tvarkytuvės
+602|Nepavyko paleisti Bluetooth tvarkytuvės
+603|Programoje kažkas nutiko. Jei kuri nors funkcija nustojo veikti, paleiskite programą iš naujo.
+604|Bendrinimui reikalingas Wayland seansas.
+605|Įdiekite wl-clipboard, kad galėtumėte bendrinti tai, ką nukopijuojate.
+606|PowerShell nerasta, todėl tai, ką nukopijuojate, nebendrinama.
+607|KWin neatsako, todėl KDE funkcijos pristabdytos.
+608|journalctl nerasta, todėl programų profiliai išjungti.
+609|journalctl nerasta, todėl žiedo spartusis klavišas išjungtas.
+610|dbus-monitor nerasta, todėl negalima sekti žymeklio.
+611|Nepavyko nustatyti visuotinio sistemos sparčiojo klavišo.
+612|iškarpinė to nepriėmė
+613|ten to nepavyko įrašyti
+614|daugiau nieko negauta
+615|ryšys nutrūko
+616|ten bendrinimas išjungtas
+617|per didelis iškarpinei
+618|per daug failų
+619|failas atkeliavo sugadintas
+620|atkeliavo ne viskas
+621|atkeliavo daugiau, nei buvo nurodyta
+622|nenuskaitomas sąrašas
+623|diske nepakanka vietos
+624|pavadinimo „{name}“ naudoti negalima
+625|du failai vadinasi „{name}“
+626|„{path}“ pasikeitė siuntimo metu
+627|Mygtukų perskyrimas išjungtas: nepavyksta sukurti virtualaus įvesties įrenginio.
+628|Mygtukų perskyrimas išjungtas: nepavyksta sukurti virtualaus įvesties įrenginio. Patikrinkite udev taisyklę.
+629|Įrenginio nepavyksta perskirti. Galbūt jį užėmusi kita programa.
+630|Imtuvo nepavyksta atverti. Uždarykite kitą pelės programinę įrangą ir vėl jį įkiškite.
+631|Imtuvo nepavyksta atverti. Patikrinkite udev taisyklę ir vėl jį įkiškite.
+632|{name} nepriėmė nustatymo.
+633|{name} nustojo atsakyti.
+634|Įrenginys nebeprijungtas
+635|Nėra žymeklio, kurį būtų galima perkelti
+636|Laikomas nuspaustas pelės mygtukas
+637|Laikomas nuspaustas klavišas
+638|Windows neleido perkelti žymeklio: {reason}
+639|Pelė nepriėmė numatytojo žymeklio greičio
+640|Pelė nepriėmė numatytojo slinkimo ratuko
+641|Pelė nepriėmė numatytųjų mygtukų
+642|Pelė nepriėmė numatytųjų: žymeklio greitis, slinkimo ratukas
+643|Pelė nepriėmė numatytųjų: žymeklio greitis, mygtukai
+644|Pelė nepriėmė numatytųjų: slinkimo ratukas, mygtukai
+645|Pelė nepriėmė numatytųjų: žymeklio greitis, slinkimo ratukas, mygtukai
+646|Ši klaviatūra neturi apšvietimo valdymo
+647|Klaviatūra neatsakė. Galbūt ji miega: paspauskite klavišą ir bandykite dar kartą
+648|Klaviatūra atmetė tą apšvietimo nustatymą
+649|Klaviatūra neįjungė ar neišjungė apšvietimo
+650|Klaviatūra nepakeitė automatinio apšvietimo ryškumo
+651|Klaviatūra nepakeitė apšvietimo ryškumo
+652|Klaviatūra nepakeitė apšvietimo trukmės
+653|Klaviatūra nepakeitė apšvietimo baterijos taupymo
+654|Klaviatūra nepakeitė apšvietimo efekto
+655|Šioje klaviatūroje negalima išjungti klavišų
+656|Klaviatūra atsisakė išjungti tuos klavišus
+657|Klaviatūra nepakeitė, kurie klavišai išjungti
+658|Šioje klaviatūroje negalima sukeisti F klavišų
+659|Klaviatūra atsisakė pakeisti F klavišus
+660|Klaviatūra nepakeitė F klavišų
+661|Šios klaviatūros išdėstymo pakeisti negalima
+662|Klaviatūra atsisakė pakeisti išdėstymą
+663|Klaviatūra nepakeitė išdėstymo
+664|Šis įrenginys negali persijungti tarp kompiuterių
+665|Įrenginys negali persijungti į {channel} kanalą
+666|Įrenginys neprijungtas
+667|Įrenginys nepersijungė
+668|Įrenginys uždarytas
+669|Šis įrenginys nesuporuotas su imtuvu
+670|Imtuvas nerodo šio įrenginio ten, kur jis buvo rastas, todėl niekas nepakeista
+671|Imtuvas atsisakė atsieti įrenginį (klaida {code})
+672|Imtuvas vis dar rodo šį įrenginį
+673|Tikrinant lizdą {slot}, imtuvas grąžino klaidą {code}
+674|Imtuvas atsisakė (klaida {code})
+675|Imtuvas atsisakė (klaida {code}). Galbūt jame nėra laisvos vietos
+676|Imtuvas atsisakė ({code})
+677|Imtuvas šio įrenginio nepalaiko
+678|Imtuve nėra laisvos vietos kitam įrenginiui
+679|Įrenginys sustojo suporavimo viduryje
+680|Imtuvas pranešė apie suporavimo klaidą
+681|Imtuvas neišsaugojo suporavimo. Išjunkite įrenginį ir bandykite dar kartą
+682|Imtuvas negalėjo ieškoti įrenginių
+683|Įrenginys nepriėmė suporavimo. Patikrinkite prieigos raktą
+684|Imtuvas buvo ištrauktas arba nustojo atsakyti
+685|Tas imtuvas nebeįkištas
+686|Imtuvo nepavyksta atverti. Patikrinkite jo teises
+687|Sistemos veiksmai
+688|Atidaryti {name}
+689|Išeiti
+690|Pridėti kitą programą
+691|Programos
+692|Visi failai
+693|Eksportuoti pasirinktą profilį
+694|Pasirinkite importuojamą profilio failą
+695|Naudoti sistemos išdėstymą
+696|Ieškoti kalbų

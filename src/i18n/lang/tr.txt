@@ -468,5 +468,202 @@
 539|Oturum açınca arka planda başlat
 540|Büyüteç
 541|Büyütme
-542|İvmelenme
-543|SmartShift hassasiyeti
+413|Güncellemeyi denetle
+414|Caps/Num/Scroll Lock
+415|{name} pili azaldı {charge}
+416|Caps Lock açık
+417|Caps Lock kapalı
+418|Num Lock açık
+419|Num Lock kapalı
+420|Scroll Lock açık
+421|Scroll Lock kapalı
+422|Mikrofon sessize alındı
+423|Mikrofon açık
+424|Halka boyutu
+425|Varsayılanlar geri yüklendi
+426|Bir uygulama için
+427|Dosyadan içe aktar
+428|Halka adı
+429|Klavye düzeni
+430|Düzen ara
+431|Klavye şekli
+432|ABD şekli
+433|Avrupa şekli
+434|Yedek
+435|Yedeği kaydet
+436|Yedeği geri yükle
+437|Yedek geri yüklensin mi?
+438|Mevcut ayarlarınız değiştirilecek.
+439|Geri yükle
+440|Bu dosya bir yedek değil.
+441|{name} üzerinde
+442|Görünüm
+443|Tema
+444|Vurgu rengi
+445|Ana sayfa görünümü
+446|Kartlar
+447|Izgara
+448|Liste
+449|Temalarım
+450|Arka plan
+451|Koyu
+452|Yumuşak açık
+453|Renk
+454|Güç
+455|Renk kodu
+456|Tema adı
+542|Bu bilgisayarın sertifikası değişti. Yalnızca yeni cihaza güveniyorsanız bilgisayarı unutup yeniden eşleştirin.
+543|Eşleştirme reddedildi.
+544|Eşleştirme zaman aşımına uğradı.
+545|Diğer bilgisayar bu eşleştirmeyi tanımıyor. Her iki tarafta da bu bilgisayarı unutup yeniden deneyin.
+546|Diğer bilgisayarla bağlantı zaman aşımına uğradı.
+547|Zaten devam eden başka bir eşleştirme var.
+548|Diğer bilgisayar beklenmeyen bir veri gönderdi.
+549|Diğer bilgisayarda daha eski bir sürüm çalışıyor. İkisinde de Tactile uygulamasını güncelleyip yeniden eşleştirin.
+550|Diğer bilgisayarda Bilgisayar ekle düğmesine basıp yeniden deneyin.
+551|O bilgisayara ulaşılamadı. Uyanık, bu ağda ve Tactile çalışıyor olduğunu kontrol edin.
+552|Arama başlatılamadı: {reason}
+553|Eşleştirilmiş bilgisayarlar dinlenemedi: {reason}
+554|Flow {port} veya {other} bağlantı noktasını dinleyemiyor. Başka bir program kullanıyor olabilir.
+555|O bilgisayara zaten bağlı.
+556|Diğer bilgisayar sertifika sunmadı.
+557|Diğer bilgisayarın bağlantısı kesildi.
+558|Bağlantı kapatıldı.
+559|O bilgisayar bağlı değil.
+560|Buradaki hiçbir fare geçiş yapamıyor.
+561|Kanalının bilinmesi için fareyi düğmesiyle bir kez o bilgisayara geçirin.
+562|İki bilgisayar da aynı kanalı bildiriyor.
+563|Geçiş kullanılamıyor.
+564|Fare geçiş yapmadı.
+565|Fare geçiş yapmadı
+566|{reason}. Klavye geri gönderiliyor; gelmezse Easy-Switch tuşuna basın.
+567|Klavyeye ulaşılamadı, bu nedenle yazma bulunduğu yerde kalıyor.
+568|Fare {computer} bilgisayarına ulaşmadı. Easy-Switch düğmesine basın.
+569|Klavye {computer} bilgisayarına ulaşmadı. Easy-Switch düğmesine basın.
+570|Fare ve klavye {computer} bilgisayarına ulaşmadı. Easy-Switch düğmesine basın.
+571|Klavye ve fare {computer} bilgisayarına ulaşmadı. Easy-Switch düğmesine basın.
+572|Zaten süren bir devretme var.
+573|Bu bilgisayar imleci konumlandıramıyor.
+574|Flow kapalı.
+575|Flow o bilgisayarda kapalı.
+576|Diğer bilgisayar yanıt vermedi.
+577|Monitörlerde başka bir değişiklik beklemede.
+578|Bu masaüstü ortamı monitörlerin taşınmasına izin vermiyor.
+579|Monitörler değişti. Yeniden bakıp tekrar deneyin.
+580|Bu yerleşim okunamıyor.
+581|Windows, {screen} için değişikliği reddetti ({code})
+582|Windows değişikliği uygulamadı ({code})
+583|Kayıtlı bir Flow dosyası bozulmuştu. Bir kopyası {file} olarak saklandı.
+584|Kayıtlı bir Flow dosyası okunamıyor: {reason}
+585|Cihaz ayarları daha yeni bir sürümle kaydedilmiş ve olduğu gibi bırakılıyor. Uygulamayı güncelleyin.
+586|Cihaz ayarları bozulmuştu. Bir kopyası {file} olarak saklandı.
+587|Cihaz ayarları okunamıyor: {reason}
+588|Cihaz ayarları saklanamadı: {reason}
+589|Cihaz yardımcısı sürekli duruyor.
+590|Cihaz yardımcısı durdu
+591|Cihaz yardımcısını yeniden derleyin: uygulamanın bu sürümüyle eşleşmiyor.
+592|Alıcı yanıt vermedi
+593|Fare yanıt vermedi
+594|Cihazlar yanıt vermedi
+595|İmleç yerleştirilemedi
+596|Klavye yanıt vermedi
+597|Cihaz belirtilmedi
+598|Fare belirtilmedi
+599|Alıcı belirtilmedi
+600|Bluetooth ayarları açılamadı
+601|Bu bilgisayarda Bluetooth yöneticisi bulunamadı
+602|Bluetooth yöneticisi başlatılamadı
+603|Uygulamada bir sorun oluştu. Bir özellik çalışmayı durdurduysa uygulamayı yeniden başlatın.
+604|Paylaşım için bir Wayland oturumu gerekir.
+605|Kopyaladıklarınızı paylaşmak için wl-clipboard yükleyin.
+606|PowerShell bulunamadı, bu nedenle kopyaladıklarınız paylaşılmıyor.
+607|KWin yanıt vermiyor, bu nedenle KDE özellikleri duraklatıldı.
+608|journalctl bulunamadı, bu nedenle uygulama profilleri kapalı.
+609|journalctl bulunamadı, bu nedenle halka kısayolu kapalı.
+610|dbus-monitor bulunamadı, bu nedenle imleç takip edilemiyor.
+611|Sistem genelindeki kısayol ayarlanamadı.
+612|pano bunu kabul etmedi
+613|oraya yazılamadı
+614|başka veri gelmedi
+615|bağlantı kesildi
+616|orada paylaşım kapalı
+617|pano için çok büyük
+618|çok fazla dosya
+619|bir dosya bozuk geldi
+620|tamamı ulaşmadı
+621|listelenenden fazlası geldi
+622|okunamayan liste
+623|diskte yeterli yer yok
+624|“{name}” adı kullanılamaz
+625|iki dosyanın da adı “{name}”
+626|“{path}” gönderilirken değişti
+627|Yeniden eşleme kapalı: sanal giriş aygıtı oluşturulamıyor.
+628|Yeniden eşleme kapalı: sanal giriş aygıtı oluşturulamıyor. udev kuralını kontrol edin.
+629|Bir cihaz yeniden eşlenemiyor. Başka bir program onu kullanıyor olabilir.
+630|Bir alıcı açılamıyor. Diğer fare yazılımlarını kapatıp alıcıyı yeniden takın.
+631|Bir alıcı açılamıyor. udev kuralını kontrol edip alıcıyı yeniden takın.
+632|{name} bir ayarı kabul etmedi.
+633|{name} yanıt vermeyi durdurdu.
+634|Cihaz artık bağlı değil
+635|Taşınacak imleç yok
+636|Bir fare düğmesi basılı
+637|Bir tuş basılı
+638|Windows imleci taşımadı: {reason}
+639|Fare varsayılan imleç hızını kabul etmedi
+640|Fare varsayılan kaydırma tekerleğini kabul etmedi
+641|Fare varsayılan düğmeleri kabul etmedi
+642|Fare varsayılan ayarları kabul etmedi: imleç hızı, kaydırma tekerleği
+643|Fare varsayılan ayarları kabul etmedi: imleç hızı, düğmeler
+644|Fare varsayılan ayarları kabul etmedi: kaydırma tekerleği, düğmeler
+645|Fare varsayılan ayarları kabul etmedi: imleç hızı, kaydırma tekerleği, düğmeler
+646|Bu klavyede arka aydınlatma denetimi yok
+647|Klavye yanıt vermedi. Uykuda olabilir: üzerindeki bir tuşa basıp yeniden deneyin
+648|Klavye bu arka aydınlatma ayarını reddetti
+649|Klavye arka aydınlatmayı açıp kapatmadı
+650|Klavye arka aydınlatmanın otomatik parlaklığını değiştirmedi
+651|Klavye arka aydınlatma parlaklığını değiştirmedi
+652|Klavye arka aydınlatma süresini değiştirmedi
+653|Klavye arka aydınlatma pil tasarrufunu değiştirmedi
+654|Klavye arka aydınlatma efektini değiştirmedi
+655|Bu klavyede tuşlar devre dışı bırakılamıyor
+656|Klavye bu tuşları devre dışı bırakmayı reddetti
+657|Klavye devre dışı tuşları değiştirmedi
+658|Bu klavyede F tuşlarının işlevi değiştirilemiyor
+659|Klavye F tuşlarını değiştirmeyi reddetti
+660|Klavye F tuşlarını değiştirmedi
+661|Bu klavyenin düzeni değiştirilemiyor
+662|Klavye düzenini değiştirmeyi reddetti
+663|Klavye düzenini değiştirmedi
+664|Bu cihaz bilgisayar değiştiremiyor
+665|Cihaz {channel} kanalına geçemiyor
+666|Cihaz bağlı değil
+667|Cihaz geçiş yapmadı
+668|Cihaz kapatıldı
+669|Bu cihaz bir alıcıyla eşleştirilmemiş
+670|Alıcı bu cihazı bulunduğu yerde listelemiyor, bu nedenle hiçbir şey değiştirilmedi
+671|Alıcı eşleştirmeyi kaldırmayı reddetti (hata {code})
+672|Alıcı cihazı hâlâ listeliyor
+673|Alıcı {slot} numaralı yuvayı denetlerken {code} hatasını döndürdü
+674|Alıcı reddetti (hata {code})
+675|Alıcı reddetti (hata {code}). Boş yeri olmayabilir
+676|Alıcı reddetti ({code})
+677|Bu cihaz alıcı tarafından desteklenmiyor
+678|Alıcıda başka bir cihaz için boş yer yok
+679|Cihaz eşleştirmenin ortasında durdu
+680|Alıcı bir eşleştirme hatası bildirdi
+681|Alıcı eşleştirmeyi saklamadı. Cihazı kapatıp yeniden deneyin
+682|Alıcı cihaz arayamadı
+683|Cihaz eşleştirmeyi kabul etmedi. Parolayı kontrol edin
+684|Alıcı çıkarıldı veya yanıt vermeyi durdurdu
+685|O alıcı artık takılı değil
+686|Alıcı açılamıyor. İzinlerini kontrol edin
+687|Sistem Eylemleri
+688|{name} uygulamasını aç
+689|Çıkış
+690|Başka uygulama ekle
+691|Programlar
+692|Tüm dosyalar
+693|Seçili profili dışa aktar
+694|İçe aktarılacak profil dosyasını seçin
+695|Sistem düzenini kullan
+696|Dil ara

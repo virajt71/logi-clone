@@ -76,7 +76,7 @@ export function DeviceSettings({ id }: { id: DeviceId }) {
           <section>
             <h3>{t('Device')}</h3>
             <div className="settings-group">
-              <Line label={<>{t('Serial number')}<small>{serial ?? t('Unavailable')}</small></>}>
+              <Line label={<>{t('Serial number')}<small><bdi>{serial ?? t('Unavailable')}</bdi></small></>}>
                 <button className="pill" disabled={!serial}
                   onClick={() => { void navigator.clipboard.writeText(serial!).then(() => toast(t('Copied'))); }}>
                   {t('Copy')}

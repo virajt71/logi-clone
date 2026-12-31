@@ -120,7 +120,7 @@ function Passkey({ pairing }: { pairing: Extract<Pairing, { state: 'passkey' }> 
     return (
       <>
         <p>{t('Type this, then press Enter')}</p>
-        <p className="passkey">{pairing.passkey}</p>
+        <p className="passkey" dir="ltr">{pairing.passkey}</p>
       </>
     );
   }

@@ -10,7 +10,7 @@ export const VIEWS: [HomeView, string][] = [['cards', 'Cards'], ['grid', 'Grid']
 function Head({ title, onBack, onClose }: { title: string; onBack(): void; onClose(): void }) {
   return (
     <header>
-      <button className="icon" aria-label={t('Back')} onClick={onBack}>{Icons.back}</button>
+      <button className="icon back" aria-label={t('Back')} onClick={onBack}>{Icons.back}</button>
       <h2>{title}</h2>
       <button className="icon" aria-label={t('Close')} onClick={onClose}>✕</button>
     </header>
@@ -59,7 +59,7 @@ function Picker({ colour, part, light, onPick }: { colour: string; part: Part; l
       {sliders.map(([name, shown, value, [min, max], track, next]) => (
         <label key={name} className="track">
           <span><span>{name}</span><span>{shown}</span></span>
-          <input type="range" aria-label={name} min={min} max={max} value={value} style={{ background: track }} onChange={(e) => apply(next(Number(e.target.value)))} />
+          <input type="range" dir="ltr" aria-label={name} min={min} max={max} value={value} style={{ background: track }} onChange={(e) => apply(next(Number(e.target.value)))} />
         </label>
       ))}
       <div className="colour-code">

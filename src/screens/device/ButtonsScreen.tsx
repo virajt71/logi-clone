@@ -28,7 +28,7 @@ export function ButtonsScreen() {
     <div className="device-stage">
       <AppTabs store={mouseButtons} profile={profile} adding={panel === 'apps'} onAdd={() => setPanel('apps')} onDone={close}
         onSelect={(p) => { setProfile(p); close(); }} />
-      <div className="stage">
+      <div className="stage" dir="ltr">
         <MouseAngled />
         {CONTROLS.map((c) => <span key={`dot-${c.id}`} className="dot" style={dotStyle(PLACES[c.id]![0])} />)}
         {CONTROLS.map((c) => {
@@ -39,7 +39,7 @@ export function ButtonsScreen() {
           return (
             <button key={c.id} data-anchor={c.id} className="callout" style={calloutStyle(...PLACES[c.id]!)} aria-expanded={panel === c.id}
               title={t(c.name)} aria-label={`${t(c.name)}: ${said.map((l) => t(l)).join(' · ')}`} onClick={() => setPanel(panel === c.id ? null : c.id)}>
-              <ActionIcon name={assignment.action} />{label}
+              <ActionIcon name={assignment.action} /><bdi>{label}</bdi>
             </button>
           );
         })}

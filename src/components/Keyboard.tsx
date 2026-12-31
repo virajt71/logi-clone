@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { isIso, legendsOf, useKeyboardLayout } from '../store/keyboardLayout';
+import { altsOf, effectiveLayout, isIso, legendsOf, useKeyboardLayout, useSystemLayout } from '../store/keyboardLayout';
 
 /**
  * The MX Mechanical's full-size layout in key units, measured from a top-view photo: its spacing, two key
@@ -19,6 +19,10 @@ export interface Key {
   kind: Kind;
   /** A character of the typing layout, never the name of a symbol. */
   printed?: boolean;
+  /** A non-Latin layout's own characters, beside the Latin ones in `legend`. */
+  native?: string;
+  /** What AltGr adds. */
+  alt?: string;
 }
 
 /** Line icons for keys whose legend is a symbol, on a 24 x 24 grid. */
@@ -115,26 +119,39 @@ const US: readonly Key[] = [
   ...row(5, PAD_X, [['0¦ins', 2], ['.¦del']])
 ];
 
+/** A letter or vowel sign of a script other than Latin. */
+const isForeign = (text: string) => [...text].some((c) => /[\p{L}\p{M}]/u.test(c) && !/[\p{Script=Latin}\p{Script=Common}]/u.test(c));
+
 /** The US drawing, or the same board showing another layout's characters, with the taller Enter where it has one. */
-export function layoutKeys(legends: string[] | null, iso: boolean): Key[] {
+export function layoutKeys(legends: string[] | null, iso: boolean, alts: string[] | null = null): Key[] {
   // The printing keys of the US drawing, row by row; the last is backslash at the end of the second row.
   const printing = (y: number) => US.filter((k) => k.y === y && k.x < 15 && !k.id && (k.kind === 'letter' && !k.legend.startsWith(':')));
   const rows = [printing(1), printing(2), printing(3), printing(4)];
   const counts = [13, 13, 11, 11];
-  const keys = US.filter((k) => !rows.some((r) => r.includes(k)));
-  const text = legends ?? [...rows[0]!, ...rows[1]!, ...rows[2]!].map((k) => k.legend).concat('< >', rows[3]!.map((k) => k.legend));
+  const keys = US.filter((k) => !rows.some((r) => r.includes(k)))
+    .map((k) => (alts && k.legend === 'alt' && k.x > 5 ? { ...k, legend: 'alt gr' } : k));
+  const us = [...rows[0]!, ...rows[1]!, ...rows[2]!].map((k) => k.legend).concat('< >', rows[3]!.map((k) => k.legend));
+  const text = legends ?? us;
+  // Such a keyboard is printed with both: the Latin character first, the layout's own beside it.
+  // A key whose Shift gives a Latin letter, as on the Hebrew board, carries that letter once, as the main legend.
+  const both = (own: string, i: number) => {
+    const parts = own.split(' ');
+    const latin = parts.find((p) => /^\p{Script=Latin}$/u.test(p));
+    return { legend: latin ?? us[i]!, native: parts.filter((p) => p !== latin).join(' ') };
+  };
+  const face = (i: number) => ({ ...(isForeign(text[i]!) ? both(text[i]!, i) : { legend: text[i]! }), alt: alts?.[i], printed: true });
   let next = 0;
   rows.forEach((row, r) => {
-    const own = text.slice(next, next + counts[r]!);
+    const start = next;
     next += counts[r]!;
     // The last row's first character is the extra key's, which only the taller shape has.
-    const chars = r === 3 ? own.slice(1) : own;
+    const first = r === 3 ? start + 1 : start;
     row.forEach((k, n) => {
       if (iso && r === 1 && n === 12) return;
-      keys.push({ ...k, legend: chars[n] ?? k.legend, printed: true });
+      keys.push({ ...k, ...face(first + n) });
     });
-    if (iso && r === 1) keys.push({ x: 1.75 + 11, y: 3, w: 1, h: 1, legend: own[12]!, kind: 'letter', printed: true });
-    if (iso && r === 3) keys.push({ x: 1.25, y: 4, w: 1, h: 1, legend: own[0]!, kind: 'letter', printed: true });
+    if (iso && r === 1) keys.push({ x: 1.75 + 11, y: 3, w: 1, h: 1, kind: 'letter', ...face(start + 12) });
+    if (iso && r === 3) keys.push({ x: 1.25, y: 4, w: 1, h: 1, kind: 'letter', ...face(start) });
   });
   if (!iso) return keys;
   return keys.filter((k) => !(k.legend === ':enter' && k.y === 3)).map((k) => (k.x === 0 && k.y === 4 ? { ...k, w: 1.25 } : k))
@@ -185,6 +202,8 @@ function legendOf(key: Key): ReactNode {
     <>
       {legendPart(key.legend, `legend ${key.kind}`, key.printed)}
       {key.sub && legendPart(key.sub, 'legend sub')}
+      {key.native && <span className="legend native">{key.native}</span>}
+      {key.alt && <span className="legend alt">{key.alt}</span>}
     </>
   );
   if (key.h > 1) return <span className="tall">{parts}</span>;
@@ -197,11 +216,13 @@ function legendOf(key: Key): ReactNode {
 /** `render` turns a named key into something interactive (return null to leave it as drawn). */
 export function Keyboard({ render, outlined = [], children }:
   { render?(id: string, style: object, legend: ReactNode, shade: string): ReactNode; outlined?: string[]; children?: ReactNode }) {
-  const id = useKeyboardLayout((s) => s.id);
+  const choice = useKeyboardLayout((s) => s.id);
+  const system = useSystemLayout((s) => s.id);
+  const id = effectiveLayout(choice, system);
   const shape = useKeyboardLayout((s) => s.shape);
-  const layout = useMemo(() => layoutKeys(legendsOf(id), isIso(id, shape)), [id, shape]);
+  const layout = useMemo(() => layoutKeys(legendsOf(id), isIso(id, shape), altsOf(id)), [id, shape]);
   return (
-    <span className="keyboard-board art keyboard">
+    <span className="keyboard-board art keyboard" dir="ltr">
       <span className="board-bar" aria-hidden="true" />
       {layout.map((key, i) => {
         const shade = shadeOf(key);

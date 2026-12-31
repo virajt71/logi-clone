@@ -9,7 +9,7 @@ function ColourSlider({ label, hue, onChange }: { label: string; hue: number; on
   return (
     <label className="slider spectrum" style={colour}>
       <span><span>{label}</span><span className="swatch" /></span>
-      <input type="range" min={0} max={360} step={1} value={hue} aria-label={label} onChange={(e) => onChange(Number(e.target.value))} />
+      <input type="range" dir="ltr" min={0} max={360} step={1} value={hue} aria-label={label} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   );
 }

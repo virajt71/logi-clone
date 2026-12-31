@@ -48,6 +48,9 @@ import { programId, programNames, startEntries, startMenuDirs } from './platform
 import { optionsPlusRunning, quitOptionsPlus } from './platform/windows/options-plus';
 import type { AppInfo } from '../shared/apps';
 import { APP_ICON, APP_NAME, createTray } from './tray';
+import { setWords, words } from './words';
+import { linuxLayout } from './platform/linux/layout';
+import { windowsLayout } from './platform/windows/layout';
 import { raiseWindows, unloadRaise } from './platform/linux/raise';
 import { devServerUrl, lockNavigation } from './navigation';
 import { refreshIcons } from './platform/linux/icon-refresh';
@@ -477,7 +480,9 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     const icons = ['icon.svg', 'icon-symbolic.svg'].map((name) => path.join(app.getAppPath(), 'assets', name));
     refreshIcons(icons, path.join(app.getPath('userData'), 'icons.seen'));
   }
-  const removeTray = createTray(helperPath(app.getAppPath()), showWindow, () => app.quit());
+  const tray = createTray(helperPath(app.getAppPath()), showWindow, () => app.quit());
+  ipcMain.handle(WINDOW_CHANNELS.words, (_e, value: unknown) => { if (setWords(value)) tray.relabel(); });
+  ipcMain.handle(WINDOW_CHANNELS.systemLayout, () => (isWindows ? windowsLayout() : linuxLayout()));
 
   // Re-sync devices, KWin scripts, and journal watchers after suspend/resume.
   powerMonitor.on('resume', () => {
@@ -493,16 +498,16 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     edges.dispose();
     engine.dispose();
     unloadRaise();
-    void Promise.allSettled([removeTray(), helper.dispose()]).then(() => app.exit());
+    void Promise.allSettled([tray.remove(), helper.dispose()]).then(() => app.exit());
   });
   setUpProfileFiles(win);
   ipcMain.handle(APPS_CHANNELS.list, () => installedApps());
   ipcMain.handle(APPS_CHANNELS.pick, async () => {
     const { filePaths } = await dialog.showOpenDialog(win, {
-      title: 'Add other application',
+      title: words().addApp,
       properties: ['openFile'],
       defaultPath: isWindows ? startMenuDirs().at(-1) : '/usr/share/applications',
-      filters: isWindows ? [{ name: 'Programs', extensions: ['exe', 'lnk'] }] : [{ name: 'All files', extensions: ['*'] }]
+      filters: isWindows ? [{ name: words().programs, extensions: ['exe', 'lnk'] }] : [{ name: words().allFiles, extensions: ['*'] }]
     });
     if (!filePaths[0]) return null;
     try {

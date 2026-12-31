@@ -468,5 +468,202 @@
 539|Bij aanmelden op de achtergrond starten
 540|Vergrootglas
 541|Vergroting
-542|Versnelling
-543|Gevoeligheid van SmartShift
+413|Controleren op updates
+414|Caps/Num/Scroll lock
+415|Batterij van {name} bijna leeg {charge}
+416|Caps Lock aan
+417|Caps Lock uit
+418|Num Lock aan
+419|Num Lock uit
+420|Scroll Lock aan
+421|Scroll Lock uit
+422|Microfoon gedempt
+423|Microfoon aan
+424|Ringgrootte
+425|Standaardwaarden hersteld
+426|Voor een applicatie
+427|Uit een bestand importeren
+428|Ringnaam
+429|Toetsenbordindeling
+430|Indelingen zoeken
+431|Toetsenbordvorm
+432|VS-vorm
+433|Europese vorm
+434|Back-up
+435|Back-up opslaan
+436|Back-up terugzetten
+437|Back-up terugzetten?
+438|Je huidige instellingen worden vervangen.
+439|Terugzetten
+440|Dat bestand is geen back-up.
+441|Op {name}
+442|Weergave
+443|Thema
+444|Accentkleur
+445|Homeweergave
+446|Kaarten
+447|Raster
+448|Lijst
+449|Mijn thema's
+450|Achtergrond
+451|Donker
+452|Zacht licht
+453|Kleur
+454|Sterkte
+455|Kleurcode
+456|Themanaam
+542|Het certificaat van deze computer is gewijzigd. Vergeet de computer en koppel alleen opnieuw als je het nieuwe apparaat vertrouwt.
+543|Koppelen is geweigerd.
+544|Time-out bij het koppelen.
+545|De andere computer herkent deze koppeling niet. Vergeet deze computer aan beide kanten en probeer het opnieuw.
+546|Time-out bij de verbinding met de andere computer.
+547|Er wordt al een andere koppeling uitgevoerd.
+548|De andere computer heeft iets onverwachts verzonden.
+549|Op de andere computer draait een oudere versie. Werk Tactile op beide bij en koppel dan opnieuw.
+550|Druk op de andere computer op Computer toevoegen en probeer het dan opnieuw.
+551|Die computer is niet bereikbaar. Controleer of hij aan staat, op dit netwerk zit en Tactile draait.
+552|Zoeken kon niet worden gestart: {reason}
+553|Kan niet luisteren naar gekoppelde computers: {reason}
+554|Flow kan niet luisteren op poort {port} of {other}. Mogelijk gebruikt een ander programma die.
+555|Al verbonden met die computer.
+556|De andere computer heeft geen certificaat getoond.
+557|De andere computer heeft de verbinding verbroken.
+558|De verbinding is gesloten.
+559|Die computer is niet verbonden.
+560|Geen enkele muis hier kan worden omgeschakeld.
+561|Schakel de muis eenmaal met zijn knop over naar die computer, zodat het kanaal bekend is.
+562|Beide computers melden hetzelfde kanaal.
+563|Omschakelen is niet beschikbaar.
+564|De muis is niet overgeschakeld.
+565|De muis is niet overgeschakeld
+566|{reason}. Het toetsenbord wordt teruggestuurd; druk op de Easy-Switch-toets als het niet aankomt.
+567|Het toetsenbord was niet bereikbaar, dus typen blijft waar het is.
+568|De muis is niet aangekomen op {computer}. Druk op de Easy-Switch-knop ervan.
+569|Het toetsenbord is niet aangekomen op {computer}. Druk op de Easy-Switch-knop ervan.
+570|De muis en het toetsenbord zijn niet aangekomen op {computer}. Druk op de Easy-Switch-knop.
+571|Het toetsenbord en de muis zijn niet aangekomen op {computer}. Druk op de Easy-Switch-knop.
+572|Er is al een overdracht bezig.
+573|Deze computer kan de aanwijzer niet plaatsen.
+574|Flow is uit.
+575|Flow is uit op die computer.
+576|De andere computer heeft niet geantwoord.
+577|Een andere wijziging van de beeldschermen wacht nog.
+578|Deze desktopomgeving staat niet toe dat de beeldschermen worden verplaatst.
+579|De beeldschermen zijn veranderd. Kijk opnieuw en probeer het nog eens.
+580|Die opstelling kan niet worden gelezen.
+581|Windows heeft de wijziging van {screen} geweigerd ({code})
+582|Windows heeft de wijziging niet toegepast ({code})
+583|Een opgeslagen Flow-bestand was beschadigd. Er is een kopie bewaard als {file}.
+584|Een opgeslagen Flow-bestand kan niet worden gelezen: {reason}
+585|De apparaatinstellingen zijn door een nieuwere versie opgeslagen en blijven ongewijzigd. Werk de app bij.
+586|De apparaatinstellingen waren beschadigd. Er is een kopie bewaard als {file}.
+587|De apparaatinstellingen kunnen niet worden gelezen: {reason}
+588|De apparaatinstellingen konden niet worden bewaard: {reason}
+589|De apparaathulpservice stopt steeds.
+590|De apparaathulpservice is gestopt
+591|Bouw de apparaathulpservice opnieuw: die past niet bij deze versie van de app.
+592|De ontvanger heeft niet geantwoord
+593|De muis heeft niet geantwoord
+594|De apparaten hebben niet geantwoord
+595|De aanwijzer kon niet worden geplaatst
+596|Het toetsenbord heeft niet geantwoord
+597|Er is geen apparaat opgegeven
+598|Er is geen muis opgegeven
+599|Er is geen ontvanger opgegeven
+600|De Bluetooth-instellingen konden niet worden geopend
+601|Er is geen Bluetooth-beheerder gevonden op deze computer
+602|De Bluetooth-beheerder kon niet worden gestart
+603|Er is iets misgegaan in de app. Start hem opnieuw als een functie niet meer werkt.
+604|Delen vereist een Wayland-sessie.
+605|Installeer wl-clipboard om te delen wat je kopieert.
+606|PowerShell is niet gevonden, dus wat je kopieert wordt niet gedeeld.
+607|KWin reageert niet, dus de KDE-functies zijn gepauzeerd.
+608|journalctl is niet gevonden, dus de applicatieprofielen zijn uit.
+609|journalctl is niet gevonden, dus de sneltoets voor de ring is uit.
+610|dbus-monitor is niet gevonden, dus de aanwijzer kan niet worden gevolgd.
+611|De systeembrede sneltoets kon niet worden ingesteld.
+612|het klembord heeft het niet aangenomen
+613|het kon daar niet worden weggeschreven
+614|er kwam niets meer aan
+615|de verbinding is verbroken
+616|delen staat daar uit
+617|te groot voor het klembord
+618|te veel bestanden
+619|een bestand is beschadigd aangekomen
+620|niet alles is aangekomen
+621|er kwam meer aan dan vermeld was
+622|onleesbare lijst
+623|er is niet genoeg ruimte op de schijf
+624|de naam “{name}” kan niet worden gebruikt
+625|twee bestanden heten allebei “{name}”
+626|“{path}” is gewijzigd terwijl het werd verzonden
+627|Herindelen is uit: het virtuele invoerapparaat kan niet worden aangemaakt.
+628|Herindelen is uit: het virtuele invoerapparaat kan niet worden aangemaakt. Controleer de udev-regel.
+629|Een apparaat kan niet opnieuw worden ingedeeld. Mogelijk houdt een ander programma het bezet.
+630|Een ontvanger kan niet worden geopend. Sluit andere muissoftware en sluit de ontvanger opnieuw aan.
+631|Een ontvanger kan niet worden geopend. Controleer de udev-regel en sluit de ontvanger opnieuw aan.
+632|{name} heeft een instelling niet aangenomen.
+633|{name} reageert niet meer.
+634|Het apparaat is niet meer verbonden
+635|Er is geen aanwijzer om te verplaatsen
+636|Er wordt een muisknop ingedrukt gehouden
+637|Er wordt een toets ingedrukt gehouden
+638|Windows wilde de aanwijzer niet verplaatsen: {reason}
+639|De muis heeft de standaard aanwijzersnelheid niet aangenomen
+640|De muis heeft de standaardinstelling van het scrollwiel niet aangenomen
+641|De muis heeft de standaardknoppen niet aangenomen
+642|De muis heeft de standaardwaarden voor aanwijzersnelheid en scrollwiel niet aangenomen
+643|De muis heeft de standaardwaarden voor aanwijzersnelheid en knoppen niet aangenomen
+644|De muis heeft de standaardwaarden voor scrollwiel en knoppen niet aangenomen
+645|De muis heeft de standaardwaarden voor aanwijzersnelheid, scrollwiel en knoppen niet aangenomen
+646|Dit toetsenbord heeft geen regeling voor achtergrondverlichting
+647|Het toetsenbord heeft niet geantwoord. Misschien slaapt het: druk op een toets en probeer het opnieuw
+648|Het toetsenbord heeft die verlichtingsinstelling geweigerd
+649|Het toetsenbord heeft de achtergrondverlichting niet aan- of uitgezet
+650|Het toetsenbord heeft de automatische helderheid van de verlichting niet gewijzigd
+651|Het toetsenbord heeft de helderheid van de verlichting niet gewijzigd
+652|Het toetsenbord heeft de duur van de verlichting niet gewijzigd
+653|Het toetsenbord heeft de batterijbesparing van de verlichting niet gewijzigd
+654|Het toetsenbord heeft het verlichtingseffect niet gewijzigd
+655|Dit toetsenbord kan geen toetsen uitschakelen
+656|Het toetsenbord heeft geweigerd die toetsen uit te schakelen
+657|Het toetsenbord heeft de uitgeschakelde toetsen niet gewijzigd
+658|Dit toetsenbord kan zijn F-toetsen niet omwisselen
+659|Het toetsenbord heeft geweigerd zijn F-toetsen te wijzigen
+660|Het toetsenbord heeft zijn F-toetsen niet gewijzigd
+661|Dit toetsenbord kan zijn indeling niet wijzigen
+662|Het toetsenbord heeft geweigerd zijn indeling te wijzigen
+663|Het toetsenbord heeft zijn indeling niet gewijzigd
+664|Dit apparaat kan niet van computer wisselen
+665|Het apparaat kan niet naar kanaal {channel} schakelen
+666|Het apparaat is niet verbonden
+667|Het apparaat is niet overgeschakeld
+668|Apparaat gesloten
+669|Dit apparaat is niet aan een ontvanger gekoppeld
+670|De ontvanger vermeldt dit apparaat niet waar het is gevonden, dus er is niets gewijzigd
+671|De ontvanger weigerde te ontkoppelen (fout {code})
+672|De ontvanger vermeldt het apparaat nog steeds
+673|De ontvanger gaf fout {code} bij het controleren van vak {slot}
+674|De ontvanger heeft geweigerd (fout {code})
+675|De ontvanger heeft geweigerd (fout {code}). Mogelijk is er geen plaats meer vrij
+676|De ontvanger heeft geweigerd ({code})
+677|Dit apparaat wordt niet ondersteund door de ontvanger
+678|De ontvanger heeft geen vrije plaats voor nog een apparaat
+679|Het apparaat is halverwege het koppelen gestopt
+680|De ontvanger meldde een koppelfout
+681|De ontvanger heeft de koppeling niet bewaard. Zet het apparaat uit en probeer het opnieuw
+682|De ontvanger kon niet naar apparaten zoeken
+683|Het apparaat heeft de koppeling niet geaccepteerd. Controleer de code
+684|De ontvanger is losgekoppeld of reageert niet meer
+685|Die ontvanger is niet meer aangesloten
+686|De ontvanger kan niet worden geopend. Controleer de machtigingen
+687|Systeemacties
+688|{name} openen
+689|Afsluiten
+690|Andere applicatie toevoegen
+691|Programma's
+692|Alle bestanden
+693|Geselecteerd profiel exporteren
+694|Selecteer het te importeren profielbestand
+695|Systeemindeling gebruiken
+696|Talen zoeken

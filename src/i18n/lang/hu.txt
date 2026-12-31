@@ -468,5 +468,202 @@
 539|Indítás a háttérben bejelentkezéskor
 540|Nagyító
 541|Nagyítás
-542|Gyorsítás
-543|SmartShift érzékenysége
+413|Frissítés keresése
+414|Caps/Num/Scroll Lock
+415|{name} akkumulátora gyenge: {charge}
+416|Caps Lock bekapcsolva
+417|Caps Lock kikapcsolva
+418|Num Lock bekapcsolva
+419|Num Lock kikapcsolva
+420|Scroll Lock bekapcsolva
+421|Scroll Lock kikapcsolva
+422|Mikrofon némítva
+423|Mikrofon bekapcsolva
+424|Gyűrű mérete
+425|Alapértékek visszaállítva
+426|Alkalmazáshoz
+427|Importálás fájlból
+428|Gyűrű neve
+429|Billentyűzetkiosztás
+430|Kiosztások keresése
+431|Billentyűzet formája
+432|Amerikai forma
+433|Európai forma
+434|Biztonsági mentés
+435|Mentés készítése
+436|Mentés visszaállítása
+437|Visszaállítja a mentést?
+438|A jelenlegi beállításai felülíródnak.
+439|Visszaállítás
+440|Ez a fájl nem biztonsági mentés.
+441|Itt: {name}
+442|Megjelenés
+443|Téma
+444|Kiemelőszín
+445|Kezdőnézet
+446|Kártyák
+447|Rács
+448|Lista
+449|Saját témák
+450|Háttér
+451|Sötét
+452|Lágy világos
+453|Szín
+454|Erősség
+455|Színkód
+456|Téma neve
+542|A számítógép tanúsítványa megváltozott. Csak akkor felejtse el és párosítsa újra, ha megbízik az új eszközben.
+543|A párosítást elutasították.
+544|A párosítás időtúllépés miatt megszakadt.
+545|A másik számítógép nem ismeri fel ezt a párosítást. Felejtse el ezt a számítógépet mindkét oldalon, majd próbálja újra.
+546|A másik számítógéppel való kapcsolat időtúllépés miatt megszakadt.
+547|Már folyamatban van egy másik párosítás.
+548|A másik számítógép váratlan adatot küldött.
+549|A másik számítógépen régebbi verzió fut. Frissítse a Tactile alkalmazást mindkettőn, majd párosítsa újra.
+550|Nyomja meg a Számítógép hozzáadása gombot a másik számítógépen, majd próbálja újra.
+551|Nem sikerült elérni a számítógépet. Ellenőrizze, hogy ébren van-e, ezen a hálózaton van-e, és fut-e rajta a Tactile.
+552|Nem sikerült elindítani a keresést: {reason}
+553|Nem sikerült figyelni a párosított számítógépekre: {reason}
+554|A Flow nem tud figyelni a(z) {port} vagy {other} porton. Lehet, hogy egy másik program használja.
+555|Már csatlakozik ahhoz a számítógéphez.
+556|A másik számítógép nem mutatott be tanúsítványt.
+557|A másik számítógép bontotta a kapcsolatot.
+558|A kapcsolat lezárult.
+559|Az a számítógép nincs csatlakoztatva.
+560|Itt egyetlen egér sem váltható át.
+561|Váltsa át egyszer az egeret arra a számítógépre a gombjával, hogy a csatornája ismert legyen.
+562|Mindkét számítógép ugyanazt a csatornát jelzi.
+563|A váltás nem érhető el.
+564|Az egér nem váltott át.
+565|Az egér nem váltott át
+566|{reason}. A billentyűzet visszaküldése folyamatban; ha nem érkezik meg, nyomja meg az Easy-Switch gombját.
+567|A billentyűzet nem érhető el, ezért a gépelés ott marad, ahol van.
+568|Az egér nem érkezett meg ide: {computer}. Nyomja meg az Easy-Switch gombját.
+569|A billentyűzet nem érkezett meg ide: {computer}. Nyomja meg az Easy-Switch gombját.
+570|Az egér és a billentyűzet nem érkezett meg ide: {computer}. Nyomja meg az Easy-Switch gombot.
+571|A billentyűzet és az egér nem érkezett meg ide: {computer}. Nyomja meg az Easy-Switch gombot.
+572|Már folyamatban van egy átadás.
+573|Ez a számítógép nem tudja elhelyezni a mutatót.
+574|A Flow ki van kapcsolva.
+575|A Flow ki van kapcsolva azon a számítógépen.
+576|A másik számítógép nem válaszolt.
+577|A monitorok egy másik módosítása várakozik.
+578|Ez az asztali környezet nem engedi a monitorok áthelyezését.
+579|A monitorok megváltoztak. Ellenőrizze újra, majd próbálja meg ismét.
+580|Ez az elrendezés nem olvasható.
+581|A Windows elutasította a(z) {screen} módosítását ({code})
+582|A Windows nem alkalmazta a módosítást ({code})
+583|Egy mentett Flow-fájl sérült volt. Másolat készült róla: {file}.
+584|Egy mentett Flow-fájl nem olvasható: {reason}
+585|Az eszközbeállításokat egy újabb verzió mentette, ezért változatlanul maradnak. Frissítse az alkalmazást.
+586|Az eszközbeállítások sérültek voltak. Másolat készült róluk: {file}.
+587|Az eszközbeállítások nem olvashatók: {reason}
+588|Az eszközbeállításokat nem sikerült megtartani: {reason}
+589|Az eszközsegéd ismételten leáll.
+590|Az eszközsegéd leállt
+591|Fordítsa le újra az eszközsegédet: nem egyezik az alkalmazás e verziójával.
+592|A vevőegység nem válaszolt
+593|Az egér nem válaszolt
+594|Az eszközök nem válaszoltak
+595|A mutatót nem sikerült elhelyezni
+596|A billentyűzet nem válaszolt
+597|Nincs megnevezve eszköz
+598|Nincs megnevezve egér
+599|Nincs megnevezve vevőegység
+600|Nem sikerült megnyitni a Bluetooth-beállításokat
+601|Nem található Bluetooth-kezelő ezen a számítógépen
+602|Nem sikerült elindítani a Bluetooth-kezelőt
+603|Hiba történt az alkalmazásban. Indítsa újra, ha valamelyik funkció nem működik.
+604|A megosztáshoz Wayland-munkamenet szükséges.
+605|A vágólap tartalmának megosztásához telepítse a wl-clipboard csomagot.
+606|A PowerShell nem található, ezért a másolt tartalom nem kerül megosztásra.
+607|A KWin nem válaszol, ezért a KDE-funkciók szünetelnek.
+608|A journalctl nem található, ezért az alkalmazásprofilok ki vannak kapcsolva.
+609|A journalctl nem található, ezért a gyűrű billentyűparancsa ki van kapcsolva.
+610|A dbus-monitor nem található, ezért a mutató nem követhető.
+611|Nem sikerült beállítani a rendszerszintű billentyűparancsot.
+612|a vágólap nem fogadta el
+613|ott nem lehetett kiírni
+614|nem érkezett több adat
+615|a kapcsolat megszakadt
+616|ott ki van kapcsolva a megosztás
+617|túl nagy a vágólaphoz
+618|túl sok fájl
+619|egy fájl sérülten érkezett meg
+620|nem érkezett meg minden
+621|több érkezett, mint amennyi a listán volt
+622|olvashatatlan lista
+623|nincs elég hely a lemezen
+624|a(z) „{name}” név nem használható
+625|két fájlnak is „{name}” a neve
+626|„{path}” megváltozott küldés közben
+627|Az átkiosztás ki van kapcsolva: a virtuális beviteli eszközt nem lehet létrehozni.
+628|Az átkiosztás ki van kapcsolva: a virtuális beviteli eszközt nem lehet létrehozni. Ellenőrizze az udev-szabályt.
+629|Egy eszköz nem osztható át. Lehet, hogy egy másik program foglalja.
+630|Egy vevőegységet nem lehet megnyitni. Zárja be a többi egérkezelő programot, és csatlakoztassa újra.
+631|Egy vevőegységet nem lehet megnyitni. Ellenőrizze az udev-szabályt, és csatlakoztassa újra.
+632|{name}: a beállítás nem került elfogadásra.
+633|{name} nem válaszol többé.
+634|Az eszköz már nincs csatlakoztatva
+635|Nincs mozgatható mutató
+636|Egy egérgomb le van nyomva
+637|Egy billentyű le van nyomva
+638|A Windows nem mozgatta a mutatót: {reason}
+639|Az egér nem fogadta el az alapértelmezett mutatósebességet
+640|Az egér nem fogadta el az alapértelmezett görgőbeállítást
+641|Az egér nem fogadta el az alapértelmezett gombkiosztást
+642|Az egér nem fogadta el az alapértelmezett beállításokat: mutatósebesség, görgő
+643|Az egér nem fogadta el az alapértelmezett beállításokat: mutatósebesség, gombok
+644|Az egér nem fogadta el az alapértelmezett beállításokat: görgő, gombok
+645|Az egér nem fogadta el az alapértelmezett beállításokat: mutatósebesség, görgő, gombok
+646|Ezen a billentyűzeten nincs háttérvilágítás-vezérlés
+647|A billentyűzet nem válaszolt. Lehet, hogy alvó állapotban van: nyomjon le rajta egy billentyűt, és próbálja újra
+648|A billentyűzet elutasította a háttérvilágítás-beállítást
+649|A billentyűzet nem kapcsolta be vagy ki a háttérvilágítást
+650|A billentyűzet nem módosította a háttérvilágítás automatikus fényerejét
+651|A billentyűzet nem módosította a háttérvilágítás fényerejét
+652|A billentyűzet nem módosította a háttérvilágítás időtartamát
+653|A billentyűzet nem módosította a háttérvilágítás energiatakarékosságát
+654|A billentyűzet nem módosította a háttérvilágítás effektusát
+655|Ezen a billentyűzeten nem lehet billentyűket letiltani
+656|A billentyűzet nem engedte letiltani ezeket a billentyűket
+657|A billentyűzet nem módosította a letiltott billentyűket
+658|Ez a billentyűzet nem tudja felcserélni az F-billentyűk működését
+659|A billentyűzet nem engedte módosítani az F-billentyűket
+660|A billentyűzet nem módosította az F-billentyűket
+661|Ennek a billentyűzetnek a kiosztása nem módosítható
+662|A billentyűzet elutasította a kiosztás módosítását
+663|A billentyűzet nem módosította a kiosztását
+664|Ez az eszköz nem tud számítógépet váltani
+665|Az eszköz nem tud a(z) {channel}. csatornára váltani
+666|Az eszköz nincs csatlakoztatva
+667|Az eszköz nem váltott át
+668|Az eszköz bezárva
+669|Ez az eszköz nincs vevőegységgel párosítva
+670|A vevőegység nem ott listázza ezt az eszközt, ahol megtalálta, ezért semmi sem változott
+671|A vevőegység nem engedte a párosítás megszüntetését (hiba: {code})
+672|A vevőegység továbbra is listázza az eszközt
+673|A vevőegység {code} hibát adott vissza a(z) {slot}. hely ellenőrzésekor
+674|A vevőegység elutasította (hiba: {code})
+675|A vevőegység elutasította (hiba: {code}). Lehet, hogy nincs szabad helye
+676|A vevőegység elutasította ({code})
+677|Ezt az eszközt a vevőegység nem támogatja
+678|A vevőegységen nincs szabad hely újabb eszköz számára
+679|Az eszköz a párosítás közben leállt
+680|A vevőegység párosítási hibát jelzett
+681|A vevőegység nem tartotta meg a párosítást. Kapcsolja ki az eszközt, és próbálja újra
+682|A vevőegység nem tudott eszközöket keresni
+683|Az eszköz nem fogadta el a párosítást. Ellenőrizze a jelszókódot
+684|A vevőegységet kihúzták, vagy nem válaszol
+685|Az a vevőegység már nincs csatlakoztatva
+686|A vevőegység nem nyitható meg. Ellenőrizze a jogosultságait
+687|Rendszerműveletek
+688|{name} megnyitása
+689|Kilépés
+690|Másik alkalmazás hozzáadása
+691|Programok
+692|Minden fájl
+693|Kijelölt profil exportálása
+694|Válassza ki az importálandó profilfájlt
+695|Rendszerkiosztás használata
+696|Nyelvek keresése

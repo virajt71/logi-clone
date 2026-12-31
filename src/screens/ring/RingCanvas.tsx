@@ -8,7 +8,7 @@ const RADIUS = 172;
 export function RingCanvas({ profile, scale, selected, onSelect }:
   { profile: RingProfile; scale: number; selected: number | null; onSelect(i: number | null): void }) {
   return (
-    <div className="ring" role="group" aria-label={t('Ring of {name}', { name: profile.name })} style={{ '--k': scale } as React.CSSProperties}>
+    <div className="ring" dir="ltr" role="group" aria-label={t('Ring of {name}', { name: profile.name })} style={{ '--k': scale } as React.CSSProperties}>
       <span className="ring-center" aria-hidden="true">×</span>
       {profile.slots.map((action, i) => {
         const angle = (i * Math.PI) / 4;

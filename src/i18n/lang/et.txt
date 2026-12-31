@@ -468,5 +468,202 @@
 539|Käivita sisselogimisel taustal
 540|Suurendusklaas
 541|Suurendus
-542|Kiirendus
-543|SmartShifti tundlikkus
+413|Otsi uuendust
+414|Caps/Num/Scroll lock
+415|Seadme {name} aku hakkab tühjaks saama {charge}
+416|Caps Lock sees
+417|Caps Lock väljas
+418|Num Lock sees
+419|Num Lock väljas
+420|Scroll Lock sees
+421|Scroll Lock väljas
+422|Mikrofon vaigistatud
+423|Mikrofon sees
+424|Rõnga suurus
+425|Vaikesätted taastatud
+426|Rakendusele
+427|Impordi failist
+428|Rõnga nimi
+429|Klaviatuuripaigutus
+430|Otsi paigutusi
+431|Klaviatuuri kuju
+432|USA kuju
+433|Euroopa kuju
+434|Varukoopia
+435|Salvesta koopia
+436|Taasta koopia
+437|Kas taastada varukoopia?
+438|Praegused sätted asendatakse.
+439|Taasta
+440|See fail ei ole varukoopia.
+441|Arvutis {name}
+442|Välimus
+443|Teema
+444|Rõhuvärv
+445|Avavaade
+446|Kaardid
+447|Ruudustik
+448|Loend
+449|Minu teemad
+450|Taust
+451|Tume
+452|Pehme hele
+453|Värv
+454|Tugevus
+455|Värvikood
+456|Teema nimi
+542|Selle arvuti sertifikaat on muutunud. Unusta see ja seo uuesti ainult siis, kui usaldad uut seadet.
+543|Sidumisest keelduti.
+544|Sidumine aegus.
+545|Teine arvuti ei tunne seda sidumist ära. Unusta see arvuti mõlemal poolel ja proovi uuesti.
+546|Ühendus teise arvutiga aegus.
+547|Teine sidumine on juba pooleli.
+548|Teine arvuti saatis midagi ootamatut.
+549|Teises arvutis töötab vanem versioon. Uuenda Tactile mõlemas ja seo uuesti.
+550|Vajuta teises arvutis "Lisa arvuti" ja proovi uuesti.
+551|Selle arvutiga ei saadud ühendust. Kontrolli, et see on ärkvel, samas võrgus ja Tactile töötab.
+552|Otsingut ei saanud alustada: {reason}
+553|Seotud arvuteid ei saanud kuulata: {reason}
+554|Flow ei saa kuulata porti {port} ega {other}. Võib-olla kasutab seda mõni teine programm.
+555|Selle arvutiga ollakse juba ühendatud.
+556|Teine arvuti ei esitanud sertifikaati.
+557|Teine arvuti katkestas ühenduse.
+558|Ühendus suleti.
+559|See arvuti pole ühendatud.
+560|Siin pole ühtegi hiirt, mida saaks ümber lülitada.
+561|Lülita hiir korra selle nupuga sellesse arvutisse, et selle kanal oleks teada.
+562|Mõlemad arvutid teatavad sama kanali.
+563|Ümberlülitamine pole saadaval.
+564|Hiir ei lülitunud ümber.
+565|Hiir ei lülitunud ümber
+566|{reason}. Klaviatuur saadetakse tagasi; kui see ei tule, vajuta selle Easy-Switch klahvi.
+567|Klaviatuuriga ei saadud ühendust, seega jääb tippimine sinna, kus see on.
+568|Hiir ei jõudnud arvutisse {computer}. Vajuta selle Easy-Switch nuppu.
+569|Klaviatuur ei jõudnud arvutisse {computer}. Vajuta selle Easy-Switch nuppu.
+570|Hiir ja klaviatuur ei jõudnud arvutisse {computer}. Vajuta nende Easy-Switch nuppu.
+571|Klaviatuur ja hiir ei jõudnud arvutisse {computer}. Vajuta nende Easy-Switch nuppu.
+572|Üleandmine on juba käimas.
+573|See arvuti ei saa kursorit paigutada.
+574|Flow on väljas.
+575|Flow on selles arvutis väljas.
+576|Teine arvuti ei vastanud.
+577|Teine monitoride muudatus on ootel.
+578|See töölaud ei luba monitore liigutada.
+579|Monitorid on muutunud. Vaata uuesti ja proovi veel.
+580|Seda paigutust ei saa lugeda.
+581|Windows keeldus ekraani {screen} muudatusest ({code})
+582|Windows ei rakendanud muudatust ({code})
+583|Salvestatud Flow fail oli kahjustatud. Koopia säilitati nimega {file}.
+584|Salvestatud Flow faili ei saa lugeda: {reason}
+585|Seadme sätted salvestas uuem versioon ja need jäetakse nii, nagu on. Uuenda rakendust.
+586|Seadme sätted olid kahjustatud. Koopia säilitati nimega {file}.
+587|Seadme sätteid ei saa lugeda: {reason}
+588|Seadme sätteid ei õnnestunud säilitada: {reason}
+589|Seadmete abiprogramm peatub pidevalt.
+590|Seadmete abiprogramm peatus
+591|Ehita seadmete abiprogramm uuesti: see ei sobi selle rakenduse versiooniga.
+592|Vastuvõtja ei vastanud
+593|Hiir ei vastanud
+594|Seadmed ei vastanud
+595|Kursorit ei saanud paigutada
+596|Klaviatuur ei vastanud
+597|Ühtegi seadet ei nimetatud
+598|Ühtegi hiirt ei nimetatud
+599|Ühtegi vastuvõtjat ei nimetatud
+600|Bluetoothi sätteid ei õnnestunud avada
+601|Sellest arvutist ei leitud Bluetoothi haldurit
+602|Bluetoothi haldurit ei õnnestunud käivitada
+603|Rakenduses läks midagi valesti. Kui mõni funktsioon on lakanud töötamast, taaskäivita rakendus.
+604|Jagamiseks on vaja Waylandi seanssi.
+605|Kopeeritu jagamiseks paigalda wl-clipboard.
+606|PowerShelli ei leitud, seega kopeeritut ei jagata.
+607|KWin ei vasta, seega on KDE funktsioonid peatatud.
+608|journalctl-i ei leitud, seega on rakenduste profiilid väljas.
+609|journalctl-i ei leitud, seega on rõnga kiirklahv väljas.
+610|dbus-monitorit ei leitud, seega ei saa kursorit jälgida.
+611|Ülesüsteemset kiirklahvi ei õnnestunud määrata.
+612|lõikelaud ei võtnud seda vastu
+613|seda ei õnnestunud sinna kirjutada
+614|rohkem midagi ei saabunud
+615|ühendus katkes
+616|seal on jagamine väljas
+617|lõikelaua jaoks liiga suur
+618|liiga palju faile
+619|fail saabus kahjustatuna
+620|kõik ei jõudnud kohale
+621|saabus rohkem, kui oli loetletud
+622|loetamatu loend
+623|kettal pole piisavalt ruumi
+624|nime „{name}“ ei saa kasutada
+625|kahe faili nimi on „{name}“
+626|„{path}“ muutus saatmise ajal
+627|Ümbermääramine on väljas: virtuaalset sisendseadet ei saa luua.
+628|Ümbermääramine on väljas: virtuaalset sisendseadet ei saa luua. Kontrolli udev-reeglit.
+629|Seadet ei saa ümber määrata. Võib-olla hoiab seda kinni mõni teine programm.
+630|Vastuvõtjat ei saa avada. Sulge muu hiiretarkvara ja ühenda see uuesti.
+631|Vastuvõtjat ei saa avada. Kontrolli udev-reeglit ja ühenda see uuesti.
+632|{name} ei võtnud sätet vastu.
+633|{name} ei vasta enam.
+634|Seade pole enam ühendatud
+635|Pole kursorit, mida liigutada
+636|Hiirenuppu hoitakse all
+637|Klahvi hoitakse all
+638|Windows ei lasknud kursorit liigutada: {reason}
+639|Hiir ei võtnud vastu vaikimisi kursorikiirust
+640|Hiir ei võtnud vastu vaikimisi kerimisratast
+641|Hiir ei võtnud vastu vaikimisi nuppe
+642|Hiir ei võtnud vastu vaikesätteid: kursori kiirus, kerimisratas
+643|Hiir ei võtnud vastu vaikesätteid: kursori kiirus, nupud
+644|Hiir ei võtnud vastu vaikesätteid: kerimisratas, nupud
+645|Hiir ei võtnud vastu vaikesätteid: kursori kiirus, kerimisratas, nupud
+646|Sellel klaviatuuril pole taustvalgustuse juhtimist
+647|Klaviatuur ei vastanud. See võib olla unerežiimis: vajuta mõnda klahvi ja proovi uuesti
+648|Klaviatuur keeldus sellest taustvalgustuse sättest
+649|Klaviatuur ei lülitanud taustvalgustust sisse ega välja
+650|Klaviatuur ei muutnud taustvalgustuse automaatset heledust
+651|Klaviatuur ei muutnud taustvalgustuse heledust
+652|Klaviatuur ei muutnud taustvalgustuse kestust
+653|Klaviatuur ei muutnud taustvalgustuse akusäästu
+654|Klaviatuur ei muutnud taustvalgustuse efekti
+655|Sellel klaviatuuril ei saa klahve keelata
+656|Klaviatuur keeldus neid klahve keelamast
+657|Klaviatuur ei muutnud keelatud klahve
+658|Sellel klaviatuuril ei saa F-klahve ümber vahetada
+659|Klaviatuur keeldus F-klahve muutmast
+660|Klaviatuur ei muutnud F-klahve
+661|Sellel klaviatuuril ei saa paigutust muuta
+662|Klaviatuur keeldus paigutust muutmast
+663|Klaviatuur ei muutnud paigutust
+664|See seade ei saa arvutite vahel lülituda
+665|Seade ei saa lülituda kanalile {channel}
+666|Seade pole ühendatud
+667|Seade ei lülitunud ümber
+668|Seade suletud
+669|See seade pole vastuvõtjaga seotud
+670|Vastuvõtja ei näita seda seadet seal, kust see leiti, seega midagi ei muudetud
+671|Vastuvõtja keeldus sidumist tühistamast (viga {code})
+672|Vastuvõtja loetleb seadet endiselt
+673|Vastuvõtja tagastas pesa {slot} kontrollimisel vea {code}
+674|Vastuvõtja keeldus (viga {code})
+675|Vastuvõtja keeldus (viga {code}). Võib-olla pole selles vaba kohta
+676|Vastuvõtja keeldus ({code})
+677|Vastuvõtja ei toeta seda seadet
+678|Vastuvõtjas pole teise seadme jaoks vaba kohta
+679|Seade peatus sidumise poole peal
+680|Vastuvõtja teatas sidumisveast
+681|Vastuvõtja ei säilitanud sidumist. Lülita seade välja ja proovi uuesti
+682|Vastuvõtja ei saanud seadmeid otsida
+683|Seade ei võtnud sidumist vastu. Kontrolli pääsukoodi
+684|Vastuvõtja eemaldati või see lakkas vastamast
+685|See vastuvõtja pole enam ühendatud
+686|Vastuvõtjat ei saa avada. Kontrolli selle õigusi
+687|Süsteemi toimingud
+688|Ava {name}
+689|Välju
+690|Lisa muu rakendus
+691|Programmid
+692|Kõik failid
+693|Ekspordi valitud profiil
+694|Vali imporditav profiilifail
+695|Kasuta süsteemi paigutust
+696|Otsi keeli

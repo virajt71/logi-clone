@@ -468,5 +468,202 @@
 539|Start i baggrunden ved login
 540|Forstør
 541|Forstørrelse
-542|Acceleration
-543|SmartShift-følsomhed
+413|Søg efter opdatering
+414|Caps/Num/Scroll-lås
+415|Lavt batteri på {name} {charge}
+416|Caps Lock slået til
+417|Caps Lock slået fra
+418|Num Lock slået til
+419|Num Lock slået fra
+420|Scroll Lock slået til
+421|Scroll Lock slået fra
+422|Mikrofon slået fra
+423|Mikrofon slået til
+424|Ringstørrelse
+425|Standardværdier gendannet
+426|Til et program
+427|Importer fra en fil
+428|Ringnavn
+429|Tastaturlayout
+430|Søg efter layout
+431|Tastaturform
+432|US-form
+433|Europæisk form
+434|Sikkerhedskopi
+435|Gem sikkerhedskopi
+436|Gendan sikkerhedskopi
+437|Gendan sikkerhedskopi?
+438|Dine nuværende indstillinger bliver erstattet.
+439|Gendan
+440|Filen er ikke en sikkerhedskopi.
+441|På {name}
+442|Udseende
+443|Tema
+444|Accentfarve
+445|Startvisning
+446|Kort
+447|Gitter
+448|Liste
+449|Mine temaer
+450|Baggrund
+451|Mørk
+452|Blødt lys
+453|Farve
+454|Styrke
+455|Farvekode
+456|Temanavn
+542|Denne computers certifikat er ændret. Glem den, og par kun igen, hvis du har tillid til den nye enhed.
+543|Parringen blev afvist.
+544|Parringen fik timeout.
+545|Den anden computer genkender ikke denne parring. Glem denne computer på begge sider, og prøv igen.
+546|Forbindelsen til den anden computer fik timeout.
+547|En anden parring er allerede i gang.
+548|Den anden computer sendte noget uventet.
+549|Den anden computer kører en ældre version. Opdater Tactile på begge, og par derefter igen.
+550|Tryk på Tilføj computer på den anden computer, og prøv derefter igen.
+551|Computeren kunne ikke nås. Tjek, at den er vågen, er på dette netværk og kører Tactile.
+552|Søgningen kunne ikke startes: {reason}
+553|Kunne ikke lytte efter parrede computere: {reason}
+554|Flow kan ikke lytte på port {port} eller {other}. Et andet program bruger dem måske.
+555|Der er allerede forbindelse til den computer.
+556|Den anden computer fremviste ikke et certifikat.
+557|Den anden computer afbrød forbindelsen.
+558|Forbindelsen blev lukket.
+559|Den computer er ikke tilsluttet.
+560|Ingen mus her kan skiftes.
+561|Skift musen til den computer én gang med dens knap, så dens kanal bliver kendt.
+562|Begge computere rapporterer den samme kanal.
+563|Det er ikke muligt at skifte.
+564|Musen skiftede ikke.
+565|Musen skiftede ikke
+566|{reason}. Tastaturet sendes tilbage; hvis det ikke kommer, så tryk på dets Easy-Switch-tast.
+567|Tastaturet kunne ikke nås, så indtastningen bliver, hvor den er.
+568|Musen nåede ikke frem til {computer}. Tryk på dens Easy-Switch-knap.
+569|Tastaturet nåede ikke frem til {computer}. Tryk på dets Easy-Switch-knap.
+570|Musen og tastaturet nåede ikke frem til {computer}. Tryk på Easy-Switch-knappen.
+571|Tastaturet og musen nåede ikke frem til {computer}. Tryk på Easy-Switch-knappen.
+572|En overdragelse er allerede i gang.
+573|Denne computer kan ikke placere markøren.
+574|Flow er slået fra.
+575|Flow er slået fra på den computer.
+576|Den anden computer svarede ikke.
+577|En anden ændring af skærmene venter.
+578|Dette skrivebordsmiljø tillader ikke, at dets skærme flyttes.
+579|Skærmene er ændret. Se efter igen, og prøv igen.
+580|Den opstilling kan ikke læses.
+581|Windows afviste ændringen af {screen} ({code})
+582|Windows anvendte ikke ændringen ({code})
+583|En gemt Flow-fil var beskadiget. En kopi blev gemt som {file}.
+584|En gemt Flow-fil kan ikke læses: {reason}
+585|Enhedsindstillingerne er gemt af en nyere version og efterlades, som de er. Opdater appen.
+586|Enhedsindstillingerne var beskadiget. En kopi blev gemt som {file}.
+587|Enhedsindstillingerne kan ikke læses: {reason}
+588|Enhedsindstillingerne kunne ikke gemmes: {reason}
+589|Enhedshjælperen stopper hele tiden.
+590|Enhedshjælperen stoppede
+591|Genbyg enhedshjælperen: den passer ikke til denne version af appen.
+592|Modtageren svarede ikke
+593|Musen svarede ikke
+594|Enhederne svarede ikke
+595|Markøren kunne ikke placeres
+596|Tastaturet svarede ikke
+597|Der blev ikke angivet nogen enhed
+598|Der blev ikke angivet nogen mus
+599|Der blev ikke angivet nogen modtager
+600|Bluetooth-indstillingerne kunne ikke åbnes
+601|Der blev ikke fundet nogen Bluetooth-manager på denne computer
+602|Bluetooth-manageren kunne ikke startes
+603|Noget gik galt inde i appen. Genstart den, hvis en funktion er holdt op med at virke.
+604|Deling kræver en Wayland-session.
+605|Installer wl-clipboard for at dele det, du kopierer.
+606|PowerShell blev ikke fundet, så det, du kopierer, deles ikke.
+607|KWin svarer ikke, så KDE-funktionerne er sat på pause.
+608|journalctl blev ikke fundet, så programprofiler er slået fra.
+609|journalctl blev ikke fundet, så ringens genvej er slået fra.
+610|dbus-monitor blev ikke fundet, så markøren kan ikke følges.
+611|Den systemomfattende genvej kunne ikke angives.
+612|udklipsholderen tog ikke imod det
+613|det kunne ikke skrives der
+614|der kom ikke mere frem
+615|forbindelsen gik tabt
+616|deling er slået fra der
+617|for stort til udklipsholderen
+618|for mange filer
+619|en fil ankom beskadiget
+620|ikke det hele kom frem
+621|der kom mere frem, end der var angivet
+622|listen kan ikke læses
+623|der er ikke plads nok på disken
+624|navnet “{name}” kan ikke bruges
+625|to filer hedder begge “{name}”
+626|“{path}” blev ændret, mens den blev sendt
+627|Omtildeling er slået fra: den virtuelle inputenhed kan ikke oprettes.
+628|Omtildeling er slået fra: den virtuelle inputenhed kan ikke oprettes. Tjek udev-reglen.
+629|En enhed kan ikke omtildeles. Et andet program holder den måske optaget.
+630|En modtager kan ikke åbnes. Luk anden musesoftware, og sæt den i igen.
+631|En modtager kan ikke åbnes. Tjek udev-reglen, og sæt den i igen.
+632|{name} tog ikke imod en indstilling.
+633|{name} er holdt op med at svare.
+634|Enheden er ikke længere tilsluttet
+635|Der er ingen markør at flytte
+636|En museknap holdes nede
+637|En tast holdes nede
+638|Windows ville ikke flytte markøren: {reason}
+639|Musen tog ikke imod standardmarkørhastigheden
+640|Musen tog ikke imod standardindstillingen for rullehjulet
+641|Musen tog ikke imod standardknapperne
+642|Musen tog ikke imod standardværdierne for markørhastighed og rullehjul
+643|Musen tog ikke imod standardværdierne for markørhastighed og knapper
+644|Musen tog ikke imod standardværdierne for rullehjul og knapper
+645|Musen tog ikke imod standardværdierne for markørhastighed, rullehjul og knapper
+646|Dette tastatur har ingen styring af baggrundsbelysning
+647|Tastaturet svarede ikke. Det sover måske: tryk på en tast på det, og prøv igen
+648|Tastaturet afviste den belysningsindstilling
+649|Tastaturet slog ikke sin baggrundsbelysning til eller fra
+650|Tastaturet ændrede ikke den automatiske lysstyrke for baggrundsbelysningen
+651|Tastaturet ændrede ikke lysstyrken for baggrundsbelysningen
+652|Tastaturet ændrede ikke varigheden for baggrundsbelysningen
+653|Tastaturet ændrede ikke batterisparefunktionen for baggrundsbelysningen
+654|Tastaturet ændrede ikke belysningseffekten
+655|Dette tastatur kan ikke deaktivere taster
+656|Tastaturet nægtede at deaktivere de taster
+657|Tastaturet ændrede ikke, hvilke taster der er deaktiveret
+658|Dette tastatur kan ikke bytte om på sine F-taster
+659|Tastaturet nægtede at ændre sine F-taster
+660|Tastaturet ændrede ikke sine F-taster
+661|Dette tastatur kan ikke ændre sit layout
+662|Tastaturet nægtede at ændre sit layout
+663|Tastaturet ændrede ikke sit layout
+664|Denne enhed kan ikke skifte computer
+665|Enheden kan ikke skifte til kanal {channel}
+666|Enheden er ikke tilsluttet
+667|Enheden skiftede ikke
+668|Enheden er lukket
+669|Denne enhed er ikke parret med en modtager
+670|Modtageren har ikke enheden på listen, hvor den blev fundet, så intet blev ændret
+671|Modtageren nægtede at fjerne parringen (fejl {code})
+672|Modtageren har stadig enheden på listen
+673|Modtageren returnerede fejl {code} under kontrol af plads {slot}
+674|Modtageren afviste (fejl {code})
+675|Modtageren afviste (fejl {code}). Den har måske ingen ledig plads
+676|Modtageren afviste ({code})
+677|Denne enhed understøttes ikke af modtageren
+678|Modtageren har ingen ledig plads til en enhed mere
+679|Enheden stoppede midt i parringen
+680|Modtageren rapporterede en parringsfejl
+681|Modtageren beholdt ikke parringen. Sluk enheden, og prøv igen
+682|Modtageren kunne ikke søge efter enheder
+683|Enheden accepterede ikke parringen. Tjek koden
+684|Modtageren blev taget ud eller holdt op med at svare
+685|Den modtager sidder ikke længere i
+686|Modtageren kan ikke åbnes. Tjek dens tilladelser
+687|Systemhandlinger
+688|Åbn {name}
+689|Afslut
+690|Tilføj et andet program
+691|Programmer
+692|Alle filer
+693|Eksporter den valgte profil
+694|Vælg den profilfil, der skal importeres
+695|Brug systemets layout
+696|Søg efter sprog

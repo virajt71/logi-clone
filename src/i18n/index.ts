@@ -6,22 +6,24 @@
 import { useLanguage } from '../store/language';
 
 /** Each language by its own name, as its speakers look for it. */
-const NAMES: readonly (readonly [code: string, name: string])[] = [
-  ['en', 'English'],
+const NAMES: readonly (readonly [code: string, name: string, english: string])[] = [
+  ['en', 'English', 'English'],
   // Europe
-  ['be', 'Беларуская'], ['bg', 'Български'], ['bs', 'Bosanski'], ['ca', 'Català'], ['cs', 'Čeština'], ['cy', 'Cymraeg'],
-  ['da', 'Dansk'], ['de', 'Deutsch'], ['el', 'Ελληνικά'], ['es', 'Español'], ['et', 'Eesti'], ['eu', 'Euskara'],
-  ['fi', 'Suomi'], ['fr', 'Français'], ['ga', 'Gaeilge'], ['gl', 'Galego'], ['hr', 'Hrvatski'], ['hu', 'Magyar'],
-  ['is', 'Íslenska'], ['it', 'Italiano'], ['lt', 'Lietuvių'], ['lv', 'Latviešu'], ['mk', 'Македонски'], ['mt', 'Malti'],
-  ['nb', 'Norsk bokmål'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['pt', 'Português'], ['ro', 'Română'],
-  ['ru', 'Русский'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['sq', 'Shqip'], ['sr', 'Српски'], ['sv', 'Svenska'],
-  ['tr', 'Türkçe'], ['uk', 'Українська'],
+  ['be', 'Беларуская', 'Belarusian'], ['bg', 'Български', 'Bulgarian'], ['bs', 'Bosanski', 'Bosnian'], ['ca', 'Català', 'Catalan'], ['cs', 'Čeština', 'Czech'], ['cy', 'Cymraeg', 'Welsh'],
+  ['da', 'Dansk', 'Danish'], ['de', 'Deutsch', 'German'], ['el', 'Ελληνικά', 'Greek'], ['es', 'Español', 'Spanish'], ['et', 'Eesti', 'Estonian'], ['eu', 'Euskara', 'Basque'],
+  ['fi', 'Suomi', 'Finnish'], ['fr', 'Français', 'French'], ['ga', 'Gaeilge', 'Irish'], ['gl', 'Galego', 'Galician'], ['hr', 'Hrvatski', 'Croatian'], ['hu', 'Magyar', 'Hungarian'],
+  ['is', 'Íslenska', 'Icelandic'], ['it', 'Italiano', 'Italian'], ['lt', 'Lietuvių', 'Lithuanian'], ['lv', 'Latviešu', 'Latvian'], ['mk', 'Македонски', 'Macedonian'], ['mt', 'Malti', 'Maltese'],
+  ['nb', 'Norsk bokmål', 'Norwegian'], ['nl', 'Nederlands', 'Dutch'], ['pl', 'Polski', 'Polish'], ['pt', 'Português', 'Portuguese'], ['ro', 'Română', 'Romanian'],
+  ['ru', 'Русский', 'Russian'], ['sk', 'Slovenčina', 'Slovak'], ['sl', 'Slovenščina', 'Slovenian'], ['sq', 'Shqip', 'Albanian'], ['sr', 'Српски', 'Serbian'], ['sv', 'Svenska', 'Swedish'],
+  ['tr', 'Türkçe', 'Turkish'], ['uk', 'Українська', 'Ukrainian'],
+  // Right to left
+  ['ar', 'العربية', 'Arabic'], ['fa', 'فارسی', 'Persian'], ['he', 'עברית', 'Hebrew'],
   // India
-  ['as', 'অসমীয়া'], ['bn', 'বাংলা'], ['gu', 'ગુજરાતી'], ['hi', 'हिन्दी'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം'],
-  ['mr', 'मराठी'], ['or', 'ଓଡ଼ିଆ'], ['pa', 'ਪੰਜਾਬੀ'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['ur', 'اردو'],
+  ['as', 'অসমীয়া', 'Assamese'], ['bn', 'বাংলা', 'Bengali'], ['gu', 'ગુજરાતી', 'Gujarati'], ['hi', 'हिन्दी', 'Hindi'], ['kn', 'ಕನ್ನಡ', 'Kannada'], ['ml', 'മലയാളം', 'Malayalam'],
+  ['mr', 'मराठी', 'Marathi'], ['or', 'ଓଡ଼ିଆ', 'Odia'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi'], ['ta', 'தமிழ்', 'Tamil'], ['te', 'తెలుగు', 'Telugu'], ['ur', 'اردو', 'Urdu'],
   // Elsewhere in Asia
-  ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['ko', '한국어'], ['ms', 'Bahasa Melayu'], ['th', 'ไทย'],
-  ['vi', 'Tiếng Việt'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文']
+  ['id', 'Bahasa Indonesia', 'Indonesian'], ['ja', '日本語', 'Japanese'], ['ko', '한국어', 'Korean'], ['ms', 'Bahasa Melayu', 'Malay'], ['th', 'ไทย', 'Thai'],
+  ['vi', 'Tiếng Việt', 'Vietnamese'], ['zh-CN', '简体中文', 'Chinese (Simplified)'], ['zh-TW', '繁體中文', 'Chinese (Traditional)']
 ];
 
 const FILES = import.meta.glob<string>('./lang/*.txt', { query: '?raw', import: 'default', eager: true });
@@ -61,12 +63,49 @@ export function resolve(choice: string, system: readonly string[]): string {
 export const currentLanguage = () =>
   resolve(useLanguage.getState().choice, typeof navigator === 'undefined' ? [] : navigator.languages);
 
-/** The English text in the current language, with `{name}` places filled in. */
+/** The fewest letters and signs, spaces aside, a template needs so as not to take any sentence for its own. */
+const MIN_LITERAL = 12;
+
+/** The entries with places, as patterns for a message that arrives already filled in; the most exact first. */
+export function templates(entries: readonly string[]) {
+  return entries.flatMap((entry) => {
+    const parts = entry.split(/\{(\w+)\}/);
+    const literal = parts.filter((_, i) => i % 2 === 0).join('').replace(/\s/g, '').length;
+    if (parts.length < 3 || literal < MIN_LITERAL) return [];
+    const source = parts.map((p, i) => (i % 2 ? '([^]+?)' : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('');
+    return [{ entry, names: parts.filter((_, i) => i % 2), pattern: new RegExp(`^${source}$`), literal }];
+  }).sort((a, b) => b.literal - a.literal);
+}
+
+/** The template a filled-in message came from, and what filled it. */
+export function match(message: string, list: ReturnType<typeof templates>) {
+  for (const { entry, names, pattern } of list) {
+    const found = pattern.exec(message);
+    if (found) return { entry, values: Object.fromEntries(names.map((name, i) => [name, found[i + 1]!])) };
+  }
+  return undefined;
+}
+
+const TEMPLATES = templates([...NUMBERS.keys()]);
+
+/**
+ * The English text in the current language, with `{name}` places filled in. A message made elsewhere with
+ * its places already filled is recognised too, by the entry it came from.
+ */
 export function t(english: string, values: Record<string, string | number> = {}): string {
   const code = currentLanguage();
   let lines = cache.get(code);
   if (!lines) cache.set(code, (lines = read(code)));
-  const number = NUMBERS.get(english);
+  let number = NUMBERS.get(english);
+  if (number === undefined && code !== 'en' && !Object.keys(values).length) {
+    const found = match(english, TEMPLATES);
+    if (found && lines.has(NUMBERS.get(found.entry)!)) {
+      number = NUMBERS.get(found.entry);
+      values = found.values;
+      // A reason is often a message of its own.
+      if (found.values.reason) values = { ...values, reason: t(found.values.reason) };
+    }
+  }
   const text = (number !== undefined && code !== 'en' && lines.get(number)) || english;
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => String(values[name] ?? whole));
 }

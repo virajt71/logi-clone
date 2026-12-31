@@ -49,7 +49,7 @@ export function RingPopup() {
   return (
     <main className={closing ? 'ring-popup closing' : 'ring-popup'} style={{ '--scale': scale } as CSSProperties}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div className="bubbles" role="menu" aria-label={t('Actions Ring')}>
+      <div className="bubbles" dir="ltr" role="menu" aria-label={t('Actions Ring')}>
         {slots.map((action, i) => {
           const angle = (i * Math.PI) / 4;
           const style = { left: Math.sin(angle) * RADIUS, top: -Math.cos(angle) * RADIUS };

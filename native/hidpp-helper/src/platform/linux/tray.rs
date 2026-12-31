@@ -1,14 +1,23 @@
 //! The app's tray icon, run as `hidpp-helper --tray <name>`. Electron's own tray opens its menu only
 //! on right click under KDE and cannot be told to open it on left click; this one can.
 
-use std::io::Read;
+use std::io::BufRead;
 use std::sync::mpsc::{channel, Sender};
 
 use ksni::blocking::TrayMethods;
 use ksni::menu::{MenuItem, StandardItem};
 
+#[derive(serde::Deserialize)]
+#[serde(tag = "type", rename_all = "lowercase")]
+enum Told {
+    Labels { open: String, exit: String },
+}
+
 struct AppTray {
     name: String,
+    /// The menu's words, which the app sends in its own language; English until it does.
+    open: String,
+    exit: String,
     quit: Sender<()>,
 }
 
@@ -43,17 +52,26 @@ impl ksni::Tray for AppTray {
             }
             .into()
         };
-        vec![item(format!("Open {}", self.name), "open"), item("Exit".into(), "exit")]
+        vec![item(self.open.clone(), "open"), item(self.exit.clone(), "exit")]
     }
 }
 
 /// Shows the icon until the app closes our input.
 pub fn run(name: String) -> anyhow::Result<()> {
     let (quit, quitting) = channel();
-    let handle = AppTray { name, quit: quit.clone() }.spawn()?;
+    let open = format!("Open {name}");
+    let handle = AppTray { name, open, exit: "Exit".into(), quit: quit.clone() }.spawn()?;
+    let menu = handle.clone();
     std::thread::spawn(move || {
-        let mut unused = [0u8; 64];
-        while matches!(std::io::stdin().read(&mut unused), Ok(n) if n > 0) {}
+        for line in std::io::stdin().lock().lines() {
+            let Ok(line) = line else { break };
+            if let Ok(Told::Labels { open, exit }) = serde_json::from_str(&line) {
+                menu.update(|tray| {
+                    tray.open = open;
+                    tray.exit = exit;
+                });
+            }
+        }
         let _ = quit.send(());
     });
     let _ = quitting.recv();

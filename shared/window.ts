@@ -1,4 +1,11 @@
-export const WINDOW_CHANNELS = { minimize: 'window:minimize', close: 'window:close', conflict: 'window:conflict', quitConflict: 'window:quit-conflict', autostart: 'window:autostart', setAutostart: 'window:set-autostart' } as const;
+export const WINDOW_CHANNELS = { minimize: 'window:minimize', close: 'window:close', conflict: 'window:conflict', quitConflict: 'window:quit-conflict', autostart: 'window:autostart', setAutostart: 'window:set-autostart', words: 'window:words', systemLayout: 'window:system-layout' } as const;
+
+/** What the main process shows itself (tray menu, file dialogs), in the window's language. `{name}` is filled in there. */
+export interface NativeWords {
+  open: string; exit: string;
+  addApp: string; programs: string; allFiles: string;
+  exportProfile: string; importProfile: string; profiles: string;
+}
 
 export interface WindowBridge {
   minimize(): Promise<void>;
@@ -10,6 +17,9 @@ export interface WindowBridge {
   /** Whether the app starts in the background at sign-in; null for a copy that is not installed. */
   autostart(): Promise<boolean | null>;
   setAutostart(on: boolean): Promise<boolean | null>;
+  setWords(words: NativeWords): Promise<void>;
+  /** The computer's keyboard layout as an XKB id such as `de` or `us(intl)`; null when unknown. */
+  systemLayout(): Promise<string | null>;
 }
 
 /** The spec's default size (section 1), converted from its units (100 u is about 102 CSS px). */

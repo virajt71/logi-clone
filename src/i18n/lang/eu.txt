@@ -468,5 +468,202 @@
 539|Abiarazi atzeko planoan saioa hastean
 540|Lupa
 541|Handitzea
-542|Azelerazioa
-543|SmartShift-en sentikortasuna
+413|Bilatu eguneratzea
+414|Caps/Num/Scroll Lock
+415|{name}: bateria baxua {charge}
+416|Caps Lock aktibatuta
+417|Caps Lock desaktibatuta
+418|Num Lock aktibatuta
+419|Num Lock desaktibatuta
+420|Scroll Lock aktibatuta
+421|Scroll Lock desaktibatuta
+422|Mikrofonoa isilarazita
+423|Mikrofonoa aktibatuta
+424|Eraztunaren tamaina
+425|Lehenetsiak leheneratu dira
+426|Aplikazio baterako
+427|Inportatu fitxategitik
+428|Eraztunaren izena
+429|Teklatuaren diseinua
+430|Bilatu diseinuak
+431|Teklatuaren forma
+432|AEBko forma
+433|Europako forma
+434|Babeskopia
+435|Gorde babeskopia
+436|Leheneratu babeskopia
+437|Babeskopia leheneratu?
+438|Zure oraingo ezarpenak ordeztuko dira.
+439|Leheneratu
+440|Fitxategi hori ez da babeskopia bat.
+441|{name} gailuan
+442|Itxura
+443|Gaia
+444|Azentu-kolorea
+445|Hasierako ikuspegia
+446|Txartelak
+447|Sareta
+448|Zerrenda
+449|Nire gaiak
+450|Atzeko planoa
+451|Iluna
+452|Argi leuna
+453|Kolorea
+454|Indarra
+455|Kolore-kodea
+456|Gaiaren izena
+542|Ordenagailu honen ziurtagiria aldatu da. Ahaztu eta parekatu berriro gailu berriaz fidatzen bazara soilik.
+543|Parekatzea baztertu da.
+544|Parekatzeak denbora-muga gainditu du.
+545|Beste ordenagailuak ez du parekatze hau ezagutzen. Ahaztu ordenagailu hau bi aldeetan eta saiatu berriro.
+546|Beste ordenagailuarekiko konexioak denbora-muga gainditu du.
+547|Beste parekatze bat abian da.
+548|Beste ordenagailuak ustekabeko zerbait bidali du.
+549|Beste ordenagailuak bertsio zaharrago bat darabil. Eguneratu Tactile bietan eta parekatu berriro.
+550|Sakatu «Gehitu ordenagailua» beste ordenagailuan eta saiatu berriro.
+551|Ezin izan da ordenagailu hartara iritsi. Egiaztatu piztuta dagoela, sare honetan dagoela eta Tactile exekutatzen ari dela.
+552|Ezin izan da bilaketa hasi: {reason}
+553|Ezin izan da parekatutako ordenagailuen zain geratu: {reason}
+554|Flow-k ezin du {port} edo {other} atakan entzun. Baliteke beste programa bat erabiltzen aritzea.
+555|Dagoeneko konektatuta ordenagailu horretara.
+556|Beste ordenagailuak ez du ziurtagiririk aurkeztu.
+557|Beste ordenagailua deskonektatu da.
+558|Konexioa itxi da.
+559|Ordenagailu hori ez dago konektatuta.
+560|Ezin da hemengo sagurik aldatu.
+561|Aldatu sagua ordenagailu horretara behin bere botoiarekin, haren kanala ezagutzeko.
+562|Bi ordenagailuek kanal bera jakinarazten dute.
+563|Aldaketa ez dago erabilgarri.
+564|Sagua ez da aldatu.
+565|Sagua ez da aldatu
+566|{reason}. Teklatua itzultzen ari da; ez bada etortzen, sakatu haren Easy-Switch tekla.
+567|Ezin izan da teklatura iritsi; beraz, idazketa dagoen lekuan geratzen da.
+568|Sagua ez da {computer} ordenagailura iritsi. Sakatu haren Easy-Switch botoia.
+569|Teklatua ez da {computer} ordenagailura iritsi. Sakatu haren Easy-Switch botoia.
+570|Sagua eta teklatua ez dira {computer} ordenagailura iritsi. Sakatu haren Easy-Switch botoia.
+571|Teklatua eta sagua ez dira {computer} ordenagailura iritsi. Sakatu haren Easy-Switch botoia.
+572|Transferentzia bat abian da jada.
+573|Ordenagailu honek ezin du erakuslea kokatu.
+574|Flow desaktibatuta dago.
+575|Flow desaktibatuta dago ordenagailu horretan.
+576|Beste ordenagailuak ez du erantzun.
+577|Monitoreen beste aldaketa bat zain dago.
+578|Mahaigain honek ez du bere monitoreak mugitzen uzten.
+579|Monitoreak aldatu dira. Begiratu berriro eta saiatu berriz.
+580|Ezin da antolaketa hori irakurri.
+581|Windows-ek {screen} pantailaren aldaketa baztertu du ({code})
+582|Windows-ek ez du aldaketa aplikatu ({code})
+583|Gordetako Flow fitxategi bat hondatuta zegoen. Kopia bat gorde da {file} izenarekin.
+584|Ezin da gordetako Flow fitxategi bat irakurri: {reason}
+585|Gailuaren ezarpenak bertsio berriago batek gorde ditu eta bere horretan utzi dira. Eguneratu aplikazioa.
+586|Gailuaren ezarpenak hondatuta zeuden. Kopia bat gorde da {file} izenarekin.
+587|Ezin dira gailuaren ezarpenak irakurri: {reason}
+588|Ezin izan dira gailuaren ezarpenak gorde: {reason}
+589|Gailu-laguntzailea behin eta berriz gelditzen ari da.
+590|Gailu-laguntzailea gelditu da
+591|Konpilatu berriro gailu-laguntzailea: ez dator bat aplikazioaren bertsio honekin.
+592|Hargailuak ez du erantzun
+593|Saguak ez du erantzun
+594|Gailuek ez dute erantzun
+595|Ezin izan da erakuslea kokatu
+596|Teklatuak ez du erantzun
+597|Ez da gailurik zehaztu
+598|Ez da sagurik zehaztu
+599|Ez da hargailurik zehaztu
+600|Ezin izan dira Bluetooth ezarpenak ireki
+601|Ez da Bluetooth kudeatzailerik aurkitu ordenagailu honetan
+602|Ezin izan da Bluetooth kudeatzailea abiarazi
+603|Zerbait gaizki joan da aplikazioaren barruan. Berrabiarazi funtzioren batek huts egiten badu.
+604|Partekatzeak Wayland saio bat behar du.
+605|Instalatu wl-clipboard kopiatzen duzuna partekatzeko.
+606|Ez da PowerShell aurkitu; beraz, kopiatzen duzuna ez da partekatzen.
+607|KWin ez da erantzuten ari; beraz, KDE eginbideak pausatuta daude.
+608|Ez da journalctl aurkitu; beraz, aplikazio-profilak desaktibatuta daude.
+609|Ez da journalctl aurkitu; beraz, eraztunaren lasterbidea desaktibatuta dago.
+610|Ez da dbus-monitor aurkitu; beraz, ezin da erakuslea jarraitu.
+611|Ezin izan da sistema osoko lasterbidea ezarri.
+612|arbelak ez du onartu
+613|ezin izan da han idatzi
+614|ez da gehiago ezer iritsi
+615|konexioa galdu da
+616|partekatzea desaktibatuta dago han
+617|handiegia arbelerako
+618|fitxategi gehiegi
+619|fitxategi bat hondatuta iritsi da
+620|ez da dena iritsi
+621|zerrendatutakoa baino gehiago iritsi da
+622|zerrenda irakurtezina
+623|ez dago behar adina lekurik diskoan
+624|ezin da “{name}” izena erabili
+625|bi fitxategik “{name}” izena dute
+626|“{path}” aldatu egin da bidaltzen ari zen bitartean
+627|Birmapatzea desaktibatuta dago: ezin da sarrera-gailu birtuala sortu.
+628|Birmapatzea desaktibatuta dago: ezin da sarrera-gailu birtuala sortu. Egiaztatu udev araua.
+629|Ezin da gailu bat birmapatu. Baliteke beste programa batek hartuta edukitzea.
+630|Ezin da hargailu bat ireki. Itxi saguaren beste softwarea eta konektatu berriro.
+631|Ezin da hargailu bat ireki. Egiaztatu udev araua eta konektatu berriro.
+632|{name} gailuak ez du ezarpen bat onartu.
+633|{name} gailuak erantzuteari utzi dio.
+634|Gailua ez dago jada konektatuta
+635|Ez dago mugitzeko erakuslerik
+636|Saguaren botoi bat sakatuta dago
+637|Tekla bat sakatuta dago
+638|Windows-ek ez du erakuslea mugitu: {reason}
+639|Saguak ez du erakuslearen abiadura lehenetsia onartu
+640|Saguak ez du korritze-gurpil lehenetsia onartu
+641|Saguak ez ditu botoi lehenetsiak onartu
+642|Saguak ez ditu erakuslearen abiadura eta korritze-gurpil lehenetsiak onartu
+643|Saguak ez ditu erakuslearen abiadura eta botoi lehenetsiak onartu
+644|Saguak ez ditu korritze-gurpil eta botoi lehenetsiak onartu
+645|Saguak ez ditu erakuslearen abiadura, korritze-gurpil eta botoi lehenetsiak onartu
+646|Teklatu honek ez du atzeko argiaren kontrolik
+647|Teklatuak ez du erantzun. Baliteke lo egotea: sakatu haren tekla bat eta saiatu berriro
+648|Teklatuak atzeko argiaren ezarpen hori baztertu du
+649|Teklatuak ez du atzeko argia piztu edo itzali
+650|Teklatuak ez du atzeko argiaren distira automatikoa aldatu
+651|Teklatuak ez du atzeko argiaren distira aldatu
+652|Teklatuak ez du atzeko argiaren iraupena aldatu
+653|Teklatuak ez du atzeko argiaren bateria-aurrezpena aldatu
+654|Teklatuak ez du atzeko argiaren efektua aldatu
+655|Teklatu honek ezin du teklarik desgaitu
+656|Teklatuak tekla horiek desgaitzeari uko egin dio
+657|Teklatuak ez du desgaitutako teklen zerrenda aldatu
+658|Teklatu honek ezin ditu F teklak trukatu
+659|Teklatuak F teklak aldatzeari uko egin dio
+660|Teklatuak ez ditu F teklak aldatu
+661|Teklatu honek ezin du bere diseinua aldatu
+662|Teklatuak bere diseinua aldatzeari uko egin dio
+663|Teklatuak ez du bere diseinua aldatu
+664|Gailu honek ezin du ordenagailuz aldatu
+665|Gailua ezin da {channel}. kanalera aldatu
+666|Gailua ez dago konektatuta
+667|Gailua ez da aldatu
+668|Gailua itxi da
+669|Gailu hau ez dago hargailu batekin parekatuta
+670|Hargailuak ez du gailu hau aurkitu den tokian zerrendatzen; beraz, ez da ezer aldatu
+671|Hargailuak desparekatzeari uko egin dio (errorea: {code})
+672|Hargailuak oraindik zerrendatzen du gailua
+673|Hargailuak {code} errorea itzuli du {slot} zirrikitua egiaztatzean
+674|Hargailuak uko egin dio (errorea: {code})
+675|Hargailuak uko egin dio (errorea: {code}). Baliteke leku librerik ez izatea
+676|Hargailuak uko egin dio ({code})
+677|Hargailuak ez du gailu hau onartzen
+678|Hargailuak ez du beste gailu batentzako lekurik
+679|Gailua parekatzearen erdian gelditu da
+680|Hargailuak parekatze-errore bat jakinarazi du
+681|Hargailuak ez du parekatzea gorde. Itzali gailua eta saiatu berriro
+682|Hargailuak ezin izan du gailurik bilatu
+683|Gailuak ez du parekatzea onartu. Egiaztatu pasakodea
+684|Hargailua deskonektatu egin da edo erantzuteari utzi dio
+685|Hargailu hori ez dago jada konektatuta
+686|Ezin da hargailua ireki. Egiaztatu haren baimenak
+687|Sistema-ekintzak
+688|Ireki {name}
+689|Irten
+690|Gehitu beste aplikazio bat
+691|Programak
+692|Fitxategi guztiak
+693|Esportatu hautatutako profila
+694|Hautatu inportatu beharreko profil-fitxategia
+695|Erabili sistemaren diseinua
+696|Bilatu hizkuntzak

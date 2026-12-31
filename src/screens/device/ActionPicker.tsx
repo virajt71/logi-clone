@@ -22,7 +22,7 @@ export const groupOf = (action: string) => GROUPS.find(([, match]) => match.test
 export function PickerHeader({ title, onReset, onClose }: { title: string; onReset?: () => void; onClose(): void }) {
   return (
     <header>
-      <h2>{title}</h2>
+      <h2><bdi>{title}</bdi></h2>
       {onReset && <button className="icon" aria-label={t('Reset')} title={t('Reset')} onClick={onReset}>↺</button>}
       <button className="icon" aria-label={t('Close')} onClick={onClose}>✕</button>
     </header>
@@ -77,7 +77,7 @@ export function ActionGrid({ suggested, all, selected, onPick, group = groupOf, 
 /** Takes the next combination pressed. */
 function Recorder({ value, onRecord }: { value: string | undefined; onRecord(keys: string): void }) {
   return (
-    <input className="recorder" aria-label={t('Keyboard shortcut')} readOnly autoFocus value={value ?? ''} placeholder={t('Press keys')}
+    <input className="recorder" dir={value ? 'ltr' : undefined} aria-label={t('Keyboard shortcut')} readOnly autoFocus value={value ?? ''} placeholder={t('Press keys')}
       onKeyDown={(e) => {
         // Tab still moves focus and Escape still closes the pop-up.
         if (e.key === 'Tab' || e.key === 'Escape') return;
@@ -144,13 +144,13 @@ export function ActionPicker({ store, control, profile, onClose }:
         <>
           <Menu label={t('Gesture preset')} options={[...Object.keys(PRESETS), 'Custom']} value={presetOf(current)}
             onPick={(preset) => change({ preset })} />
-          <div className="pad">
+          <div className="pad" dir="ltr">
             {gestureActions(current).map((a, i) => {
               const shown = (a === 'Keyboard shortcut' && keysOf(i)) || t(a);
               return (
                 <button key={DIRECTIONS[i]!.label} className={`way-${i}`} disabled={presetOf(current) !== 'Custom'}
                   title={`${t(DIRECTIONS[i]!.label)}: ${shown}`} onClick={() => setView(a === 'Keyboard shortcut' ? { keys: i } : i)}>
-                  <ActionIcon name={a} /><span>{shown}</span>
+                  <ActionIcon name={a} /><span dir="auto">{shown}</span>
                 </button>
               );
             })}

@@ -26,14 +26,14 @@ export function EasySwitchScreen() {
     <div className="device-stage board easy-switch">
       {!hosts && <p className="chip-warning" role="status">{t('Keyboard not connected')}</p>}
       {hosts && (
-        <ol className="channels" aria-label="Easy-Switch">
+        <ol className="channels" dir="ltr" aria-label="Easy-Switch">
           {hosts.map((h, i) => {
             const link = h.connection ? LINKS[h.connection] : undefined;
             const about = [t('Channel {n}', { n: i + 1 }), link?.name, h.active && t('Connected')].filter(Boolean).join(' · ');
             return (
               <li key={i} aria-current={h.active} className={h.paired ? undefined : 'free'} title={about}>
                 <strong>{i + 1}</strong>
-                <span>{hostLabel(h)}</span>
+                <span dir="auto">{hostLabel(h)}</span>
                 {link && <span className="link" role="img" aria-label={link.name}>{Icons[link.icon]}</span>}
               </li>
             );
