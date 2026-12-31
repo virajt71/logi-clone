@@ -425,3 +425,43 @@
 492|Hold inne knappen for å vise den.
 493|Ikke tilgjengelig på dette systemet
 494|Lukk annen museprogramvare, og sett inn mottakeren på nytt.
+495|Velkommen til Tactile
+497|Enhetene dine
+498|Åpne en enhet for å endre hva den gjør. Under navnet ser du om den er tilkoblet, og batteriet.
+499|Mer herfra
+500|Knappene her oppe åpner Handlingsring, legger til en enhet og endrer innstillingene for Tactile.
+501|Museknapper
+502|Klikk på en etikett for å velge hva knappen gjør: en handling, en hurtigtast eller Handlingsring.
+503|Innstillinger per program
+504|Trykk Legg til for å gi et program egne innstillinger. De gjelder mens programmet er fremst.
+505|Peker og rulling
+506|Still inn pekerhastighet, rulling på hovedhjulet og hva tommelhjulet gjør.
+507|Koble sammen opptil tre datamaskiner på samme nettverk, og plasser skjermene. Pekeren og tastaturet flytter mellom dem.
+508|Tastaturtaster
+509|Klikk på en uthevet tast for å velge hva den gjør. Programmer kan også ha egne taster her.
+510|Med tastaturet tilkoblet velger du lyseffekt, lysstyrke og når lyset slås av.
+511|Se hvilken datamaskin hver av tastaturets tre kanaler hører til, og hvilken som er i bruk.
+512|Klikk på et felt for å fylle ringen med handlinger. Åpne den med en knapp, en tast eller hurtigtasten under tannhjulet.
+516|Vis omvisningen
+517|Omvisning
+518|Fortsett
+519|La Logitech-musen og -tastaturet virke slik du vil.
+520|Alt er klart
+521|Velg hva du vil sette opp først, eller bare sett i gang.
+522|Oversikt
+523|{chapter} · {n}/{total}
+524|Fremdrift i omvisningen
+525|Hopp over omvisningen
+526|← → flytt · Esc hopp over
+527|Ta omvisningen
+528|Ikke nå
+529|Omtrent 1 minutt
+530|Knapper, rulling og profiler per program
+531|Taster, bakbelysning og Easy-Switch
+532|Flow og Handlingsring
+533|Opptil tre datamaskiner, én snarveisring
+534|Gi en knapp en ny oppgave
+535|Koble til en datamaskin
+536|Flytt mellom skjermer
+537|Velg hurtigtasten
+538|Se den igjen når som helst: Innstillinger → Vis omvisningen

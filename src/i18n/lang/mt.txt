@@ -425,3 +425,43 @@
 492|Żomm il-buttuna biex turih.
 493|Mhux disponibbli fuq din is-sistema
 494|Agħlaq softwer ieħor tal-maws, imbagħad erġa' qabbad ir-riċevitur.
+495|Merħba f’Tactile
+497|L-apparati tiegħek
+498|Iftaħ apparat biex tibdel x’jagħmel. Taħt l-isem tara jekk hux imqabbad, u l-batterija.
+499|Aktar minn hawn
+500|Il-buttuni ta’ fuq jiftħu ċ-Ċirku tal-Azzjonijiet, iżidu apparat u jibdlu s-settings ta’ Tactile.
+501|Il-buttuni tal-maws
+502|Ikklikkja tikketta biex tagħżel x’jagħmel il-buttuna: azzjoni, shortcut tat-tastiera jew iċ-Ċirku tal-Azzjonijiet.
+503|Settings għal kull applikazzjoni
+504|Agħfas Żid biex applikazzjoni jkollha s-settings tagħha. Japplikaw sakemm dik l-applikazzjoni tkun quddiem.
+505|Pointer u scrolling
+506|Issettja l-veloċità tal-pointer, l-iscrolling tar-rota prinċipali u x’tagħmel ir-rota tas-saba’ l-kbir.
+507|Qabbad sa tliet kompjuters fuq l-istess netwerk u rranġa l-iskrins. Il-pointer u t-tastiera jimxu bejniethom.
+508|It-tasti tat-tastiera
+509|Ikklikkja tast immarkat biex tagħżel x’jagħmel. L-applikazzjonijiet jista’ jkollhom it-tasti tagħhom ukoll.
+510|Bit-tastiera mqabbda, agħżel l-effett tad-dawl, il-luminożità u meta jintefa d-dawl.
+511|Ara ta’ liema kompjuter hu kull wieħed mit-tliet kanali tat-tastiera u liema qed jintuża.
+512|Ikklikkja post biex timla ċ-ċirku b’azzjonijiet. Iftħu b’buttuna, tast jew bix-shortcut taħt l-irkaptu.
+516|Uri d-dawra
+517|Dawra
+518|Kompli
+519|Ħalli l-maws u t-tastiera Logitech jaħdmu kif trid int.
+520|Lest kollox
+521|Agħżel x’tissettja l-ewwel, jew ibda uża.
+522|Ħarsa ġenerali
+523|{chapter} · {n}/{total}
+524|Progress tad-dawra
+525|Aqbeż id-dawra
+526|← → mexxi · Esc aqbeż
+527|Ibda d-dawra
+528|Mhux issa
+529|Madwar minuta
+530|Buttuni, scrolling u profili għal kull app
+531|Tasti, dawl tal-wara u Easy-Switch
+532|Flow u Ċirku tal-Azzjonijiet
+533|Sa tliet kompjuters, ċirku wieħed ta’ shortcuts
+534|Agħti lil buttuna xogħol ġdid
+535|Qabbad kompjuter
+536|Imxi bejn l-iskrins
+537|Issettja x-shortcut
+538|Erġa’ ara meta trid: Settings → Uri d-dawra

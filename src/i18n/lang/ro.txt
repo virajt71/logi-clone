@@ -425,3 +425,43 @@
 492|Țineți apăsat butonul pentru afișare.
 493|Indisponibil pe acest sistem
 494|Închideți alte programe pentru mouse, apoi reconectați receptorul.
+495|Bun venit la Tactile
+497|Dispozitivele dvs.
+498|Deschideți un dispozitiv pentru a schimba ce face. Sub nume vedeți dacă este conectat și bateria.
+499|Mai multe de aici
+500|Butoanele de sus deschid Inelul de acțiuni, adaugă un dispozitiv și schimbă setările Tactile.
+501|Butoanele mouse-ului
+502|Faceți clic pe o etichetă pentru a alege ce face butonul: o acțiune, o scurtătură sau Inelul de acțiuni.
+503|Setări pe aplicație
+504|Apăsați Adaugă pentru a da unei aplicații setări proprii. Se aplică atât timp cât aplicația este în față.
+505|Indicator și derulare
+506|Stabiliți viteza indicatorului, derularea rotiței principale și rolul rotiței laterale.
+507|Asociați până la trei calculatoare din aceeași rețea, apoi aranjați ecranele. Indicatorul și tastatura trec între ele.
+508|Tastele tastaturii
+509|Faceți clic pe o tastă evidențiată pentru a alege ce face. Și aplicațiile pot avea taste proprii.
+510|Cu tastatura conectată, alegeți efectul de lumină, luminozitatea și când se stinge lumina.
+511|Vedeți cărui calculator îi aparține fiecare dintre cele trei canale ale tastaturii și care este folosit.
+512|Faceți clic pe un loc pentru a umple inelul cu acțiuni. Deschideți-l cu un buton, o tastă sau scurtătura de sub roata dințată.
+516|Arată turul
+517|Tur
+518|Continuare
+519|Faceți mouse-ul și tastatura Logitech să lucreze cum doriți.
+520|Totul e gata
+521|Alegeți ce configurați mai întâi sau începeți direct.
+522|Prezentare
+523|{chapter} · {n}/{total}
+524|Progresul turului
+525|Omiteți turul
+526|← → mutare · Esc ieșire
+527|Începeți turul
+528|Nu acum
+529|Aproximativ 1 minut
+530|Butoane, derulare și profiluri pe aplicație
+531|Taste, iluminare și Easy-Switch
+532|Flow și Inelul de acțiuni
+533|Până la trei calculatoare, un inel de scurtături
+534|Dați unui buton o sarcină nouă
+535|Asociați un calculator
+536|Treceți între ecrane
+537|Stabiliți scurtătura
+538|Reluați oricând: Setări → Arată turul

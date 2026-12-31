@@ -425,3 +425,43 @@
 492|Näytä pitämällä painiketta pohjassa.
 493|Ei saatavilla tässä järjestelmässä
 494|Sulje muut hiiriohjelmat ja liitä vastaanotin uudelleen.
+495|Tervetuloa Tactileen
+497|Laitteesi
+498|Avaa laite muuttaaksesi sen toimintaa. Nimen alla näet, onko se yhdistetty, sekä akun tilan.
+499|Lisää täältä
+500|Yläreunan painikkeet avaavat Actions Ringin, lisäävät laitteen ja muuttavat Tactilen asetuksia.
+501|Hiiren painikkeet
+502|Napsauta selitettä valitaksesi painikkeen toiminnon: toiminto, pikanäppäin tai Actions Ring.
+503|Sovelluskohtaiset asetukset
+504|Paina Lisää antaaksesi sovellukselle omat asetukset. Ne ovat voimassa, kun sovellus on etualalla.
+505|Osoitin ja vieritys
+506|Aseta osoittimen nopeus, päärullan vieritys ja peukalorullan toiminto.
+507|Muodosta laitepari enintään kolmen saman verkon tietokoneen välille ja järjestä näytöt. Osoitin ja näppäimistö siirtyvät niiden välillä.
+508|Näppäimistön näppäimet
+509|Napsauta korostettua näppäintä valitaksesi sen toiminnon. Sovelluksilla voi olla tässäkin omat näppäimet.
+510|Kun näppäimistö on yhdistetty, valitse valotehoste, kirkkaus ja milloin valo sammuu.
+511|Näet, mille tietokoneelle kukin näppäimistön kolmesta kanavasta kuuluu ja mikä on käytössä.
+512|Napsauta paikkaa täyttääksesi renkaan toiminnoilla. Avaa se painikkeella, näppäimellä tai hammasrattaan alla asetetulla pikanäppäimellä.
+516|Näytä esittely
+517|Esittely
+518|Jatka
+519|Laita Logitech-hiiri ja -näppäimistö toimimaan haluamallasi tavalla.
+520|Kaikki on valmista
+521|Valitse, mitä määrität ensin, tai aloita suoraan.
+522|Yleiskatsaus
+523|{chapter} · {n}/{total}
+524|Esittelyn eteneminen
+525|Ohita esittely
+526|← → siirry · Esc ohita
+527|Aloita esittely
+528|Ei nyt
+529|Noin 1 minuutti
+530|Painikkeet, vieritys ja sovellusprofiilit
+531|Näppäimet, taustavalo ja Easy-Switch
+532|Flow ja Actions Ring
+533|Enintään kolme tietokonetta, yksi pikavalintarengas
+534|Anna painikkeelle uusi tehtävä
+535|Lisää tietokone
+536|Siirry näyttöjen välillä
+537|Aseta sen pikanäppäin
+538|Katso uudelleen milloin vain: Asetukset → Näytä esittely

@@ -425,3 +425,43 @@
 492|Zum Anzeigen die Taste halten.
 493|Auf diesem System nicht verfügbar
 494|Andere Maus-Software schließen und den Empfänger neu einstecken.
+495|Willkommen bei Tactile
+497|Ihre Geräte
+498|Öffnen Sie ein Gerät, um seine Funktionen zu ändern. Unter dem Namen sehen Sie, ob es verbunden ist, und den Akkustand.
+499|Mehr von hier aus
+500|Die Tasten hier oben öffnen den Actions Ring, fügen ein Gerät hinzu und ändern die Einstellungen von Tactile.
+501|Maustasten
+502|Klicken Sie auf eine Beschriftung, um die Funktion der Taste zu wählen: eine Aktion, ein Tastenkürzel oder den Actions Ring.
+503|Einstellungen pro Anwendung
+504|Mit „Hinzufügen“ bekommt eine Anwendung eigene Einstellungen. Sie gelten, solange diese Anwendung im Vordergrund ist.
+505|Zeigen und Scrollen
+506|Legen Sie die Zeigergeschwindigkeit, das Scrollen des Hauptrads und die Funktion des Daumenrads fest.
+507|Koppeln Sie bis zu drei Computer im selben Netzwerk und ordnen Sie dann ihre Bildschirme an. Zeiger und Tastatur wechseln zwischen ihnen.
+508|Tasten der Tastatur
+509|Klicken Sie auf eine hervorgehobene Taste, um ihre Funktion zu wählen. Auch hier können Anwendungen eigene Tasten haben.
+510|Wählen Sie bei verbundener Tastatur den Lichteffekt, die Helligkeit und wann das Licht ausgeht.
+511|Sehen Sie, zu welchem Computer jeder der drei Kanäle der Tastatur gehört und welcher gerade benutzt wird.
+512|Klicken Sie auf ein Feld, um den Ring mit Aktionen zu füllen. Öffnen Sie ihn mit einer Taste oder dem Tastenkürzel unter dem Zahnrad.
+516|Tour anzeigen
+517|Tour
+518|Fortfahren
+519|Lassen Sie Ihre Logitech-Maus und -Tastatur so arbeiten, wie Sie möchten.
+520|Alles bereit
+521|Richten Sie zuerst etwas ein oder legen Sie einfach los.
+522|Überblick
+523|{chapter} · {n}/{total}
+524|Fortschritt der Tour
+525|Tour überspringen
+526|← → blättern · Esc beenden
+527|Tour starten
+528|Vorerst überspringen
+529|Etwa 1 Minute
+530|Tasten, Scrollen und Profile pro App
+531|Tasten, Beleuchtung und Easy-Switch
+532|Flow und Actions Ring
+533|Bis zu drei Computer, ein Kurzbefehlring
+534|Einer Taste eine neue Aufgabe geben
+535|Computer koppeln
+536|Zwischen Bildschirmen wechseln
+537|Tastenkürzel festlegen
+538|Jederzeit erneut ansehen: Einstellungen → Tour anzeigen

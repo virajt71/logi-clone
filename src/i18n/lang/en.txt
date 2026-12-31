@@ -469,3 +469,43 @@
 492|Hold the button to show it.
 493|Not available on this system
 494|Close other mouse software, then replug the receiver.
+495|Welcome to Tactile
+497|Your devices
+498|Open a device to change what it does. Under its name you see whether it is connected, and its battery.
+499|More from here
+500|The buttons up here open the Actions Ring, add a device and change the settings of Tactile.
+501|Mouse buttons
+502|Click a label to choose what that button does: an action, a keyboard shortcut or the Actions Ring.
+503|Per-application settings
+504|Press Add to give one application its own settings. They take over while that application is in front.
+505|Point and scroll
+506|Set the pointer speed, the scrolling of the main wheel and what the thumb wheel does.
+507|Pair up to three computers on the same network, then arrange their screens. The pointer and the keyboard move between them.
+508|Keyboard keys
+509|Click a highlighted key to choose what it does. Applications can have their own keys here too.
+510|With the keyboard connected, choose the light effect and brightness, and when the light turns off.
+511|See which computer each of the three channels of the keyboard belongs to, and which one is in use.
+512|Click a slot to fill the ring with actions. Open it with a button, a key or the shortcut set under the gear.
+516|Show the tour
+517|Tour
+518|Continue
+519|Make your Logitech mouse and keyboard work your way.
+520|You’re ready
+521|Pick something to set up first, or just start using Tactile.
+522|Overview
+523|{chapter} · {n} of {total}
+524|Tour progress
+525|Skip the tour
+526|← → move · Esc skip
+527|Take the tour
+528|Skip for now
+529|About 1 minute
+530|Buttons, scrolling and per-app profiles
+531|Keys, backlighting and Easy-Switch
+532|Flow and Actions Ring
+533|Up to three computers, one shortcut ring
+534|Give a button a new job
+535|Pair a computer
+536|Move between screens
+537|Set its shortcut
+538|Replay any time: Settings → Show the tour

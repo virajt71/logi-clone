@@ -425,3 +425,43 @@
 492|Coinnigh an cnaipe síos chun é a thaispeáint.
 493|Níl sé ar fáil ar an gcóras seo
 494|Dún bogearraí luiche eile, ansin cuir an glacadóir isteach arís.
+495|Fáilte go Tactile
+497|Do ghléasanna
+498|Oscail gléas chun an rud a dhéanann sé a athrú. Faoin ainm feiceann tú an bhfuil sé ceangailte, agus an cadhnra.
+499|Tuilleadh as seo
+500|Osclaíonn na cnaipí thuas an Fáinne Gníomhartha, cuireann siad gléas leis agus athraíonn siad socruithe Tactile.
+501|Cnaipí na luiche
+502|Cliceáil lipéad chun a roghnú cad a dhéanann an cnaipe: gníomh, aicearra méarchláir nó an Fáinne Gníomhartha.
+503|Socruithe in aghaidh an fheidhmchláir
+504|Brúigh Cuir leis chun a shocruithe féin a thabhairt d’fheidhmchlár. Bíonn siad i bhfeidhm fad is atá sé chun tosaigh.
+505|Pointeoir agus scrollú
+506|Socraigh luas an phointeora, scrollú an phríomhrotha agus feidhm roth na hordóige.
+507|Péireáil suas le trí ríomhaire ar an líonra céanna agus leag amach a gcuid scáileán. Bogann an pointeoir agus an méarchlár eatarthu.
+508|Eochracha an mhéarchláir
+509|Cliceáil eochair aibhsithe chun a roghnú cad a dhéanann sí. Is féidir lena n-eochracha féin a bheith ag feidhmchláir freisin.
+510|Agus an méarchlár ceangailte, roghnaigh an éifeacht solais, an ghile agus cathain a mhúchann an solas.
+511|Féach cén ríomhaire lena mbaineann gach ceann de thrí chainéal an mhéarchláir agus cé acu atá in úsáid.
+512|Cliceáil sliotán chun an fáinne a líonadh le gníomhartha. Oscail é le cnaipe, eochair nó an aicearra faoin ngiar.
+516|Taispeáin an turas
+517|Turas
+518|Lean ar aghaidh
+519|Bíodh do luch agus do mhéarchlár Logitech ag obair ar do bhealach féin.
+520|Tá tú réidh
+521|Roghnaigh cad a shocróidh tú ar dtús, nó tosaigh leat.
+522|Forbhreathnú
+523|{chapter} · {n}/{total}
+524|Dul chun cinn an turais
+525|Léim thar an turas
+526|← → bog · Esc léim
+527|Tosaigh an turas
+528|Ní anois
+529|Timpeall 1 nóiméad
+530|Cnaipí, scrollú agus próifílí feidhmchláir
+531|Eochracha, backsolas agus Easy-Switch
+532|Flow agus Fáinne Gníomhartha
+533|Suas le trí ríomhaire, fáinne aicearraí amháin
+534|Tabhair cúram nua do chnaipe
+535|Péireáil ríomhaire
+536|Bog idir scáileáin
+537|Socraigh a aicearra
+538|Féach air arís am ar bith: Socruithe → Taispeáin an turas

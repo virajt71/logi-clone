@@ -425,3 +425,43 @@
 492|Tahan butang untuk memaparkannya.
 493|Tidak tersedia pada sistem ini
 494|Tutup perisian tetikus lain, kemudian pasang semula penerima.
+495|Selamat datang ke Tactile
+497|Peranti anda
+498|Buka peranti untuk menukar fungsinya. Di bawah namanya kelihatan sama ada ia bersambung, serta baterinya.
+499|Lagi dari sini
+500|Butang di atas membuka Actions Ring, menambah peranti dan menukar tetapan Tactile.
+501|Butang tetikus
+502|Klik label untuk memilih fungsi butang: tindakan, pintasan papan kekunci atau Actions Ring.
+503|Tetapan setiap aplikasi
+504|Tekan Tambah untuk memberi aplikasi tetapannya sendiri. Ia digunakan selagi aplikasi itu di hadapan.
+505|Penuding dan tatal
+506|Tetapkan kelajuan penuding, tatalan roda utama dan fungsi roda ibu jari.
+507|Pasangkan sehingga tiga komputer pada rangkaian sama, kemudian susun skrinnya. Penuding dan papan kekunci bergerak antaranya.
+508|Kekunci papan kekunci
+509|Klik kekunci yang diserlahkan untuk memilih fungsinya. Aplikasi juga boleh ada kekunci sendiri.
+510|Apabila papan kekunci bersambung, pilih kesan cahaya, kecerahan dan bila lampu padam.
+511|Lihat komputer mana memiliki setiap satu daripada tiga saluran papan kekunci dan yang mana sedang digunakan.
+512|Klik slot untuk mengisi gelang dengan tindakan. Bukanya dengan butang, kekunci atau pintasan di bawah gear.
+516|Tunjukkan lawatan
+517|Lawatan
+518|Teruskan
+519|Jadikan tetikus dan papan kekunci Logitech anda berfungsi mengikut cara anda.
+520|Anda sudah sedia
+521|Pilih yang hendak disediakan dahulu, atau terus gunakan.
+522|Gambaran keseluruhan
+523|{chapter} · {n}/{total}
+524|Kemajuan lawatan
+525|Langkau lawatan
+526|← → gerak · Esc langkau
+527|Mulakan lawatan
+528|Bukan sekarang
+529|Kira-kira 1 minit
+530|Butang, tatalan dan profil setiap aplikasi
+531|Kekunci, lampu latar dan Easy-Switch
+532|Flow dan Actions Ring
+533|Sehingga tiga komputer, satu gelang pintasan
+534|Beri butang tugas baharu
+535|Pasangkan komputer
+536|Bergerak antara skrin
+537|Tetapkan pintasannya
+538|Lihat semula bila-bila masa: Tetapan → Tunjukkan lawatan

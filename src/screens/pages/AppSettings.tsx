@@ -9,6 +9,7 @@ import { useAppSettings } from '../../store/appSettings';
 import { themeOf, useAppearance } from '../../store/appearance';
 import { findLayouts, layoutName, useKeyboardLayout, type Shape } from '../../store/keyboardLayout';
 import { useLanguage } from '../../store/language';
+import { startTour } from '../../store/tour';
 import { PickerHeader } from '../device/ActionPicker';
 import { Appearance, VIEWS } from './Appearance';
 import { BackupSection } from './BackupSection';
@@ -78,6 +79,9 @@ export function AppSettings({ onClose }: { onClose(): void }) {
       </Line>
       <Line label={t('Version {version}', { version: '0.1.0' })}>
         <button className="pill" onClick={() => toast(t('Updated by rebuilding the package'))}>{t('Check for update')}</button>
+      </Line>
+      <Line label={t('Tour')}>
+        <button className="pill" onClick={() => { onClose(); startTour(); }}>{t('Show the tour')}</button>
       </Line>
       <BackupSection />
       <section>

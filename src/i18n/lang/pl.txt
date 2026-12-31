@@ -425,3 +425,43 @@
 492|Przytrzymaj przycisk, aby pokazać.
 493|Niedostępne w tym systemie
 494|Zamknij inne programy do myszy i podłącz odbiornik ponownie.
+495|Witaj w Tactile
+497|Twoje urządzenia
+498|Otwórz urządzenie, aby zmienić jego działanie. Pod nazwą widać, czy jest połączone, oraz stan baterii.
+499|Więcej stąd
+500|Przyciski u góry otwierają Actions Ring, dodają urządzenie i zmieniają ustawienia Tactile.
+501|Przyciski myszy
+502|Kliknij etykietę, aby wybrać działanie przycisku: akcję, skrót klawiszowy lub Actions Ring.
+503|Ustawienia dla aplikacji
+504|Naciśnij Dodaj, aby nadać aplikacji własne ustawienia. Działają, gdy ta aplikacja jest na pierwszym planie.
+505|Wskaźnik i przewijanie
+506|Ustaw szybkość wskaźnika, przewijanie głównego kółka i działanie kółka pod kciukiem.
+507|Sparuj do trzech komputerów w tej samej sieci i rozmieść ich ekrany. Wskaźnik i klawiatura przechodzą między nimi.
+508|Klawisze klawiatury
+509|Kliknij wyróżniony klawisz, aby wybrać jego działanie. Aplikacje też mogą mieć własne klawisze.
+510|Przy połączonej klawiaturze wybierz efekt świetlny, jasność i moment wyłączenia podświetlenia.
+511|Zobacz, do którego komputera należy każdy z trzech kanałów klawiatury i który jest używany.
+512|Kliknij pole, aby wypełnić pierścień akcjami. Otwieraj go przyciskiem, klawiszem lub skrótem ustawionym pod ikoną koła zębatego.
+516|Pokaż prezentację
+517|Prezentacja
+518|Kontynuuj
+519|Spraw, by mysz i klawiatura Logitech działały po Twojemu.
+520|Wszystko gotowe
+521|Wybierz, co skonfigurować najpierw, albo po prostu zacznij.
+522|Przegląd
+523|{chapter} · {n}/{total}
+524|Postęp prezentacji
+525|Pomiń prezentację
+526|← → przejdź · Esc pomiń
+527|Zacznij prezentację
+528|Nie teraz
+529|Około 1 minuty
+530|Przyciski, przewijanie i profile aplikacji
+531|Klawisze, podświetlenie i Easy-Switch
+532|Flow i Actions Ring
+533|Do trzech komputerów, jeden pierścień skrótów
+534|Nadaj przyciskowi nową funkcję
+535|Sparuj komputer
+536|Przechodź między ekranami
+537|Ustaw jego skrót
+538|Obejrzyj ponownie w każdej chwili: Ustawienia → Pokaż prezentację

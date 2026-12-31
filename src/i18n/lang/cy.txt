@@ -425,3 +425,43 @@
 492|Daliwch y botwm i'w ddangos.
 493|Ddim ar gael ar y system hon
 494|Caewch feddalwedd llygoden arall, yna ailblygiwch y derbynnydd.
+495|Croeso i Tactile
+497|Eich dyfeisiau
+498|Agorwch ddyfais i newid yr hyn mae’n ei wneud. O dan yr enw gwelwch a yw wedi’i chysylltu, a’r batri.
+499|Mwy o fan hyn
+500|Mae’r botymau ar y brig yn agor yr Actions Ring, yn ychwanegu dyfais ac yn newid gosodiadau Tactile.
+501|Botymau’r llygoden
+502|Cliciwch label i ddewis beth mae’r botwm yn ei wneud: gweithred, llwybr byr neu’r Actions Ring.
+503|Gosodiadau fesul rhaglen
+504|Pwyswch Ychwanegu i roi gosodiadau ei hun i raglen. Maen nhw ar waith tra bo’r rhaglen ar y blaen.
+505|Pwyntydd a sgrolio
+506|Gosodwch gyflymder y pwyntydd, sgrolio’r brif olwyn a gwaith olwyn y bawd.
+507|Parwch hyd at dri chyfrifiadur ar yr un rhwydwaith a threfnu eu sgriniau. Mae’r pwyntydd a’r bysellfwrdd yn symud rhyngddynt.
+508|Bysellau’r bysellfwrdd
+509|Cliciwch fysell wedi’i hamlygu i ddewis beth mae’n ei wneud. Gall rhaglenni gael eu bysellau eu hunain hefyd.
+510|Gyda’r bysellfwrdd wedi’i gysylltu, dewiswch yr effaith golau, y disgleirdeb a phryd mae’r golau’n diffodd.
+511|Gwelwch i ba gyfrifiadur mae pob un o dair sianel y bysellfwrdd yn perthyn, a pha un sydd ar waith.
+512|Cliciwch safle i lenwi’r fodrwy â gweithredoedd. Agorwch hi â botwm, bysell neu’r llwybr byr o dan y gêr.
+516|Dangos y daith
+517|Taith
+518|Parhau
+519|Gwnewch i’ch llygoden a’ch bysellfwrdd Logitech weithio fel y mynnwch.
+520|Popeth yn barod
+521|Dewiswch beth i’w osod gyntaf, neu dechreuwch arni.
+522|Trosolwg
+523|{chapter} · {n}/{total}
+524|Cynnydd y daith
+525|Hepgor y daith
+526|← → symud · Esc hepgor
+527|Dechrau’r daith
+528|Ddim nawr
+529|Tua 1 funud
+530|Botymau, sgrolio a phroffiliau fesul ap
+531|Bysellau, golau cefn ac Easy-Switch
+532|Flow ac Actions Ring
+533|Hyd at dri chyfrifiadur, un fodrwy llwybrau byr
+534|Rhowch waith newydd i fotwm
+535|Paru cyfrifiadur
+536|Symud rhwng sgriniau
+537|Gosodwch ei llwybr byr
+538|Gwyliwch eto unrhyw bryd: Gosodiadau → Dangos y daith

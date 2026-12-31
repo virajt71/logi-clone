@@ -425,3 +425,43 @@
 492|Göstermek için düğmeyi basılı tutun.
 493|Bu sistemde kullanılamıyor
 494|Diğer fare yazılımlarını kapatın ve alıcıyı yeniden takın.
+495|Tactile’a hoş geldiniz
+497|Aygıtlarınız
+498|Ne yaptığını değiştirmek için bir aygıtı açın. Adının altında bağlı olup olmadığını ve pilini görürsünüz.
+499|Buradan daha fazlası
+500|Üstteki düğmeler Eylem Halkası’nı açar, aygıt ekler ve Tactile ayarlarını değiştirir.
+501|Fare düğmeleri
+502|Düğmenin ne yapacağını seçmek için etikete tıklayın: bir eylem, klavye kısayolu veya Eylem Halkası.
+503|Uygulamaya özel ayarlar
+504|Bir uygulamaya kendi ayarlarını vermek için Ekle’ye basın. O uygulama öndeyken geçerli olur.
+505|İmleç ve kaydırma
+506|İmleç hızını, ana tekerleğin kaydırmasını ve başparmak tekerleğinin işlevini ayarlayın.
+507|Aynı ağdaki en fazla üç bilgisayarı eşleştirip ekranlarını yerleştirin. İmleç ve klavye aralarında geçiş yapar.
+508|Klavye tuşları
+509|Ne yapacağını seçmek için vurgulu bir tuşa tıklayın. Uygulamaların burada da kendi tuşları olabilir.
+510|Klavye bağlıyken ışık efektini, parlaklığı ve ışığın ne zaman söneceğini seçin.
+511|Klavyenin üç kanalının her birinin hangi bilgisayara ait olduğunu ve hangisinin kullanıldığını görün.
+512|Halkayı eylemlerle doldurmak için bir yuvaya tıklayın. Düğme, tuş veya dişli altındaki kısayolla açın.
+516|Turu göster
+517|Tur
+518|Devam et
+519|Logitech farenizi ve klavyenizi istediğiniz gibi çalıştırın.
+520|Hazırsınız
+521|Önce neyi ayarlayacağınızı seçin ya da hemen başlayın.
+522|Genel bakış
+523|{chapter} · {n}/{total}
+524|Tur ilerlemesi
+525|Turu atla
+526|← → gezin · Esc atla
+527|Tura başla
+528|Şimdi değil
+529|Yaklaşık 1 dakika
+530|Düğmeler, kaydırma ve uygulama profilleri
+531|Tuşlar, arka ışık ve Easy-Switch
+532|Flow ve Eylem Halkası
+533|En fazla üç bilgisayar, tek kısayol halkası
+534|Bir düğmeye yeni görev verin
+535|Bilgisayar eşleştir
+536|Ekranlar arasında geçin
+537|Kısayolunu ayarlayın
+538|İstediğiniz zaman yeniden izleyin: Ayarlar → Turu göster

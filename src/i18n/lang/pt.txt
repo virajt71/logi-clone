@@ -425,3 +425,43 @@
 492|Segure o botão para mostrar.
 493|Não disponível neste sistema
 494|Feche outro software de mouse e reconecte o receptor.
+495|Bem-vindo ao Tactile
+497|Os seus dispositivos
+498|Abra um dispositivo para mudar o que faz. Sob o nome vê se está ligado e a bateria.
+499|Mais a partir daqui
+500|Os botões no topo abrem o Actions Ring, adicionam um dispositivo e mudam as definições do Tactile.
+501|Botões do rato
+502|Clique numa etiqueta para escolher o que o botão faz: uma ação, um atalho de teclado ou o Actions Ring.
+503|Definições por aplicação
+504|Prima Adicionar para dar a uma aplicação as suas próprias definições. Aplicam-se enquanto ela estiver à frente.
+505|Ponteiro e deslocamento
+506|Defina a velocidade do ponteiro, o deslocamento da roda principal e o que faz a roda lateral.
+507|Emparelhe até três computadores na mesma rede e disponha os ecrãs. O ponteiro e o teclado passam entre eles.
+508|Teclas do teclado
+509|Clique numa tecla destacada para escolher o que faz. As aplicações também podem ter as suas próprias teclas.
+510|Com o teclado ligado, escolha o efeito de luz, o brilho e quando a luz se apaga.
+511|Veja a que computador pertence cada um dos três canais do teclado e qual está em uso.
+512|Clique num espaço para encher o anel de ações. Abra-o com um botão, uma tecla ou o atalho definido na engrenagem.
+516|Ver a visita
+517|Visita guiada
+518|Continuar
+519|Ponha o seu rato e teclado Logitech a funcionar à sua maneira.
+520|Tudo pronto
+521|Escolha o que configurar primeiro, ou comece a usar.
+522|Visão geral
+523|{chapter} · {n}/{total}
+524|Progresso da visita
+525|Ignorar a visita
+526|← → mover · Esc sair
+527|Fazer a visita
+528|Agora não
+529|Cerca de 1 minuto
+530|Botões, deslocamento e perfis por aplicação
+531|Teclas, retroiluminação e Easy-Switch
+532|Flow e Actions Ring
+533|Até três computadores, um anel de atalhos
+534|Dê uma nova função a um botão
+535|Emparelhar um computador
+536|Passe entre ecrãs
+537|Defina o atalho
+538|Repita quando quiser: Definições → Ver a visita

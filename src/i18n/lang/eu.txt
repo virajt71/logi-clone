@@ -425,3 +425,43 @@
 492|Eduki sakatuta botoia erakusteko.
 493|Ez dago erabilgarri sistema honetan
 494|Itxi saguaren beste softwarea eta konektatu hargailua berriro.
+495|Ongi etorri Tactile-ra
+497|Zure gailuak
+498|Ireki gailu bat egiten duena aldatzeko. Izenaren azpian konektatuta dagoen eta bateria ikusten dituzu.
+499|Gehiago hemendik
+500|Goiko botoiek Actions Ring ireki, gailu bat gehitu eta Tactile-ren ezarpenak aldatzen dituzte.
+501|Saguaren botoiak
+502|Egin klik etiketa batean botoiak egiten duena aukeratzeko: ekintza bat, lasterbide bat edo Actions Ring.
+503|Aplikazio bakoitzeko ezarpenak
+504|Sakatu Gehitu aplikazio bati bere ezarpenak emateko. Aplikazioa aurrean dagoen bitartean aplikatzen dira.
+505|Erakuslea eta korritzea
+506|Ezarri erakuslearen abiadura, gurpil nagusiaren korritzea eta erpuruaren gurpilaren funtzioa.
+507|Parekatu sare bereko hiru ordenagailu arte eta antolatu pantailak. Erakuslea eta teklatua batetik bestera pasatzen dira.
+508|Teklatuaren teklak
+509|Egin klik nabarmendutako tekla batean egiten duena aukeratzeko. Aplikazioek ere beren teklak izan ditzakete.
+510|Teklatua konektatuta, aukeratu argi-efektua, distira eta argia noiz itzaliko den.
+511|Ikusi teklatuaren hiru kanaletako bakoitza zein ordenagailurena den eta zein ari den erabiltzen.
+512|Egin klik hutsune batean eraztuna ekintzaz betetzeko. Ireki botoi, tekla edo engranajeko lasterbidearekin.
+516|Erakutsi bisita
+517|Bisita
+518|Jarraitu
+519|Jarri Logitech sagua eta teklatua zure erara lanean.
+520|Dena prest
+521|Aukeratu zer konfiguratu lehenik, edo hasi besterik gabe.
+522|Ikuspegi orokorra
+523|{chapter} · {n}/{total}
+524|Bisitaren aurrerapena
+525|Saltatu bisita
+526|← → mugitu · Esc irten
+527|Hasi bisita
+528|Orain ez
+529|Minutu 1 inguru
+530|Botoiak, korritzea eta aplikazio-profilak
+531|Teklak, atzeko argia eta Easy-Switch
+532|Flow eta Actions Ring
+533|Hiru ordenagailu arte, lasterbide-eraztun bat
+534|Eman botoi bati lan berri bat
+535|Parekatu ordenagailu bat
+536|Pasatu pantaila batetik bestera
+537|Ezarri lasterbidea
+538|Ikusi berriro nahi duzunean: Ezarpenak → Erakutsi bisita

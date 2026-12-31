@@ -425,3 +425,43 @@
 492|Držite tipku za prikaz.
 493|Nije dostupno na ovom sistemu
 494|Zatvorite drugi softver za miša, a zatim ponovo priključite prijemnik.
+495|Dobro došli u Tactile
+497|Vaši uređaji
+498|Otvorite uređaj da promijenite šta radi. Ispod naziva vidite da li je povezan i stanje baterije.
+499|Više odavde
+500|Dugmad gore otvara Actions Ring, dodaje uređaj i mijenja postavke aplikacije Tactile.
+501|Dugmad miša
+502|Kliknite oznaku da odaberete šta dugme radi: radnju, prečicu na tastaturi ili Actions Ring.
+503|Postavke po aplikaciji
+504|Pritisnite Dodaj da aplikaciji date vlastite postavke. Važe dok je ta aplikacija u prvom planu.
+505|Pokazivač i pomjeranje
+506|Postavite brzinu pokazivača, pomjeranje glavnog točkića i funkciju točkića za palac.
+507|Uparite do tri računara na istoj mreži i rasporedite njihove ekrane. Pokazivač i tastatura prelaze među njima.
+508|Tipke tastature
+509|Kliknite istaknutu tipku da odaberete šta radi. I aplikacije ovdje mogu imati vlastite tipke.
+510|Kad je tastatura povezana, odaberite svjetlosni efekat, svjetlinu i kada se svjetlo gasi.
+511|Pogledajte kojem računaru pripada svaki od tri kanala tastature i koji se koristi.
+512|Kliknite mjesto da napunite prsten radnjama. Otvorite ga dugmetom, tipkom ili prečicom postavljenom pod zupčanikom.
+516|Prikaži obilazak
+517|Obilazak
+518|Nastavi
+519|Neka Logitech miš i tastatura rade po vašem.
+520|Sve je spremno
+521|Odaberite šta ćete prvo postaviti ili samo krenite.
+522|Pregled
+523|{chapter} · {n}/{total}
+524|Napredak obilaska
+525|Preskoči obilazak
+526|← → pomak · Esc preskoči
+527|Pokreni obilazak
+528|Ne sada
+529|Oko 1 minute
+530|Dugmad, pomjeranje i profili aplikacija
+531|Tipke, pozadinsko svjetlo i Easy-Switch
+532|Flow i Actions Ring
+533|Do tri računara, jedan prsten prečica
+534|Dajte dugmetu novi zadatak
+535|Upari računar
+536|Prelazite među ekranima
+537|Postavite prečicu
+538|Pogledajte ponovo bilo kada: Postavke → Prikaži obilazak

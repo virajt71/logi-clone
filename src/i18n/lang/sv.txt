@@ -425,3 +425,43 @@
 492|Håll ner knappen för att visa.
 493|Inte tillgängligt på det här systemet
 494|Stäng andra musprogram och sätt i mottagaren igen.
+495|Välkommen till Tactile
+497|Dina enheter
+498|Öppna en enhet för att ändra vad den gör. Under namnet ser du om den är ansluten, och batteriet.
+499|Mer härifrån
+500|Knapparna här uppe öppnar Actions Ring, lägger till en enhet och ändrar inställningarna för Tactile.
+501|Musknappar
+502|Klicka på en etikett för att välja vad knappen gör: en åtgärd, ett kortkommando eller Actions Ring.
+503|Inställningar per program
+504|Tryck på Lägg till för att ge ett program egna inställningar. De gäller medan programmet ligger överst.
+505|Pekare och rullning
+506|Ställ in pekarens hastighet, huvudhjulets rullning och vad tumhjulet gör.
+507|Parkoppla upp till tre datorer i samma nätverk och ordna deras skärmar. Pekaren och tangentbordet flyttar mellan dem.
+508|Tangentbordets tangenter
+509|Klicka på en markerad tangent för att välja vad den gör. Program kan också ha egna tangenter.
+510|Med tangentbordet anslutet väljer du ljuseffekt, ljusstyrka och när ljuset släcks.
+511|Se vilken dator var och en av tangentbordets tre kanaler hör till och vilken som används.
+512|Klicka på en plats för att fylla ringen med åtgärder. Öppna den med en knapp, en tangent eller kortkommandot under kugghjulet.
+516|Visa rundturen
+517|Rundtur
+518|Fortsätt
+519|Få din Logitech-mus och ditt tangentbord att fungera på ditt sätt.
+520|Allt är klart
+521|Välj vad du vill ställa in först, eller sätt bara igång.
+522|Översikt
+523|{chapter} · {n}/{total}
+524|Rundturens förlopp
+525|Hoppa över rundturen
+526|← → bläddra · Esc hoppa över
+527|Starta rundturen
+528|Inte nu
+529|Ungefär 1 minut
+530|Knappar, rullning och profiler per program
+531|Tangenter, bakgrundsbelysning och Easy-Switch
+532|Flow och Actions Ring
+533|Upp till tre datorer, en genvägsring
+534|Ge en knapp en ny uppgift
+535|Parkoppla en dator
+536|Flytta mellan skärmar
+537|Ange kortkommandot
+538|Visa igen när du vill: Inställningar → Visa rundturen

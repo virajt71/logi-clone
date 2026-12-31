@@ -425,3 +425,43 @@
 492|Mbajeni shtypur butonin për ta shfaqur.
 493|Nuk ofrohet në këtë sistem
 494|Mbyllni softuerin tjetër të miut, pastaj lidheni sërish marrësin.
+495|Mirë se vini në Tactile
+497|Pajisjet tuaja
+498|Hapni një pajisje për të ndryshuar çfarë bën. Nën emër shihni nëse është e lidhur dhe baterinë.
+499|Më shumë nga këtu
+500|Butonat sipër hapin Unazën e veprimeve, shtojnë një pajisje dhe ndryshojnë cilësimet e Tactile.
+501|Butonat e miut
+502|Klikoni një etiketë për të zgjedhur çfarë bën butoni: një veprim, një shkurtore tastiere ose Unazën e veprimeve.
+503|Cilësime për çdo aplikacion
+504|Shtypni Shto që një aplikacion të ketë cilësimet e veta. Vlejnë sa kohë aplikacioni është përpara.
+505|Treguesi dhe lëvizja
+506|Caktoni shpejtësinë e treguesit, lëvizjen e rrotës kryesore dhe punën e rrotës së gishtit të madh.
+507|Çiftoni deri në tre kompjuterë në të njëjtin rrjet dhe renditni ekranet. Treguesi dhe tastiera kalojnë mes tyre.
+508|Tastet e tastierës
+509|Klikoni një tast të theksuar për të zgjedhur çfarë bën. Edhe aplikacionet mund të kenë tastet e veta.
+510|Me tastierën të lidhur, zgjidhni efektin e dritës, ndriçimin dhe kur fiket drita.
+511|Shihni cilit kompjuter i përket secili nga tre kanalet e tastierës dhe cili është në përdorim.
+512|Klikoni një vend për ta mbushur unazën me veprime. Hapeni me një buton, tast ose shkurtoren nën ingranazh.
+516|Shfaq udhërrëfyesin
+517|Udhërrëfyes
+518|Vazhdo
+519|Bëni që miu dhe tastiera Logitech të punojnë si doni ju.
+520|Gati
+521|Zgjidhni çfarë të rregulloni së pari, ose thjesht filloni.
+522|Përmbledhje
+523|{chapter} · {n}/{total}
+524|Ecuria e udhërrëfyesit
+525|Kapërce udhërrëfyesin
+526|← → lëviz · Esc dil
+527|Nis udhërrëfyesin
+528|Jo tani
+529|Rreth 1 minutë
+530|Butonat, lëvizja dhe profilet sipas aplikacionit
+531|Tastet, drita e sfondit dhe Easy-Switch
+532|Flow dhe Unaza e veprimeve
+533|Deri në tre kompjuterë, një unazë shkurtoresh
+534|Jepini një butoni një detyrë të re
+535|Çifto një kompjuter
+536|Kaloni mes ekraneve
+537|Caktoni shkurtoren
+538|Shiheni sërish kur të doni: Cilësimet → Shfaq udhërrëfyesin
