@@ -466,3 +466,5 @@
 537|Veldu flýtilykilinn
 538|Skoðaðu aftur hvenær sem er: Stillingar → Sýna kynninguna
 539|Ræsa í bakgrunni við innskráningu
+540|Stækkunargler
+541|Stækkun

@@ -466,3 +466,5 @@
 537|Tetapkan pintasannya
 538|Lihat semula bila-bila masa: Tetapan → Tunjukkan lawatan
 539|Mulakan di latar belakang semasa log masuk
+540|Kanta pembesar
+541|Pembesaran

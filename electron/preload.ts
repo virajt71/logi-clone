@@ -64,6 +64,8 @@ const CH = {
   spotlightShow: 'spotlight:show',
   spotlightChange: 'spotlight:change',
   spotlightSupported: 'spotlight:supported',
+  spotlightMagnify: 'spotlight:magnify',
+  spotlightSource: 'spotlight:source',
   healthList: 'health:list',
   healthChanged: 'health:changed'
 } as const;
@@ -169,6 +171,8 @@ contextBridge.exposeInMainWorld('shareBridge', share);
 
 const spotlight: SpotlightBridge = {
   supported: () => ipcRenderer.sendSync(CH.spotlightSupported) === true,
+  magnifies: () => ipcRenderer.sendSync(CH.spotlightMagnify) === true,
+  source: () => ipcRenderer.invoke(CH.spotlightSource),
   change: (settings) => ipcRenderer.send(CH.spotlightChange, settings),
   onShow: (listener) => subscribe<SpotlightFrame | null>(CH.spotlightShow, listener)
 };

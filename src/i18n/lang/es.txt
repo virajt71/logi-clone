@@ -466,3 +466,5 @@
 537|Define su atajo
 538|Repítelo cuando quieras: Configuración → Ver el recorrido
 539|Iniciar en segundo plano al entrar
+540|Lupa
+541|Aumento

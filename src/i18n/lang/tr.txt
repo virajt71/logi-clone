@@ -466,3 +466,5 @@
 537|Kısayolunu ayarlayın
 538|İstediğiniz zaman yeniden izleyin: Ayarlar → Turu göster
 539|Oturum açınca arka planda başlat
+540|Büyüteç
+541|Büyütme

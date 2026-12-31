@@ -17,7 +17,11 @@ function ColourSlider({ label, hue, onChange }: { label: string; hue: number; on
 /** One set of effect settings, shared by every button that has the action. Only one effect is on at a time. */
 export function SpotlightSettings() {
   const s = useSpotlight();
-  const highlight = s.effect === 'highlight';
+  const magnifies = window.spotlightBridge?.magnifies() === true;
+  // One chosen elsewhere, as by restoring a backup, is shown as Highlight where it cannot be drawn.
+  const magnify = magnifies && s.effect === 'magnify';
+  const laser = s.effect === 'laser';
+  const highlight = !magnify && !laser;
   return (
     <>
       <p>{t('Hold the button to show it.')}</p>
@@ -28,11 +32,19 @@ export function SpotlightSettings() {
           <Slider label={t('Size')} value={s.highlightSize} onChange={(highlightSize) => updateSpotlight({ highlightSize })} />
         </>
       )}
-      <Toggle label={t('Laser')} checked={!highlight} onChange={(on) => updateSpotlight({ effect: on ? 'laser' : 'highlight' })} />
-      {!highlight && (
+      <Toggle label={t('Laser')} checked={laser} onChange={(on) => updateSpotlight({ effect: on ? 'laser' : 'highlight' })} />
+      {laser && (
         <>
           <ColourSlider label={t('Color')} hue={s.laserHue} onChange={(laserHue) => updateSpotlight({ laserHue })} />
           <Slider label={t('Size')} value={s.laserSize} onChange={(laserSize) => updateSpotlight({ laserSize })} />
+        </>
+      )}
+      {magnifies && <Toggle label={t('Magnify')} checked={magnify} onChange={(on) => updateSpotlight({ effect: on ? 'magnify' : 'highlight' })} />}
+      {magnify && (
+        <>
+          <Slider label={t('Size')} value={s.magnifySize} onChange={(magnifySize) => updateSpotlight({ magnifySize })} />
+          <Slider label={t('Magnification')} value={s.magnifyZoom} min={15} max={40} format={(v) => `${v / 10}×`}
+            onChange={(magnifyZoom) => updateSpotlight({ magnifyZoom })} />
         </>
       )}
       <button className="more" onClick={resetSpotlightSliders}>{t('Reset')}</button>

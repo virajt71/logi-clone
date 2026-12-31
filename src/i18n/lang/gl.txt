@@ -466,3 +466,5 @@
 537|Define o seu atallo
 538|Repíteo cando queiras: Configuración → Ver o percorrido
 539|Iniciar en segundo plano ao entrar
+540|Lupa
+541|Ampliación

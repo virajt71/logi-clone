@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { SpotlightFrame } from '../../../shared/spotlight';
+import { Lens } from './Lens';
 
 /** Fills the window over one display. Sizes are shares of its height, so they look alike on every display. */
 export function SpotlightOverlay() {
@@ -7,6 +8,7 @@ export function SpotlightOverlay() {
   useEffect(() => window.spotlightBridge?.onShow(setFrame), []);
   if (!frame) return null;
   const { effect, settings, pointer } = frame;
+  if (effect === 'magnify') return pointer && <Lens pointer={pointer} settings={settings} />;
   if (effect === 'highlight') {
     const dark = `rgb(0 0 0 / ${settings.contrast}%)`;
     if (!pointer) return <div style={{ position: 'fixed', inset: 0, background: dark }} />;

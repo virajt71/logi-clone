@@ -466,3 +466,5 @@
 537|Aseta sen pikanäppäin
 538|Katso uudelleen milloin vain: Asetukset → Näytä esittely
 539|Käynnistä taustalle kirjauduttaessa
+540|Suurenna
+541|Suurennus

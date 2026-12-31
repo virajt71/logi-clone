@@ -17,7 +17,8 @@ below were not recorded one by one.
 
 ## Build
 
-- [ ] Spotlight Effects: Magnify, then Linux on X11 and other desktops (`docs/plans/spotlight-plan.md`).
+- [ ] Spotlight Effects on Linux with X11 and other desktops (`docs/plans/spotlight-plan.md`).
+- [ ] Spotlight's magnifier: try on Windows (the picture's alignment at 100 % and 150 % scaling) and with the real button.
 - [ ] Spotlight Effects on KDE Wayland: try with the real button, over a full-screen slideshow.
 - [ ] A working "Check for update".
 - [ ] Ring shortcut, application profiles and monitor moving on desktops other than KDE.

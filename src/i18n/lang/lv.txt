@@ -466,3 +466,5 @@
 537|Iestatiet īsinājumtaustiņu
 538|Skatiet vēlreiz jebkurā laikā: Iestatījumi → Rādīt apskati
 539|Palaist fonā pēc pierakstīšanās
+540|Palielinātājs
+541|Palielinājums

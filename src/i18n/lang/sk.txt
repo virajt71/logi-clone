@@ -466,3 +466,5 @@
 537|Nastavte skratku
 538|Znova kedykoľvek: Nastavenia → Zobraziť prehliadku
 539|Spúšťať na pozadí po prihlásení
+540|Lupa
+541|Zväčšenie

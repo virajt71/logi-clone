@@ -6,7 +6,8 @@ export type KdeReport = (message: string | null) => void;
 
 export const KWIN_UNREACHABLE = 'KWin is not answering, so the KDE features are paused.';
 
-export const isKde = () => process.platform === 'linux' && (process.env.XDG_CURRENT_DESKTOP ?? '').split(':').includes('KDE');
+export const isKde = (env: Record<string, string | undefined> = process.env, platform: string = process.platform) =>
+  platform === 'linux' && (env.XDG_CURRENT_DESKTOP ?? '').split(':').includes('KDE');
 
 export const qdbus = (...args: string[]) => execFileSync('qdbus6', args, { encoding: 'utf8', timeout: 3000, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 

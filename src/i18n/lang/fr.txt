@@ -466,3 +466,5 @@
 537|Définir son raccourci
 538|À revoir à tout moment: Réglages → Voir la visite
 539|Démarrer en arrière-plan à la connexion
+540|Loupe
+541|Grossissement

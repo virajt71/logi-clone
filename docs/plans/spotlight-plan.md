@@ -1,8 +1,15 @@
 # Spotlight Effects: plan
 
-**Status (2026-12-30): built for Windows and KDE Wayland, without Magnify.** Written on `feature/spotlight`, from
+**Status (2026-12-30): built for Windows and KDE Wayland; Magnify added later as a live lens.** Written on `feature/spotlight`, from
 `origin/main` at `45f1cc1`. Section 8 has the detail; section 2 describes the project before this work. Left to do:
 Magnify, X11 and other desktops.
+
+## Magnify
+
+Built as a third effect: a live round lens drawn **beside** the pointer, so that it never captures itself. That
+replaces options A to C in section 3. Linux asks KWin for the square under the pointer about 30 times a second
+(`ScreenShot2.CaptureArea`, allowed by the packaged `tactile-lens.desktop`); Windows reads a screen stream in the
+overlay window. Both place the lens by the same rule (`lensPlace`, `lens_place`). Not yet tried on Windows.
 
 ## 1. What it is
 

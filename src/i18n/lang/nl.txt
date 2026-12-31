@@ -466,3 +466,5 @@
 537|Stel de sneltoets in
 538|Altijd opnieuw te bekijken: Instellingen → Rondleiding tonen
 539|Bij aanmelden op de achtergrond starten
+540|Vergrootglas
+541|Vergroting

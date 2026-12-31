@@ -510,3 +510,5 @@
 537|Set its shortcut
 538|Replay any time: Settings → Show the tour
 539|Start in background at sign-in
+540|Magnify
+541|Magnification

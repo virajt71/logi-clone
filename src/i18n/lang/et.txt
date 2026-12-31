@@ -466,3 +466,5 @@
 537|Määra selle kiirklahv
 538|Vaata uuesti millal tahes: Seaded → Näita tutvustust
 539|Käivita sisselogimisel taustal
+540|Suurendusklaas
+541|Suurendus

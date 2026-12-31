@@ -8,6 +8,7 @@ use std::io::ErrorKind;
 use std::os::fd::{AsFd, AsRawFd};
 use std::os::unix::fs::FileExt;
 
+use super::lens::{Lens, Picture, Source};
 use anyhow::Context;
 use nix::poll::{poll, PollFd, PollFlags, PollTimeout};
 use nix::sys::memfd::{memfd_create, MemFdCreateFlag};
@@ -32,6 +33,7 @@ struct Point {
 enum Effect {
     Highlight,
     Laser,
+    Magnify,
 }
 
 #[derive(Deserialize, Clone, Copy, Debug)]
@@ -41,6 +43,9 @@ struct Settings {
     highlight_size: f64,
     laser_size: f64,
     laser_hue: f64,
+    magnify_size: f64,
+    /// In tenths.
+    magnify_zoom: f64,
 }
 
 #[derive(Deserialize, Clone, Copy, Debug)]
@@ -62,6 +67,75 @@ enum Shape {
         at: Option<(f64, f64, f64)>,
         rgb: [u8; 3],
     },
+    /// A magnified picture in a circle with a rim, or nothing until there is one.
+    Lens {
+        circle: Option<(f64, f64, f64)>,
+        picture: u64,
+        rim: f64,
+    },
+}
+
+/// Between the lens and the part of the screen it shows.
+const LENS_GAP: f64 = 16.0;
+/// The grey of the lens's edge, and its width in logical pixels.
+const RIM: u8 = 230;
+const RIM_WIDTH: f64 = 2.0;
+
+struct Placed {
+    diameter: f64,
+    centre: (f64, f64),
+    /// Left, top and side of the part of the screen it shows.
+    source: (f64, f64, f64),
+}
+
+/// The lens stands beside the pointer, up and to the right where there is room, so that it never shows itself.
+/// The app does the same on Windows (`lensPlace`).
+fn lens_place(pointer: (f64, f64), screen: (f64, f64), size: f64, zoom: f64) -> Placed {
+    let diameter = screen.1 * (100.0 + 3.0 * size) / 1000.0;
+    let side = diameter * 10.0 / zoom;
+    let off = side / 2.0 + diameter / 2.0 + LENS_GAP;
+    let x = if pointer.0 + off + diameter / 2.0 <= screen.0 { pointer.0 + off } else { pointer.0 - off };
+    let y = if pointer.1 - off - diameter / 2.0 >= 0.0 { pointer.1 - off } else { pointer.1 + off };
+    Placed { diameter, centre: (x, y), source: (pointer.0 - side / 2.0, pointer.1 - side / 2.0, side) }
+}
+
+/// The part of the desktop the lens on this monitor is to show, when the pointer is here.
+fn source(frame: &Frame, origin: (i32, i32), size: (i32, i32)) -> Option<Source> {
+    let at = (frame.pointer.x - f64::from(origin.0), frame.pointer.y - f64::from(origin.1));
+    let inside = at.0 >= 0.0 && at.1 >= 0.0 && at.0 < f64::from(size.0) && at.1 < f64::from(size.1);
+    (frame.effect == Effect::Magnify && inside).then(|| {
+        let screen = (f64::from(size.0), f64::from(size.1));
+        let (x, y, side) = lens_place(at, screen, frame.settings.magnify_size, frame.settings.magnify_zoom).source;
+        (x.round() as i32 + origin.0, y.round() as i32 + origin.1, side.round() as u32)
+    })
+}
+
+/// One premultiplied pixel of the lens: the picture, stretched over the circle, inside a rim.
+fn lens_pixel((cx, cy, r): (f64, f64, f64), rim: f64, picture: &Picture, x: i32, y: i32) -> [u8; 4] {
+    let (dx, dy) = (f64::from(x) + 0.5 - cx, f64::from(y) + 0.5 - cy);
+    let distance = dx.hypot(dy);
+    let cover = (r - distance + 0.5).clamp(0.0, 1.0);
+    if cover == 0.0 {
+        return [0; 4];
+    }
+    let part = |c: f64| (c * cover).round() as u8;
+    if distance > r - rim {
+        return [part(RIM.into()), part(RIM.into()), part(RIM.into()), part(255.0)];
+    }
+    // Smoothed between the four nearest pixels, so that magnified text keeps its edges soft rather than blocky.
+    let (w, h) = (picture.width as usize, picture.height as usize);
+    let u = ((dx / r + 1.0) / 2.0 * w as f64 - 0.5).clamp(0.0, (w - 1) as f64);
+    let v = ((dy / r + 1.0) / 2.0 * h as f64 - 0.5).clamp(0.0, (h - 1) as f64);
+    let (left, top) = (u as usize, v as usize);
+    let (right, below) = ((left + 1).min(w - 1), (top + 1).min(h - 1));
+    let (fx, fy) = (u - left as f64, v - top as f64);
+    let at = |x: usize, y: usize, c: usize| f64::from(picture.bgra[(y * w + x) * 4 + c]);
+    let colour = |c| {
+        let upper = at(left, top, c) * (1.0 - fx) + at(right, top, c) * fx;
+        let lower = at(left, below, c) * (1.0 - fx) + at(right, below, c) * fx;
+        part(upper * (1.0 - fy) + lower * fy)
+    };
+    [colour(0), colour(1), colour(2), part(255.0)]
 }
 
 type Rect = (i32, i32, i32, i32);
@@ -91,6 +165,15 @@ fn shape(frame: &Frame, origin: (i32, i32), size: (i32, i32), scale: i32) -> Sha
             hole: circle(0.05 + 0.0045 * s.highlight_size),
         },
         Effect::Laser => Shape::Dot { at: circle(0.005 + 0.00045 * s.laser_size), rgb: hue_rgb(s.laser_hue) },
+        Effect::Magnify => {
+            let scale = f64::from(scale);
+            let screen = (f64::from(size.0), f64::from(size.1));
+            let circle = inside.then(|| {
+                let lens = lens_place((x, y), screen, s.magnify_size, s.magnify_zoom);
+                (lens.centre.0 * scale, lens.centre.1 * scale, lens.diameter * scale / 2.0)
+            });
+            Shape::Lens { circle, picture: 0, rim: RIM_WIDTH * scale }
+        }
     }
 }
 
@@ -109,6 +192,8 @@ fn pixel(shape: &Shape, x: i32, y: i32) -> [u8; 4] {
             [part(rgb[2]), part(rgb[1]), part(rgb[0]), part(255)]
         }
         Shape::Dot { at: None, .. } => [0; 4],
+        // Painted by `lens_pixel`, which has the picture.
+        Shape::Lens { .. } => [0; 4],
     }
 }
 
@@ -117,6 +202,7 @@ fn bounds(shape: &Shape) -> Option<Rect> {
     let (circle, reach) = match *shape {
         Shape::Dim { hole, .. } => (hole, 1.0),
         Shape::Dot { at, .. } => (at, 2.0),
+        Shape::Lens { circle, .. } => (circle, 1.0),
     };
     circle.map(|(x, y, r)| {
         let r = r * reach + 2.0;
@@ -129,6 +215,8 @@ fn changed(old: Option<&Shape>, new: &Shape, width: i32, height: i32) -> Option<
     let same_ground = match (old, new) {
         (Some(Shape::Dim { alpha: a, .. }), Shape::Dim { alpha: b, .. }) => a == b,
         (Some(Shape::Dot { rgb: a, .. }), Shape::Dot { rgb: b, .. }) => a == b,
+        // Around a lens there is always nothing.
+        (Some(Shape::Lens { .. }), Shape::Lens { .. }) => true,
         _ => false,
     };
     if !same_ground {
@@ -189,6 +277,8 @@ struct State {
     describer: zxdg_output_manager_v1::ZxdgOutputManagerV1,
     outputs: Vec<Output>,
     frame: Option<Frame>,
+    /// Started at the first use of the magnifier.
+    lens: Option<Lens>,
 }
 
 impl State {
@@ -200,10 +290,20 @@ impl State {
 
     /// Makes what is on the monitors match the latest line from the app.
     fn update(&mut self, queue: &QueueHandle<Self>) -> anyhow::Result<()> {
+        let watched = self
+            .frame
+            .and_then(|frame| self.outputs.iter().find_map(|o| source(&frame, o.origin, o.panel.as_ref()?.size?)));
+        if watched.is_some() && self.lens.is_none() {
+            self.lens = Some(Lens::start()?);
+        }
+        if let Some(lens) = &self.lens {
+            lens.look_at(watched);
+        }
         let Some(frame) = self.frame else {
             self.outputs.iter_mut().for_each(|o| o.panel = None);
             return Ok(());
         };
+        let (number, picture) = self.lens.as_ref().map_or((0, None), Lens::latest);
         for output in &mut self.outputs {
             let Some(panel) = &mut output.panel else {
                 output.panel = Some(cover(&self.compositor, &self.shell, output, queue));
@@ -213,11 +313,18 @@ impl State {
             if panel.waiting {
                 continue;
             }
-            let shape = shape(&frame, output.origin, size, panel.scale);
+            let mut shape = shape(&frame, output.origin, size, panel.scale);
+            if let Shape::Lens { circle, picture: shown, .. } = &mut shape {
+                *shown = number;
+                // No empty lens while the first picture is on its way.
+                if picture.is_none() {
+                    *circle = None;
+                }
+            }
             if panel.on_screen == Some(shape) {
                 continue;
             }
-            draw(&self.shm, panel, shape, output.name, queue)?;
+            draw(&self.shm, panel, shape, picture.as_deref(), output.name, queue)?;
         }
         Ok(())
     }
@@ -257,6 +364,7 @@ fn draw(
     shm: &wl_shm::WlShm,
     panel: &mut Panel,
     shape: Shape,
+    picture: Option<&Picture>,
     output: u32,
     queue: &QueueHandle<State>,
 ) -> anyhow::Result<()> {
@@ -282,7 +390,14 @@ fn draw(
         let mut row = Vec::with_capacity((right - left) as usize * 4);
         for y in top..bottom {
             row.clear();
-            (left..right).for_each(|x| row.extend_from_slice(&pixel(&shape, x, y)));
+            (left..right).for_each(|x| {
+                row.extend_from_slice(&match (shape, picture) {
+                    (Shape::Lens { circle: Some(circle), rim, .. }, Some(picture)) => {
+                        lens_pixel(circle, rim, picture, x, y)
+                    }
+                    _ => pixel(&shape, x, y),
+                });
+            });
             let offset = (i64::from(y) * i64::from(width) + i64::from(left)) * 4;
             buffer.memory.write_all_at(&row, offset as u64)?;
         }
@@ -322,6 +437,7 @@ pub fn run() -> anyhow::Result<()> {
         describer: globals.bind(&queue, 1..=3, ())?,
         outputs: Vec::new(),
         frame: None,
+        lens: None,
     };
     for global in globals.contents().clone_list() {
         if global.interface == wl_output::WlOutput::interface().name {
@@ -335,13 +451,19 @@ pub fn run() -> anyhow::Result<()> {
         state.update(&queue)?;
         unless_busy(events.flush())?;
         let Some(guard) = events.prepare_read() else { continue };
-        let (wayland, app) = {
-            let wayland_fd = guard.connection_fd();
-            let mut fds = [PollFd::new(wayland_fd, PollFlags::POLLIN), PollFd::new(input.as_fd(), PollFlags::POLLIN)];
+        let (wayland, app, lens) = {
+            let mut fds = vec![
+                PollFd::new(guard.connection_fd(), PollFlags::POLLIN),
+                PollFd::new(input.as_fd(), PollFlags::POLLIN),
+            ];
+            fds.extend(state.lens.as_ref().map(|l| PollFd::new(l.wake(), PollFlags::POLLIN)));
             poll(&mut fds, PollTimeout::NONE)?;
             let ready = |fd: &PollFd| fd.revents().is_some_and(|r| !r.is_empty());
-            (ready(&fds[0]), ready(&fds[1]))
+            (ready(&fds[0]), ready(&fds[1]), fds.get(2).is_some_and(ready))
         };
+        if let Some(watched) = state.lens.as_mut().filter(|_| lens) {
+            watched.woken();
+        }
         if wayland {
             unless_busy(guard.read().map(drop))?;
         }
@@ -502,13 +624,20 @@ mod tests {
     use super::*;
 
     fn frame(effect: Effect, x: f64, y: f64) -> Frame {
-        let settings = Settings { contrast: 80.0, highlight_size: 43.0, laser_size: 12.0, laser_hue: 0.0 };
+        let settings = Settings {
+            contrast: 80.0,
+            highlight_size: 43.0,
+            laser_size: 12.0,
+            laser_hue: 0.0,
+            magnify_size: 50.0,
+            magnify_zoom: 20.0,
+        };
         Frame { effect, settings, pointer: Point { x, y } }
     }
 
     #[test]
     fn a_line_from_the_app_is_read() {
-        let line = br#"{"effect":"laser","settings":{"effect":"laser","contrast":80,"highlightSize":43,"laserSize":12,"laserHue":240},"pointer":{"x":10.5,"y":3}}"#;
+        let line = br#"{"effect":"laser","settings":{"effect":"laser","contrast":80,"highlightSize":43,"laserSize":12,"laserHue":240,"magnifySize":50,"magnifyZoom":20},"pointer":{"x":10.5,"y":3}}"#;
         let frame: Option<Frame> = serde_json::from_slice(line).unwrap();
         assert_eq!(frame.unwrap().effect, Effect::Laser);
         assert!(serde_json::from_slice::<Option<Frame>>(b"null").unwrap().is_none());
@@ -540,6 +669,39 @@ mod tests {
         let dot = Shape::Dot { at: Some((50.0, 50.0, 5.0)), rgb: [255, 0, 0] };
         assert_eq!(pixel(&dot, 50, 50), [0, 0, 255, 255]);
         assert_eq!(pixel(&dot, 70, 50), [0, 0, 0, 0]);
+    }
+
+    fn magnify(x: f64, y: f64) -> Frame {
+        frame(Effect::Magnify, x, y)
+    }
+
+    // The app places its lens by the same rule on Windows, and its tests use these numbers too.
+    #[test]
+    fn the_lens_stands_beside_the_pointer_and_stays_on_the_monitor() {
+        let place = |x, y| lens_place((x, y), (1920.0, 1080.0), 50.0, 20.0);
+        let lens = place(500.0, 600.0);
+        assert_eq!((lens.diameter, lens.centre, lens.source), (270.0, (718.5, 381.5), (432.5, 532.5, 135.0)));
+        assert_eq!(place(1900.0, 600.0).centre, (1681.5, 381.5));
+        assert_eq!(place(500.0, 20.0).centre, (718.5, 238.5));
+    }
+
+    #[test]
+    fn the_lens_is_on_the_monitor_with_the_pointer_only() {
+        let at = magnify(2420.0, 600.0);
+        let Shape::Lens { circle, .. } = shape(&at, (1920, 0), (1920, 1080), 2) else { panic!() };
+        assert_eq!(circle, Some((1437.0, 763.0, 270.0)));
+        assert!(matches!(shape(&at, (0, 0), (1920, 1080), 1), Shape::Lens { circle: None, .. }));
+    }
+
+    #[test]
+    fn the_lens_shows_the_picture_inside_a_rim_and_nothing_outside() {
+        // Two pixels, blue then red, stretched over the lens.
+        let picture = Picture { width: 2, height: 1, bgra: vec![255, 0, 0, 255, 0, 0, 255, 255] };
+        let circle = (50.0, 50.0, 40.0);
+        assert_eq!(lens_pixel(circle, 2.0, &picture, 20, 50), [255, 0, 0, 255]);
+        assert_eq!(lens_pixel(circle, 2.0, &picture, 80, 50), [0, 0, 255, 255]);
+        assert_eq!(lens_pixel(circle, 2.0, &picture, 50, 11), [RIM, RIM, RIM, 255]);
+        assert_eq!(lens_pixel(circle, 2.0, &picture, 95, 50), [0, 0, 0, 0]);
     }
 
     #[test]

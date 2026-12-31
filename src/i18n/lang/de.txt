@@ -466,3 +466,5 @@
 537|Tastenkürzel festlegen
 538|Jederzeit erneut ansehen: Einstellungen → Tour anzeigen
 539|Beim Anmelden im Hintergrund starten
+540|Vergrößern
+541|Vergrößerung

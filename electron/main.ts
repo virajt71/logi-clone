@@ -4,7 +4,7 @@ import type { KdeReport } from './platform/linux/kde';
 import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
 import { readSpotlight, SPOTLIGHT_ACTION, SPOTLIGHT_CHANNELS } from '../shared/spotlight';
 import { Spotlight } from './spotlight/overlay';
-import { spotlightSupported } from './spotlight/support';
+import { magnifySupported, spotlightSupported } from './spotlight/support';
 import { WaylandSpotlight } from './spotlight/wayland';
 import os from 'node:os';
 import path from 'node:path';
@@ -165,6 +165,8 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, h
   helper.onSpotlight = (down) => (down ? spotlight.press() : spotlight.release());
   // The settings as a whole arrive only once they come to rest; the effect on screen follows each change.
   ipcMain.on(SPOTLIGHT_CHANNELS.supported, (e) => { e.returnValue = spotlightSupported(); });
+  ipcMain.on(SPOTLIGHT_CHANNELS.magnify, (e) => { e.returnValue = magnifySupported(); });
+  ipcMain.handle(SPOTLIGHT_CHANNELS.source, (e) => spotlight.sourceFor(e.sender));
   ipcMain.on(SPOTLIGHT_CHANNELS.change, (_e, settings: unknown) => spotlight.change(readSpotlight(settings)));
   let lastFocus: string[] = [];
   const onFocus = (ids: string[]) => {
@@ -552,10 +554,12 @@ if (!app.requestSingleInstanceLock()) {
     reloadFocus();
   };
   void app.whenReady().then(() => {
-    // The pages are the app's own and need no camera, location or the like: only putting text on the clipboard.
-    const allowed = (permission: string) => permission === 'clipboard-sanitized-write';
-    session.defaultSession.setPermissionRequestHandler((_contents, permission, answer) => answer(allowed(permission)));
-    session.defaultSession.setPermissionCheckHandler((_contents, permission) => allowed(permission));
+    // The pages are the app's own and need no camera, location or the like: only putting text on the clipboard,
+    // and, for the magnifier's overlay while it shows, reading the screen.
+    const allowed = (contents: Electron.WebContents | null, permission: string) =>
+      permission === 'clipboard-sanitized-write' || (permission === 'media' && spotlight.mayCapture(contents));
+    session.defaultSession.setPermissionRequestHandler((contents, permission, answer) => answer(allowed(contents, permission)));
+    session.defaultSession.setPermissionCheckHandler((contents, permission) => allowed(contents, permission));
     return start(helper, spotlight, health, onResume);
   }).catch((err) => {
     console.error('[app] failed to start:', err);

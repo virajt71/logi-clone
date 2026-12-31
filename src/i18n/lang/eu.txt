@@ -466,3 +466,5 @@
 537|Ezarri lasterbidea
 538|Ikusi berriro nahi duzunean: Ezarpenak → Erakutsi bisita
 539|Abiarazi atzeko planoan saioa hastean
+540|Lupa
+541|Handitzea
