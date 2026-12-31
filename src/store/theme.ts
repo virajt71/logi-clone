@@ -12,6 +12,7 @@ const preset = (name: string, bg: string, accent: string): Theme => ({ name, bg,
 
 /** The ready themes, by id. Graphite's own colours are the ones in tokens.css. */
 export const PRESETS: Record<string, Theme> = {
+  crimson: preset('Crimson', '#141516', '#ff0015'),
   graphite: preset('Graphite', '#141516', '#00e5cf'), black: preset('Black', '#000000', '#00e5cf'),
   midnight: preset('Midnight', '#0f1524', '#86aaff'), ocean: preset('Ocean', '#0a1d26', '#4fd2ee'),
   forest: preset('Forest', '#101c15', '#80dc7e'), plum: preset('Plum', '#1c1224', '#bda4ff'),

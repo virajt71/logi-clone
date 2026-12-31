@@ -10,7 +10,7 @@ import { DEFAULT_SLOTS, SLOT_COUNT } from '../../shared/catalog/ring';
 import type { KeyboardOption } from '../../shared/devices';
 import { readSpotlight, type SpotlightSettings } from '../../shared/spotlight';
 import { useAppSettings } from './appSettings';
-import { useAppearance, type HomeView } from './appearance';
+import { DEFAULT_LOOK, useAppearance, type HomeView } from './appearance';
 import { useCustomApps } from './apps';
 import { DEFAULTS as BACKLIGHT, DURATIONS, PATTERNS, useBacklight, type Backlight } from './backlight';
 import { gestureActions, INITIAL as NO_ASSIGNMENTS, keyboardKeys, mouseButtons, presetOf, type Assignment, type AssignmentState } from './buttons';
@@ -286,10 +286,10 @@ function readAppSettings(value: unknown): Backup['appSettings'] {
   return {
     language: text(v.language) ? v.language : 'system',
     layout: { id: text(layout.id) ? layout.id : 'us', shape: oneOf(layout.shape, ['auto', 'ansi', 'iso'] as const, 'auto') },
-    theme: text(v.theme) ? v.theme : 'graphite',
+    theme: text(v.theme) ? v.theme : DEFAULT_LOOK.theme,
     ownThemes,
     sharing: { on: flag(sharing.on, true), text: flag(sharing.text, true), images: flag(sharing.images, true), files: flag(sharing.files, true) },
-    homeView: oneOf(v.homeView, ['cards', 'grid', 'list'] as const, 'cards'),
+    homeView: oneOf(v.homeView, ['cards', 'grid', 'list'] as const, DEFAULT_LOOK.view),
     switches: Object.fromEntries(Object.keys(useAppSettings.getState()).flatMap((k) => (typeof switches[k] === 'boolean' ? [[k, switches[k] as boolean]] : []))),
     applications: (Array.isArray(v.applications) ? v.applications.slice(0, 200) : []).flatMap((entry) => {
       const a = object(entry);
@@ -341,7 +341,7 @@ function fromVersion1(stores: Loose): Backup {
   const has = (...names: string[]) => names.some((n) => old.has(n));
   const of = <T>(name: string, initial: T): T => ({ ...initial, ...old.get(name) });
   const device = of('device-settings', DEVICE);
-  const look = of('appearance', { theme: 'graphite', mine: [] as Theme[], view: 'cards' as HomeView });
+  const look = of('appearance', DEFAULT_LOOK);
   const backup: Backup = {
     ...(has('buttons', 'point-scroll') ? { mouse: { buttons: of('buttons', NO_ASSIGNMENTS), pointer: of('point-scroll', NO_POINTER), swapButtons: device.swapButtons } } : {}),
     ...(has('keys', 'backlight') ? { keyboard: { keys: of('keys', NO_ASSIGNMENTS), backlight: of('backlight', BACKLIGHT), disabledKeys: device.disabledKeys, options: {} } } : {}),

@@ -23,8 +23,11 @@ export interface Appearance extends Saved {
 
 export const mineId = (name: string) => `mine:${name}`;
 
+/** What a new install looks like. */
+export const DEFAULT_LOOK: Saved = { theme: 'crimson', mine: [], view: 'grid' };
+
 export function themeOf({ theme, mine }: Saved): Theme {
-  return PRESETS[theme] ?? mine.find((t) => mineId(t.name) === theme) ?? PRESETS.graphite!;
+  return PRESETS[theme] ?? mine.find((t) => mineId(t.name) === theme) ?? PRESETS[DEFAULT_LOOK.theme]!;
 }
 
 /** The earlier form kept the accent apart from the theme; one that was changed becomes a theme of one's own. */
@@ -39,7 +42,7 @@ export function migrate(old: unknown): Saved {
 }
 
 export const useAppearance = create<Appearance>()(
-  persist((): Appearance => ({ theme: 'graphite', mine: [], view: 'cards', draft: null }), {
+  persist((): Appearance => ({ ...DEFAULT_LOOK, draft: null }), {
     name: 'appearance', storage: localSettings<Saved>(), version: 1, migrate,
     partialize: ({ theme, mine, view }): Saved => ({ theme, mine, view })
   }));
@@ -50,7 +53,7 @@ export function saveTheme(made: Theme): void {
 }
 
 export function deleteTheme(name: string): void {
-  useAppearance.setState((s) => ({ mine: s.mine.filter((t) => t.name !== name), theme: s.theme === mineId(name) ? 'graphite' : s.theme }));
+  useAppearance.setState((s) => ({ mine: s.mine.filter((t) => t.name !== name), theme: s.theme === mineId(name) ? DEFAULT_LOOK.theme : s.theme }));
 }
 
 /** Puts the theme on the page. The Actions Ring floats over the desktop, so it stays dark and takes only the accent. */
