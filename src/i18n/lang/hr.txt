@@ -425,3 +425,43 @@
 492|Držite gumb za prikaz.
 493|Nije dostupno na ovom sustavu
 494|Zatvorite drugi softver za miša, zatim ponovno priključite prijamnik.
+495|Dobro došli u Tactile
+497|Vaši uređaji
+498|Otvorite uređaj da promijenite što radi. Ispod naziva vidite je li povezan i stanje baterije.
+499|Više odavde
+500|Gumbi gore otvaraju Prsten radnji, dodaju uređaj i mijenjaju postavke aplikacije Tactile.
+501|Gumbi miša
+502|Kliknite oznaku da odaberete što gumb radi: radnju, tipkovni prečac ili Prsten radnji.
+503|Postavke po aplikaciji
+504|Pritisnite Dodaj da aplikaciji date vlastite postavke. Vrijede dok je ta aplikacija u prvom planu.
+505|Pokazivač i pomicanje
+506|Postavite brzinu pokazivača, pomicanje glavnog kotačića i funkciju kotačića za palac.
+507|Uparite do tri računala na istoj mreži i rasporedite njihove zaslone. Pokazivač i tipkovnica prelaze među njima.
+508|Tipke tipkovnice
+509|Kliknite istaknutu tipku da odaberete što radi. I aplikacije ovdje mogu imati vlastite tipke.
+510|Kad je tipkovnica povezana, odaberite svjetlosni efekt, svjetlinu i kada se svjetlo gasi.
+511|Pogledajte kojem računalu pripada svaki od tri kanala tipkovnice i koji se koristi.
+512|Kliknite mjesto da napunite prsten radnjama. Otvorite ga gumbom, tipkom ili prečacem postavljenim pod zupčanikom.
+516|Prikaži obilazak
+517|Obilazak
+518|Nastavi
+519|Neka Logitech miš i tipkovnica rade po vašem.
+520|Sve je spremno
+521|Odaberite što ćete prvo postaviti ili samo krenite.
+522|Pregled
+523|{chapter} · {n}/{total}
+524|Napredak obilaska
+525|Preskoči obilazak
+526|← → pomak · Esc preskoči
+527|Pokreni obilazak
+528|Ne sada
+529|Oko 1 minute
+530|Gumbi, pomicanje i profili aplikacija
+531|Tipke, pozadinsko svjetlo i Easy-Switch
+532|Flow i Prsten radnji
+533|Do tri računala, jedan prsten prečaca
+534|Dajte gumbu novi zadatak
+535|Upari računalo
+536|Prelazite među zaslonima
+537|Postavite prečac
+538|Pogledajte ponovno bilo kada: Postavke → Prikaži obilazak

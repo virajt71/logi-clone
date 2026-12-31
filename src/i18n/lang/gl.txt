@@ -425,3 +425,43 @@
 492|Manteña premido o botón para mostralo.
 493|Non dispoñible neste sistema
 494|Peche outro software do rato e volva conectar o receptor.
+495|Dámosche a benvida a Tactile
+497|Os teus dispositivos
+498|Abre un dispositivo para cambiar o que fai. Baixo o nome ves se está conectado e a batería.
+499|Máis desde aquí
+500|Os botóns de arriba abren o Actions Ring, engaden un dispositivo e cambian a configuración de Tactile.
+501|Botóns do rato
+502|Preme nunha etiqueta para escoller o que fai o botón: unha acción, un atallo de teclado ou o Actions Ring.
+503|Configuración por aplicación
+504|Preme Engadir para darlle a unha aplicación a súa propia configuración. Aplícase mentres está en primeiro plano.
+505|Punteiro e desprazamento
+506|Axusta a velocidade do punteiro, o desprazamento da roda principal e a función da roda lateral.
+507|Empareella ata tres ordenadores da mesma rede e ordena as pantallas. O punteiro e o teclado pasan dun a outro.
+508|Teclas do teclado
+509|Preme nunha tecla destacada para escoller o que fai. As aplicacións tamén poden ter teclas propias.
+510|Co teclado conectado, escolle o efecto de luz, o brillo e cando se apaga a luz.
+511|Mira a que ordenador pertence cada unha das tres canles do teclado e cal está en uso.
+512|Preme nun oco para encher o anel de accións. Ábreo cun botón, unha tecla ou o atallo da engrenaxe.
+516|Ver o percorrido
+517|Percorrido
+518|Continuar
+519|Fai que o rato e o teclado Logitech funcionen á túa maneira.
+520|Todo listo
+521|Escolle que configurar primeiro ou comeza sen máis.
+522|Resumo
+523|{chapter} · {n}/{total}
+524|Progreso do percorrido
+525|Omitir o percorrido
+526|← → mover · Esc omitir
+527|Facer o percorrido
+528|Agora non
+529|Arredor de 1 minuto
+530|Botóns, desprazamento e perfís por aplicación
+531|Teclas, retroiluminación e Easy-Switch
+532|Flow e Actions Ring
+533|Ata tres ordenadores, un anel de atallos
+534|Dálle outra función a un botón
+535|Emparellar un ordenador
+536|Móvete entre pantallas
+537|Define o seu atallo
+538|Repíteo cando queiras: Configuración → Ver o percorrido

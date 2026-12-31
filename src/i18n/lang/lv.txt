@@ -425,3 +425,43 @@
 492|Turiet pogu, lai parādītu.
 493|Šajā sistēmā nav pieejams
 494|Aizveriet citu peles programmatūru un pievienojiet uztvērēju vēlreiz.
+495|Laipni lūdzam Tactile
+497|Jūsu ierīces
+498|Atveriet ierīci, lai mainītu, ko tā dara. Zem nosaukuma redzams, vai tā ir savienota, un akumulators.
+499|Vairāk no šejienes
+500|Pogas augšā atver Darbību gredzenu, pievieno ierīci un maina Tactile iestatījumus.
+501|Peles pogas
+502|Noklikšķiniet uz uzraksta, lai izvēlētos, ko poga dara: darbību, īsinājumtaustiņu vai Darbību gredzenu.
+503|Iestatījumi katrai lietotnei
+504|Nospiediet Pievienot, lai lietotnei būtu savi iestatījumi. Tie darbojas, kamēr lietotne ir priekšplānā.
+505|Rādītājs un ritināšana
+506|Iestatiet rādītāja ātrumu, galvenā ritentiņa ritināšanu un īkšķa ritentiņa funkciju.
+507|Savienojiet pārī līdz trim datoriem vienā tīklā un izkārtojiet to ekrānus. Rādītājs un tastatūra pārvietojas starp tiem.
+508|Tastatūras taustiņi
+509|Noklikšķiniet uz izcelta taustiņa, lai izvēlētos, ko tas dara. Arī lietotnēm var būt savi taustiņi.
+510|Kad tastatūra ir savienota, izvēlieties gaismas efektu, spilgtumu un kad gaisma izslēdzas.
+511|Skatiet, kuram datoram pieder katrs no trim tastatūras kanāliem un kurš tiek lietots.
+512|Noklikšķiniet uz vietas, lai piepildītu gredzenu ar darbībām. Atveriet to ar pogu, taustiņu vai īsinājumtaustiņu zem zobrata.
+516|Rādīt apskati
+517|Apskate
+518|Turpināt
+519|Lieciet Logitech pelei un tastatūrai darboties pēc jūsu gribas.
+520|Viss gatavs
+521|Izvēlieties, ko iestatīt vispirms, vai vienkārši sāciet.
+522|Pārskats
+523|{chapter} · {n}/{total}
+524|Apskates norise
+525|Izlaist apskati
+526|← → pārvietoties · Esc iziet
+527|Sākt apskati
+528|Ne tagad
+529|Apmēram 1 minūte
+530|Pogas, ritināšana un lietotņu profili
+531|Taustiņi, apgaismojums un Easy-Switch
+532|Flow un Darbību gredzens
+533|Līdz trim datoriem, viens saīšņu gredzens
+534|Dodiet pogai jaunu uzdevumu
+535|Savienot datoru
+536|Pārejiet starp ekrāniem
+537|Iestatiet īsinājumtaustiņu
+538|Skatiet vēlreiz jebkurā laikā: Iestatījumi → Rādīt apskati

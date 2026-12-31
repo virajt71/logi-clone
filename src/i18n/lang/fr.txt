@@ -425,3 +425,43 @@
 492|Maintenez le bouton pour l'afficher.
 493|Non disponible sur ce système
 494|Fermez les autres logiciels de souris, puis rebranchez le récepteur.
+495|Bienvenue dans Tactile
+497|Vos appareils
+498|Ouvrez un appareil pour changer ce qu’il fait. Sous son nom, vous voyez s’il est connecté et l’état de sa batterie.
+499|D’autres options
+500|Les boutons en haut ouvrent l’Actions Ring, ajoutent un appareil et modifient les réglages de Tactile.
+501|Boutons de la souris
+502|Cliquez sur une étiquette pour choisir ce que fait le bouton : une action, un raccourci clavier ou l’Actions Ring.
+503|Réglages par application
+504|Appuyez sur Ajouter pour donner à une application ses propres réglages. Ils s’appliquent tant qu’elle est au premier plan.
+505|Pointeur et défilement
+506|Réglez la vitesse du pointeur, le défilement de la molette principale et le rôle de la molette latérale.
+507|Associez jusqu’à trois ordinateurs du même réseau, puis disposez leurs écrans. Le pointeur et le clavier passent de l’un à l’autre.
+508|Touches du clavier
+509|Cliquez sur une touche mise en évidence pour choisir son rôle. Les applications peuvent aussi avoir leurs propres touches.
+510|Clavier connecté, choisissez l’effet lumineux, la luminosité et le moment où l’éclairage s’éteint.
+511|Voyez à quel ordinateur appartient chacun des trois canaux du clavier et lequel est utilisé.
+512|Cliquez sur un emplacement pour remplir l’anneau d’actions. Ouvrez-le avec un bouton, une touche ou le raccourci défini sous la roue dentée.
+516|Voir la visite
+517|Visite guidée
+518|Continuer
+519|Faites travailler votre souris et votre clavier Logitech à votre façon.
+520|Tout est prêt
+521|Choisissez quoi configurer en premier, ou commencez simplement.
+522|Aperçu
+523|{chapter} · {n}/{total}
+524|Progression de la visite
+525|Ignorer la visite
+526|← → naviguer · Échap quitter
+527|Commencer la visite
+528|Plus tard
+529|Environ 1 minute
+530|Boutons, défilement et profils par application
+531|Touches, rétroéclairage et Easy-Switch
+532|Flow et Actions Ring
+533|Trois ordinateurs au plus, un anneau de raccourcis
+534|Donnez un nouveau rôle à un bouton
+535|Associer un ordinateur
+536|Passez d’un écran à l’autre
+537|Définir son raccourci
+538|À revoir à tout moment: Réglages → Voir la visite

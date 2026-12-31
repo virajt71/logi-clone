@@ -425,3 +425,43 @@
 492|Haltu hnappinum niðri til að sýna.
 493|Ekki í boði á þessu kerfi
 494|Lokaðu öðrum músarhugbúnaði og stingdu móttakaranum aftur í samband.
+495|Velkomin í Tactile
+497|Tækin þín
+498|Opnaðu tæki til að breyta því sem það gerir. Undir nafninu sérðu hvort það er tengt og rafhlöðuna.
+499|Meira héðan
+500|Hnapparnir efst opna Aðgerðahringinn, bæta við tæki og breyta stillingum Tactile.
+501|Músarhnappar
+502|Smelltu á merkimiða til að velja hvað hnappurinn gerir: aðgerð, flýtilykil eða Aðgerðahringinn.
+503|Stillingar fyrir hvert forrit
+504|Ýttu á Bæta við til að gefa forriti eigin stillingar. Þær gilda meðan forritið er fremst.
+505|Bendill og skrun
+506|Stilltu hraða bendilsins, skrun aðalhjólsins og hlutverk þumalhjólsins.
+507|Paraðu allt að þrjár tölvur á sama neti og raðaðu skjánum. Bendillinn og lyklaborðið fara á milli þeirra.
+508|Lyklar lyklaborðsins
+509|Smelltu á auðkenndan lykil til að velja hvað hann gerir. Forrit geta líka haft eigin lykla.
+510|Þegar lyklaborðið er tengt velurðu ljósáhrif, birtustig og hvenær ljósið slokknar.
+511|Sjáðu hvaða tölvu hver af þremur rásum lyklaborðsins tilheyrir og hver er í notkun.
+512|Smelltu á reit til að fylla hringinn af aðgerðum. Opnaðu hann með hnappi, lykli eða flýtilyklinum undir tannhjólinu.
+516|Sýna kynninguna
+517|Kynning
+518|Halda áfram
+519|Láttu Logitech-músina og lyklaborðið virka eftir þínu höfði.
+520|Allt tilbúið
+521|Veldu hvað þú vilt stilla fyrst eða byrjaðu bara.
+522|Yfirlit
+523|{chapter} · {n}/{total}
+524|Framvinda kynningar
+525|Sleppa kynningunni
+526|← → færa · Esc sleppa
+527|Skoða kynninguna
+528|Ekki núna
+529|Um 1 mínúta
+530|Hnappar, skrun og snið fyrir forrit
+531|Lyklar, baklýsing og Easy-Switch
+532|Flow og Aðgerðahringur
+533|Allt að þrjár tölvur, einn flýtihringur
+534|Gefðu hnappi nýtt hlutverk
+535|Para tölvu
+536|Farðu á milli skjáa
+537|Veldu flýtilykilinn
+538|Skoðaðu aftur hvenær sem er: Stillingar → Sýna kynninguna

@@ -425,3 +425,43 @@
 492|Držite gumb za prikaz.
 493|V tem sistemu ni na voljo
 494|Zaprite drugo programsko opremo za miško in znova priključite sprejemnik.
+495|Dobrodošli v Tactile
+497|Vaše naprave
+498|Odprite napravo in spremenite, kaj počne. Pod imenom vidite, ali je povezana, in stanje baterije.
+499|Več od tukaj
+500|Gumbi zgoraj odprejo Obroč dejanj, dodajo napravo in spremenijo nastavitve Tactile.
+501|Gumbi miške
+502|Kliknite oznako in izberite, kaj gumb naredi: dejanje, bližnjico na tipkovnici ali Obroč dejanj.
+503|Nastavitve za posamezne programe
+504|Pritisnite Dodaj, da program dobi svoje nastavitve. Veljajo, dokler je program v ospredju.
+505|Kazalec in drsenje
+506|Nastavite hitrost kazalca, drsenje glavnega kolesca in funkcijo palčnega kolesca.
+507|Seznanite do tri računalnike v istem omrežju in razporedite njihove zaslone. Kazalec in tipkovnica prehajata med njimi.
+508|Tipke tipkovnice
+509|Kliknite označeno tipko in izberite, kaj počne. Tudi programi imajo lahko svoje tipke.
+510|Ko je tipkovnica povezana, izberite svetlobni učinek, svetlost in kdaj se luč ugasne.
+511|Poglejte, kateremu računalniku pripada vsak od treh kanalov tipkovnice in kateri je v uporabi.
+512|Kliknite mesto in napolnite obroč z dejanji. Odprete ga z gumbom, tipko ali bližnjico pod zobnikom.
+516|Pokaži ogled
+517|Ogled
+518|Nadaljuj
+519|Miška in tipkovnica Logitech naj delujeta po vaše.
+520|Vse je pripravljeno
+521|Izberite, kaj boste nastavili najprej, ali preprosto začnite.
+522|Pregled
+523|{chapter} · {n}/{total}
+524|Napredek ogleda
+525|Preskoči ogled
+526|← → premik · Esc preskoči
+527|Začni ogled
+528|Zdaj ne
+529|Približno 1 minuta
+530|Gumbi, drsenje in profili programov
+531|Tipke, osvetlitev in Easy-Switch
+532|Flow in Obroč dejanj
+533|Do trije računalniki, en obroč bližnjic
+534|Dajte gumbu novo nalogo
+535|Seznani računalnik
+536|Premikajte se med zasloni
+537|Nastavite bližnjico
+538|Ponovni ogled kadar koli: Nastavitve → Pokaži ogled

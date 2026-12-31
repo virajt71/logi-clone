@@ -425,3 +425,43 @@
 492|Hold knappen nede for at vise den.
 493|Ikke tilgængelig på dette system
 494|Luk anden musesoftware, og sæt modtageren i igen.
+495|Velkommen til Tactile
+497|Dine enheder
+498|Åbn en enhed for at ændre, hvad den gør. Under navnet ser du, om den er tilsluttet, og batteriet.
+499|Mere herfra
+500|Knapperne heroppe åbner Actions Ring, tilføjer en enhed og ændrer indstillingerne for Tactile.
+501|Museknapper
+502|Klik på en etiket for at vælge, hvad knappen gør: en handling, en genvej eller Actions Ring.
+503|Indstillinger pr. program
+504|Tryk på Tilføj for at give et program egne indstillinger. De gælder, mens programmet er forrest.
+505|Markør og rulning
+506|Indstil markørens hastighed, rulningen på hovedhjulet og hvad tommelfingerhjulet gør.
+507|Par op til tre computere på samme netværk, og placer deres skærme. Markøren og tastaturet flytter mellem dem.
+508|Tastaturets taster
+509|Klik på en fremhævet tast for at vælge, hvad den gør. Programmer kan også have egne taster.
+510|Med tastaturet tilsluttet vælger du lyseffekt, lysstyrke og hvornår lyset slukkes.
+511|Se, hvilken computer hver af tastaturets tre kanaler hører til, og hvilken der er i brug.
+512|Klik på et felt for at fylde ringen med handlinger. Åbn den med en knap, en tast eller genvejen under tandhjulet.
+516|Vis rundvisningen
+517|Rundvisning
+518|Fortsæt
+519|Få din Logitech-mus og dit tastatur til at arbejde på din måde.
+520|Du er klar
+521|Vælg, hvad du vil indstille først, eller gå bare i gang.
+522|Oversigt
+523|{chapter} · {n}/{total}
+524|Rundvisningens forløb
+525|Spring rundvisningen over
+526|← → flyt · Esc spring over
+527|Tag rundvisningen
+528|Ikke nu
+529|Cirka 1 minut
+530|Knapper, rulning og profiler pr. program
+531|Taster, baggrundslys og Easy-Switch
+532|Flow og Actions Ring
+533|Op til tre computere, én genvejsring
+534|Giv en knap en ny opgave
+535|Par en computer
+536|Flyt mellem skærme
+537|Vælg dens genvej
+538|Se den igen når som helst: Indstillinger → Vis rundvisningen

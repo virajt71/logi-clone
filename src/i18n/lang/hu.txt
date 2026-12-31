@@ -425,3 +425,43 @@
 492|A megjelenítéshez tartsa lenyomva a gombot.
 493|Ezen a rendszeren nem érhető el
 494|Zárja be a többi egérszoftvert, majd csatlakoztassa újra a vevőt.
+495|Üdvözli a Tactile
+497|Az Ön eszközei
+498|Nyisson meg egy eszközt a működése módosításához. A neve alatt látja, hogy csatlakozik-e, és az akkumulátort.
+499|További lehetőségek
+500|A fenti gombok megnyitják az Actions Ringet, eszközt adnak hozzá és módosítják a Tactile beállításait.
+501|Egérgombok
+502|Kattintson egy címkére, és válassza ki a gomb szerepét: művelet, billentyűparancs vagy Actions Ring.
+503|Alkalmazásonkénti beállítások
+504|A Hozzáadás gombbal egy alkalmazás saját beállításokat kap. Addig érvényesek, amíg az alkalmazás elöl van.
+505|Mutató és görgetés
+506|Állítsa be a mutató sebességét, a fő görgő görgetését és a hüvelykgörgő szerepét.
+507|Párosítson akár három számítógépet ugyanazon a hálózaton, majd rendezze el a képernyőiket. A mutató és a billentyűzet átlép közöttük.
+508|Billentyűzet billentyűi
+509|Kattintson egy kiemelt billentyűre a szerepe kiválasztásához. Az alkalmazásoknak itt is lehetnek saját billentyűik.
+510|Csatlakoztatott billentyűzettel válasszon fényhatást, fényerőt, és hogy mikor aludjon ki a fény.
+511|Nézze meg, melyik számítógéphez tartozik a billentyűzet három csatornája, és melyik van használatban.
+512|Kattintson egy helyre, hogy műveletekkel töltse fel a gyűrűt. Gombbal, billentyűvel vagy a fogaskerék alatti billentyűparanccsal nyitható.
+516|Bemutató megjelenítése
+517|Bemutató
+518|Folytatás
+519|Működjön Logitech egere és billentyűzete úgy, ahogy Ön szeretné.
+520|Minden készen áll
+521|Válassza ki, mit állít be először, vagy egyszerűen kezdje el.
+522|Áttekintés
+523|{chapter} · {n}/{total}
+524|A bemutató állása
+525|Bemutató kihagyása
+526|← → léptetés · Esc kilépés
+527|Bemutató indítása
+528|Most nem
+529|Körülbelül 1 perc
+530|Gombok, görgetés és alkalmazásprofilok
+531|Billentyűk, háttérvilágítás és Easy-Switch
+532|Flow és Actions Ring
+533|Akár három számítógép, egy parancsgyűrű
+534|Adjon új feladatot egy gombnak
+535|Számítógép párosítása
+536|Váltson a képernyők között
+537|Állítsa be a billentyűparancsát
+538|Bármikor megnézheti újra: Beállítások → Bemutató megjelenítése

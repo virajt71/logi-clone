@@ -425,3 +425,43 @@
 492|Mantén pulsado el botón para mostrarlo.
 493|No disponible en este sistema
 494|Cierra otros programas del ratón y vuelve a conectar el receptor.
+495|Te damos la bienvenida a Tactile
+497|Tus dispositivos
+498|Abre un dispositivo para cambiar lo que hace. Bajo su nombre ves si está conectado y su batería.
+499|Más desde aquí
+500|Los botones de arriba abren el Actions Ring, añaden un dispositivo y cambian los ajustes de Tactile.
+501|Botones del ratón
+502|Haz clic en una etiqueta para elegir qué hace el botón: una acción, un atajo de teclado o el Actions Ring.
+503|Ajustes por aplicación
+504|Pulsa Añadir para dar a una aplicación sus propios ajustes. Se aplican mientras esa aplicación está en primer plano.
+505|Puntero y desplazamiento
+506|Ajusta la velocidad del puntero, el desplazamiento de la rueda principal y la función de la rueda lateral.
+507|Vincula hasta tres equipos de la misma red y ordena sus pantallas. El puntero y el teclado se mueven entre ellos.
+508|Teclas del teclado
+509|Haz clic en una tecla resaltada para elegir qué hace. Las aplicaciones también pueden tener sus propias teclas.
+510|Con el teclado conectado, elige el efecto de luz, el brillo y cuándo se apaga la luz.
+511|Consulta a qué equipo pertenece cada uno de los tres canales del teclado y cuál está en uso.
+512|Haz clic en un hueco para llenar el anillo de acciones. Ábrelo con un botón, una tecla o el atajo definido en el engranaje.
+516|Ver el recorrido
+517|Recorrido
+518|Continuar
+519|Haz que tu ratón y teclado Logitech funcionen a tu manera.
+520|Todo listo
+521|Elige qué configurar primero o empieza a usar Tactile.
+522|Resumen
+523|{chapter} · {n}/{total}
+524|Progreso del recorrido
+525|Omitir el recorrido
+526|← → mover · Esc omitir
+527|Hacer el recorrido
+528|Ahora no
+529|Alrededor de 1 minuto
+530|Botones, desplazamiento y perfiles por aplicación
+531|Teclas, retroiluminación y Easy-Switch
+532|Flow y Actions Ring
+533|Hasta tres equipos y un anillo de atajos
+534|Da otra función a un botón
+535|Vincular un equipo
+536|Muévete entre pantallas
+537|Define su atajo
+538|Repítelo cuando quieras: Configuración → Ver el recorrido

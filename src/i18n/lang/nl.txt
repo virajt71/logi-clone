@@ -425,3 +425,43 @@
 492|Houd de knop ingedrukt om het te tonen.
 493|Niet beschikbaar op dit systeem
 494|Sluit andere muissoftware en sluit de ontvanger opnieuw aan.
+495|Welkom bij Tactile
+497|Je apparaten
+498|Open een apparaat om te wijzigen wat het doet. Onder de naam zie je of het verbonden is, en de batterij.
+499|Meer vanaf hier
+500|De knoppen bovenaan openen de Actions Ring, voegen een apparaat toe en wijzigen de instellingen van Tactile.
+501|Muisknoppen
+502|Klik op een label om te kiezen wat de knop doet: een actie, een sneltoets of de Actions Ring.
+503|Instellingen per toepassing
+504|Druk op Toevoegen om een toepassing eigen instellingen te geven. Ze gelden zolang die toepassing vooraan staat.
+505|Aanwijzen en scrollen
+506|Stel de aanwijzersnelheid, het scrollen van het hoofdwiel en de functie van het duimwiel in.
+507|Koppel tot drie computers in hetzelfde netwerk en rangschik hun schermen. Aanwijzer en toetsenbord gaan van de een naar de ander.
+508|Toetsen van het toetsenbord
+509|Klik op een gemarkeerde toets om te kiezen wat die doet. Ook toepassingen kunnen eigen toetsen hebben.
+510|Kies met verbonden toetsenbord het lichteffect, de helderheid en wanneer het licht uitgaat.
+511|Zie bij welke computer elk van de drie kanalen van het toetsenbord hoort en welk in gebruik is.
+512|Klik op een vak om de ring met acties te vullen. Open hem met een knop, een toets of de sneltoets onder het tandwiel.
+516|Rondleiding tonen
+517|Rondleiding
+518|Doorgaan
+519|Laat je Logitech-muis en -toetsenbord werken zoals jij wilt.
+520|Klaar voor gebruik
+521|Kies wat je eerst instelt, of ga gewoon aan de slag.
+522|Overzicht
+523|{chapter} · {n}/{total}
+524|Voortgang van de rondleiding
+525|Rondleiding overslaan
+526|← → bladeren · Esc overslaan
+527|Rondleiding starten
+528|Nu niet
+529|Ongeveer 1 minuut
+530|Knoppen, scrollen en profielen per app
+531|Toetsen, verlichting en Easy-Switch
+532|Flow en Actions Ring
+533|Tot drie computers, één sneltoetsring
+534|Geef een knop een nieuwe taak
+535|Een computer koppelen
+536|Wissel tussen schermen
+537|Stel de sneltoets in
+538|Altijd opnieuw te bekijken: Instellingen → Rondleiding tonen

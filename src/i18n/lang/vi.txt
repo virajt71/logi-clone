@@ -425,3 +425,43 @@
 492|Giữ nút để hiển thị.
 493|Không khả dụng trên hệ thống này
 494|Đóng phần mềm chuột khác, rồi cắm lại bộ thu.
+495|Chào mừng bạn đến với Tactile
+497|Thiết bị của bạn
+498|Mở một thiết bị để thay đổi chức năng của nó. Dưới tên là trạng thái kết nối và pin.
+499|Thêm từ đây
+500|Các nút phía trên mở Actions Ring, thêm thiết bị và đổi cài đặt của Tactile.
+501|Nút chuột
+502|Nhấp vào nhãn để chọn chức năng của nút: một hành động, phím tắt hoặc Actions Ring.
+503|Cài đặt cho từng ứng dụng
+504|Nhấn Thêm để một ứng dụng có cài đặt riêng. Chúng có hiệu lực khi ứng dụng đó ở phía trước.
+505|Con trỏ và cuộn
+506|Đặt tốc độ con trỏ, cách cuộn của con lăn chính và chức năng của con lăn ngón cái.
+507|Ghép đôi tối đa ba máy tính trong cùng mạng rồi sắp xếp màn hình. Con trỏ và bàn phím di chuyển giữa chúng.
+508|Phím trên bàn phím
+509|Nhấp vào phím được tô sáng để chọn chức năng. Ứng dụng cũng có thể có phím riêng.
+510|Khi bàn phím đã kết nối, chọn hiệu ứng đèn, độ sáng và thời điểm tắt đèn.
+511|Xem mỗi kênh trong ba kênh của bàn phím thuộc máy tính nào và kênh nào đang dùng.
+512|Nhấp vào một ô để thêm hành động vào vòng. Mở vòng bằng nút, phím hoặc phím tắt dưới biểu tượng bánh răng.
+516|Xem chuyến tham quan
+517|Tham quan
+518|Tiếp tục
+519|Để chuột và bàn phím Logitech hoạt động theo ý bạn.
+520|Bạn đã sẵn sàng
+521|Chọn thứ cần thiết lập trước, hoặc bắt đầu dùng ngay.
+522|Tổng quan
+523|{chapter} · {n}/{total}
+524|Tiến độ tham quan
+525|Bỏ qua tham quan
+526|← → chuyển · Esc thoát
+527|Bắt đầu tham quan
+528|Để sau
+529|Khoảng 1 phút
+530|Nút, cuộn và hồ sơ theo ứng dụng
+531|Phím, đèn nền và Easy-Switch
+532|Flow và Actions Ring
+533|Tối đa ba máy tính, một vòng phím tắt
+534|Giao việc mới cho một nút
+535|Ghép đôi máy tính
+536|Di chuyển giữa các màn hình
+537|Đặt phím tắt cho vòng
+538|Xem lại bất cứ lúc nào: Cài đặt → Xem chuyến tham quan

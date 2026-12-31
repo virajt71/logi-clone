@@ -425,3 +425,43 @@
 492|Podržaním tlačidla sa efekt zobrazí.
 493|V tomto systéme nie je dostupné
 494|Zatvorte iný softvér pre myš a znova pripojte prijímač.
+495|Vitajte v Tactile
+497|Vaše zariadenia
+498|Otvorte zariadenie a zmeňte, čo robí. Pod názvom vidíte, či je pripojené, a stav batérie.
+499|Ďalšie odtiaľto
+500|Tlačidlá hore otvárajú Actions Ring, pridávajú zariadenie a menia nastavenia Tactile.
+501|Tlačidlá myši
+502|Kliknite na popis a zvoľte, čo tlačidlo robí: akciu, klávesovú skratku alebo Actions Ring.
+503|Nastavenia pre aplikácie
+504|Stlačením Pridať dáte aplikácii vlastné nastavenia. Platia, kým je aplikácia v popredí.
+505|Ukazovateľ a posúvanie
+506|Nastavte rýchlosť ukazovateľa, posúvanie hlavného kolieska a funkciu palcového kolieska.
+507|Spárujte až tri počítače v rovnakej sieti a usporiadajte ich obrazovky. Ukazovateľ aj klávesnica medzi nimi prechádzajú.
+508|Klávesy klávesnice
+509|Kliknite na zvýraznený kláves a zvoľte, čo robí. Aj aplikácie tu môžu mať vlastné klávesy.
+510|S pripojenou klávesnicou zvoľte svetelný efekt, jas a kedy sa má svetlo vypnúť.
+511|Pozrite, ktorému počítaču patrí každý z troch kanálov klávesnice a ktorý sa používa.
+512|Kliknite na pozíciu a naplňte kruh akciami. Otvorte ho tlačidlom, klávesom alebo skratkou nastavenou pod ozubeným kolesom.
+516|Zobraziť prehliadku
+517|Prehliadka
+518|Pokračovať
+519|Prispôsobte si myš a klávesnicu Logitech.
+520|Všetko je pripravené
+521|Vyberte, čo nastaviť najprv, alebo rovno začnite.
+522|Prehľad
+523|{chapter} · {n}/{total}
+524|Priebeh prehliadky
+525|Preskočiť prehliadku
+526|← → posun · Esc preskočiť
+527|Spustiť prehliadku
+528|Teraz nie
+529|Asi 1 minúta
+530|Tlačidlá, posúvanie a profily aplikácií
+531|Klávesy, podsvietenie a Easy-Switch
+532|Flow a Actions Ring
+533|Až tri počítače, jeden kruh skratiek
+534|Dajte tlačidlu novú úlohu
+535|Spárovať počítač
+536|Prechádzajte medzi obrazovkami
+537|Nastavte skratku
+538|Znova kedykoľvek: Nastavenia → Zobraziť prehliadku

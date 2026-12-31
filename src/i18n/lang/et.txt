@@ -425,3 +425,43 @@
 492|Näitamiseks hoidke nuppu all.
 493|Pole selles süsteemis saadaval
 494|Sulgege muu hiiretarkvara ja ühendage vastuvõtja uuesti.
+495|Tere tulemast Tactile’i
+497|Sinu seadmed
+498|Ava seade, et muuta selle tegevust. Nime all näed, kas see on ühendatud, ja akut.
+499|Veel siit
+500|Ülal olevad nupud avavad Actions Ringi, lisavad seadme ja muudavad Tactile’i seadeid.
+501|Hiire nupud
+502|Klõpsa sildil, et valida, mida nupp teeb: toiming, kiirklahv või Actions Ring.
+503|Rakendusepõhised seaded
+504|Vajuta Lisa, et anda rakendusele oma seaded. Need kehtivad, kuni rakendus on esiplaanil.
+505|Kursor ja kerimine
+506|Määra kursori kiirus, põhiratta kerimine ja pöidlaratta ülesanne.
+507|Seo kuni kolm sama võrgu arvutit ja paiguta nende ekraanid. Kursor ja klaviatuur liiguvad nende vahel.
+508|Klaviatuuri klahvid
+509|Klõpsa esiletõstetud klahvil, et valida selle tegevus. Ka rakendustel võivad siin olla oma klahvid.
+510|Kui klaviatuur on ühendatud, vali valgusefekt, heledus ja millal valgus kustub.
+511|Vaata, millisele arvutile klaviatuuri kolm kanalit kuuluvad ja milline on kasutusel.
+512|Klõpsa kohal, et täita rõngas toimingutega. Ava see nupu, klahvi või hammasratta all määratud kiirklahviga.
+516|Näita tutvustust
+517|Tutvustus
+518|Jätka
+519|Pane Logitechi hiir ja klaviatuur tööle just sinu moodi.
+520|Kõik on valmis
+521|Vali, mida enne seadistada, või lihtsalt alusta.
+522|Ülevaade
+523|{chapter} · {n}/{total}
+524|Tutvustuse edenemine
+525|Jäta tutvustus vahele
+526|← → liigu · Esc välju
+527|Alusta tutvustust
+528|Mitte praegu
+529|Umbes 1 minut
+530|Nupud, kerimine ja rakenduseprofiilid
+531|Klahvid, taustvalgus ja Easy-Switch
+532|Flow ja Actions Ring
+533|Kuni kolm arvutit, üks otseteede rõngas
+534|Anna nupule uus ülesanne
+535|Seo arvuti
+536|Liigu ekraanide vahel
+537|Määra selle kiirklahv
+538|Vaata uuesti millal tahes: Seaded → Näita tutvustust

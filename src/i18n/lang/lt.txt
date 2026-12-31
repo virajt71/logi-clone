@@ -425,3 +425,43 @@
 492|Laikykite nuspaudę mygtuką, kad būtų rodoma.
 493|Šioje sistemoje neprieinama
 494|Uždarykite kitą pelės programinę įrangą ir iš naujo prijunkite imtuvą.
+495|Sveiki atvykę į Tactile
+497|Jūsų įrenginiai
+498|Atverkite įrenginį, kad pakeistumėte, ką jis daro. Po pavadinimu matyti, ar jis prijungtas, ir baterija.
+499|Daugiau iš čia
+500|Viršuje esantys mygtukai atveria Veiksmų žiedą, prideda įrenginį ir keičia Tactile nustatymus.
+501|Pelės mygtukai
+502|Spustelėkite etiketę ir pasirinkite, ką daro mygtukas: veiksmą, spartųjį klavišą ar Veiksmų žiedą.
+503|Nustatymai kiekvienai programai
+504|Paspauskite Pridėti, kad programa turėtų savo nustatymus. Jie galioja, kol programa yra priekyje.
+505|Žymeklis ir slinkimas
+506|Nustatykite žymeklio greitį, pagrindinio ratuko slinkimą ir nykščio ratuko paskirtį.
+507|Susiekite iki trijų to paties tinklo kompiuterių ir išdėstykite jų ekranus. Žymeklis ir klaviatūra pereina tarp jų.
+508|Klaviatūros klavišai
+509|Spustelėkite paryškintą klavišą ir pasirinkite, ką jis daro. Programos taip pat gali turėti savo klavišus.
+510|Kai klaviatūra prijungta, pasirinkite šviesos efektą, ryškumą ir kada šviesa išsijungia.
+511|Matykite, kuriam kompiuteriui priklauso kiekvienas iš trijų klaviatūros kanalų ir kuris naudojamas.
+512|Spustelėkite vietą, kad užpildytumėte žiedą veiksmais. Atverkite jį mygtuku, klavišu arba sparčiuoju klavišu po krumpliaračiu.
+516|Rodyti apžvalgą
+517|Apžvalga
+518|Tęsti
+519|Tegul „Logitech“ pelė ir klaviatūra veikia taip, kaip norite.
+520|Viskas paruošta
+521|Pasirinkite, ką nustatyti pirmiausia, arba tiesiog pradėkite.
+522|Apžvalga
+523|{chapter} · {n}/{total}
+524|Apžvalgos eiga
+525|Praleisti apžvalgą
+526|← → judėti · Esc išeiti
+527|Pradėti apžvalgą
+528|Ne dabar
+529|Maždaug 1 minutė
+530|Mygtukai, slinkimas ir programų profiliai
+531|Klavišai, apšvietimas ir Easy-Switch
+532|Flow ir Veiksmų žiedas
+533|Iki trijų kompiuterių, vienas sparčiųjų veiksmų žiedas
+534|Suteikite mygtukui naują užduotį
+535|Susieti kompiuterį
+536|Pereikite tarp ekranų
+537|Nustatykite spartųjį klavišą
+538|Peržiūrėkite bet kada: Nustatymai → Rodyti apžvalgą

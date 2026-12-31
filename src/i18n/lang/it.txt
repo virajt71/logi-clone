@@ -425,3 +425,43 @@
 492|Tieni premuto il pulsante per mostrarlo.
 493|Non disponibile su questo sistema
 494|Chiudi altri software per mouse, poi ricollega il ricevitore.
+495|Benvenuto in Tactile
+497|I tuoi dispositivi
+498|Apri un dispositivo per cambiare ciò che fa. Sotto il nome vedi se è connesso e la batteria.
+499|Altro da qui
+500|I pulsanti in alto aprono l’Actions Ring, aggiungono un dispositivo e modificano le impostazioni di Tactile.
+501|Pulsanti del mouse
+502|Fai clic su un’etichetta per scegliere cosa fa il pulsante: un’azione, una scorciatoia da tastiera o l’Actions Ring.
+503|Impostazioni per applicazione
+504|Premi Aggiungi per dare a un’applicazione impostazioni proprie. Valgono finché quell’applicazione è in primo piano.
+505|Puntatore e scorrimento
+506|Imposta la velocità del puntatore, lo scorrimento della rotellina principale e la funzione della rotellina laterale.
+507|Abbina fino a tre computer sulla stessa rete, poi disponi gli schermi. Puntatore e tastiera passano dall’uno all’altro.
+508|Tasti della tastiera
+509|Fai clic su un tasto evidenziato per scegliere cosa fa. Anche le applicazioni possono avere tasti propri.
+510|Con la tastiera connessa, scegli l’effetto luce, la luminosità e quando la luce si spegne.
+511|Guarda a quale computer appartiene ciascuno dei tre canali della tastiera e quale è in uso.
+512|Fai clic su uno spazio per riempire l’anello di azioni. Aprilo con un pulsante, un tasto o la scorciatoia impostata nell’ingranaggio.
+516|Mostra il tour
+517|Tour
+518|Continua
+519|Fai funzionare mouse e tastiera Logitech a modo tuo.
+520|Tutto pronto
+521|Scegli cosa configurare per primo o inizia subito.
+522|Panoramica
+523|{chapter} · {n}/{total}
+524|Avanzamento del tour
+525|Salta il tour
+526|← → sposta · Esc salta
+527|Inizia il tour
+528|Non ora
+529|Circa 1 minuto
+530|Pulsanti, scorrimento e profili per app
+531|Tasti, retroilluminazione ed Easy-Switch
+532|Flow e Actions Ring
+533|Fino a tre computer, un anello di scorciatoie
+534|Dai un nuovo compito a un pulsante
+535|Abbina un computer
+536|Passa da uno schermo all’altro
+537|Imposta la scorciatoia
+538|Rivedilo quando vuoi: Impostazioni → Mostra il tour

@@ -1,5 +1,5 @@
 import { beforeEach, expect, it } from 'vitest';
-import { deleteTheme, KEPT, migrate, mineId, saveTheme, themeOf, useAppearance } from './appearance';
+import { DEFAULT_LOOK, deleteTheme, KEPT, migrate, mineId, saveTheme, themeOf, useAppearance } from './appearance';
 import { colours, fromHsl, luminance, PRESETS, toHsl } from './theme';
 
 const contrast = (a: string, b: string) => {
@@ -30,7 +30,13 @@ it('keeps a few themes of one\'s own, and falls back when the one in use is dele
   expect(useAppearance.getState().mine.map((t) => t.name)).toEqual(['T2', 'T3', 'T4']);
   expect(themeOf(useAppearance.getState()).name).toBe('T4');
   deleteTheme('T4');
-  expect(useAppearance.getState().theme).toBe('graphite');
+  expect(useAppearance.getState().theme).toBe(DEFAULT_LOOK.theme);
+});
+
+it('starts a new install on the red theme with the devices in a grid', () => {
+  const fresh = useAppearance.getInitialState();
+  expect(themeOf(fresh)).toMatchObject({ name: 'Crimson', bg: '#141516', accent: '#ff0015', card: null });
+  expect(fresh.view).toBe('grid');
 });
 
 it('carries an accent chosen before over as a theme of one\'s own', () => {

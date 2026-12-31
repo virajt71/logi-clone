@@ -425,3 +425,43 @@
 492|Tahan tombol untuk menampilkannya.
 493|Tidak tersedia di sistem ini
 494|Tutup perangkat lunak mouse lain, lalu pasang ulang penerima.
+495|Selamat datang di Tactile
+497|Perangkat Anda
+498|Buka perangkat untuk mengubah fungsinya. Di bawah namanya terlihat apakah tersambung, serta baterainya.
+499|Lainnya dari sini
+500|Tombol di atas membuka Actions Ring, menambah perangkat, dan mengubah pengaturan Tactile.
+501|Tombol mouse
+502|Klik label untuk memilih fungsi tombol: tindakan, pintasan keyboard, atau Actions Ring.
+503|Pengaturan per aplikasi
+504|Tekan Tambah agar sebuah aplikasi punya pengaturan sendiri. Berlaku selama aplikasi itu di depan.
+505|Penunjuk dan gulir
+506|Atur kecepatan penunjuk, gulir roda utama, dan fungsi roda jempol.
+507|Pasangkan hingga tiga komputer di jaringan yang sama, lalu susun layarnya. Penunjuk dan keyboard berpindah di antaranya.
+508|Tombol keyboard
+509|Klik tombol yang disorot untuk memilih fungsinya. Aplikasi juga bisa punya tombol sendiri.
+510|Saat keyboard tersambung, pilih efek cahaya, kecerahan, dan kapan lampu mati.
+511|Lihat komputer mana pemilik tiap dari tiga kanal keyboard dan mana yang sedang dipakai.
+512|Klik slot untuk mengisi cincin dengan tindakan. Buka dengan tombol, kunci, atau pintasan di bawah roda gigi.
+516|Tampilkan tur
+517|Tur
+518|Lanjutkan
+519|Buat mouse dan keyboard Logitech Anda bekerja sesuai keinginan.
+520|Anda sudah siap
+521|Pilih yang ingin diatur dulu, atau langsung saja pakai.
+522|Ikhtisar
+523|{chapter} · {n}/{total}
+524|Kemajuan tur
+525|Lewati tur
+526|← → pindah · Esc lewati
+527|Ikuti tur
+528|Nanti saja
+529|Sekitar 1 menit
+530|Tombol, gulir, dan profil per aplikasi
+531|Tombol, lampu latar, dan Easy-Switch
+532|Flow dan Actions Ring
+533|Hingga tiga komputer, satu cincin pintasan
+534|Beri tombol tugas baru
+535|Pasangkan komputer
+536|Berpindah antarlayar
+537|Atur pintasannya
+538|Putar ulang kapan saja: Pengaturan → Tampilkan tur

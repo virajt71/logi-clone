@@ -425,3 +425,43 @@
 492|Manteniu premut el botó per mostrar-ho.
 493|No disponible en aquest sistema
 494|Tanqueu l'altre programari del ratolí i torneu a connectar el receptor.
+495|Us donem la benvinguda a Tactile
+497|Els vostres dispositius
+498|Obriu un dispositiu per canviar què fa. Sota el nom veureu si està connectat i la bateria.
+499|Més des d’aquí
+500|Els botons de dalt obren l’Actions Ring, afegeixen un dispositiu i canvien la configuració de Tactile.
+501|Botons del ratolí
+502|Feu clic en una etiqueta per triar què fa el botó: una acció, una drecera de teclat o l’Actions Ring.
+503|Configuració per aplicació
+504|Premeu Afegeix per donar a una aplicació la seva pròpia configuració. S’aplica mentre és al davant.
+505|Punter i desplaçament
+506|Ajusteu la velocitat del punter, el desplaçament de la roda principal i la funció de la roda del polze.
+507|Emparelleu fins a tres ordinadors de la mateixa xarxa i ordeneu-ne les pantalles. El punter i el teclat passen d’un a l’altre.
+508|Tecles del teclat
+509|Feu clic en una tecla ressaltada per triar què fa. Les aplicacions també poden tenir tecles pròpies.
+510|Amb el teclat connectat, trieu l’efecte de llum, la brillantor i quan s’apaga la llum.
+511|Vegeu a quin ordinador pertany cadascun dels tres canals del teclat i quin s’està fent servir.
+512|Feu clic en un espai per omplir l’anell d’accions. Obriu-lo amb un botó, una tecla o la drecera de l’engranatge.
+516|Mostra el recorregut
+517|Recorregut
+518|Continua
+519|Feu que el ratolí i el teclat Logitech funcionin a la vostra manera.
+520|Tot a punt
+521|Trieu què voleu configurar primer o comenceu directament.
+522|Resum
+523|{chapter} · {n}/{total}
+524|Progrés del recorregut
+525|Omet el recorregut
+526|← → mou · Esc omet
+527|Fes el recorregut
+528|Ara no
+529|Aproximadament 1 minut
+530|Botons, desplaçament i perfils per aplicació
+531|Tecles, retroil·luminació i Easy-Switch
+532|Flow i Actions Ring
+533|Fins a tres ordinadors, un anell de dreceres
+534|Doneu una funció nova a un botó
+535|Emparella un ordinador
+536|Moveu-vos entre pantalles
+537|Definiu-ne la drecera
+538|Torneu-lo a veure quan vulgueu: Configuració → Mostra el recorregut
