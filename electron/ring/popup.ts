@@ -13,14 +13,14 @@ export function closePopup(): void {
 }
 
 /** On Linux the KWin script places the window; Windows lets the app do it. */
-function atCursor(side: number): { x: number; y: number } | Record<string, never> {
+function atCursor(width: number, height: number): { x: number; y: number } | Record<string, never> {
   if (process.platform !== 'win32') return {};
   const cursor = screen.getCursorScreenPoint();
   const area = screen.getDisplayNearestPoint(cursor).workArea;
   const clamp = (v: number, min: number, max: number) => Math.round(Math.min(Math.max(v, min), max));
   return {
-    x: clamp(cursor.x - side / 2, area.x, area.x + area.width - side),
-    y: clamp(cursor.y - side / 2, area.y, area.y + area.height - side)
+    x: clamp(cursor.x - width / 2, area.x, area.x + area.width - width),
+    y: clamp(cursor.y - height / 2, area.y, area.y + area.height - height)
   };
 }
 
@@ -34,10 +34,12 @@ export function togglePopup(size: string, link = ''): void {
     if (link === showing) return;
   }
   showing = link;
-  const side = Math.round(RING_WINDOW * (RING_SCALE[size] ?? 1));
+  const scale = RING_SCALE[size] ?? 1;
+  const width = Math.round(RING_WINDOW.width * scale);
+  const height = Math.round(RING_WINDOW.height * scale);
   const win = new BrowserWindow({
-    ...atCursor(side),
-    width: side, height: side, title: RING_TITLE, show: false,
+    ...atCursor(width, height),
+    width, height, title: RING_TITLE, show: false,
     frame: false, transparent: true, resizable: false, alwaysOnTop: true, skipTaskbar: true,
     webPreferences: { preload: path.join(__dirname, '../preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });

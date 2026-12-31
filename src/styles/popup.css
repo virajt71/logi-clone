@@ -6,8 +6,12 @@ html.popup, html.popup body, html.overlay, html.overlay body { background: trans
 .ring-popup.closing { opacity: 0; transform: scale(0.9); transition: opacity 90ms ease-out, transform 90ms ease-out; }
 @keyframes ring-open { from { opacity: 0; transform: scale(0.85); } }
 .bubbles { position: relative; width: 0; height: 0; transform: scale(var(--scale)); }
-.bubble { position: absolute; display: grid; place-items: center; width: 56px; height: 56px; margin: -28px; padding: 0; border-radius: 50%; background: var(--bg-surface); box-shadow: 0 2px 8px var(--backdrop); }
+.bubble { position: absolute; display: grid; place-items: center; width: 56px; height: 56px; margin: -28px; padding: 0; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--bezel); background: var(--bg-surface); box-shadow: 0 1px 4px var(--backdrop); }
 button.bubble:hover, button.bubble:focus-visible { transform: scale(1.08); background: var(--node-bg); outline: 2px solid var(--accent); outline-offset: 0; }
-.bubble.empty { opacity: 0.35; border: 1.5px dashed var(--accent-outline); box-sizing: border-box; }
-.bubble-center { position: absolute; width: 28px; height: 28px; margin: -14px; padding: 0; border-radius: 50%; background: var(--node-bg); }
-.ring-label { position: absolute; top: 20px; left: 0; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 4px; background: var(--bg-surface); font-size: 13px; font-weight: 700; pointer-events: none; }
+.bubble.empty { opacity: 0.35; border: 1.5px dashed var(--accent-outline); }
+/* A bare X: no disc, and nothing of the usual button's height, which made the disc an oval. */
+.bubble-center { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: -22px; padding: 0; border-radius: 0; background: none; color: var(--text-primary); }
+.bubble-center svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.bubble-center .edge { stroke: var(--bg-surface); stroke-width: 6; }
+.bubble-center:hover, .bubble-center:focus-visible { color: var(--accent); outline: none; }
+.ring-label { position: absolute; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; box-sizing: border-box; width: max-content; max-width: 160px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--bezel); background: var(--bg-surface); font-size: 13px; line-height: 17px; font-weight: 700; text-align: center; overflow-wrap: anywhere; pointer-events: none; }
