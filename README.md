@@ -263,6 +263,7 @@ What cannot be put right shows as a line on the home screen, and goes away once 
 | "Update Tactile on both" | The two run different pairing versions |
 | Pairing not recognised | Remove the computer on both sides and pair again |
 | The pointer does not cross | Place the screens so that they share an edge. On KDE, restart the app if KWin was busy when it started |
+| A blurred or tinted card sits behind the Actions Ring (KDE) | A desktop effect that blurs every window, such as Better Blur, is blurring the ring's see-through window. Add `tactile` to the window classes it leaves alone |
 | A button does nothing over an administrator window (Windows) | Windows blocks input from ordinary programs there |
 | Insert or Home is remapped on every keyboard (Windows) | Windows does not say which keyboard a key came from |
 

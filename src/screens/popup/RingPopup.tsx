@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { RING_WINDOW } from '../../../shared/ring/bridge';
+import { bubblePlace, labelPlace } from '../../../shared/ring/layout';
 import { profileOf, useRing } from '../../store/ring';
 import { ActionIcon } from '../ring/ActionIcon';
 import { t } from '../../i18n';
 
-/** Sizes and timings from docs/reference/popup-ring.spec.json (all marked "assumed" there). */
-const RADIUS = 92;
+/** From docs/reference/popup-ring.spec.json (marked "assumed" there). */
 const CLOSE_MS = 90;
 
 /** The ring that opens at the cursor: the one linked to what was pressed, else the general one. */
@@ -17,7 +17,7 @@ export function RingPopup() {
   const [closing, setClosing] = useState(false);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const filled = slots.flatMap((a, i) => (a ? [i] : []));
-  const scale = window.innerWidth / RING_WINDOW;
+  const scale = window.innerWidth / RING_WINDOW.width;
 
   const close = useCallback(() => {
     setClosing(true);
@@ -46,13 +46,15 @@ export function RingPopup() {
     void bridge.run(action).then((ran) => { if (!ran) close(); });
   };
 
+  const chosen = !picked && current !== null ? slots[current] : null;
+  const label = chosen ? labelPlace(current!) : null;
+
   return (
     <main className={closing ? 'ring-popup closing' : 'ring-popup'} style={{ '--scale': scale } as CSSProperties}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="bubbles" dir="ltr" role="menu" aria-label={t('Actions Ring')}>
         {slots.map((action, i) => {
-          const angle = (i * Math.PI) / 4;
-          const style = { left: Math.sin(angle) * RADIUS, top: -Math.cos(angle) * RADIUS };
+          const style = bubblePlace(i);
           return action ? (
             <button key={i} ref={(b) => { buttons.current[i] = b; }} role="menuitem" className="bubble" style={style} aria-label={t(action)}
               onClick={() => choose(action)} onFocus={() => setCurrent(i)} onMouseEnter={() => setCurrent(i)}>
@@ -60,8 +62,19 @@ export function RingPopup() {
             </button>
           ) : <span key={i} className="bubble empty" style={style} />;
         })}
-        <button className="bubble-center" aria-label={t('Close the ring')} onClick={close}>×</button>
-        {!picked && current !== null && slots[current] && <output className="ring-label">{t(slots[current]!)}</output>}
+        <button className="bubble-center" aria-label={t('Close the ring')} onClick={close}>
+          {/* A dark edge under a light stroke, so the X reads on any background without a disc behind it. */}
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path className="edge" d="M7 7l14 14M21 7L7 21" />
+            <path d="M7 7l14 14M21 7L7 21" />
+          </svg>
+        </button>
+        {label && (
+          // A name with a slash may break after it rather than inside a word.
+          <output className="ring-label" style={{ left: label.left, top: label.top, transform: `translate(${label.x * 100}%, ${label.y * 100}%)` }}>
+            {t(chosen!).replace('/', '/\u200B')}
+          </output>
+        )}
       </div>
     </main>
   );
