@@ -2,19 +2,25 @@ import { spotlightSupported } from '../spotlight/support';
 import { describe, expect, it } from 'vitest';
 import { dpiFor, helperConfig, settingsFor, unavailableActions, unsupported } from './config';
 
+/** What the screen shows on the two controls whose default the mouse does not do by itself. */
+const desktops = { gestures: { left: 'desktop_left', right: 'desktop_right', up: 'start_menu', down: 'show_desktop', click: 'task_view' } };
+const zoom = { right: 'zoom_in', left: 'zoom_out' };
+
 describe('helperConfig', () => {
-  it('asks for nothing when nothing was changed', () => {
-    expect(helperConfig({})).toEqual({ mouse: {}, keyboard: {} });
-    expect(helperConfig({ pointScroll: {}, buttons: {} })).toEqual({ mouse: {}, keyboard: {} });
+  // A reset saves no assignments at all, and the screen goes on showing the defaults.
+  it('asks for the defaults the screen shows where nothing is assigned', () => {
+    for (const saved of [{}, { pointScroll: {}, buttons: {} }]) {
+      expect(helperConfig(saved)).toEqual({ mouse: { buttons: { gesture: desktops }, thumbwheel: zoom }, keyboard: {} });
+    }
   });
 
   it('leaves a control alone when its assignment is what it does anyway', () => {
     const buttons = { back: { action: 'Back' }, shift: { action: 'Shift wheel mode' }, thumbwheel: { action: 'Horizontal scroll' } };
-    expect(helperConfig({ buttons }).mouse).toEqual({});
+    expect(helperConfig({ buttons }).mouse).toEqual({ buttons: { gesture: desktops } });
   });
 
   it('leaves a button alone while its custom gestures are empty', () => {
-    expect(helperConfig({ buttons: { middle: { action: 'Gestures', preset: 'Custom' } } }).mouse).toEqual({});
+    expect(helperConfig({ buttons: { middle: { action: 'Gestures', preset: 'Custom' } } }).mouse.buttons).toEqual({ gesture: desktops });
   });
 
   it('gives each custom gesture direction its own keys', () => {
@@ -48,9 +54,13 @@ describe('helperConfig', () => {
   });
 
   it('writes pointer and wheel settings only once they are set', () => {
-    expect(helperConfig({ pointScroll: { pointerSpeed: 50 } }).mouse).toEqual({ dpi: 1000 });
-    expect(helperConfig({ pointScroll: { smartShift: false } }).mouse).toEqual({ smartShift: { mode: 2, threshold: 255 } });
-    expect(helperConfig({ pointScroll: { scrollDirection: 'Inverted' } }).mouse).toEqual({ invertScroll: true });
+    const pointer = (pointScroll: object) => {
+      const { buttons: _, thumbwheel: __, ...rest } = helperConfig({ pointScroll }).mouse;
+      return rest;
+    };
+    expect(pointer({ pointerSpeed: 50 })).toEqual({ dpi: 1000 });
+    expect(pointer({ smartShift: false })).toEqual({ smartShift: { mode: 2, threshold: 255 } });
+    expect(pointer({ scrollDirection: 'Inverted' })).toEqual({ invertScroll: true });
     expect([dpiFor(0), dpiFor(100), dpiFor(-5)]).toEqual([200, 4000, 200]);
   });
 
@@ -72,12 +82,12 @@ describe('settingsFor', () => {
   };
 
   it('gives an application its own buttons and pointer values', () => {
-    expect(helperConfig(settingsFor(saved, 'Brave')).mouse).toEqual({ dpi: 2800, buttons: { back: { action: 'copy' } } });
+    expect(helperConfig(settingsFor(saved, 'Brave')).mouse).toEqual({ dpi: 2800, buttons: { back: { action: 'copy' }, gesture: desktops }, thumbwheel: zoom });
   });
 
   it('goes back to global, and to the default speed, elsewhere', () => {
     for (const app of [null, 'Kate']) {
-      expect(helperConfig(settingsFor(saved, app)).mouse).toEqual({ dpi: 1000, buttons: { back: { action: 'volume_down' } } });
+      expect(helperConfig(settingsFor(saved, app)).mouse).toEqual({ dpi: 1000, buttons: { back: { action: 'volume_down' }, gesture: desktops }, thumbwheel: zoom });
     }
   });
 

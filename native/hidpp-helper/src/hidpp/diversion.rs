@@ -52,6 +52,39 @@ impl HidppClient {
         Ok(())
     }
 
+    /// Asks the device whether it still hands us what was taken, and forgets what it no longer does, so that
+    /// the next write takes it again. Other software, or a device that lost power unnoticed, can undo it.
+    pub fn check_diversions(&mut self) {
+        if self.gesture_diverted && self.dropped(CID_GESTURE) {
+            self.gesture_diverted = false;
+        }
+        if self.mode_shift_diverted && self.dropped(CID_MODE_SHIFT) {
+            self.mode_shift_diverted = false;
+        }
+        for cid in self.diverted.clone() {
+            if self.dropped(cid) {
+                self.diverted.retain(|&c| c != cid);
+            }
+        }
+        for (cid, _) in self.mouse.buttons.clone() {
+            if self.dropped(cid) {
+                self.mouse.buttons.retain(|b| b.0 != cid);
+            }
+        }
+    }
+
+    /// True only when the device says so; no answer changes nothing.
+    fn dropped(&self, cid: u16) -> bool {
+        let Some(feat) = self.reprog_idx else { return false };
+        let [hi, lo] = cid.to_be_bytes();
+        let Ok(Some(now)) = self.request(feat, 2, &[hi, lo], 1000) else { return false };
+        let gone = now.len() > 2 && now[..2] == [hi, lo] && now[2] & 0x01 == 0;
+        if gone {
+            log::warn!("[HID++] {} took back control 0x{cid:04X}", self.name);
+        }
+        gone
+    }
+
     /// The device has forgotten what was diverted.
     pub fn forget_diversions(&mut self) {
         self.gesture_diverted = false;
