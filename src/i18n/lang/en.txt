@@ -509,3 +509,4 @@
 536|Move between screens
 537|Set its shortcut
 538|Replay any time: Settings → Show the tour
+539|Start in background at sign-in

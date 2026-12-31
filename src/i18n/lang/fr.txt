@@ -465,3 +465,4 @@
 536|Passez d’un écran à l’autre
 537|Définir son raccourci
 538|À revoir à tout moment: Réglages → Voir la visite
+539|Démarrer en arrière-plan à la connexion

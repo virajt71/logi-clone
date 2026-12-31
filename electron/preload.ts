@@ -35,6 +35,8 @@ const CH = {
   close: 'window:close',
   conflict: 'window:conflict',
   quitConflict: 'window:quit-conflict',
+  autostart: 'window:autostart',
+  setAutostart: 'window:set-autostart',
   appsList: 'apps:list',
   appsPick: 'apps:pick',
   deviceApply: 'device:apply',
@@ -102,7 +104,9 @@ const windowBridge: WindowBridge = {
   minimize: () => ipcRenderer.invoke(CH.minimize),
   close: () => ipcRenderer.invoke(CH.close),
   conflict: () => ipcRenderer.invoke(CH.conflict),
-  quitConflict: () => ipcRenderer.invoke(CH.quitConflict)
+  quitConflict: () => ipcRenderer.invoke(CH.quitConflict),
+  autostart: () => ipcRenderer.invoke(CH.autostart),
+  setAutostart: (on) => ipcRenderer.invoke(CH.setAutostart, on)
 };
 
 contextBridge.exposeInMainWorld('windowBridge', windowBridge);

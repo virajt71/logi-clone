@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icons } from '../../components/art';
 import { Line } from '../../components/Card';
 import { Toggle } from '../../components/controls';
@@ -18,6 +18,17 @@ const Switch = ({ id, label }: { id: string; label: string }) => {
   const on = useAppSettings((s) => s[id]!);
   return <Toggle label={label} checked={on} onChange={(v) => useAppSettings.setState({ [id]: v })} />;
 };
+
+/** Kept by the system rather than by this page, so it is asked for. Absent for a copy that cannot be. */
+function StartAtSignIn() {
+  const [on, setOn] = useState<boolean | null>(null);
+  useEffect(() => void window.windowBridge?.autostart().then(setOn).catch(() => {}), []);
+  if (on === null) return null;
+  return (
+    <Toggle label={t('Start in background at sign-in')} checked={on}
+      onChange={(v) => void window.windowBridge?.setAutostart(v).then(setOn)} />
+  );
+}
 
 const SHAPES: [Shape, string][] = [['auto', 'Auto'], ['ansi', 'US shape'], ['iso', 'Europe shape']];
 
@@ -83,6 +94,7 @@ export function AppSettings({ onClose }: { onClose(): void }) {
       <Line label={t('Tour')}>
         <button className="pill" onClick={() => { onClose(); startTour(); }}>{t('Show the tour')}</button>
       </Line>
+      <StartAtSignIn />
       <BackupSection />
       <section>
         <h3>{t('Notifications')}</h3>

@@ -465,3 +465,4 @@
 536|Flyt mellem skærme
 537|Vælg dens genvej
 538|Se den igen når som helst: Indstillinger → Vis rundvisningen
+539|Start i baggrunden ved login

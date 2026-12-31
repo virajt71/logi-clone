@@ -465,3 +465,4 @@
 536|Flytt mellom skjermer
 537|Velg hurtigtasten
 538|Se den igjen når som helst: Innstillinger → Vis omvisningen
+539|Start i bakgrunnen ved innlogging

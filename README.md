@@ -116,6 +116,9 @@ choose "More info", then "Run anyway".
 
 A short tour shows what is where. Skip it if you like; "Show the tour" under Settings on the home screen starts it again.
 
+An installed copy then starts by itself when you sign in, in the background with only its tray icon. Settings on the
+home screen turns that off.
+
 Your devices appear on the home screen; press a key if the keyboard is asleep. Closing the window leaves the app in the
 tray, and **remaps work only while it runs**. Choose Exit from the tray icon to quit.
 

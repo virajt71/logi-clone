@@ -465,3 +465,4 @@
 536|Symud rhwng sgriniau
 537|Gosodwch ei llwybr byr
 538|Gwyliwch eto unrhyw bryd: Gosodiadau → Dangos y daith
+539|Cychwyn yn y cefndir wrth fewngofnodi

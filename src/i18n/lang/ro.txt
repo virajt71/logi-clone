@@ -465,3 +465,4 @@
 536|Treceți între ecrane
 537|Stabiliți scurtătura
 538|Reluați oricând: Setări → Arată turul
+539|Pornește în fundal la autentificare

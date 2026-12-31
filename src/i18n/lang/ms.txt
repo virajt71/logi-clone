@@ -465,3 +465,4 @@
 536|Bergerak antara skrin
 537|Tetapkan pintasannya
 538|Lihat semula bila-bila masa: Tetapan → Tunjukkan lawatan
+539|Mulakan di latar belakang semasa log masuk

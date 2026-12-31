@@ -465,3 +465,4 @@
 536|Passe entre ecrãs
 537|Defina o atalho
 538|Repita quando quiser: Definições → Ver a visita
+539|Iniciar em segundo plano ao entrar

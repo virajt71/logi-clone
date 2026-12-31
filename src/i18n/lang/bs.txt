@@ -465,3 +465,4 @@
 536|Prelazite među ekranima
 537|Postavite prečicu
 538|Pogledajte ponovo bilo kada: Postavke → Prikaži obilazak
+539|Pokreni u pozadini pri prijavi

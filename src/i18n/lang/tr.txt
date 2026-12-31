@@ -465,3 +465,4 @@
 536|Ekranlar arasında geçin
 537|Kısayolunu ayarlayın
 538|İstediğiniz zaman yeniden izleyin: Ayarlar → Turu göster
+539|Oturum açınca arka planda başlat

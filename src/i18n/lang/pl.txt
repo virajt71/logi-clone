@@ -465,3 +465,4 @@
 536|Przechodź między ekranami
 537|Ustaw jego skrót
 538|Obejrzyj ponownie w każdej chwili: Ustawienia → Pokaż prezentację
+539|Uruchamiaj w tle po zalogowaniu

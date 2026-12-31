@@ -465,3 +465,4 @@
 536|Premikajte se med zasloni
 537|Nastavite bližnjico
 538|Ponovni ogled kadar koli: Nastavitve → Pokaži ogled
+539|Zaženi v ozadju ob prijavi
