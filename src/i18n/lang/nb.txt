@@ -468,3 +468,202 @@
 539|Start i bakgrunnen ved innlogging
 540|Forstørr
 541|Forstørrelse
+413|Se etter oppdatering
+414|Caps/Num/Scroll Lock
+415|Lavt batterinivå på {name} {charge}
+416|Caps Lock på
+417|Caps Lock av
+418|Num Lock på
+419|Num Lock av
+420|Scroll Lock på
+421|Scroll Lock av
+422|Mikrofonen er dempet
+423|Mikrofonen er på
+424|Ringstørrelse
+425|Standardverdier gjenopprettet
+426|For et program
+427|Importer fra fil
+428|Ringens navn
+429|Tastaturoppsett
+430|Søk i oppsett
+431|Tastaturform
+432|USA-form
+433|Europeisk form
+434|Sikkerhetskopi
+435|Lagre sikkerhetskopi
+436|Gjenopprett sikkerhetskopi
+437|Gjenopprette sikkerhetskopi?
+438|De nåværende innstillingene dine blir erstattet.
+439|Gjenopprett
+440|Den filen er ikke en sikkerhetskopi.
+441|På {name}
+442|Utseende
+443|Tema
+444|Aksentfarge
+445|Hjemvisning
+446|Kort
+447|Rutenett
+448|Liste
+449|Mine temaer
+450|Bakgrunn
+451|Mørkt
+452|Mykt lyst
+453|Farge
+454|Styrke
+455|Fargekode
+456|Temanavn
+542|Sertifikatet til denne datamaskinen er endret. Glem den og par på nytt bare hvis du stoler på den nye enheten.
+543|Paringen ble avslått.
+544|Paringen ble tidsavbrutt.
+545|Den andre datamaskinen kjenner ikke igjen denne paringen. Glem datamaskinen på begge sider og prøv igjen.
+546|Tilkoblingen til den andre datamaskinen ble tidsavbrutt.
+547|En annen paring pågår allerede.
+548|Den andre datamaskinen sendte noe uventet.
+549|Den andre datamaskinen kjører en eldre versjon. Oppdater Tactile på begge, og par så på nytt.
+550|Trykk Legg til datamaskin på den andre datamaskinen, og prøv igjen.
+551|Kunne ikke nå den datamaskinen. Sjekk at den er våken, på dette nettverket og kjører Tactile.
+552|Kunne ikke starte søket: {reason}
+553|Kunne ikke lytte etter parede datamaskiner: {reason}
+554|Flow kan ikke lytte på port {port} eller {other}. Et annet program kan bruke den.
+555|Allerede koblet til den datamaskinen.
+556|Den andre datamaskinen viste ikke noe sertifikat.
+557|Den andre datamaskinen koblet fra.
+558|Tilkoblingen ble lukket.
+559|Den datamaskinen er ikke tilkoblet.
+560|Ingen mus her kan byttes.
+561|Bytt musen til den datamaskinen én gang med knappen på den, slik at kanalen blir kjent.
+562|Begge datamaskinene melder samme kanal.
+563|Bytting er ikke tilgjengelig.
+564|Musen byttet ikke.
+565|Musen byttet ikke
+566|{reason}. Tastaturet sendes tilbake; hvis det ikke kommer, trykk på Easy-Switch-tasten.
+567|Tastaturet kunne ikke nås, så skrivingen blir der den er.
+568|Musen kom ikke frem til {computer}. Trykk på Easy-Switch-knappen på den.
+569|Tastaturet kom ikke frem til {computer}. Trykk på Easy-Switch-knappen på det.
+570|Musen og tastaturet kom ikke frem til {computer}. Trykk på Easy-Switch-knappen.
+571|Tastaturet og musen kom ikke frem til {computer}. Trykk på Easy-Switch-knappen.
+572|En overlevering pågår allerede.
+573|Denne datamaskinen kan ikke plassere pekeren.
+574|Flow er av.
+575|Flow er av på den datamaskinen.
+576|Den andre datamaskinen svarte ikke.
+577|En annen endring av skjermene venter.
+578|Dette skrivebordet lar ikke skjermene flyttes.
+579|Skjermene er endret. Se igjen og prøv på nytt.
+580|Den oppstillingen kan ikke leses.
+581|Windows avslo endringen for {screen} ({code})
+582|Windows tok ikke i bruk endringen ({code})
+583|En lagret Flow-fil var skadet. En kopi ble beholdt som {file}.
+584|En lagret Flow-fil kan ikke leses: {reason}
+585|Enhetsinnstillingene ble lagret av en nyere versjon og blir stående som de er. Oppdater programmet.
+586|Enhetsinnstillingene var skadet. En kopi ble beholdt som {file}.
+587|Enhetsinnstillingene kan ikke leses: {reason}
+588|Enhetsinnstillingene kunne ikke lagres: {reason}
+589|Enhetshjelperen stopper stadig.
+590|Enhetshjelperen har stoppet
+591|Bygg enhetshjelperen på nytt: den samsvarer ikke med denne versjonen av programmet.
+592|Mottakeren svarte ikke
+593|Musen svarte ikke
+594|Enhetene svarte ikke
+595|Pekeren kunne ikke plasseres
+596|Tastaturet svarte ikke
+597|Ingen enhet ble oppgitt
+598|Ingen mus ble oppgitt
+599|Ingen mottaker ble oppgitt
+600|Bluetooth-innstillingene kunne ikke åpnes
+601|Fant ingen Bluetooth-behandler på denne datamaskinen
+602|Bluetooth-behandleren kunne ikke startes
+603|Noe gikk galt inne i programmet. Start det på nytt hvis en funksjon har sluttet å virke.
+604|Deling krever en Wayland-økt.
+605|Installer wl-clipboard for å dele det du kopierer.
+606|Fant ikke PowerShell, så det du kopierer deles ikke.
+607|KWin svarer ikke, så KDE-funksjonene er satt på pause.
+608|Fant ikke journalctl, så programprofiler er av.
+609|Fant ikke journalctl, så ringsnarveien er av.
+610|Fant ikke dbus-monitor, så pekeren kan ikke følges.
+611|Den systemomfattende snarveien kunne ikke angis.
+612|utklippstavlen tok den ikke imot
+613|det kunne ikke skrives dit
+614|ingenting mer kom frem
+615|tilkoblingen ble brutt
+616|deling er av der
+617|for stort for utklippstavlen
+618|for mange filer
+619|en fil kom frem skadet
+620|ikke alt kom frem
+621|mer kom frem enn det som var oppført
+622|uleselig liste
+623|det er ikke nok plass på disken
+624|navnet «{name}» kan ikke brukes
+625|to filer heter begge «{name}»
+626|«{path}» ble endret mens den ble sendt
+627|Omtilordning er av: den virtuelle inndataenheten kan ikke opprettes.
+628|Omtilordning er av: den virtuelle inndataenheten kan ikke opprettes. Sjekk udev-regelen.
+629|En enhet kan ikke omtilordnes. Et annet program kan holde på den.
+630|En mottaker kan ikke åpnes. Lukk annen museprogramvare og sett den inn igjen.
+631|En mottaker kan ikke åpnes. Sjekk udev-regelen og sett den inn igjen.
+632|{name} tok ikke imot en innstilling.
+633|{name} har sluttet å svare.
+634|Enheten er ikke lenger tilkoblet
+635|Det finnes ingen peker å flytte
+636|En museknapp holdes nede
+637|En tast holdes nede
+638|Windows ville ikke flytte pekeren: {reason}
+639|Musen tok ikke imot standard pekerhastighet
+640|Musen tok ikke imot standardinnstillingen for rullehjulet
+641|Musen tok ikke imot standardknappene
+642|Musen tok ikke imot standardverdiene for pekerhastighet, rullehjul
+643|Musen tok ikke imot standardverdiene for pekerhastighet, knapper
+644|Musen tok ikke imot standardverdiene for rullehjul, knapper
+645|Musen tok ikke imot standardverdiene for pekerhastighet, rullehjul, knapper
+646|Dette tastaturet har ingen styring av bakgrunnsbelysning
+647|Tastaturet svarte ikke. Det kan være i hvilemodus: trykk på en tast og prøv igjen
+648|Tastaturet avviste den innstillingen for bakgrunnsbelysning
+649|Tastaturet slo ikke bakgrunnsbelysningen av eller på
+650|Tastaturet endret ikke automatisk lysstyrke for bakgrunnsbelysningen
+651|Tastaturet endret ikke lysstyrken på bakgrunnsbelysningen
+652|Tastaturet endret ikke varigheten på bakgrunnsbelysningen
+653|Tastaturet endret ikke batterisparingen for bakgrunnsbelysningen
+654|Tastaturet endret ikke effekten for bakgrunnsbelysningen
+655|Dette tastaturet kan ikke deaktivere taster
+656|Tastaturet nektet å deaktivere de tastene
+657|Tastaturet endret ikke hvilke taster som er deaktivert
+658|Dette tastaturet kan ikke bytte funksjon på F-tastene
+659|Tastaturet nektet å endre F-tastene
+660|Tastaturet endret ikke F-tastene
+661|Dette tastaturet kan ikke bytte oppsett
+662|Tastaturet nektet å bytte oppsett
+663|Tastaturet byttet ikke oppsett
+664|Denne enheten kan ikke bytte datamaskin
+665|Enheten kan ikke bytte til kanal {channel}
+666|Enheten er ikke tilkoblet
+667|Enheten byttet ikke
+668|Enheten er lukket
+669|Denne enheten er ikke paret med en mottaker
+670|Mottakeren har ikke enheten oppført der den ble funnet, så ingenting ble endret
+671|Mottakeren nektet å oppheve paringen (feil {code})
+672|Mottakeren har fortsatt enheten oppført
+673|Mottakeren returnerte feil {code} under kontroll av plass {slot}
+674|Mottakeren avslo (feil {code})
+675|Mottakeren avslo (feil {code}). Den har kanskje ingen ledig plass
+676|Mottakeren avslo ({code})
+677|Denne enheten støttes ikke av mottakeren
+678|Mottakeren har ingen ledig plass til en enhet til
+679|Enheten stoppet midt i paringen
+680|Mottakeren meldte en paringsfeil
+681|Mottakeren beholdt ikke paringen. Slå av enheten og prøv igjen
+682|Mottakeren kunne ikke søke etter enheter
+683|Enheten godtok ikke paringen. Sjekk koden
+684|Mottakeren ble koblet fra eller sluttet å svare
+685|Den mottakeren er ikke lenger koblet til
+686|Mottakeren kan ikke åpnes. Sjekk tillatelsene
+687|Systemhandlinger
+688|Åpne {name}
+689|Avslutt
+690|Legg til annet program
+691|Programmer
+692|Alle filer
+693|Eksporter valgt profil
+694|Velg profilfilen som skal importeres
+695|Bruk systemets oppsett
+696|Søk etter språk

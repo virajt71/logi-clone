@@ -468,3 +468,202 @@
 539|Avvia in background all’accesso
 540|Lente
 541|Ingrandimento
+413|Cerca aggiornamenti
+414|Bloc Maiusc/Num/Scorr
+415|La batteria di {name} è scarica {charge}
+416|Bloc Maiusc attivo
+417|Bloc Maiusc disattivato
+418|Bloc Num attivo
+419|Bloc Num disattivato
+420|Bloc Scorr attivo
+421|Bloc Scorr disattivato
+422|Microfono disattivato
+423|Microfono attivo
+424|Dimensione anello
+425|Predefiniti ripristinati
+426|Per un'applicazione
+427|Importa da un file
+428|Nome dell'anello
+429|Layout tastiera
+430|Cerca layout
+431|Forma della tastiera
+432|Forma USA
+433|Forma Europa
+434|Backup
+435|Salva backup
+436|Ripristina backup
+437|Ripristinare il backup?
+438|Le impostazioni attuali verranno sostituite.
+439|Ripristina
+440|Quel file non è un backup.
+441|Su {name}
+442|Aspetto
+443|Tema
+444|Colore principale
+445|Vista Home
+446|Schede
+447|Griglia
+448|Elenco
+449|I miei temi
+450|Sfondo
+451|Scuro
+452|Luce soffusa
+453|Colore
+454|Intensità
+455|Codice colore
+456|Nome del tema
+542|Il certificato di questo computer è cambiato. Dimenticalo e associalo di nuovo solo se ti fidi del nuovo dispositivo.
+543|L'associazione è stata rifiutata.
+544|Tempo scaduto per l'associazione.
+545|L'altro computer non riconosce questa associazione. Dimentica questo computer su entrambi i lati e riprova.
+546|Tempo scaduto per la connessione all'altro computer.
+547|È già in corso un'altra associazione.
+548|L'altro computer ha inviato qualcosa di inatteso.
+549|L'altro computer ha una versione precedente. Aggiorna Tactile su entrambi, poi associa di nuovo.
+550|Premi Aggiungi computer sull'altro computer, poi riprova.
+551|Impossibile raggiungere quel computer. Controlla che sia acceso, su questa rete e con Tactile in esecuzione.
+552|Impossibile avviare la ricerca: {reason}
+553|Impossibile restare in ascolto dei computer associati: {reason}
+554|Flow non può restare in ascolto sulla porta {port} o {other}. Forse la sta usando un altro programma.
+555|Già connesso a quel computer.
+556|L'altro computer non ha presentato un certificato.
+557|L'altro computer si è disconnesso.
+558|La connessione è stata chiusa.
+559|Quel computer non è connesso.
+560|Nessun mouse qui può cambiare computer.
+561|Passa il mouse a quel computer una volta con il suo pulsante, così il canale sarà noto.
+562|Entrambi i computer indicano lo stesso canale.
+563|Il cambio di computer non è disponibile.
+564|Il mouse non è passato all'altro computer.
+565|Il mouse non è passato all'altro computer
+566|{reason}. La tastiera viene rimandata indietro; se non arriva, premi il suo tasto Easy-Switch.
+567|Impossibile raggiungere la tastiera, quindi la digitazione resta dov'è.
+568|Il mouse non è arrivato su {computer}. Premi il suo pulsante Easy-Switch.
+569|La tastiera non è arrivata su {computer}. Premi il suo pulsante Easy-Switch.
+570|Il mouse e la tastiera non sono arrivati su {computer}. Premi il suo pulsante Easy-Switch.
+571|La tastiera e il mouse non sono arrivati su {computer}. Premi il suo pulsante Easy-Switch.
+572|È già in corso un passaggio.
+573|Questo computer non può posizionare il puntatore.
+574|Flow è disattivato.
+575|Flow è disattivato su quel computer.
+576|L'altro computer non ha risposto.
+577|È in attesa un'altra modifica dei monitor.
+578|Questo desktop non permette di spostare i suoi monitor.
+579|I monitor sono cambiati. Ricontrolla e riprova.
+580|Impossibile leggere quella disposizione.
+581|Windows ha rifiutato la modifica a {screen} ({code})
+582|Windows non ha applicato la modifica ({code})
+583|Un file Flow salvato era danneggiato. Ne è stata conservata una copia come {file}.
+584|Impossibile leggere un file Flow salvato: {reason}
+585|Le impostazioni dei dispositivi sono state salvate da una versione più recente e vengono lasciate come sono. Aggiorna l'app.
+586|Le impostazioni dei dispositivi erano danneggiate. Ne è stata conservata una copia come {file}.
+587|Impossibile leggere le impostazioni dei dispositivi: {reason}
+588|Impossibile conservare le impostazioni dei dispositivi: {reason}
+589|Il servizio di supporto dispositivi continua ad arrestarsi.
+590|Il servizio di supporto dispositivi si è arrestato
+591|Ricompila il servizio di supporto dispositivi: non corrisponde a questa versione dell'app.
+592|Il ricevitore non ha risposto
+593|Il mouse non ha risposto
+594|I dispositivi non hanno risposto
+595|Impossibile posizionare il puntatore
+596|La tastiera non ha risposto
+597|Nessun dispositivo indicato
+598|Nessun mouse indicato
+599|Nessun ricevitore indicato
+600|Impossibile aprire le impostazioni Bluetooth
+601|Nessun gestore Bluetooth trovato su questo computer
+602|Impossibile avviare il gestore Bluetooth
+603|Qualcosa è andato storto nell'app. Riavviala se una funzione ha smesso di funzionare.
+604|La condivisione richiede una sessione Wayland.
+605|Installa wl-clipboard per condividere ciò che copi.
+606|PowerShell non trovato, quindi ciò che copi non viene condiviso.
+607|KWin non risponde, quindi le funzioni KDE sono in pausa.
+608|journalctl non trovato, quindi i profili per applicazione sono disattivati.
+609|journalctl non trovato, quindi la scorciatoia dell'anello è disattivata.
+610|dbus-monitor non trovato, quindi il puntatore non può essere seguito.
+611|Impossibile impostare la scorciatoia di sistema.
+612|gli appunti non l'hanno accettato
+613|impossibile scriverlo lì
+614|non è arrivato altro
+615|la connessione è andata persa
+616|la condivisione lì è disattivata
+617|troppo grande per gli appunti
+618|troppi file
+619|un file è arrivato danneggiato
+620|non è arrivato tutto
+621|è arrivato più di quanto elencato
+622|elenco illeggibile
+623|non c'è abbastanza spazio sul disco
+624|il nome “{name}” non può essere usato
+625|due file si chiamano “{name}”
+626|“{path}” è cambiato durante l'invio
+627|La rimappatura è disattivata: impossibile creare il dispositivo di input virtuale.
+628|La rimappatura è disattivata: impossibile creare il dispositivo di input virtuale. Controlla la regola udev.
+629|Impossibile rimappare un dispositivo. Forse un altro programma lo sta occupando.
+630|Impossibile aprire un ricevitore. Chiudi altri software per mouse e ricollegalo.
+631|Impossibile aprire un ricevitore. Controlla la regola udev e ricollegalo.
+632|{name} non ha accettato un'impostazione.
+633|{name} ha smesso di rispondere.
+634|Il dispositivo non è più collegato
+635|Non c'è un puntatore da spostare
+636|Un pulsante del mouse è tenuto premuto
+637|Un tasto è tenuto premuto
+638|Windows non ha voluto spostare il puntatore: {reason}
+639|Il mouse non ha accettato la velocità predefinita del puntatore
+640|Il mouse non ha accettato la rotellina predefinita
+641|Il mouse non ha accettato i pulsanti predefiniti
+642|Il mouse non ha accettato velocità del puntatore e rotellina predefinite
+643|Il mouse non ha accettato velocità del puntatore e pulsanti predefiniti
+644|Il mouse non ha accettato rotellina e pulsanti predefiniti
+645|Il mouse non ha accettato velocità del puntatore, rotellina e pulsanti predefiniti
+646|Questa tastiera non ha il controllo della retroilluminazione
+647|La tastiera non ha risposto. Forse è in sospensione: premi un suo tasto e riprova
+648|La tastiera ha rifiutato quell'impostazione di retroilluminazione
+649|La tastiera non ha acceso o spento la retroilluminazione
+650|La tastiera non ha cambiato la luminosità automatica della retroilluminazione
+651|La tastiera non ha cambiato la luminosità della retroilluminazione
+652|La tastiera non ha cambiato la durata della retroilluminazione
+653|La tastiera non ha cambiato il risparmio energetico della retroilluminazione
+654|La tastiera non ha cambiato l'effetto della retroilluminazione
+655|Questa tastiera non può disattivare tasti
+656|La tastiera ha rifiutato di disattivare quei tasti
+657|La tastiera non ha cambiato i tasti disattivati
+658|Questa tastiera non può scambiare i tasti F
+659|La tastiera ha rifiutato di cambiare i tasti F
+660|La tastiera non ha cambiato i tasti F
+661|Questa tastiera non può cambiare layout
+662|La tastiera ha rifiutato di cambiare layout
+663|La tastiera non ha cambiato layout
+664|Questo dispositivo non può cambiare computer
+665|Il dispositivo non può passare al canale {channel}
+666|Il dispositivo non è collegato
+667|Il dispositivo non è passato all'altro computer
+668|Dispositivo chiuso
+669|Questo dispositivo non è associato a un ricevitore
+670|Il ricevitore non elenca questo dispositivo dove è stato trovato, quindi nulla è stato modificato
+671|Il ricevitore ha rifiutato di annullare l'associazione (errore {code})
+672|Il ricevitore elenca ancora il dispositivo
+673|Il ricevitore ha restituito l'errore {code} durante il controllo dello slot {slot}
+674|Il ricevitore ha rifiutato (errore {code})
+675|Il ricevitore ha rifiutato (errore {code}). Forse non ha posti liberi
+676|Il ricevitore ha rifiutato ({code})
+677|Questo dispositivo non è supportato dal ricevitore
+678|Il ricevitore non ha posti liberi per un altro dispositivo
+679|Il dispositivo si è fermato a metà dell'associazione
+680|Il ricevitore ha segnalato un errore di associazione
+681|Il ricevitore non ha conservato l'associazione. Spegni il dispositivo e riprova
+682|Il ricevitore non è riuscito a cercare dispositivi
+683|Il dispositivo non ha accettato l'associazione. Controlla la passkey
+684|Il ricevitore è stato scollegato o non risponde più
+685|Quel ricevitore non è più collegato
+686|Impossibile aprire il ricevitore. Controllane le autorizzazioni
+687|Azioni di sistema
+688|Apri {name}
+689|Esci
+690|Aggiungi altra applicazione
+691|Programmi
+692|Tutti i file
+693|Esporta il profilo selezionato
+694|Seleziona il file di profilo da importare
+695|Usa il layout di sistema
+696|Cerca lingue

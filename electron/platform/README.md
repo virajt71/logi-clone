@@ -2,8 +2,8 @@
 
 | Folder | What is in it |
 | --- | --- |
-| `linux/` | Desktop entries and icons, the Bluetooth manager, and KDE: the window in front, the ring shortcut, raising |
-| `windows/` | Start menu programs and the ring shortcut |
+| `linux/` | Desktop entries and icons, the Bluetooth manager, the keyboard layout, and KDE: the window in front, the ring shortcut, raising |
+| `windows/` | Start menu programs, the ring shortcut and the keyboard layout |
 | `macos/` | Not started |
 
 `main.ts` picks between them by `process.platform`. Code both use stays outside this folder; neither system's folder

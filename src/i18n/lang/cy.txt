@@ -468,3 +468,202 @@
 539|Cychwyn yn y cefndir wrth fewngofnodi
 540|Chwyddo
 541|Chwyddhad
+413|Gwirio am ddiweddariad
+414|Clo Caps/Num/Scroll
+415|Mae batri {name} yn isel {charge}
+416|Caps Lock ymlaen
+417|Caps Lock i ffwrdd
+418|Num Lock ymlaen
+419|Num Lock i ffwrdd
+420|Scroll Lock ymlaen
+421|Scroll Lock i ffwrdd
+422|Meicroffon wedi’i dewi
+423|Meicroffon ymlaen
+424|Maint y cylch
+425|Adferwyd y rhagosodiadau
+426|Ar gyfer cymhwysiad
+427|Mewnforio o ffeil
+428|Enw’r cylch
+429|Cynllun bysellfwrdd
+430|Chwilio cynlluniau
+431|Siâp y bysellfwrdd
+432|Siâp UDA
+433|Siâp Ewrop
+434|Copi wrth gefn
+435|Cadw copi wrth gefn
+436|Adfer copi wrth gefn
+437|Adfer y copi wrth gefn?
+438|Bydd eich gosodiadau presennol yn cael eu disodli.
+439|Adfer
+440|Nid copi wrth gefn yw’r ffeil honno.
+441|Ar {name}
+442|Golwg
+443|Thema
+444|Lliw acen
+445|Golwg Hafan
+446|Cardiau
+447|Grid
+448|Rhestr
+449|Fy themâu
+450|Cefndir
+451|Tywyll
+452|Golau meddal
+453|Lliw
+454|Cryfder
+455|Cod lliw
+456|Enw’r thema
+542|Newidiodd tystysgrif y cyfrifiadur hwn. Anghofiwch ef a pharu eto dim ond os ydych yn ymddiried yn y ddyfais newydd.
+543|Gwrthodwyd y paru.
+544|Daeth amser y paru i ben.
+545|Nid yw’r cyfrifiadur arall yn adnabod y paru hwn. Anghofiwch y cyfrifiadur hwn ar y ddwy ochr a rhowch gynnig arall arni.
+546|Daeth amser y cysylltiad â’r cyfrifiadur arall i ben.
+547|Mae paru arall eisoes ar y gweill.
+548|Anfonodd y cyfrifiadur arall rywbeth annisgwyl.
+549|Mae’r cyfrifiadur arall yn rhedeg fersiwn hŷn. Diweddarwch Tactile ar y ddau, yna parwch eto.
+550|Pwyswch Ychwanegu cyfrifiadur ar y cyfrifiadur arall, yna ceisiwch eto.
+551|Methu cyrraedd y cyfrifiadur hwnnw. Gwiriwch ei fod yn effro, ar y rhwydwaith hwn ac yn rhedeg Tactile.
+552|Methu dechrau chwilio: {reason}
+553|Methu gwrando am gyfrifiaduron wedi’u paru: {reason}
+554|Ni all Flow wrando ar borth {port} nac {other}. Efallai bod rhaglen arall yn ei ddefnyddio.
+555|Eisoes wedi’i gysylltu â’r cyfrifiadur hwnnw.
+556|Ni chyflwynodd y cyfrifiadur arall dystysgrif.
+557|Datgysylltodd y cyfrifiadur arall.
+558|Caewyd y cysylltiad.
+559|Nid yw’r cyfrifiadur hwnnw wedi’i gysylltu.
+560|Ni ellir newid unrhyw lygoden yma.
+561|Newidiwch y llygoden i’r cyfrifiadur hwnnw unwaith â’i botwm, fel bod ei sianel yn hysbys.
+562|Mae’r ddau gyfrifiadur yn adrodd yr un sianel.
+563|Nid yw newid ar gael.
+564|Ni newidiodd y llygoden.
+565|Ni newidiodd y llygoden
+566|{reason}. Mae’r bysellfwrdd yn cael ei anfon yn ôl; os na ddaw, pwyswch ei fysell Easy-Switch.
+567|Ni ellid cyrraedd y bysellfwrdd, felly mae’r teipio’n aros lle y mae.
+568|Ni chyrhaeddodd y llygoden {computer}. Pwyswch ei botwm Easy-Switch.
+569|Ni chyrhaeddodd y bysellfwrdd {computer}. Pwyswch ei fotwm Easy-Switch.
+570|Ni chyrhaeddodd y llygoden a’r bysellfwrdd {computer}. Pwyswch ei fotwm Easy-Switch.
+571|Ni chyrhaeddodd y bysellfwrdd a’r llygoden {computer}. Pwyswch ei fotwm Easy-Switch.
+572|Mae trosglwyddiad eisoes ar y gweill.
+573|Ni all y cyfrifiadur hwn osod y pwyntydd.
+574|Mae Flow i ffwrdd.
+575|Mae Flow i ffwrdd ar y cyfrifiadur hwnnw.
+576|Ni atebodd y cyfrifiadur arall.
+577|Mae newid arall i’r monitorau yn aros.
+578|Nid yw’r bwrdd gwaith hwn yn caniatáu symud ei fonitorau.
+579|Mae’r monitorau wedi newid. Edrychwch eto a rhowch gynnig arall arni.
+580|Ni ellir darllen y trefniant hwnnw.
+581|Gwrthododd Windows y newid i {screen} ({code})
+582|Ni weithredodd Windows y newid ({code})
+583|Difrodwyd ffeil Flow a gadwyd. Cadwyd copi fel {file}.
+584|Ni ellir darllen ffeil Flow a gadwyd: {reason}
+585|Cadwyd gosodiadau’r ddyfais gan fersiwn mwy diweddar ac fe’u gadewir fel y maent. Diweddarwch yr ap.
+586|Difrodwyd gosodiadau’r ddyfais. Cadwyd copi fel {file}.
+587|Ni ellir darllen gosodiadau’r ddyfais: {reason}
+588|Ni ellid cadw gosodiadau’r ddyfais: {reason}
+589|Mae’r cynorthwyydd dyfais yn stopio o hyd.
+590|Stopiodd y cynorthwyydd dyfais
+591|Ailadeiladwch y cynorthwyydd dyfais: nid yw’n cyfateb i’r fersiwn hwn o’r ap.
+592|Ni atebodd y derbynnydd
+593|Ni atebodd y llygoden
+594|Ni atebodd y dyfeisiau
+595|Ni ellid gosod y pwyntydd
+596|Ni atebodd y bysellfwrdd
+597|Ni enwyd dyfais
+598|Ni enwyd llygoden
+599|Ni enwyd derbynnydd
+600|Ni ellid agor y gosodiadau Bluetooth
+601|Ni chanfuwyd rheolwr Bluetooth ar y cyfrifiadur hwn
+602|Ni ellid cychwyn y rheolwr Bluetooth
+603|Aeth rhywbeth o’i le y tu mewn i’r ap. Ailgychwynnwch ef os yw nodwedd wedi stopio gweithio.
+604|Mae angen sesiwn Wayland ar gyfer rhannu.
+605|Gosodwch wl-clipboard i rannu’r hyn a gopïwch.
+606|Ni chanfuwyd PowerShell, felly nid yw’r hyn a gopïwch yn cael ei rannu.
+607|Nid yw KWin yn ateb, felly mae’r nodweddion KDE wedi’u hoedi.
+608|Ni chanfuwyd journalctl, felly mae proffiliau cymwysiadau i ffwrdd.
+609|Ni chanfuwyd journalctl, felly mae llwybr byr y cylch i ffwrdd.
+610|Ni chanfuwyd dbus-monitor, felly ni ellir dilyn y pwyntydd.
+611|Ni ellid gosod y llwybr byr ledled y system.
+612|ni dderbyniodd y clipfwrdd ef
+613|ni ellid ei ysgrifennu yno
+614|ni chyrhaeddodd dim mwy
+615|collwyd y cysylltiad
+616|mae rhannu i ffwrdd yno
+617|rhy fawr i’r clipfwrdd
+618|gormod o ffeiliau
+619|cyrhaeddodd ffeil wedi’i difrodi
+620|ni chyrhaeddodd y cyfan
+621|cyrhaeddodd mwy nag a restrwyd
+622|rhestr annarllenadwy
+623|nid oes digon o le ar y ddisg
+624|ni ellir defnyddio’r enw “{name}”
+625|mae dwy ffeil ill dwy wedi’u henwi’n “{name}”
+626|newidiodd “{path}” tra oedd yn cael ei anfon
+627|Mae ailfapio i ffwrdd: ni ellir creu’r ddyfais fewnbwn rithwir.
+628|Mae ailfapio i ffwrdd: ni ellir creu’r ddyfais fewnbwn rithwir. Gwiriwch y rheol udev.
+629|Ni ellir ailfapio dyfais. Efallai bod rhaglen arall yn ei dal.
+630|Ni ellir agor derbynnydd. Caewch feddalwedd llygoden arall a’i blygio i mewn eto.
+631|Ni ellir agor derbynnydd. Gwiriwch y rheol udev a’i blygio i mewn eto.
+632|Ni dderbyniodd {name} osodiad.
+633|Mae {name} wedi rhoi’r gorau i ateb.
+634|Nid yw’r ddyfais wedi’i chysylltu mwyach
+635|Nid oes pwyntydd i’w symud
+636|Mae botwm llygoden yn cael ei ddal i lawr
+637|Mae bysell yn cael ei dal i lawr
+638|Ni symudai Windows y pwyntydd: {reason}
+639|Ni dderbyniodd y llygoden y cyflymder pwyntydd diofyn
+640|Ni dderbyniodd y llygoden yr olwyn sgrolio ddiofyn
+641|Ni dderbyniodd y llygoden y botymau diofyn
+642|Ni dderbyniodd y llygoden y cyflymder pwyntydd a’r olwyn sgrolio diofyn
+643|Ni dderbyniodd y llygoden y cyflymder pwyntydd a’r botymau diofyn
+644|Ni dderbyniodd y llygoden yr olwyn sgrolio a’r botymau diofyn
+645|Ni dderbyniodd y llygoden y cyflymder pwyntydd, yr olwyn sgrolio na’r botymau diofyn
+646|Nid oes gan y bysellfwrdd hwn reolaeth golau cefn
+647|Ni atebodd y bysellfwrdd. Efallai ei fod yn cysgu: pwyswch fysell arno a rhowch gynnig arall arni
+648|Gwrthododd y bysellfwrdd y gosodiad golau cefn hwnnw
+649|Ni throdd y bysellfwrdd ei olau cefn ymlaen nac i ffwrdd
+650|Ni newidiodd y bysellfwrdd ddisgleirdeb awtomatig ei olau cefn
+651|Ni newidiodd y bysellfwrdd ddisgleirdeb ei olau cefn
+652|Ni newidiodd y bysellfwrdd hyd ei olau cefn
+653|Ni newidiodd y bysellfwrdd arbed batri ei olau cefn
+654|Ni newidiodd y bysellfwrdd effaith ei olau cefn
+655|Ni all y bysellfwrdd hwn analluogi bysellau
+656|Gwrthododd y bysellfwrdd analluogi’r bysellau hynny
+657|Ni newidiodd y bysellfwrdd pa fysellau sydd wedi’u hanalluogi
+658|Ni all y bysellfwrdd hwn gyfnewid ei fysellau F
+659|Gwrthododd y bysellfwrdd newid ei fysellau F
+660|Ni newidiodd y bysellfwrdd ei fysellau F
+661|Ni all y bysellfwrdd hwn newid ei gynllun
+662|Gwrthododd y bysellfwrdd newid ei gynllun
+663|Ni newidiodd y bysellfwrdd ei gynllun
+664|Ni all y ddyfais hon newid cyfrifiaduron
+665|Ni all y ddyfais newid i sianel {channel}
+666|Nid yw’r ddyfais wedi’i chysylltu
+667|Ni newidiodd y ddyfais
+668|Caewyd y ddyfais
+669|Nid yw’r ddyfais hon wedi’i pharu â derbynnydd
+670|Nid yw’r derbynnydd yn rhestru’r ddyfais hon lle cafwyd hi, felly ni newidiwyd dim
+671|Gwrthododd y derbynnydd ei dadbaru (gwall {code})
+672|Mae’r derbynnydd yn dal i restru’r ddyfais
+673|Dychwelodd y derbynnydd wall {code} wrth wirio slot {slot}
+674|Gwrthododd y derbynnydd (gwall {code})
+675|Gwrthododd y derbynnydd (gwall {code}). Efallai nad oes ganddo le rhydd
+676|Gwrthododd y derbynnydd ({code})
+677|Ni chefnogir y ddyfais hon gan y derbynnydd
+678|Nid oes gan y derbynnydd le rhydd ar gyfer dyfais arall
+679|Stopiodd y ddyfais hanner ffordd trwy’r paru
+680|Adroddodd y derbynnydd wall paru
+681|Ni chadwodd y derbynnydd y paru. Diffoddwch y ddyfais a rhowch gynnig arall arni
+682|Ni allai’r derbynnydd chwilio am ddyfeisiau
+683|Ni dderbyniodd y ddyfais y paru. Gwiriwch y cyfrinallwedd
+684|Cafodd y derbynnydd ei ddad-blygio neu peidiodd ag ymateb
+685|Nid yw’r derbynnydd hwnnw wedi’i blygio i mewn mwyach
+686|Ni ellir agor y derbynnydd. Gwiriwch ei ganiatadau
+687|Gweithredoedd system
+688|Agor {name}
+689|Gadael
+690|Ychwanegu cymhwysiad arall
+691|Rhaglenni
+692|Pob ffeil
+693|Allforio’r proffil a ddewiswyd
+694|Dewiswch ffeil proffil i’w mewnforio
+695|Defnyddio cynllun y system
+696|Chwilio ieithoedd

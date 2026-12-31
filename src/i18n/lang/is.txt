@@ -468,3 +468,202 @@
 539|Ræsa í bakgrunni við innskráningu
 540|Stækkunargler
 541|Stækkun
+413|Leita að uppfærslu
+414|Caps/Num/Scroll Lock
+415|Lítil rafhlaða í {name} {charge}
+416|Caps Lock á
+417|Caps Lock af
+418|Num Lock á
+419|Num Lock af
+420|Scroll Lock á
+421|Scroll Lock af
+422|Slökkt á hljóðnema
+423|Kveikt á hljóðnema
+424|Stærð hrings
+425|Sjálfgildi endurheimt
+426|Fyrir forrit
+427|Flytja inn úr skrá
+428|Heiti hrings
+429|Lyklaborðsuppsetning
+430|Leita að uppsetningum
+431|Lögun lyklaborðs
+432|Bandarísk lögun
+433|Evrópsk lögun
+434|Öryggisafrit
+435|Vista öryggisafrit
+436|Endurheimta öryggisafrit
+437|Endurheimta öryggisafrit?
+438|Núverandi stillingum þínum verður skipt út.
+439|Endurheimta
+440|Þessi skrá er ekki öryggisafrit.
+441|Á {name}
+442|Útlit
+443|Þema
+444|Áherslulitur
+445|Heimaskjár
+446|Spjöld
+447|Hnitanet
+448|Listi
+449|Þemun mín
+450|Bakgrunnur
+451|Dökkt
+452|Milt ljóst
+453|Litur
+454|Styrkur
+455|Litakóði
+456|Heiti þema
+542|Skilríki þessarar tölvu hafa breyst. Gleymdu henni og paraðu aftur aðeins ef þú treystir nýja tækinu.
+543|Pörun var hafnað.
+544|Pörun rann út á tíma.
+545|Hin tölvan kannast ekki við þessa pörun. Gleymdu þessari tölvu á báðum stöðum og reyndu aftur.
+546|Tengingin við hina tölvuna rann út á tíma.
+547|Önnur pörun er þegar í gangi.
+548|Hin tölvan sendi eitthvað óvænt.
+549|Hin tölvan keyrir eldri útgáfu. Uppfærðu Tactile á báðum og paraðu svo aftur.
+550|Ýttu á Bæta við tölvu á hinni tölvunni og reyndu svo aftur.
+551|Ekki náðist í þá tölvu. Athugaðu að hún sé vakandi, á þessu neti og að Tactile sé í gangi.
+552|Ekki tókst að hefja leit: {reason}
+553|Ekki tókst að hlusta eftir pöruðum tölvum: {reason}
+554|Flow getur ekki hlustað á gátt {port} eða {other}. Annað forrit gæti verið að nota hana.
+555|Þegar tengt við þá tölvu.
+556|Hin tölvan framvísaði ekki skilríki.
+557|Hin tölvan aftengdist.
+558|Tengingunni var lokað.
+559|Sú tölva er ekki tengd.
+560|Ekki er hægt að skipta um tölvu á neinni mús hér.
+561|Skiptu músinni einu sinni yfir á þá tölvu með hnappnum á henni, svo rás hennar verði þekkt.
+562|Báðar tölvurnar gefa upp sömu rás.
+563|Skipting er ekki í boði.
+564|Músin skipti ekki.
+565|Músin skipti ekki
+566|{reason}. Verið er að senda lyklaborðið til baka; ef það kemur ekki, ýttu á Easy-Switch-lykilinn á því.
+567|Ekki náðist í lyklaborðið, svo innslátturinn helst þar sem hann er.
+568|Músin skilaði sér ekki á {computer}. Ýttu á Easy-Switch-hnappinn á henni.
+569|Lyklaborðið skilaði sér ekki á {computer}. Ýttu á Easy-Switch-hnappinn á því.
+570|Músin og lyklaborðið skiluðu sér ekki á {computer}. Ýttu á Easy-Switch-hnappinn.
+571|Lyklaborðið og músin skiluðu sér ekki á {computer}. Ýttu á Easy-Switch-hnappinn.
+572|Yfirfærsla er þegar í gangi.
+573|Þessi tölva getur ekki staðsett bendilinn.
+574|Slökkt er á Flow.
+575|Slökkt er á Flow á þeirri tölvu.
+576|Hin tölvan svaraði ekki.
+577|Önnur breyting á skjáunum bíður.
+578|Þetta skjáborð leyfir ekki að skjáirnir séu færðir.
+579|Skjáirnir hafa breyst. Skoðaðu aftur og reyndu á ný.
+580|Ekki er hægt að lesa þessa uppröðun.
+581|Windows hafnaði breytingunni á {screen} ({code})
+582|Windows framkvæmdi ekki breytinguna ({code})
+583|Vistuð Flow-skrá var skemmd. Afrit var geymt sem {file}.
+584|Ekki er hægt að lesa vistaða Flow-skrá: {reason}
+585|Stillingar tækisins voru vistaðar af nýrri útgáfu og eru látnar óbreyttar. Uppfærðu forritið.
+586|Stillingar tækisins voru skemmdar. Afrit var geymt sem {file}.
+587|Ekki er hægt að lesa stillingar tækisins: {reason}
+588|Ekki tókst að vista stillingar tækisins: {reason}
+589|Hjálparforrit tækisins stöðvast aftur og aftur.
+590|Hjálparforrit tækisins stöðvaðist
+591|Þýddu hjálparforrit tækisins aftur: það passar ekki við þessa útgáfu forritsins.
+592|Móttakarinn svaraði ekki
+593|Músin svaraði ekki
+594|Tækin svöruðu ekki
+595|Ekki tókst að staðsetja bendilinn
+596|Lyklaborðið svaraði ekki
+597|Ekkert tæki var tilgreint
+598|Engin mús var tilgreind
+599|Enginn móttakari var tilgreindur
+600|Ekki tókst að opna Bluetooth-stillingar
+601|Enginn Bluetooth-stjóri fannst á þessari tölvu
+602|Ekki tókst að ræsa Bluetooth-stjórann
+603|Eitthvað fór úrskeiðis í forritinu. Endurræstu það ef einhver eiginleiki er hættur að virka.
+604|Deiling þarf Wayland-setu.
+605|Settu upp wl-clipboard til að deila því sem þú afritar.
+606|PowerShell fannst ekki, svo því sem þú afritar er ekki deilt.
+607|KWin svarar ekki, svo KDE-eiginleikarnir eru í bið.
+608|journalctl fannst ekki, svo slökkt er á forritasniðum.
+609|journalctl fannst ekki, svo slökkt er á flýtilykli hringsins.
+610|dbus-monitor fannst ekki, svo ekki er hægt að fylgja bendlinum.
+611|Ekki tókst að stilla flýtilykilinn fyrir allt kerfið.
+612|klippispjaldið tók ekki við því
+613|ekki tókst að skrifa það þar
+614|ekkert meira barst
+615|tengingin rofnaði
+616|slökkt er á deilingu þar
+617|of stórt fyrir klippispjaldið
+618|of margar skrár
+619|skrá barst skemmd
+620|ekki barst allt
+621|meira barst en skráð var
+622|ólæsilegur listi
+623|ekki er nóg pláss á diskinum
+624|ekki er hægt að nota heitið „{name}“
+625|tvær skrár heita báðar „{name}“
+626|„{path}“ breyttist á meðan verið var að senda hana
+627|Slökkt er á endurvörpun: ekki er hægt að búa til sýndarinntakstækið.
+628|Slökkt er á endurvörpun: ekki er hægt að búa til sýndarinntakstækið. Athugaðu udev-regluna.
+629|Ekki er hægt að endurvarpa tæki. Annað forrit gæti verið að halda því.
+630|Ekki er hægt að opna móttakara. Lokaðu öðrum músarhugbúnaði og stingdu honum aftur í samband.
+631|Ekki er hægt að opna móttakara. Athugaðu udev-regluna og stingdu honum aftur í samband.
+632|{name} tók ekki við stillingu.
+633|{name} er hætt að svara.
+634|Tækið er ekki lengur tengt
+635|Enginn bendill til að færa
+636|Músarhnappi er haldið niðri
+637|Lykli er haldið niðri
+638|Windows vildi ekki færa bendilinn: {reason}
+639|Músin tók ekki við sjálfgefnum hraða bendils
+640|Músin tók ekki við sjálfgefinni stillingu skrunhjóls
+641|Músin tók ekki við sjálfgefnum hnöppum
+642|Músin tók ekki við sjálfgefnum stillingum fyrir hraða bendils, skrunhjól
+643|Músin tók ekki við sjálfgefnum stillingum fyrir hraða bendils, hnappa
+644|Músin tók ekki við sjálfgefnum stillingum fyrir skrunhjól, hnappa
+645|Músin tók ekki við sjálfgefnum stillingum fyrir hraða bendils, skrunhjól, hnappa
+646|Þetta lyklaborð hefur enga baklýsingarstýringu
+647|Lyklaborðið svaraði ekki. Það gæti verið í svefni: ýttu á lykil á því og reyndu aftur
+648|Lyklaborðið hafnaði þessari baklýsingarstillingu
+649|Lyklaborðið kveikti hvorki né slökkti á baklýsingunni
+650|Lyklaborðið breytti ekki sjálfvirkri birtu baklýsingar
+651|Lyklaborðið breytti ekki birtu baklýsingar
+652|Lyklaborðið breytti ekki tímalengd baklýsingar
+653|Lyklaborðið breytti ekki rafhlöðusparnaði baklýsingar
+654|Lyklaborðið breytti ekki áhrifum baklýsingar
+655|Þetta lyklaborð getur ekki gert lykla óvirka
+656|Lyklaborðið neitaði að gera þessa lykla óvirka
+657|Lyklaborðið breytti ekki hvaða lyklar eru óvirkir
+658|Þetta lyklaborð getur ekki skipt um virkni F-lykla
+659|Lyklaborðið neitaði að breyta F-lyklunum
+660|Lyklaborðið breytti ekki F-lyklunum
+661|Þetta lyklaborð getur ekki breytt uppsetningu sinni
+662|Lyklaborðið neitaði að breyta uppsetningu sinni
+663|Lyklaborðið breytti ekki uppsetningu sinni
+664|Þetta tæki getur ekki skipt um tölvu
+665|Tækið getur ekki skipt yfir á rás {channel}
+666|Tækið er ekki tengt
+667|Tækið skipti ekki
+668|Tækinu lokað
+669|Þetta tæki er ekki parað við móttakara
+670|Móttakarinn skráir ekki þetta tæki þar sem það fannst, svo engu var breytt
+671|Móttakarinn neitaði að afpara það (villa {code})
+672|Móttakarinn skráir tækið enn
+673|Móttakarinn skilaði villu {code} við athugun á hólfi {slot}
+674|Móttakarinn hafnaði (villa {code})
+675|Móttakarinn hafnaði (villa {code}). Hann gæti verið fullur
+676|Móttakarinn hafnaði ({code})
+677|Móttakarinn styður ekki þetta tæki
+678|Móttakarinn hefur ekkert laust pláss fyrir annað tæki
+679|Tækið hætti í miðri pörun
+680|Móttakarinn tilkynnti pörunarvillu
+681|Móttakarinn geymdi ekki pörunina. Slökktu á tækinu og reyndu aftur
+682|Móttakarinn gat ekki leitað að tækjum
+683|Tækið samþykkti ekki pörunina. Athugaðu aðgangskóðann
+684|Móttakarinn var tekinn úr sambandi eða hætti að svara
+685|Sá móttakari er ekki lengur í sambandi
+686|Ekki er hægt að opna móttakarann. Athugaðu heimildir hans
+687|Kerfisaðgerðir
+688|Opna {name}
+689|Hætta
+690|Bæta við öðru forriti
+691|Forrit
+692|Allar skrár
+693|Flytja út valið snið
+694|Veldu sniðskrá til að flytja inn
+695|Nota uppsetningu kerfisins
+696|Leita að tungumálum

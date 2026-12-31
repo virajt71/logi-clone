@@ -24,7 +24,7 @@ export function Menu({ label, options, value, onPick, name = t }:
   return (
     <div className="menu" onKeyDown={keys} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <button ref={button} className="menu-button" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {name(value)}
+        <bdi>{name(value)}</bdi>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       {open && (
@@ -32,7 +32,7 @@ export function Menu({ label, options, value, onPick, name = t }:
           {options.map((o) => (
             <button key={o} role="menuitemradio" aria-checked={o === value} autoFocus={o === value}
               onClick={() => { close(); if (o !== value) onPick(o); }}>
-              {name(o)}{o === value && <span aria-hidden="true">✓</span>}
+              <bdi>{name(o)}</bdi>{o === value && <span aria-hidden="true">✓</span>}
             </button>
           ))}
         </div>

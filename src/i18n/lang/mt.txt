@@ -468,3 +468,202 @@
 539|Ibda fl-isfond meta tidħol
 540|Kabbar
 541|Tkabbir
+413|Iċċekkja għal aġġornament
+414|Lokk Caps/Num/Scroll
+415|Il-batterija ta' {name} baxxa {charge}
+416|Caps Lock mixgħul
+417|Caps Lock mitfi
+418|Num Lock mixgħul
+419|Num Lock mitfi
+420|Scroll Lock mixgħul
+421|Scroll Lock mitfi
+422|Mikrofonu mitfi
+423|Mikrofonu mixgħul
+424|Daqs taċ-ċirku
+425|Valuri predefiniti rrestawrati
+426|Għal applikazzjoni
+427|Importa minn fajl
+428|Isem iċ-ċirku
+429|Tqassim tat-tastiera
+430|Fittex tqassimiet
+431|Forma tat-tastiera
+432|Forma tal-Istati Uniti
+433|Forma Ewropea
+434|Backup
+435|Salva backup
+436|Irrestawra backup
+437|Tirrestawra l-backup?
+438|Is-settings attwali tiegħek se jinbidlu.
+439|Irrestawra
+440|Dak il-fajl mhuwiex backup.
+441|Fuq {name}
+442|Dehra
+443|Tema
+444|Kulur tal-aċċent
+445|Veduta ewlenija
+446|Kards
+447|Grilja
+448|Lista
+449|It-temi tiegħi
+450|Sfond
+451|Skur
+452|Dawl artab
+453|Kulur
+454|Qawwa
+455|Kodiċi tal-kulur
+456|Isem it-tema
+542|Iċ-ċertifikat ta' dan il-kompjuter inbidel. Insih u erġa' qabbad biss jekk tafda t-tagħmir il-ġdid.
+543|It-tqabbil ġie rrifjutat.
+544|It-tqabbil skada.
+545|Il-kompjuter l-ieħor ma jagħrafx dan it-tqabbil. Insa dan il-kompjuter fuq iż-żewġ naħat u erġa' pprova.
+546|Il-konnessjoni mal-kompjuter l-ieħor skadiet.
+547|Diġà għaddej tqabbil ieħor.
+548|Il-kompjuter l-ieħor bagħat xi ħaġa mhux mistennija.
+549|Il-kompjuter l-ieħor qed iħaddem verżjoni eqdem. Aġġorna Tactile fuq it-tnejn, imbagħad erġa' qabbad.
+550|Agħfas Żid kompjuter fuq il-kompjuter l-ieħor, imbagħad erġa' pprova.
+551|Ma setax jintlaħaq dak il-kompjuter. Iċċekkja li hu mqajjem, fuq dan in-netwerk u qed iħaddem Tactile.
+552|Ma setgħetx tinbeda t-tfittxija: {reason}
+553|Ma setax jinstemgħu l-kompjuters imqabbda: {reason}
+554|Flow ma jistax jisma' fuq il-port {port} jew {other}. Jista' jkun li programm ieħor qed jużah.
+555|Diġà konness ma' dak il-kompjuter.
+556|Il-kompjuter l-ieħor ma ppreżentax ċertifikat.
+557|Il-kompjuter l-ieħor skonnettja.
+558|Il-konnessjoni ngħalqet.
+559|Dak il-kompjuter mhuwiex konness.
+560|L-ebda maws hawn ma jista' jinqaleb.
+561|Aqleb il-maws għal dak il-kompjuter darba bil-buttuna tiegħu, biex il-kanal tiegħu jkun magħruf.
+562|Iż-żewġ kompjuters jirrappurtaw l-istess kanal.
+563|Il-qlib mhux disponibbli.
+564|Il-maws ma nqalibx.
+565|Il-maws ma nqalibx
+566|{reason}. It-tastiera qed tintbagħat lura; jekk ma tiġix, agħfas it-tast Easy-Switch tagħha.
+567|It-tastiera ma setgħetx tintlaħaq, għalhekk l-ittajpjar jibqa' fejn hu.
+568|Il-maws ma waslitx fuq {computer}. Agħfas il-buttuna Easy-Switch tiegħu.
+569|It-tastiera ma waslitx fuq {computer}. Agħfas il-buttuna Easy-Switch tagħha.
+570|Il-maws u t-tastiera ma waslux fuq {computer}. Agħfas il-buttuna Easy-Switch tiegħu.
+571|It-tastiera u l-maws ma waslux fuq {computer}. Agħfas il-buttuna Easy-Switch tiegħu.
+572|Diġà għaddej trasferiment.
+573|Dan il-kompjuter ma jistax ipoġġi l-pointer.
+574|Flow huwa mitfi.
+575|Flow huwa mitfi fuq dak il-kompjuter.
+576|Il-kompjuter l-ieħor ma weġibx.
+577|Bidla oħra tal-monitors qed tistenna.
+578|Dan id-desktop ma jħallix li jitmexxew il-monitors tiegħu.
+579|Il-monitors inbidlu. Erġa' ħares u pprova mill-ġdid.
+580|Dak l-arranġament ma jistax jinqara.
+581|Windows irrifjuta l-bidla għal {screen} ({code})
+582|Windows ma applikax il-bidla ({code})
+583|Fajl ta' Flow salvat kien bil-ħsara. Inżammet kopja bħala {file}.
+584|Fajl ta' Flow salvat ma jistax jinqara: {reason}
+585|Is-settings tat-tagħmir ġew salvati minn verżjoni aktar ġdida u jitħallew kif inhuma. Aġġorna l-app.
+586|Is-settings tat-tagħmir kienu bil-ħsara. Inżammet kopja bħala {file}.
+587|Is-settings tat-tagħmir ma jistgħux jinqraw: {reason}
+588|Is-settings tat-tagħmir ma setgħux jinżammu: {reason}
+589|L-għajnuna tat-tagħmir tibqa' tieqaf.
+590|L-għajnuna tat-tagħmir waqfet
+591|Erġa' ibni l-għajnuna tat-tagħmir: ma taqbilx ma' din il-verżjoni tal-app.
+592|Ir-riċevitur ma weġibx
+593|Il-maws ma weġibx
+594|It-tagħmir ma weġibx
+595|Il-pointer ma setax jitpoġġa
+596|It-tastiera ma weġbitx
+597|Ma ssemma l-ebda tagħmir
+598|Ma ssemma l-ebda maws
+599|Ma ssemma l-ebda riċevitur
+600|Is-settings ta' Bluetooth ma setgħux jinfetħu
+601|Ma nstab l-ebda maniġer ta' Bluetooth fuq dan il-kompjuter
+602|Il-maniġer ta' Bluetooth ma setax jinbeda
+603|Xi ħaġa marret ħażin ġewwa l-app. Erġa' ibdiha jekk xi funzjoni ma baqgħetx taħdem.
+604|Il-qsim jeħtieġ sessjoni Wayland.
+605|Installa wl-clipboard biex taqsam dak li tikkopja.
+606|PowerShell ma nstabx, għalhekk dak li tikkopja ma jinqasamx.
+607|KWin mhux qed iwieġeb, għalhekk il-funzjonijiet ta' KDE huma mwaqqfa.
+608|journalctl ma nstabx, għalhekk il-profili tal-applikazzjonijiet huma mitfija.
+609|journalctl ma nstabx, għalhekk ix-shortcut taċ-ċirku huwa mitfi.
+610|dbus-monitor ma nstabx, għalhekk il-pointer ma jistax jiġi segwit.
+611|Ix-shortcut għas-sistema kollha ma setax jiġi ssettjat.
+612|il-clipboard ma aċċettahx
+613|ma setax jinkiteb hemm
+614|ma wasal xejn aktar
+615|il-konnessjoni ntilfet
+616|il-qsim huwa mitfi hemm
+617|kbir wisq għall-clipboard
+618|wisq fajls
+619|wasal fajl bil-ħsara
+620|ma wasalx kollox
+621|wasal aktar milli kien elenkat
+622|lista li ma tinqarax
+623|m'hemmx biżżejjed spazju fuq id-diska
+624|l-isem “{name}” ma jistax jintuża
+625|żewġ fajls it-tnejn jisimhom “{name}”
+626|“{path}” inbidel waqt li kien qed jintbagħat
+627|L-immappjar mill-ġdid huwa mitfi: it-tagħmir tad-dħul virtwali ma jistax jinħoloq.
+628|L-immappjar mill-ġdid huwa mitfi: it-tagħmir tad-dħul virtwali ma jistax jinħoloq. Iċċekkja r-regola udev.
+629|Tagħmir ma jistax jiġi mmappjat mill-ġdid. Jista' jkun li programm ieħor qed iżommu.
+630|Riċevitur ma jistax jinfetaħ. Agħlaq softwer ieħor tal-maws u erġa' daħħlu.
+631|Riċevitur ma jistax jinfetaħ. Iċċekkja r-regola udev u erġa' daħħlu.
+632|{name} ma aċċettax setting.
+633|{name} waqaf iwieġeb.
+634|It-tagħmir m'għadux konness
+635|M'hemmx pointer x'jitmexxa
+636|Buttuna tal-maws qed tinżamm magħfusa
+637|Tast qed jinżamm magħfus
+638|Windows ma riedx imexxi l-pointer: {reason}
+639|Il-maws ma aċċettax il-veloċità predefinita tal-pointer
+640|Il-maws ma aċċettax ir-rota tal-iscroll predefinita
+641|Il-maws ma aċċettax il-buttuni predefiniti
+642|Il-maws ma aċċettax il-veloċità tal-pointer u r-rota tal-iscroll predefiniti
+643|Il-maws ma aċċettax il-veloċità tal-pointer u l-buttuni predefiniti
+644|Il-maws ma aċċettax ir-rota tal-iscroll u l-buttuni predefiniti
+645|Il-maws ma aċċettax il-veloċità tal-pointer, ir-rota tal-iscroll u l-buttuni predefiniti
+646|Din it-tastiera m'għandhiex kontroll tad-dawl ta' wara
+647|It-tastiera ma weġbitx. Jista' jkun li hi rieqda: agħfas tast fuqha u erġa' pprova
+648|It-tastiera rrifjutat dak is-setting tad-dawl ta' wara
+649|It-tastiera ma xegħlitx jew tfietx id-dawl ta' wara tagħha
+650|It-tastiera ma bidlitx il-luminożità awtomatika tad-dawl ta' wara
+651|It-tastiera ma bidlitx il-luminożità tad-dawl ta' wara
+652|It-tastiera ma bidlitx it-tul tad-dawl ta' wara
+653|It-tastiera ma bidlitx l-iffrankar tal-batterija tad-dawl ta' wara
+654|It-tastiera ma bidlitx l-effett tad-dawl ta' wara
+655|Din it-tastiera ma tistax tiddiżattiva tasti
+656|It-tastiera rrifjutat li tiddiżattiva dawk it-tasti
+657|It-tastiera ma bidlitx liema tasti huma diżattivati
+658|Din it-tastiera ma tistax tpartat it-tasti F tagħha
+659|It-tastiera rrifjutat li tibdel it-tasti F tagħha
+660|It-tastiera ma bidlitx it-tasti F tagħha
+661|Din it-tastiera ma tistax tibdel it-tqassim tagħha
+662|It-tastiera rrifjutat li tibdel it-tqassim tagħha
+663|It-tastiera ma bidlitx it-tqassim tagħha
+664|Dan it-tagħmir ma jistax jaqleb bejn kompjuters
+665|It-tagħmir ma jistax jaqleb għall-kanal {channel}
+666|It-tagħmir mhuwiex konness
+667|It-tagħmir ma qalibx
+668|It-tagħmir ingħalaq
+669|Dan it-tagħmir mhuwiex imqabbad ma' riċevitur
+670|Ir-riċevitur ma jelenkax dan it-tagħmir fejn instab, għalhekk ma nbidel xejn
+671|Ir-riċevitur irrifjuta li jneħħi t-tqabbil (żball {code})
+672|Ir-riċevitur għadu jelenka t-tagħmir
+673|Ir-riċevitur irritorna l-iżball {code} waqt li kien qed jiċċekkja s-slott {slot}
+674|Ir-riċevitur irrifjuta (żball {code})
+675|Ir-riċevitur irrifjuta (żball {code}). Jista' jkun li m'għandux post vojt
+676|Ir-riċevitur irrifjuta ({code})
+677|Dan it-tagħmir mhuwiex appoġġjat mir-riċevitur
+678|Ir-riċevitur m'għandux post vojt għal tagħmir ieħor
+679|It-tagħmir waqaf nofs triq waqt it-tqabbil
+680|Ir-riċevitur irrapporta żball fit-tqabbil
+681|Ir-riċevitur ma żammx it-tqabbil. Itfi t-tagħmir u erġa' pprova
+682|Ir-riċevitur ma setax ifittex tagħmir
+683|It-tagħmir ma aċċettax it-tqabbil. Iċċekkja l-passkey
+684|Ir-riċevitur inqala' jew waqaf iwieġeb
+685|Dak ir-riċevitur m'għadux imdaħħal
+686|Ir-riċevitur ma jistax jinfetaħ. Iċċekkja l-permessi tiegħu
+687|Azzjonijiet tas-sistema
+688|Iftaħ {name}
+689|Oħroġ
+690|Żid applikazzjoni oħra
+691|Programmi
+692|Il-fajls kollha
+693|Esporta l-profil magħżul
+694|Agħżel il-fajl tal-profil li se jiġi importat
+695|Uża t-tqassim tas-sistema
+696|Fittex lingwi

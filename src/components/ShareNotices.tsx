@@ -22,7 +22,7 @@ export function ShareNotices() {
         const percent = x.total ? Math.floor((x.done / x.total) * 100) : 0;
         return (
           <div key={x.id} className="share-card" role="status">
-            <strong>{x.name}</strong>
+            <strong dir="auto">{x.name}</strong>
             <button className="icon" aria-label={t('Cancel')} title={t('Cancel')} onClick={() => cancelTransfer(x.id)}>✕</button>
             <progress max={100} value={percent} />
             <small>{t(x.incoming ? 'Receiving from {name}' : 'Sending to {name}', { name: x.peer })} · {percent}%</small>

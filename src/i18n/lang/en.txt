@@ -512,3 +512,158 @@
 539|Start in background at sign-in
 540|Magnify
 541|Magnification
+542|This computer's certificate changed. Forget it and pair again only if you trust the new device.
+543|Pairing was declined.
+544|Pairing timed out.
+545|The other computer does not recognise this pairing. Forget this computer on both sides and try again.
+546|The connection to the other computer timed out.
+547|Another pairing is already in progress.
+548|The other computer sent something unexpected.
+549|The other computer runs an older version. Update Tactile on both, then pair again.
+550|Press Add computer on the other computer, then try again.
+551|Could not reach that computer. Check that it is awake, on this network and running Tactile.
+552|Could not start searching: {reason}
+553|Could not listen for paired computers: {reason}
+554|Flow cannot listen on port {port} or {other}. Another program may be using it.
+555|Already connected to that computer.
+556|The other computer did not present a certificate.
+557|The other computer disconnected.
+558|The connection was closed.
+559|That computer is not connected.
+560|No mouse here can be switched.
+561|Switch the mouse to that computer once with its button, so its channel is known.
+562|Both computers report the same channel.
+563|Switching is not available.
+564|The mouse did not switch.
+565|The mouse did not switch
+566|{reason}. The keyboard is being sent back; if it does not come, press its Easy-Switch key.
+567|The keyboard could not be reached, so typing stays where it is.
+568|The mouse did not arrive on {computer}. Press its Easy-Switch button.
+569|The keyboard did not arrive on {computer}. Press its Easy-Switch button.
+570|The mouse and keyboard did not arrive on {computer}. Press its Easy-Switch button.
+571|The keyboard and mouse did not arrive on {computer}. Press its Easy-Switch button.
+572|A handoff is already under way.
+573|This computer cannot place the pointer.
+574|Flow is off.
+575|Flow is off on that computer.
+576|The other computer did not answer.
+577|Another change of the monitors is waiting.
+578|This desktop does not let its monitors be moved.
+579|The monitors have changed. Look again and retry.
+580|That arrangement cannot be read.
+581|Windows refused the change to {screen} ({code})
+582|Windows did not apply the change ({code})
+583|A saved Flow file was damaged. A copy was kept as {file}.
+584|A saved Flow file cannot be read: {reason}
+585|The device settings were saved by a newer version and are left as they are. Update the app.
+586|The device settings were damaged. A copy was kept as {file}.
+587|The device settings cannot be read: {reason}
+588|The device settings could not be kept: {reason}
+589|The device helper keeps stopping.
+590|The device helper stopped
+591|Rebuild the device helper: it does not match this version of the app.
+592|The receiver did not answer
+593|The mouse did not answer
+594|The devices did not answer
+595|The pointer could not be placed
+596|The keyboard did not answer
+597|No device was named
+598|No mouse was named
+599|No receiver was named
+600|The Bluetooth settings could not be opened
+601|No Bluetooth manager was found on this computer
+602|The Bluetooth manager could not be started
+603|Something went wrong inside the app. Restart it if a feature has stopped working.
+604|Sharing needs a Wayland session.
+605|Install wl-clipboard to share what you copy.
+606|PowerShell was not found, so what you copy is not shared.
+607|KWin is not answering, so the KDE features are paused.
+608|journalctl was not found, so application profiles are off.
+609|journalctl was not found, so the ring shortcut is off.
+610|dbus-monitor was not found, so the pointer cannot be followed.
+611|The system-wide shortcut could not be set.
+612|the clipboard did not take it
+613|it could not be written there
+614|nothing more arrived
+615|the connection was lost
+616|sharing is off there
+617|too large for the clipboard
+618|too many files
+619|a file arrived damaged
+620|not all of it arrived
+621|more arrived than was listed
+622|unreadable list
+623|there is not enough room on the disk
+624|the name “{name}” cannot be used
+625|two files are both named “{name}”
+626|“{path}” changed while it was being sent
+627|Remapping is off: the virtual input device cannot be made.
+628|Remapping is off: the virtual input device cannot be made. Check the udev rule.
+629|A device cannot be remapped. Another program may be holding it.
+630|A receiver cannot be opened. Close other mouse software and plug it in again.
+631|A receiver cannot be opened. Check the udev rule and plug it in again.
+632|{name} did not take a setting.
+633|{name} has stopped answering.
+634|The device is no longer connected
+635|There is no pointer to move
+636|A mouse button is held down
+637|A key is held down
+638|Windows would not move the pointer: {reason}
+639|The mouse did not take the default pointer speed
+640|The mouse did not take the default scroll wheel
+641|The mouse did not take the default buttons
+642|The mouse did not take the default pointer speed, scroll wheel
+643|The mouse did not take the default pointer speed, buttons
+644|The mouse did not take the default scroll wheel, buttons
+645|The mouse did not take the default pointer speed, scroll wheel, buttons
+646|This keyboard has no backlight control
+647|The keyboard did not answer. It may be asleep: press a key on it and try again
+648|The keyboard refused that backlight setting
+649|The keyboard did not change its backlight on or off
+650|The keyboard did not change its backlight automatic brightness
+651|The keyboard did not change its backlight brightness
+652|The keyboard did not change its backlight duration
+653|The keyboard did not change its backlight battery saving
+654|The keyboard did not change its backlight effect
+655|This keyboard cannot disable keys
+656|The keyboard refused to disable those keys
+657|The keyboard did not change which keys are disabled
+658|This keyboard cannot swap its F keys
+659|The keyboard refused to change its F keys
+660|The keyboard did not change its F keys
+661|This keyboard cannot change its layout
+662|The keyboard refused to change its layout
+663|The keyboard did not change its layout
+664|This device cannot switch computers
+665|The device cannot switch to channel {channel}
+666|The device is not connected
+667|The device did not switch
+668|Device closed
+669|This device is not paired to a receiver
+670|The receiver does not list this device where it was found, so nothing was changed
+671|The receiver refused to unpair it (error {code})
+672|The receiver still lists the device
+673|The receiver returned error {code} while checking slot {slot}
+674|The receiver refused (error {code})
+675|The receiver refused (error {code}). It may have no free place
+676|The receiver refused ({code})
+677|This device is not supported by the receiver
+678|The receiver has no free place for another device
+679|The device stopped part way through pairing
+680|The receiver reported a pairing error
+681|The receiver did not keep the pairing. Switch the device off and try again
+682|The receiver could not search for devices
+683|The device did not accept the pairing. Check the passkey
+684|The receiver was unplugged or stopped responding
+685|That receiver is no longer plugged in
+686|The receiver cannot be opened. Check its permissions
+687|System Actions
+688|Open {name}
+689|Exit
+690|Add other application
+691|Programs
+692|All files
+693|Export selected profile
+694|Select profile file to be imported
+695|Use system layout
+696|Search languages

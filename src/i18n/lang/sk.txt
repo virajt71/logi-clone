@@ -468,3 +468,202 @@
 539|Spúšťať na pozadí po prihlásení
 540|Lupa
 541|Zväčšenie
+413|Skontrolovať aktualizácie
+414|Caps/Num/Scroll Lock
+415|Zariadenie {name} má slabú batériu {charge}
+416|Caps Lock zapnutý
+417|Caps Lock vypnutý
+418|Num Lock zapnutý
+419|Num Lock vypnutý
+420|Scroll Lock zapnutý
+421|Scroll Lock vypnutý
+422|Mikrofón stlmený
+423|Mikrofón zapnutý
+424|Veľkosť kruhu
+425|Predvolené nastavenia obnovené
+426|Pre aplikáciu
+427|Importovať zo súboru
+428|Názov kruhu
+429|Rozloženie klávesnice
+430|Hľadať rozloženia
+431|Tvar klávesnice
+432|Tvar US
+433|Európsky tvar
+434|Záloha
+435|Uložiť zálohu
+436|Obnoviť zálohu
+437|Obnoviť zálohu?
+438|Súčasné nastavenia budú nahradené.
+439|Obnoviť
+440|Tento súbor nie je záloha.
+441|Na počítači {name}
+442|Vzhľad
+443|Motív
+444|Farba zvýraznenia
+445|Domovské zobrazenie
+446|Karty
+447|Mriežka
+448|Zoznam
+449|Moje motívy
+450|Pozadie
+451|Tmavý
+452|Jemný svetlý
+453|Farba
+454|Intenzita
+455|Kód farby
+456|Názov motívu
+542|Certifikát tohto počítača sa zmenil. Zabudnite ho a spárujte znova, len ak novému zariadeniu dôverujete.
+543|Párovanie bolo odmietnuté.
+544|Časový limit párovania vypršal.
+545|Druhý počítač toto spárovanie nepozná. Zabudnite tento počítač na oboch stranách a skúste to znova.
+546|Časový limit pripojenia k druhému počítaču vypršal.
+547|Už prebieha iné párovanie.
+548|Druhý počítač odoslal niečo neočakávané.
+549|Na druhom počítači beží staršia verzia. Aktualizujte Tactile na oboch a spárujte ich znova.
+550|Na druhom počítači stlačte Pridať počítač a potom to skúste znova.
+551|K tomuto počítaču sa nepodarilo pripojiť. Skontrolujte, či nespí, je v tejto sieti a beží na ňom Tactile.
+552|Vyhľadávanie sa nepodarilo spustiť: {reason}
+553|Nedá sa počúvať spárované počítače: {reason}
+554|Flow nemôže počúvať na porte {port} ani {other}. Možno ho používa iný program.
+555|K tomuto počítaču ste už pripojení.
+556|Druhý počítač nepredložil certifikát.
+557|Druhý počítač sa odpojil.
+558|Pripojenie bolo ukončené.
+559|Tento počítač nie je pripojený.
+560|Žiadnu tunajšiu myš nemožno prepnúť.
+561|Prepnite myš raz na tento počítač jej tlačidlom, aby bol známy jej kanál.
+562|Oba počítače hlásia rovnaký kanál.
+563|Prepínanie nie je dostupné.
+564|Myš sa neprepla.
+565|Myš sa neprepla
+566|{reason}. Klávesnica sa posiela späť; ak nepríde, stlačte na nej tlačidlo Easy-Switch.
+567|Klávesnica nie je dostupná, takže písanie zostáva tam, kde je.
+568|Myš neprišla na počítač {computer}. Stlačte jej tlačidlo Easy-Switch.
+569|Klávesnica neprišla na počítač {computer}. Stlačte jej tlačidlo Easy-Switch.
+570|Myš a klávesnica neprišli na počítač {computer}. Stlačte ich tlačidlo Easy-Switch.
+571|Klávesnica a myš neprišli na počítač {computer}. Stlačte ich tlačidlo Easy-Switch.
+572|Odovzdávanie už prebieha.
+573|Tento počítač nedokáže umiestniť kurzor.
+574|Flow je vypnutý.
+575|Na druhom počítači je Flow vypnutý.
+576|Druhý počítač neodpovedal.
+577|Čaká iná zmena monitorov.
+578|Toto prostredie pracovnej plochy neumožňuje presúvať monitory.
+579|Monitory sa zmenili. Skontrolujte ich a skúste to znova.
+580|Toto usporiadanie sa nedá prečítať.
+581|Windows odmietol zmenu obrazovky {screen} ({code})
+582|Windows zmenu nepoužil ({code})
+583|Uložený súbor Flow bol poškodený. Kópia sa zachovala ako {file}.
+584|Uložený súbor Flow sa nedá prečítať: {reason}
+585|Nastavenia zariadení uložila novšia verzia a zostávajú bez zmeny. Aktualizujte aplikáciu.
+586|Nastavenia zariadení boli poškodené. Kópia sa zachovala ako {file}.
+587|Nastavenia zariadení sa nedajú prečítať: {reason}
+588|Nastavenia zariadení sa nepodarilo zachovať: {reason}
+589|Pomocná služba zariadení sa stále zastavuje.
+590|Pomocná služba zariadení sa zastavila
+591|Znova zostavte pomocnú službu zariadení: nezodpovedá tejto verzii aplikácie.
+592|Prijímač neodpovedal
+593|Myš neodpovedala
+594|Zariadenia neodpovedali
+595|Kurzor sa nepodarilo umiestniť
+596|Klávesnica neodpovedala
+597|Nebolo zadané žiadne zariadenie
+598|Nebola zadaná žiadna myš
+599|Nebol zadaný žiadny prijímač
+600|Nastavenia Bluetooth sa nepodarilo otvoriť
+601|V tomto počítači sa nenašiel žiadny správca Bluetooth
+602|Správcu Bluetooth sa nepodarilo spustiť
+603|V aplikácii sa niečo pokazilo. Ak niektorá funkcia prestala fungovať, reštartujte ju.
+604|Zdieľanie vyžaduje reláciu Wayland.
+605|Ak chcete zdieľať to, čo kopírujete, nainštalujte wl-clipboard.
+606|PowerShell sa nenašiel, takže to, čo kopírujete, sa nezdieľa.
+607|KWin neodpovedá, takže funkcie KDE sú pozastavené.
+608|journalctl sa nenašiel, takže profily aplikácií sú vypnuté.
+609|journalctl sa nenašiel, takže skratka kruhu je vypnutá.
+610|dbus-monitor sa nenašiel, takže kurzor nemožno sledovať.
+611|Celosystémovú skratku sa nepodarilo nastaviť.
+612|schránka to neprijala
+613|nepodarilo sa to tam zapísať
+614|nič ďalšie neprišlo
+615|pripojenie sa stratilo
+616|zdieľanie je tam vypnuté
+617|príliš veľké pre schránku
+618|príliš veľa súborov
+619|súbor prišiel poškodený
+620|neprišlo všetko
+621|prišlo viac, ako bolo v zozname
+622|nečitateľný zoznam
+623|na disku nie je dosť miesta
+624|názov „{name}“ sa nedá použiť
+625|dva súbory sa volajú „{name}“
+626|„{path}“ sa počas odosielania zmenil
+627|Premapovanie je vypnuté: virtuálne vstupné zariadenie sa nedá vytvoriť.
+628|Premapovanie je vypnuté: virtuálne vstupné zariadenie sa nedá vytvoriť. Skontrolujte pravidlo udev.
+629|Zariadenie sa nedá premapovať. Možno ho drží iný program.
+630|Prijímač sa nedá otvoriť. Zavrite iný softvér pre myš a znova prijímač pripojte.
+631|Prijímač sa nedá otvoriť. Skontrolujte pravidlo udev a znova prijímač pripojte.
+632|Zariadenie {name} neprijalo nastavenie.
+633|Zariadenie {name} prestalo odpovedať.
+634|Zariadenie už nie je pripojené
+635|Nie je žiadny kurzor na presunutie
+636|Tlačidlo myši je stlačené
+637|Kláves je stlačený
+638|Windows nedovolil presunúť kurzor: {reason}
+639|Myš neprijala predvolenú rýchlosť kurzora
+640|Myš neprijala predvolené nastavenie rolovacieho kolieska
+641|Myš neprijala predvolené tlačidlá
+642|Myš neprijala predvolené nastavenia: rýchlosť kurzora, rolovacie koliesko
+643|Myš neprijala predvolené nastavenia: rýchlosť kurzora, tlačidlá
+644|Myš neprijala predvolené nastavenia: rolovacie koliesko, tlačidlá
+645|Myš neprijala predvolené nastavenia: rýchlosť kurzora, rolovacie koliesko, tlačidlá
+646|Táto klávesnica nemá ovládanie podsvietenia
+647|Klávesnica neodpovedala. Možno spí: stlačte na nej kláves a skúste to znova
+648|Klávesnica toto nastavenie podsvietenia odmietla
+649|Klávesnica nezapla ani nevypla podsvietenie
+650|Klávesnica nezmenila automatický jas podsvietenia
+651|Klávesnica nezmenila jas podsvietenia
+652|Klávesnica nezmenila trvanie podsvietenia
+653|Klávesnica nezmenila šetrenie batérie pri podsvietení
+654|Klávesnica nezmenila efekt podsvietenia
+655|Táto klávesnica nedokáže vypínať klávesy
+656|Klávesnica odmietla tieto klávesy vypnúť
+657|Klávesnica nezmenila, ktoré klávesy sú vypnuté
+658|Táto klávesnica nedokáže prehodiť funkciu klávesov F
+659|Klávesnica odmietla zmeniť klávesy F
+660|Klávesnica klávesy F nezmenila
+661|Táto klávesnica nedokáže zmeniť rozloženie
+662|Klávesnica odmietla zmeniť rozloženie
+663|Klávesnica rozloženie nezmenila
+664|Toto zariadenie nedokáže prepínať počítače
+665|Zariadenie sa nemôže prepnúť na kanál {channel}
+666|Zariadenie nie je pripojené
+667|Zariadenie sa nepreplo
+668|Zariadenie zatvorené
+669|Toto zariadenie nie je spárované s prijímačom
+670|Prijímač toto zariadenie neuvádza tam, kde sa našlo, takže sa nič nezmenilo
+671|Prijímač odmietol zrušiť spárovanie (chyba {code})
+672|Prijímač zariadenie stále uvádza
+673|Prijímač vrátil chybu {code} pri kontrole slotu {slot}
+674|Prijímač odmietol (chyba {code})
+675|Prijímač odmietol (chyba {code}). Možno nemá voľné miesto
+676|Prijímač odmietol ({code})
+677|Prijímač toto zariadenie nepodporuje
+678|Prijímač nemá voľné miesto pre ďalšie zariadenie
+679|Zariadenie sa uprostred párovania zastavilo
+680|Prijímač nahlásil chybu párovania
+681|Prijímač spárovanie nezachoval. Vypnite zariadenie a skúste to znova
+682|Prijímač nemohol vyhľadať zariadenia
+683|Zariadenie párovanie neprijalo. Skontrolujte prístupový kľúč
+684|Prijímač bol odpojený alebo prestal odpovedať
+685|Tento prijímač už nie je pripojený
+686|Prijímač sa nedá otvoriť. Skontrolujte jeho oprávnenia
+687|Systémové akcie
+688|Otvoriť {name}
+689|Ukončiť
+690|Pridať inú aplikáciu
+691|Programy
+692|Všetky súbory
+693|Exportovať vybraný profil
+694|Vyberte súbor profilu na import
+695|Použiť systémové rozloženie
+696|Hľadať jazyky

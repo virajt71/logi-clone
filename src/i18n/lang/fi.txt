@@ -468,3 +468,202 @@
 539|Käynnistä taustalle kirjauduttaessa
 540|Suurenna
 541|Suurennus
+413|Tarkista päivitys
+414|Caps/Num/Scroll Lock
+415|{name}: akku on vähissä {charge}
+416|Caps Lock päällä
+417|Caps Lock pois päältä
+418|Num Lock päällä
+419|Num Lock pois päältä
+420|Scroll Lock päällä
+421|Scroll Lock pois päältä
+422|Mikrofoni mykistetty
+423|Mikrofoni päällä
+424|Kehän koko
+425|Oletukset palautettu
+426|Sovellukselle
+427|Tuo tiedostosta
+428|Kehän nimi
+429|Näppäimistöasettelu
+430|Hae asetteluja
+431|Näppäimistön muoto
+432|US-muoto
+433|Eurooppalainen muoto
+434|Varmuuskopio
+435|Tallenna varmuuskopio
+436|Palauta varmuuskopio
+437|Palautetaanko varmuuskopio?
+438|Nykyiset asetuksesi korvataan.
+439|Palauta
+440|Tämä tiedosto ei ole varmuuskopio.
+441|Laitteessa {name}
+442|Ulkoasu
+443|Teema
+444|Korostusväri
+445|Aloitusnäkymä
+446|Kortit
+447|Ruudukko
+448|Luettelo
+449|Omat teemat
+450|Tausta
+451|Tumma
+452|Pehmeä vaalea
+453|Väri
+454|Voimakkuus
+455|Värikoodi
+456|Teeman nimi
+542|Tämän tietokoneen varmenne on muuttunut. Unohda se ja parita uudelleen vain, jos luotat uuteen laitteeseen.
+543|Paritus hylättiin.
+544|Paritus aikakatkaistiin.
+545|Toinen tietokone ei tunnista tätä paritusta. Unohda tämä tietokone molemmilta puolilta ja yritä uudelleen.
+546|Yhteys toiseen tietokoneeseen aikakatkaistiin.
+547|Toinen paritus on jo käynnissä.
+548|Toinen tietokone lähetti jotain odottamatonta.
+549|Toisessa tietokoneessa on vanhempi versio. Päivitä Tactile molemmille ja parita sitten uudelleen.
+550|Paina toisella tietokoneella Lisää tietokone ja yritä sitten uudelleen.
+551|Tietokoneeseen ei saatu yhteyttä. Tarkista, että se on hereillä, samassa verkossa ja että Tactile on käynnissä.
+552|Haun aloittaminen epäonnistui: {reason}
+553|Paritettujen tietokoneiden kuuntelu epäonnistui: {reason}
+554|Flow ei voi kuunnella porttia {port} tai {other}. Jokin toinen ohjelma saattaa käyttää sitä.
+555|Tietokoneeseen on jo yhteys.
+556|Toinen tietokone ei esittänyt varmennetta.
+557|Toinen tietokone katkaisi yhteyden.
+558|Yhteys suljettiin.
+559|Tietokoneeseen ei ole yhteyttä.
+560|Yhtään tämän tietokoneen hiirtä ei voi vaihtaa.
+561|Vaihda hiiri kerran siihen tietokoneeseen sen painikkeella, jotta sen kanava tunnistetaan.
+562|Molemmat tietokoneet ilmoittavat saman kanavan.
+563|Vaihtaminen ei ole käytettävissä.
+564|Hiiri ei vaihtunut.
+565|Hiiri ei vaihtunut
+566|{reason}. Näppäimistö lähetetään takaisin; jos se ei palaa, paina sen Easy-Switch-näppäintä.
+567|Näppäimistöön ei saatu yhteyttä, joten kirjoittaminen pysyy nykyisellä paikallaan.
+568|Hiiri ei saapunut tietokoneelle {computer}. Paina sen Easy-Switch-painiketta.
+569|Näppäimistö ei saapunut tietokoneelle {computer}. Paina sen Easy-Switch-painiketta.
+570|Hiiri ja näppäimistö eivät saapuneet tietokoneelle {computer}. Paina Easy-Switch-painiketta.
+571|Näppäimistö ja hiiri eivät saapuneet tietokoneelle {computer}. Paina Easy-Switch-painiketta.
+572|Siirto on jo käynnissä.
+573|Tämä tietokone ei voi sijoittaa osoitinta.
+574|Flow ei ole käytössä.
+575|Flow ei ole käytössä toisella tietokoneella.
+576|Toinen tietokone ei vastannut.
+577|Toinen näyttöjen muutos on odottamassa.
+578|Tämä työpöytäympäristö ei salli näyttöjen siirtämistä.
+579|Näytöt ovat muuttuneet. Tarkista tilanne ja yritä uudelleen.
+580|Näyttöjen sijoittelua ei voi lukea.
+581|Windows hylkäsi näytön {screen} muutoksen ({code})
+582|Windows ei toteuttanut muutosta ({code})
+583|Tallennettu Flow-tiedosto oli vioittunut. Kopio säilytettiin nimellä {file}.
+584|Tallennettua Flow-tiedostoa ei voi lukea: {reason}
+585|Laiteasetukset on tallennettu uudemmalla versiolla, joten ne jätetään ennalleen. Päivitä sovellus.
+586|Laiteasetukset olivat vioittuneet. Kopio säilytettiin nimellä {file}.
+587|Laiteasetuksia ei voi lukea: {reason}
+588|Laiteasetuksia ei voitu säilyttää: {reason}
+589|Laiteapuohjelma pysähtyy toistuvasti.
+590|Laiteapuohjelma pysähtyi
+591|Käännä laiteapuohjelma uudelleen: se ei vastaa tätä sovelluksen versiota.
+592|Vastaanotin ei vastannut
+593|Hiiri ei vastannut
+594|Laitteet eivät vastanneet
+595|Osoitinta ei voitu sijoittaa
+596|Näppäimistö ei vastannut
+597|Laitetta ei nimetty
+598|Hiirtä ei nimetty
+599|Vastaanotinta ei nimetty
+600|Bluetooth-asetuksia ei voitu avata
+601|Tältä tietokoneelta ei löytynyt Bluetooth-hallintaa
+602|Bluetooth-hallintaa ei voitu käynnistää
+603|Sovelluksessa tapahtui virhe. Käynnistä se uudelleen, jos jokin toiminto on lakannut toimimasta.
+604|Jakaminen vaatii Wayland-istunnon.
+605|Asenna wl-clipboard, jotta voit jakaa kopioimasi sisällön.
+606|PowerShelliä ei löytynyt, joten kopioimaasi sisältöä ei jaeta.
+607|KWin ei vastaa, joten KDE-ominaisuudet on keskeytetty.
+608|journalctl-komentoa ei löytynyt, joten sovellusprofiilit eivät ole käytössä.
+609|journalctl-komentoa ei löytynyt, joten kehän pikanäppäin ei ole käytössä.
+610|dbus-monitor-komentoa ei löytynyt, joten osoitinta ei voi seurata.
+611|Järjestelmänlaajuista pikanäppäintä ei voitu asettaa.
+612|leikepöytä ei vastaanottanut sitä
+613|sitä ei voitu kirjoittaa sinne
+614|mitään ei enää saapunut
+615|yhteys katkesi
+616|jakaminen ei ole käytössä siellä
+617|liian suuri leikepöydälle
+618|liikaa tiedostoja
+619|tiedosto saapui vioittuneena
+620|kaikki ei saapunut perille
+621|saapui enemmän kuin oli ilmoitettu
+622|lukukelvoton luettelo
+623|levyllä ei ole tarpeeksi tilaa
+624|nimeä “{name}” ei voi käyttää
+625|kahden tiedoston nimi on “{name}”
+626|“{path}” muuttui lähetyksen aikana
+627|Näppäinten uudelleenmääritys ei ole käytössä: virtuaalista syöttölaitetta ei voi luoda.
+628|Näppäinten uudelleenmääritys ei ole käytössä: virtuaalista syöttölaitetta ei voi luoda. Tarkista udev-sääntö.
+629|Laitteen toimintoja ei voi määrittää uudelleen. Jokin toinen ohjelma saattaa pitää sitä varattuna.
+630|Vastaanotinta ei voi avata. Sulje muut hiiriohjelmat ja kytke se uudelleen.
+631|Vastaanotinta ei voi avata. Tarkista udev-sääntö ja kytke se uudelleen.
+632|{name} ei hyväksynyt asetusta.
+633|{name} on lakannut vastaamasta.
+634|Laite ei ole enää yhdistettynä
+635|Siirrettävää osoitinta ei ole
+636|Hiiren painike on painettuna
+637|Näppäin on painettuna
+638|Windows ei suostunut siirtämään osoitinta: {reason}
+639|Hiiri ei hyväksynyt oletusarvoista osoittimen nopeutta
+640|Hiiri ei hyväksynyt oletusarvoista vierityspyörää
+641|Hiiri ei hyväksynyt oletuspainikkeita
+642|Hiiri ei hyväksynyt oletusarvoja: osoittimen nopeus, vierityspyörä
+643|Hiiri ei hyväksynyt oletusarvoja: osoittimen nopeus, painikkeet
+644|Hiiri ei hyväksynyt oletusarvoja: vierityspyörä, painikkeet
+645|Hiiri ei hyväksynyt oletusarvoja: osoittimen nopeus, vierityspyörä, painikkeet
+646|Tässä näppäimistössä ei ole taustavalon säätöä
+647|Näppäimistö ei vastannut. Se saattaa olla lepotilassa: paina jotain näppäintä ja yritä uudelleen
+648|Näppäimistö hylkäsi taustavalon asetuksen
+649|Näppäimistö ei kytkenyt taustavaloa päälle tai pois
+650|Näppäimistö ei muuttanut taustavalon automaattista kirkkautta
+651|Näppäimistö ei muuttanut taustavalon kirkkautta
+652|Näppäimistö ei muuttanut taustavalon kestoa
+653|Näppäimistö ei muuttanut taustavalon virransäästöä
+654|Näppäimistö ei muuttanut taustavalon tehostetta
+655|Tällä näppäimistöllä ei voi poistaa näppäimiä käytöstä
+656|Näppäimistö kieltäytyi poistamasta näppäimiä käytöstä
+657|Näppäimistö ei muuttanut käytöstä poistettuja näppäimiä
+658|Tällä näppäimistöllä ei voi vaihtaa F-näppäinten toimintoa
+659|Näppäimistö kieltäytyi muuttamasta F-näppäimiä
+660|Näppäimistö ei muuttanut F-näppäimiä
+661|Tämän näppäimistön asettelua ei voi muuttaa
+662|Näppäimistö kieltäytyi muuttamasta asetteluaan
+663|Näppäimistö ei muuttanut asetteluaan
+664|Tällä laitteella ei voi vaihtaa tietokonetta
+665|Laite ei voi vaihtaa kanavalle {channel}
+666|Laitetta ei ole yhdistetty
+667|Laite ei vaihtunut
+668|Laite suljettu
+669|Tätä laitetta ei ole paritettu vastaanottimeen
+670|Vastaanotin ei näytä tätä laitetta siinä, missä se löydettiin, joten mitään ei muutettu
+671|Vastaanotin kieltäytyi purkamasta pariliitosta (virhe {code})
+672|Laite on yhä vastaanottimen luettelossa
+673|Vastaanotin palautti virheen {code} tarkistaessaan paikkaa {slot}
+674|Vastaanotin hylkäsi pyynnön (virhe {code})
+675|Vastaanotin hylkäsi pyynnön (virhe {code}). Siinä ei ehkä ole vapaata paikkaa
+676|Vastaanotin hylkäsi pyynnön ({code})
+677|Vastaanotin ei tue tätä laitetta
+678|Vastaanottimessa ei ole vapaata paikkaa uudelle laitteelle
+679|Laite keskeytti parituksen kesken
+680|Vastaanotin ilmoitti paritusvirheestä
+681|Vastaanotin ei säilyttänyt pariliitosta. Sammuta laite ja yritä uudelleen
+682|Vastaanotin ei voinut etsiä laitteita
+683|Laite ei hyväksynyt pariliitosta. Tarkista tunnuskoodi
+684|Vastaanotin irrotettiin tai se lakkasi vastaamasta
+685|Vastaanotin ei ole enää kytkettynä
+686|Vastaanotinta ei voi avata. Tarkista sen käyttöoikeudet
+687|Järjestelmätoiminnot
+688|Avaa {name}
+689|Lopeta
+690|Lisää muu sovellus
+691|Ohjelmat
+692|Kaikki tiedostot
+693|Vie valittu profiili
+694|Valitse tuotava profiilitiedosto
+695|Käytä järjestelmän asettelua
+696|Hae kieliä

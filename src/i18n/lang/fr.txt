@@ -468,3 +468,202 @@
 539|Démarrer en arrière-plan à la connexion
 540|Loupe
 541|Grossissement
+413|Rechercher une mise à jour
+414|Verr. maj./num./défil.
+415|La batterie de {name} est faible {charge}
+416|Verr. maj. activé
+417|Verr. maj. désactivé
+418|Verr. num. activé
+419|Verr. num. désactivé
+420|Arrêt défil. activé
+421|Arrêt défil. désactivé
+422|Micro coupé
+423|Micro activé
+424|Taille de l'anneau
+425|Valeurs par défaut rétablies
+426|Pour une application
+427|Importer depuis un fichier
+428|Nom de l'anneau
+429|Disposition du clavier
+430|Rechercher une disposition
+431|Forme du clavier
+432|Forme US
+433|Forme Europe
+434|Sauvegarde
+435|Enregistrer la sauvegarde
+436|Restaurer une sauvegarde
+437|Restaurer la sauvegarde ?
+438|Vos réglages actuels seront remplacés.
+439|Restaurer
+440|Ce fichier n'est pas une sauvegarde.
+441|Sur {name}
+442|Apparence
+443|Thème
+444|Couleur d'accentuation
+445|Vue d'accueil
+446|Cartes
+447|Grille
+448|Liste
+449|Mes thèmes
+450|Arrière-plan
+451|Sombre
+452|Lumière douce
+453|Couleur
+454|Intensité
+455|Code couleur
+456|Nom du thème
+542|Le certificat de cet ordinateur a changé. Oubliez-le et associez-le à nouveau seulement si vous faites confiance au nouvel appareil.
+543|L'association a été refusée.
+544|L'association a expiré.
+545|L'autre ordinateur ne reconnaît pas cette association. Oubliez cet ordinateur des deux côtés et réessayez.
+546|La connexion à l'autre ordinateur a expiré.
+547|Une autre association est déjà en cours.
+548|L'autre ordinateur a envoyé une réponse inattendue.
+549|L'autre ordinateur utilise une version plus ancienne. Mettez à jour Tactile sur les deux, puis associez-les à nouveau.
+550|Appuyez sur Ajouter un ordinateur sur l'autre ordinateur, puis réessayez.
+551|Impossible de joindre cet ordinateur. Vérifiez qu'il est allumé, sur ce réseau et que Tactile est lancé.
+552|Impossible de démarrer la recherche : {reason}
+553|Impossible d'écouter les ordinateurs associés : {reason}
+554|Flow ne peut pas écouter sur le port {port} ou {other}. Un autre programme l'utilise peut-être.
+555|Déjà connecté à cet ordinateur.
+556|L'autre ordinateur n'a pas présenté de certificat.
+557|L'autre ordinateur s'est déconnecté.
+558|La connexion a été fermée.
+559|Cet ordinateur n'est pas connecté.
+560|Aucune souris ici ne peut changer d'ordinateur.
+561|Basculez une fois la souris vers cet ordinateur avec son bouton, pour que son canal soit connu.
+562|Les deux ordinateurs indiquent le même canal.
+563|Le changement d'ordinateur n'est pas disponible.
+564|La souris n'a pas basculé.
+565|La souris n'a pas basculé
+566|{reason}. Le clavier est renvoyé ; s'il ne revient pas, appuyez sur sa touche Easy-Switch.
+567|Le clavier est injoignable, la saisie reste donc là où elle est.
+568|La souris n'est pas arrivée sur {computer}. Appuyez sur son bouton Easy-Switch.
+569|Le clavier n'est pas arrivé sur {computer}. Appuyez sur son bouton Easy-Switch.
+570|La souris et le clavier ne sont pas arrivés sur {computer}. Appuyez sur son bouton Easy-Switch.
+571|Le clavier et la souris ne sont pas arrivés sur {computer}. Appuyez sur son bouton Easy-Switch.
+572|Un transfert est déjà en cours.
+573|Cet ordinateur ne peut pas placer le pointeur.
+574|Flow est désactivé.
+575|Flow est désactivé sur cet ordinateur.
+576|L'autre ordinateur n'a pas répondu.
+577|Une autre modification des écrans est en attente.
+578|Ce bureau ne permet pas de déplacer ses écrans.
+579|Les écrans ont changé. Vérifiez et réessayez.
+580|Cette disposition ne peut pas être lue.
+581|Windows a refusé la modification de {screen} ({code})
+582|Windows n'a pas appliqué la modification ({code})
+583|Un fichier Flow enregistré était endommagé. Une copie a été conservée sous {file}.
+584|Impossible de lire un fichier Flow enregistré : {reason}
+585|Les réglages des appareils ont été enregistrés par une version plus récente et restent tels quels. Mettez l'application à jour.
+586|Les réglages des appareils étaient endommagés. Une copie a été conservée sous {file}.
+587|Impossible de lire les réglages des appareils : {reason}
+588|Impossible de conserver les réglages des appareils : {reason}
+589|L'assistant d'appareil s'arrête sans cesse.
+590|L'assistant d'appareil s'est arrêté
+591|Recompilez l'assistant d'appareil : il ne correspond pas à cette version de l'application.
+592|Le récepteur n'a pas répondu
+593|La souris n'a pas répondu
+594|Les appareils n'ont pas répondu
+595|Le pointeur n'a pas pu être placé
+596|Le clavier n'a pas répondu
+597|Aucun appareil n'a été indiqué
+598|Aucune souris n'a été indiquée
+599|Aucun récepteur n'a été indiqué
+600|Les paramètres Bluetooth n'ont pas pu être ouverts
+601|Aucun gestionnaire Bluetooth n'a été trouvé sur cet ordinateur
+602|Le gestionnaire Bluetooth n'a pas pu être lancé
+603|Une erreur s'est produite dans l'application. Redémarrez-la si une fonction ne marche plus.
+604|Le partage nécessite une session Wayland.
+605|Installez wl-clipboard pour partager ce que vous copiez.
+606|PowerShell est introuvable, ce que vous copiez n'est donc pas partagé.
+607|KWin ne répond pas, les fonctions KDE sont donc suspendues.
+608|journalctl est introuvable, les profils d'application sont donc désactivés.
+609|journalctl est introuvable, le raccourci de l'anneau est donc désactivé.
+610|dbus-monitor est introuvable, le pointeur ne peut donc pas être suivi.
+611|Le raccourci système n'a pas pu être défini.
+612|le presse-papiers ne l'a pas accepté
+613|impossible de l'écrire là-bas
+614|plus rien n'est arrivé
+615|la connexion a été perdue
+616|le partage est désactivé là-bas
+617|trop volumineux pour le presse-papiers
+618|trop de fichiers
+619|un fichier est arrivé endommagé
+620|tout n'est pas arrivé
+621|plus d'éléments sont arrivés que prévu
+622|liste illisible
+623|il n'y a pas assez de place sur le disque
+624|le nom « {name} » ne peut pas être utilisé
+625|deux fichiers s'appellent « {name} »
+626|« {path} » a changé pendant l'envoi
+627|La réattribution est désactivée : impossible de créer le périphérique d'entrée virtuel.
+628|La réattribution est désactivée : impossible de créer le périphérique d'entrée virtuel. Vérifiez la règle udev.
+629|Impossible de réattribuer un appareil. Un autre programme le retient peut-être.
+630|Impossible d'ouvrir un récepteur. Fermez les autres logiciels de souris et rebranchez-le.
+631|Impossible d'ouvrir un récepteur. Vérifiez la règle udev et rebranchez-le.
+632|{name} n'a pas accepté un réglage.
+633|{name} ne répond plus.
+634|L'appareil n'est plus connecté
+635|Il n'y a pas de pointeur à déplacer
+636|Un bouton de la souris est maintenu enfoncé
+637|Une touche est maintenue enfoncée
+638|Windows n'a pas voulu déplacer le pointeur : {reason}
+639|La souris n'a pas accepté la vitesse par défaut du pointeur
+640|La souris n'a pas accepté la molette par défaut
+641|La souris n'a pas accepté les boutons par défaut
+642|La souris n'a pas accepté la vitesse du pointeur et la molette par défaut
+643|La souris n'a pas accepté la vitesse du pointeur et les boutons par défaut
+644|La souris n'a pas accepté la molette et les boutons par défaut
+645|La souris n'a pas accepté la vitesse du pointeur, la molette et les boutons par défaut
+646|Ce clavier n'a pas de réglage du rétroéclairage
+647|Le clavier n'a pas répondu. Il est peut-être en veille : appuyez sur une touche et réessayez
+648|Le clavier a refusé ce réglage du rétroéclairage
+649|Le clavier n'a pas activé ou désactivé son rétroéclairage
+650|Le clavier n'a pas modifié la luminosité automatique du rétroéclairage
+651|Le clavier n'a pas modifié la luminosité du rétroéclairage
+652|Le clavier n'a pas modifié la durée du rétroéclairage
+653|Le clavier n'a pas modifié l'économie d'énergie du rétroéclairage
+654|Le clavier n'a pas modifié l'effet du rétroéclairage
+655|Ce clavier ne peut pas désactiver de touches
+656|Le clavier a refusé de désactiver ces touches
+657|Le clavier n'a pas modifié les touches désactivées
+658|Ce clavier ne peut pas inverser ses touches F
+659|Le clavier a refusé de modifier ses touches F
+660|Le clavier n'a pas modifié ses touches F
+661|Ce clavier ne peut pas changer de disposition
+662|Le clavier a refusé de changer de disposition
+663|Le clavier n'a pas changé de disposition
+664|Cet appareil ne peut pas changer d'ordinateur
+665|L'appareil ne peut pas basculer vers le canal {channel}
+666|L'appareil n'est pas connecté
+667|L'appareil n'a pas basculé
+668|Appareil fermé
+669|Cet appareil n'est pas appairé à un récepteur
+670|Le récepteur n'indique pas cet appareil là où il a été trouvé, rien n'a donc été modifié
+671|Le récepteur a refusé de le désappairer (erreur {code})
+672|Le récepteur indique toujours l'appareil
+673|Le récepteur a renvoyé l'erreur {code} en vérifiant l'emplacement {slot}
+674|Le récepteur a refusé (erreur {code})
+675|Le récepteur a refusé (erreur {code}). Il n'a peut-être plus de place libre
+676|Le récepteur a refusé ({code})
+677|Cet appareil n'est pas pris en charge par le récepteur
+678|Le récepteur n'a plus de place pour un autre appareil
+679|L'appareil s'est arrêté en cours d'appairage
+680|Le récepteur a signalé une erreur d'appairage
+681|Le récepteur n'a pas conservé l'appairage. Éteignez l'appareil et réessayez
+682|Le récepteur n'a pas pu rechercher d'appareils
+683|L'appareil n'a pas accepté l'appairage. Vérifiez la clé d'accès
+684|Le récepteur a été débranché ou ne répond plus
+685|Ce récepteur n'est plus branché
+686|Impossible d'ouvrir le récepteur. Vérifiez ses autorisations
+687|Actions système
+688|Ouvrir {name}
+689|Quitter
+690|Ajouter une autre application
+691|Programmes
+692|Tous les fichiers
+693|Exporter le profil sélectionné
+694|Sélectionnez le fichier de profil à importer
+695|Utiliser la disposition du système
+696|Rechercher des langues

@@ -29,7 +29,7 @@ export function FlowScreen() {
         <div className="panel-card">
           <h2>{t('Pair with {name}', { name: p.peerName })}</h2>
           <p>{t('Same code there?')}</p>
-          <span className="code" aria-label={t('Pairing code {code}', { code: p.sas.split('').join(' ') })}>
+          <span className="code" dir="ltr" aria-label={t('Pairing code {code}', { code: p.sas.split('').join(' ') })}>
             {p.sas.split('').map((d, i) => <span key={i} aria-hidden="true">{d}</span>)}
           </span>
           <div className="actions">
@@ -58,7 +58,7 @@ export function FlowScreen() {
           {searching && !found.length && <p role="status">{t('Searching…')}</p>}
           {found.map((p) => (
             <div key={p.id} className="found">
-              <span>{p.name}</span>
+              <span><bdi>{p.name}</bdi></span>
               <button className="primary" onClick={() => connectPeer(p.id)}>{t('Pair')}</button>
             </div>
           ))}
@@ -89,7 +89,7 @@ export function FlowScreen() {
         {paired.map((p) => (
           <article key={p.id} className="peer-chip" aria-label={p.name}>
             <span className={p.connected ? 'dot-on' : 'dot-off'} title={t(p.connected ? 'Connected' : 'Offline')} />
-            <strong>{p.name}</strong>
+            <strong><bdi>{p.name}</bdi></strong>
             {p.connected && p.keyboard === 'follows' && <span title={t('Keyboard follows the mouse')}>{KEYS}</span>}
             {p.connected && mouse && p.host === null && <small>{t('Press Easy-Switch to it once')}</small>}
             {!p.connected && <button className="pill" onClick={() => connectPeer(p.id)}>{t('Try now')}</button>}
@@ -98,7 +98,7 @@ export function FlowScreen() {
         ))}
         {room && found.map((p) => (
           <article key={p.id} className="peer-chip" aria-label={p.name}>
-            <strong>{p.name}</strong>
+            <strong><bdi>{p.name}</bdi></strong>
             <button className="primary" onClick={() => connectPeer(p.id)}>{t('Pair')}</button>
           </article>
         ))}
