@@ -465,3 +465,4 @@
 536|Přecházejte mezi obrazovkami
 537|Nastavte zkratku
 538|Znovu kdykoli: Nastavení → Zobrazit prohlídku
+539|Spouštět na pozadí po přihlášení

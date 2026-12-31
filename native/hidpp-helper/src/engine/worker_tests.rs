@@ -1,3 +1,4 @@
+use super::apply;
 use super::*;
 use crate::hidpp::change_host::FEAT_CHANGE_HOST;
 use crate::hidpp::fake::Fake;
@@ -178,4 +179,23 @@ fn a_stuck_device_that_is_no_longer_listed_is_taken_off_the_list() {
     engine.scan_finished(Some(HashSet::new()));
     engine.drop_vanished();
     assert!(engine.devices.is_empty());
+}
+
+#[test]
+fn buttons_the_mouse_has_dropped_are_given_to_us_again() {
+    let (mut client, fake) = mouse("m");
+    let config = config(r#"{"mouse":{"buttons":{"gesture":{"action":"copy"}}}}"#);
+    let written = |fake: &Fake| fake.count(FEAT_REPROG_V4, 3);
+
+    // Never written, as after a reset gave the buttons back.
+    apply::enforce_buttons(&mut client, &config);
+    assert_eq!(written(&fake), 1);
+
+    fake.state().replies.insert((FEAT_REPROG_V4, 2), vec![0x00, 0xC3, 0x01]);
+    apply::enforce_buttons(&mut client, &config);
+    assert_eq!(written(&fake), 1, "still ours, so left alone");
+
+    fake.state().replies.insert((FEAT_REPROG_V4, 2), vec![0x00, 0xC3, 0x00]);
+    apply::enforce_buttons(&mut client, &config);
+    assert_eq!(written(&fake), 2, "dropped, so written again");
 }

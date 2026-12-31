@@ -465,3 +465,4 @@
 536|Moveu-vos entre pantalles
 537|Definiu-ne la drecera
 538|Torneu-lo a veure quan vulgueu: Configuració → Mostra el recorregut
+539|Inicia en segon pla en entrar

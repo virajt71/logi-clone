@@ -465,3 +465,4 @@
 536|Váltson a képernyők között
 537|Állítsa be a billentyűparancsát
 538|Bármikor megnézheti újra: Beállítások → Bemutató megjelenítése
+539|Indítás a háttérben bejelentkezéskor

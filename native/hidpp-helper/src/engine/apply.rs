@@ -67,16 +67,8 @@ pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Opt
                 report("SmartShift", client.set_smart_shift(ss.mode, ss.threshold));
             }
         }
-        let (gesture, mode_shift) = (m.buttons.contains_key("gesture"), m.buttons.contains_key("shift"));
-        report("buttons", client.set_diversion(gesture, mode_shift));
         // Linux does these by taking the mouse over; on Windows the mouse does them itself.
         if cfg!(windows) {
-            let wanted: Vec<(u16, bool)> = m
-                .buttons
-                .iter()
-                .filter_map(|(name, b)| Some((button_control(name)?, matches!(b, Binding::Gestures { .. }))))
-                .collect();
-            report("buttons", client.set_mouse_buttons(&wanted));
             if client.wheel_idx.is_some() {
                 report("scroll direction", client.set_wheel_inverted(m.invert_scroll));
             }
@@ -85,11 +77,10 @@ pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Opt
             }
         }
     }
+    for (what, result) in write_buttons(client, config) {
+        report(what, result);
+    }
     if !client.is_mouse() {
-        let keys = &config.keyboard.keys;
-        let wanted: Vec<u16> =
-            HIDPP_KEYS.iter().filter(|(id, _)| keys.contains_key(*id)).map(|(_, cid)| *cid).collect();
-        report("keys", client.set_key_diversion(&wanted));
         let disabled = config.keyboard.disabled.as_ref();
         if let Some(disabled) = disabled.filter(|_| old.is_none_or(|o| o.keyboard.disabled.as_ref() != disabled)) {
             if client.disable_idx.is_some() {
@@ -102,4 +93,38 @@ pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Opt
         }
     }
     failed
+}
+
+/// Has the device hand over the buttons or keys the settings give an action of ours.
+fn write_buttons(client: &mut HidppClient, config: &Config) -> Vec<(&'static str, anyhow::Result<()>)> {
+    if !client.is_mouse() {
+        let keys = &config.keyboard.keys;
+        let wanted: Vec<u16> =
+            HIDPP_KEYS.iter().filter(|(id, _)| keys.contains_key(*id)).map(|(_, cid)| *cid).collect();
+        return vec![("keys", client.set_key_diversion(&wanted))];
+    }
+    let buttons = &config.mouse.buttons;
+    let (gesture, mode_shift) = (buttons.contains_key("gesture"), buttons.contains_key("shift"));
+    let mut done = vec![("buttons", client.set_diversion(gesture, mode_shift))];
+    if cfg!(windows) {
+        let wanted: Vec<(u16, bool)> = buttons
+            .iter()
+            .filter_map(|(name, b)| Some((button_control(name)?, matches!(b, Binding::Gestures { .. }))))
+            .collect();
+        done.push(("buttons", client.set_mouse_buttons(&wanted)));
+    }
+    done
+}
+
+/// Makes sure the device still hands over what the settings take, and takes again what it does not.
+pub(super) fn enforce_buttons(client: &mut HidppClient, config: &Config) {
+    if !client.reachable() {
+        return;
+    }
+    client.check_diversions();
+    for (what, result) in write_buttons(client, config) {
+        if let Err(e) = result {
+            log::warn!("[engine] {what}: {e}");
+        }
+    }
 }

@@ -50,6 +50,7 @@ import type { AppInfo } from '../shared/apps';
 import { APP_ICON, APP_NAME, createTray } from './tray';
 import { raiseWindows, unloadRaise } from './platform/linux/raise';
 import { devServerUrl, lockNavigation } from './navigation';
+import { HIDDEN, linuxAutostart, turnOnOnce, windowsAutostart, type Autostart } from './autostart';
 
 const isWindows = process.platform === 'win32';
 
@@ -101,6 +102,8 @@ function createWindow(engine: FlowEngine): BrowserWindow {
     icon: APP_ICON,
     backgroundColor: '#1A1A1A',
     autoHideMenuBar: true,
+    // Started at sign-in, only the tray shows until the app is opened.
+    show: !process.argv.includes(HIDDEN),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -276,6 +279,31 @@ function setUpRingActions(helper: DeviceHelper): void {
   });
 }
 
+/** Only an installed copy is started at sign-in; one run from the source folder is not. */
+function installedAutostart(): Autostart | null {
+  // The portable program unpacks itself somewhere new each time, so it is the file that was run that is named.
+  if (isWindows) return app.isPackaged ? windowsAutostart(app, process.env.PORTABLE_EXECUTABLE_FILE ?? process.execPath) : null;
+  // The Arch package runs on the system's Electron, which does not call itself packaged.
+  return process.platform === 'linux' && app.getAppPath().startsWith('/usr/')
+    ? linuxAutostart(app.getPath('appData'), '/usr/bin/tactile')
+    : null;
+}
+
+function setUpAutostart(): void {
+  const autostart = installedAutostart();
+  const enabled = () => autostart?.enabled() ?? null;
+  try {
+    if (autostart) turnOnOnce(autostart, path.join(app.getPath('userData'), 'autostart.chosen'));
+  } catch (err) {
+    console.warn(`[app] could not set up starting at sign-in: ${(err as Error).message}`);
+  }
+  ipcMain.handle(WINDOW_CHANNELS.autostart, enabled);
+  ipcMain.handle(WINDOW_CHANNELS.setAutostart, (_e, on: unknown) => {
+    autostart?.set(on === true);
+    return enabled();
+  });
+}
+
 let mainWindow: BrowserWindow | null = null;
 let quitting = false;
 
@@ -440,6 +468,7 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     closePopup();
     win.hide();
   });
+  setUpAutostart();
   const removeTray = createTray(helperPath(app.getAppPath()), showWindow, () => app.quit());
 
   // Re-sync devices, KWin scripts, and journal watchers after suspend/resume.
@@ -498,7 +527,10 @@ if (!app.requestSingleInstanceLock()) {
   process.on('unhandledRejection', (reason) => { console.error('[app] unhandled rejection:', reason); failed(); });
   // Windows shows notices only for an app that has named itself.
   if (isWindows) app.setAppUserModelId('local.tactile.app');
-  app.on('second-instance', showWindow);
+  // Starting it again opens the window, unless that was the start at sign-in.
+  app.on('second-instance', (_e, argv) => {
+    if (!argv.includes(HIDDEN)) showWindow();
+  });
   app.on('before-quit', () => { quitting = true; });
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
   const kde = (id: string): KdeReport => (message) => (message ? health.raise({ id, area: 'desktop', message }) : health.clear(id));

@@ -26,6 +26,9 @@ pub struct State {
     pub at: Vec<Instant>,
     /// After this (feature id, function) nothing more is answered: the device has gone elsewhere.
     pub leaves_on: Option<(u16, u8)>,
+    /// Each answer comes a second time, late: ahead of the answer to the next request.
+    pub repeats: bool,
+    last: Option<Vec<u8>>,
     pending: VecDeque<(Instant, Vec<u8>)>,
 }
 
@@ -104,6 +107,11 @@ impl Port for Fake {
             long(&out)
         };
         let ready = Instant::now() + state.delay;
+        if state.repeats {
+            if let Some(late) = state.last.replace(reply.clone()) {
+                state.pending.push_back((ready, late));
+            }
+        }
         state.pending.push_back((ready, reply));
         Ok(())
     }

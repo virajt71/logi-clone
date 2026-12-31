@@ -465,3 +465,4 @@
 536|Berpindah antarlayar
 537|Atur pintasannya
 538|Putar ulang kapan saja: Pengaturan → Tampilkan tur
+539|Jalankan di latar belakang saat masuk

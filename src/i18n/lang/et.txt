@@ -465,3 +465,4 @@
 536|Liigu ekraanide vahel
 537|Määra selle kiirklahv
 538|Vaata uuesti millal tahes: Seaded → Näita tutvustust
+539|Käivita sisselogimisel taustal

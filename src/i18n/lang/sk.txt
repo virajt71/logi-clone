@@ -465,3 +465,4 @@
 536|Prechádzajte medzi obrazovkami
 537|Nastavte skratku
 538|Znova kedykoľvek: Nastavenia → Zobraziť prehliadku
+539|Spúšťať na pozadí po prihlásení

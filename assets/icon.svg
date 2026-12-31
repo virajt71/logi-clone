@@ -1,21 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Tactile's own mark: a mouse inside the arcs of the Actions Ring. -->
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2b3035"/>
-      <stop offset="1" stop-color="#101214"/>
-    </linearGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6ffff0"/>
-      <stop offset="1" stop-color="#00b8a6"/>
-    </linearGradient>
-  </defs>
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3137"/><stop offset="1" stop-color="#0f1113"/></linearGradient></defs>
   <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#tile)"/>
-  <g fill="none" stroke="#00e5cf" stroke-width="14" stroke-linecap="round">
-    <path d="M55 84 A86 86 0 0 0 55 172"/>
-    <path d="M201 84 A86 86 0 0 1 201 172"/>
-  </g>
-  <rect x="78" y="44" width="100" height="168" rx="50" fill="url(#body)"/>
-  <path d="M128 44 V112 M78 112 H178" stroke="#101214" stroke-width="8" fill="none"/>
-  <rect x="115" y="64" width="26" height="42" rx="13" fill="#ffffff" stroke="#101214" stroke-width="8"/>
+  <g transform="translate(128 128) scale(1) translate(-128 -128)"><rect x="42" y="42" width="52" height="52" rx="15" fill="#ffffff"/><rect x="102" y="42" width="52" height="52" rx="15" fill="#ff2b3d"/><rect x="162" y="42" width="52" height="52" rx="15" fill="#ffffff"/><rect x="102" y="102" width="52" height="52" rx="15" fill="#ffffff"/><rect x="102" y="162" width="52" height="52" rx="15" fill="#ffffff"/></g>
 </svg>

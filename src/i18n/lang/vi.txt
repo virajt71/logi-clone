@@ -465,3 +465,4 @@
 536|Di chuyển giữa các màn hình
 537|Đặt phím tắt cho vòng
 538|Xem lại bất cứ lúc nào: Cài đặt → Xem chuyến tham quan
+539|Khởi động ngầm khi đăng nhập

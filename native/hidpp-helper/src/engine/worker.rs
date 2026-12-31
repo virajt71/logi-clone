@@ -1,6 +1,6 @@
 //! One thread per device. It owns the device's handle, so a slow or sleeping device holds up only itself.
 
-use super::apply::write_settings;
+use super::apply::{enforce_buttons, write_settings};
 use super::retry::Retry;
 use super::*;
 use std::sync::mpsc::{Receiver as Inbox, RecvTimeoutError};
@@ -243,6 +243,10 @@ impl Worker {
         }
         if self.last_status.elapsed() >= STATUS_EVERY {
             self.last_status = Instant::now();
+            // Only one that answered last time: a sleeping one would hold this thread up.
+            if self.client.unanswered == 0 {
+                enforce_buttons(&mut self.client, &self.config);
+            }
             self.client.ask_status();
             if self.client.stuck() {
                 log::warn!("[engine] {} no longer answers; opening it again", self.client.name);
@@ -448,6 +452,8 @@ impl Worker {
             log::warn!("[engine] reset buttons: {e}");
             failed.push("buttons");
         }
+        // The buttons the settings still take are ours again at once, whether or not new settings follow.
+        enforce_buttons(client, &self.config);
         if failed.is_empty() {
             Ok(())
         } else {

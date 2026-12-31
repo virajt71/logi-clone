@@ -1,3 +1,4 @@
+pub mod cache;
 pub mod change_host;
 pub mod device;
 pub mod diversion;
@@ -100,6 +101,8 @@ pub struct HidppClient {
     pub(crate) held: Vec<u16>,
     /// Set for keyboards, once read.
     pub keyboard: Option<keyboard::KeyboardState>,
+    /// Where DeviceInformation is, which says which device this is.
+    pub(crate) device_info_idx: Option<u8>,
     /// Taken from what was read last time, so its state is still to be read again.
     pub restored: bool,
     /// The receiver this device is paired to, by product id.
@@ -118,6 +121,8 @@ pub struct HidppClient {
     pub(crate) link: link::Link,
     /// The code of the last refusal, for the log.
     pub(crate) last_error: AtomicU8,
+    /// Numbers this handle's requests, so that each answer can be told from the ones before it.
+    pub(crate) next_sw: AtomicU8,
     /// Status questions sent since the last answer.
     pub(crate) unanswered: u8,
     /// Status questions sent since anything at all came from the device, a refusal included.
@@ -127,6 +132,9 @@ pub struct HidppClient {
     /// Reports received while waiting for a synchronous reply, replayed by `poll_events`.
     pub(crate) pending_reports: Mutex<VecDeque<Vec<u8>>>,
 }
+
+/// How many handles have been made.
+static HANDLES: AtomicU8 = AtomicU8::new(0);
 
 impl HidppClient {
     fn new(device: Box<dyn Port + Send>, dev_idx: u8, info: &DeviceInfo) -> Self {
@@ -170,6 +178,7 @@ impl HidppClient {
             diverted: Vec::new(),
             held: Vec::new(),
             keyboard: None,
+            device_info_idx: None,
             restored: false,
             receiver: None,
             connection: None,
@@ -180,6 +189,8 @@ impl HidppClient {
             battery: None,
             online: true,
             link: link::Link::default(),
+            // Each handle starts elsewhere in the eight, so two on one node seldom agree.
+            next_sw: AtomicU8::new(HANDLES.fetch_add(3, Ordering::Relaxed)),
             unanswered: 0,
             last_error: AtomicU8::new(0),
             silent: 0,

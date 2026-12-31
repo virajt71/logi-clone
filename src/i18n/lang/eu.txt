@@ -465,3 +465,4 @@
 536|Pasatu pantaila batetik bestera
 537|Ezarri lasterbidea
 538|Ikusi berriro nahi duzunean: Ezarpenak → Erakutsi bisita
+539|Abiarazi atzeko planoan saioa hastean

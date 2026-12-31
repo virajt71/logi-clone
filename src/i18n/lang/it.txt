@@ -465,3 +465,4 @@
 536|Passa da uno schermo all’altro
 537|Imposta la scorciatoia
 538|Rivedilo quando vuoi: Impostazioni → Mostra il tour
+539|Avvia in background all’accesso

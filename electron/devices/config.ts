@@ -186,19 +186,19 @@ export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabl
   if (pointScroll.thumbDirection === 'Inverted') mouse.invertThumb = true;
 
   const bound: Record<string, Binding> = {};
+  // A control nothing is assigned to still does what the screen shows for it, which for the thumb button and
+  // wheel is not what the mouse does by itself.
+  const shown = (id: string): SavedAssignment => buttons[id] ?? { action: CONTROLS.find((c) => c.id === id)!.defaultAction };
   for (const control of ['middle', 'shift', 'forward', 'back', 'gesture']) {
-    const saved = buttons[control];
-    const b = saved && binding(control, saved);
+    const b = binding(control, shown(control));
     if (b) bound[control] = b;
   }
   if (Object.keys(bound).length) mouse.buttons = bound;
 
-  const wheel = buttons.thumbwheel;
-  if (wheel) {
-    const shortcut = wheel.action === 'Keyboard shortcut' ? shortcutId(wheel.shortcut) : undefined;
-    const turns = shortcut ? { right: shortcut, left: shortcut } : THUMBWHEEL[wheel.action];
-    if (turns) mouse.thumbwheel = turns;
-  }
+  const wheel = shown('thumbwheel');
+  const shortcut = wheel.action === 'Keyboard shortcut' ? shortcutId(wheel.shortcut) : undefined;
+  const turns = shortcut ? { right: shortcut, left: shortcut } : THUMBWHEEL[wheel.action];
+  if (turns) mouse.thumbwheel = turns;
 
   const mapped: Record<string, string> = {};
   for (const { id, defaultAction } of KEYS) {

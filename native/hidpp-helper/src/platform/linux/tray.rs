@@ -25,9 +25,9 @@ impl ksni::Tray for AppTray {
     }
 
     fn icon_name(&self) -> String {
-        // The package installs the app's icon; a run from the checkout has only the theme's mouse.
-        let installed = "/usr/share/icons/hicolor/scalable/apps/tactile.svg";
-        if std::path::Path::new(installed).exists() { "tactile" } else { "input-mouse" }.into()
+        // The package installs the app's mark in one colour; a run from the checkout has only the theme's mouse.
+        let installed = "/usr/share/icons/hicolor/symbolic/apps/tactile-symbolic.svg";
+        if std::path::Path::new(installed).exists() { "tactile-symbolic" } else { "input-mouse" }.into()
     }
 
     fn menu(&self) -> Vec<MenuItem<Self>> {

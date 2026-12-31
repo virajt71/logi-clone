@@ -1,6 +1,6 @@
 use super::HidppClient;
 use anyhow::{anyhow, Result};
-use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 pub const LOGI_VID: u16 = 0x046D;
@@ -68,10 +68,10 @@ impl HidppClient {
     }
 
     fn exchange(&self, feat: u8, func: u8, params: &[u8], timeout_ms: u64, resend_ms: u64) -> Result<Option<Vec<u8>>> {
-        // A new software id each time, shared by every handle, so a late reply or one meant for another
-        // thread is never taken for this request's. Events use id 0.
-        static NEXT_SW: AtomicU8 = AtomicU8::new(0);
-        let sw = 0x08 + NEXT_SW.fetch_add(1, Ordering::Relaxed) % 8;
+        // A new software id each time, so that a late reply is not taken for this request's: the next seven
+        // on this handle all differ. Counted per handle, as other devices' threads would use them up. Events
+        // use id 0.
+        let sw = 0x08 + self.next_sw.fetch_add(1, Ordering::Relaxed) % 8;
         self.tx(feat, func, sw, params)?;
         let deadline = Instant::now() + Duration::from_millis(timeout_ms);
         let fsw = ((func & 0x0F) << 4) | sw;
