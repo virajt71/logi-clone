@@ -1,0 +1,6 @@
+# The HID library keeps one error string for everything and frees it on every call, without a lock.
+disallowed-methods = [
+    { path = "hidapi::HidApi::new", reason = "two at once can crash; use crate::hid::api" },
+    { path = "hidapi::HidApi::refresh_devices", reason = "two at once can crash; use crate::hid::refresh" },
+    { path = "hidapi::HidApi::open_path", reason = "two at once can crash; use crate::hid::open" },
+]

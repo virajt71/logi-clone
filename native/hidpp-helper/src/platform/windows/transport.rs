@@ -31,14 +31,14 @@ pub fn collection_group(path: &str) -> String {
 }
 
 pub fn open(api: &HidApi, path: &CStr) -> HidResult<Device> {
-    let long = api.open_path(path)?;
+    let long = crate::hid::open(api, path)?;
     let group = collection_group(&path.to_string_lossy());
     let short = api
         .device_list()
         .find(|d| {
             d.usage_page() == 0xFF00 && d.usage() == 0x0001 && collection_group(&d.path().to_string_lossy()) == group
         })
-        .and_then(|d| api.open_path(d.path()).ok());
+        .and_then(|d| crate::hid::open(api, d.path()).ok());
     Ok(Device { long, short })
 }
 

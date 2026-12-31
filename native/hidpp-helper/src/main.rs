@@ -4,6 +4,7 @@ mod actions;
 mod config;
 mod engine;
 mod gesture;
+mod hid;
 mod hidpp;
 mod keys;
 mod pairing_session;

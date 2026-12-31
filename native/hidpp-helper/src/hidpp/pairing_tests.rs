@@ -266,7 +266,7 @@ fn only_logitech_receivers_with_a_command_page_count() {
 #[test]
 #[ignore]
 fn real_receivers_open_and_close_pairing() {
-    let api = hidapi::HidApi::new().unwrap();
+    let api = crate::hid::api().unwrap();
     for receiver in receivers() {
         let device = crate::transport::open(&api, &std::ffi::CString::new(receiver.id.clone()).unwrap()).unwrap();
         for cancel in [true, false] {

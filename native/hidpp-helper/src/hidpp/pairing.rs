@@ -66,7 +66,7 @@ fn takes_commands(descriptor: &[u8]) -> bool {
 
 #[cfg(windows)]
 pub fn receivers() -> Vec<Receiver> {
-    let Ok(api) = hidapi::HidApi::new() else { return Vec::new() };
+    let Ok(api) = crate::hid::api() else { return Vec::new() };
     let mut found: Vec<Receiver> = crate::hidpp::device::hidpp_nodes(&api)
         .iter()
         .filter_map(|info| {

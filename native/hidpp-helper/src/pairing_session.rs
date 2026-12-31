@@ -34,7 +34,7 @@ impl Pairing {
         };
         let opened = std::ffi::CString::new(receiver.id.clone())
             .ok()
-            .and_then(|path| crate::transport::open(&hidapi::HidApi::new().ok()?, &path).ok());
+            .and_then(|path| crate::transport::open(&crate::hid::api().ok()?, &path).ok());
         let Some(device) = opened else {
             let _ = self.events.send(failed("The receiver cannot be opened. Check its permissions"));
             return;

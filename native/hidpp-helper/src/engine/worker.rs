@@ -173,7 +173,7 @@ impl Worker {
             return;
         }
         self.watch_tried = Some(Instant::now());
-        let Ok(api) = hidapi::HidApi::new() else { return };
+        let Ok(api) = crate::hid::api() else { return };
         let (inbox, woken) = (self.inbox.clone(), self.woken.clone());
         match Watcher::start(&api, &self.client.path, woken, move || {
             let _ = inbox.send(Command::Wake);
