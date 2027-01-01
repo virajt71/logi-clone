@@ -11,7 +11,7 @@ pub(super) fn find(
     known: &Known,
     found: impl Fn(HidppClient) + Sync,
 ) -> Option<HashSet<String>> {
-    if let Err(e) = api.refresh_devices() {
+    if let Err(e) = crate::hid::refresh(api) {
         log::warn!("[engine] could not list devices: {e}");
         return None;
     }
@@ -25,7 +25,7 @@ pub(super) fn find(
     std::thread::scope(|scope| {
         for nodes in interfaces.values() {
             scope.spawn(move || {
-                let api = match hidapi::HidApi::new() {
+                let api = match crate::hid::api() {
                     Ok(api) => api,
                     Err(e) => return log::warn!("[engine] could not open hidapi: {e}"),
                 };
@@ -56,7 +56,7 @@ pub(super) fn find(
 
 /// Scanning can wait seconds on a sleeping device, so it has a thread of its own.
 pub(super) fn scanner(events: Sender<Message>) -> anyhow::Result<Sender<Open>> {
-    let mut api = hidapi::HidApi::new()?;
+    let mut api = crate::hid::api()?;
     let (ask, asked) = channel::<Open>();
     std::thread::Builder::new().name("scan".into()).spawn(move || {
         let (file, stamp) = (cache::path(), cache::stamp());
@@ -120,7 +120,7 @@ pub(super) const AWAY_EVERY: Duration = Duration::from_secs(1);
 /// Every device there is now, read once. Used by `--probe`, which writes nothing.
 pub fn probe() -> anyhow::Result<Vec<serde_json::Value>> {
     let found = Mutex::new(Vec::new());
-    find(&mut hidapi::HidApi::new()?, &Vec::new(), &Known::default(), |client| {
+    find(&mut crate::hid::api()?, &Vec::new(), &Known::default(), |client| {
         found.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(client);
     });
     let found = found.into_inner().unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -253,7 +253,7 @@ impl Engine {
 
     pub(super) fn listen(&mut self, receivers: &[Receiver]) {
         self.listeners.clear();
-        let Ok(api) = hidapi::HidApi::new() else { return };
+        let Ok(api) = crate::hid::api() else { return };
         for receiver in receivers.iter().filter(|r| r.accessible) {
             self.last_hooks = None;
             match Listener::open(&api, &receiver.id) {

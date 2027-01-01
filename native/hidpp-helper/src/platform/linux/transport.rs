@@ -3,7 +3,7 @@
 pub type Device = hidapi::HidDevice;
 
 pub fn open(api: &hidapi::HidApi, path: &std::ffi::CStr) -> hidapi::HidResult<Device> {
-    api.open_path(path)
+    crate::hid::open(api, path)
 }
 
 /// The handles that can be read on their own.

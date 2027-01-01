@@ -223,7 +223,7 @@ impl Engine {
         if new.is_empty() {
             return;
         }
-        let Ok(api) = hidapi::HidApi::new() else { return };
+        let Ok(api) = crate::hid::api() else { return };
         for path in new {
             let (events, woken) = (self.events.clone(), self.woken.clone());
             match Watcher::start(&api, path, woken, move || {

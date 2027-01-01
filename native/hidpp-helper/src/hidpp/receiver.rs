@@ -312,8 +312,8 @@ mod tests {
     #[test]
     #[ignore]
     fn connected_devices_are_listed_by_their_receivers() {
-        let mut api = hidapi::HidApi::new().unwrap();
-        api.refresh_devices().unwrap();
+        let mut api = crate::hid::api().unwrap();
+        crate::hid::refresh(&mut api).unwrap();
         for info in crate::hidpp::device::hidpp_nodes(&api) {
             crate::hidpp::device::open_node(&api, &info, &[], &Default::default(), |client| {
                 let Some(receiver) = client.receiver else { return };
