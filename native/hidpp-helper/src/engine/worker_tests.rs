@@ -199,3 +199,32 @@ fn buttons_the_mouse_has_dropped_are_given_to_us_again() {
     apply::enforce_buttons(&mut client, &config);
     assert_eq!(written(&fake), 2, "dropped, so written again");
 }
+
+/// Without Accessibility, a control taken over for something that has to be sent would stop working.
+#[cfg(target_os = "macos")]
+#[test]
+fn only_what_needs_nothing_sent_is_taken_without_accessibility() {
+    let (mut other, on_other) = mouse("m");
+    let (mut keyboard, on_keyboard) = keyboard("k");
+    let copies = config(
+        r#"{"mouse":{"buttons":{"gesture":{"action":"copy"},"back":{"action":"paste"}},"thumbSpeed":50},
+            "keyboard":{"keys":{"f1":"copy"}}}"#,
+    );
+    apply::write_unsent_buttons(&mut other, &copies);
+    apply::write_unsent_buttons(&mut keyboard, &copies);
+    assert_eq!(on_other.count(FEAT_REPROG_V4, 3), 0);
+    assert_eq!(on_keyboard.count(FEAT_REPROG_V4, 3), 0);
+
+    let opens = config(r#"{"mouse":{"buttons":{"gesture":{"action":"open:app:com.apple.Safari"}}}}"#);
+    apply::write_unsent_buttons(&mut other, &opens);
+    assert_eq!(on_other.count(FEAT_REPROG_V4, 3), 1);
+}
+
+#[cfg(target_os = "macos")]
+#[test]
+fn a_ring_button_asks_for_the_ring() {
+    let (mut engine, _rx) = engine();
+    engine.configure(config(r#"{"mouse":{"buttons":{"gesture":{"action":"actions_ring_open"}}}}"#));
+    assert!(engine.on_hidpp(true, HidppEvent::GestureDown));
+    assert_eq!(engine.ring_from, Some("gesture"));
+}

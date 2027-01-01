@@ -1,13 +1,15 @@
 //! Key and button codes. On Linux these are evdev's own; elsewhere the same numbers under the same
-//! names, so that the actions and the engine read alike on both.
+//! names, so that the actions and the engine read alike on all.
 
 #[cfg(target_os = "linux")]
 pub use evdev::Key;
 
-#[cfg(windows)]
+#[cfg(not(target_os = "linux"))]
 pub use self::codes::Key;
 
-#[cfg(windows)]
+#[cfg(not(target_os = "linux"))]
+// macOS names some of these only once it can send them.
+#[cfg_attr(target_os = "macos", allow(dead_code))]
 mod codes {
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
     pub struct Key(pub u16);
@@ -34,6 +36,6 @@ mod codes {
         KEY_VOLUMEUP = 115, KEY_LEFTMETA = 125, KEY_COMPOSE = 127, KEY_CALC = 140, KEY_NEXTSONG = 163,
         KEY_PLAYPAUSE = 164, KEY_PREVIOUSSONG = 165, KEY_STOPCD = 166, KEY_BRIGHTNESSDOWN = 224,
         KEY_BRIGHTNESSUP = 225, KEY_MICMUTE = 248, BTN_LEFT = 0x110, BTN_RIGHT = 0x111, BTN_MIDDLE = 0x112,
-        BTN_SIDE = 0x113, BTN_EXTRA = 0x114,
+        BTN_SIDE = 0x113, BTN_EXTRA = 0x114, KEY_FN = 464,
     }
 }

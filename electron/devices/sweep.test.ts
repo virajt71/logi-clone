@@ -1,12 +1,21 @@
 /** Every action and shortcut the app can save must become something the helper understands. */
 import { spotlightSupported } from '../spotlight/support';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, afterAll, vi } from 'vitest';
 import { CONTROLS, PRESETS } from '../../shared/catalog/buttons';
 import { GESTURE_ACTIONS } from '../../shared/catalog/gestures';
 import { KEYS } from '../../shared/catalog/keyboard';
 import { shortcutFrom } from '../../src/store/buttons';
 import { helperConfig } from './config';
+
+// These are about the mapping Linux and Windows share; macOS differs and has tests of its own.
+// Pinned before the imports, as the table of actions is made when the module loads.
+const here = vi.hoisted(() => {
+  const was = process.platform;
+  Object.defineProperty(process, 'platform', { value: 'linux' });
+  return was;
+});
+afterAll(() => { Object.defineProperty(process, 'platform', { value: here }); });
 
 const rust = readFileSync('native/hidpp-helper/src/actions.rs', 'utf8');
 const known = (id: string): boolean => {

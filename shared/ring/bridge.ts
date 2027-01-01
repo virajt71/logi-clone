@@ -3,6 +3,7 @@ export const RING_CHANNELS = {
   open: 'ring:open',
   close: 'ring:close',
   run: 'ring:run',
+  follow: 'ring:follow',
   exportProfile: 'ring:export-profile',
   openProfile: 'ring:open-profile'
 } as const;
@@ -18,6 +19,8 @@ export interface RingBridge {
   /** Also passes the current size, used the next time the ring opens. */
   setShortcut(shortcut: string, size: string): Promise<ShortcutStatus>;
   open(): Promise<void>;
+  /** The applications with a ring of their own, to be watched for; none while Adapt to App is off. */
+  follow(apps: string[]): Promise<void>;
   close(): Promise<void>;
   /** Performs an item. True closes the ring by itself; false means the item cannot be run. */
   run(action: string): Promise<boolean>;

@@ -61,6 +61,7 @@ function describeAssignment(control: Control, set: Assignment | undefined) {
     name: control.name,
     action: a.action,
     ...(a.shortcut ? { shortcut: a.shortcut } : {}),
+    ...(a.target ? { target: a.target } : {}),
     ...(a.action === 'Gestures' ? { preset: presetOf(a), gestures: Object.fromEntries(WAYS.map((w, i) => [w, gestureActions(a)[i] ?? 'Do nothing'])) } : {}),
     ...(a.action === 'Gestures' && a.customShortcuts?.some(Boolean)
       ? { gestureShortcuts: Object.fromEntries(WAYS.flatMap((w, i) => (a.customShortcuts![i] ? [[w, a.customShortcuts![i]]] : []))) } : {}),
@@ -174,6 +175,7 @@ function readAssignment(control: Control, value: unknown): Assignment | null {
   if (![control.defaultAction, ...control.recommended, ...control.other].includes(action)) return null;
   const found: Assignment = { action };
   if (text(v.shortcut)) found.shortcut = v.shortcut;
+  if (text(v.target)) found.target = v.target;
   if (action === 'Gestures') {
     const preset = oneOf(v.preset, [...Object.keys(PRESETS), 'Custom'], 'Virtual desktops');
     const written = object(v.gestures);

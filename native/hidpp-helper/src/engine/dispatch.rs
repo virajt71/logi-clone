@@ -3,6 +3,23 @@
 use super::*;
 use crate::scroll::{self, Wheel};
 
+/// Starts a program and collects it when it ends, without waiting here.
+fn run_program(argv: &[String]) {
+    // A test run opens nothing.
+    #[cfg(all(test, target_os = "macos"))]
+    crate::inject::recorded::note(crate::inject::recorded::Sent::Run(argv.to_vec()));
+    if cfg!(all(test, target_os = "macos")) {
+        return;
+    }
+    let Some((program, args)) = argv.split_first() else { return };
+    match std::process::Command::new(program).args(args).spawn() {
+        Ok(mut child) => {
+            std::thread::spawn(move || child.wait());
+        }
+        Err(e) => log::warn!("[engine] could not start {program}: {e}"),
+    }
+}
+
 pub(super) fn button_of(code: u16) -> Option<&'static str> {
     ["middle", "back", "forward"].into_iter().chain(SOFTWARE_KEYS).find(|b| evdev_code(b) == Some(code))
 }
@@ -240,6 +257,7 @@ impl Engine {
             Action::Ring => return true,
             // Only a held control shows it (see `press`): a gesture or a single run has nothing to hold.
             Action::Nothing | Action::Spotlight => {}
+            Action::Command(argv) => run_program(&argv),
             Action::Backlight(step) => {
                 for device in self.devices.iter().filter(|d| d.state.has_backlight) {
                     let _ = device.tell.send(Command::StepBacklight(step));

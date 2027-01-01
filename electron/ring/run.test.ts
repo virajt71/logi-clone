@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_SLOTS, PLUGINS } from '../../shared/catalog/ring';
-import { stepFor, type Desktop } from './run';
+import { sleepCommand, stepFor, type Desktop } from './run';
 
 const all = PLUGINS.flatMap((p) => p.categories.flatMap((c) => c.actions));
 
@@ -18,6 +18,12 @@ describe('Actions Ring items', () => {
       'Keyboard shortcut', 'Run command', 'Switch Profile', 'Folder', 'Adapt to App On/Off'
     ]);
     expect(stepFor('toString')).toBeNull();
+  });
+
+  it('suspends each system its own way', () => {
+    expect(sleepCommand('darwin')).toEqual(['/usr/bin/pmset', ['sleepnow']]);
+    expect(sleepCommand('linux')).toEqual(['systemctl', ['suspend']]);
+    expect(sleepCommand('win32')[0]).toBe('powershell.exe');
   });
 
   it('opens a new empty note, the home folder and the app', () => {

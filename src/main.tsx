@@ -15,6 +15,7 @@ import { keepRingsLinked } from './store/ringLinks';
 import { keepNotificationsTold } from './store/notifications';
 import { keepNativeWordsTold } from './store/nativeWords';
 import { readSystemLayout } from './store/keyboardLayout';
+import { useRing } from './store/ring';
 import { keepSharingTold } from './store/share';
 import { ShareNotices } from './components/ShareNotices';
 import './styles/tokens.css';
@@ -48,6 +49,8 @@ useAppearance.subscribe(dress);
 window.addEventListener('storage', (e) => {
   if (e.key === 'language') void useLanguage.persist.rehydrate();
   if (e.key === 'appearance') void useAppearance.persist.rehydrate();
+  // The ring's own On/Off item changes a setting from the pop-up.
+  if (e.key === 'actions-ring' && !popup) void useRing.persist.rehydrate();
 });
 
 /** Draws everything anew when the language changes. */

@@ -6,7 +6,7 @@ import { update, useDeviceSettings } from '../../store/deviceSettings';
 import { changeDisabledKeys, changeKeyboardOption, refreshKeyboard, useKeyboardDevice } from '../../store/keyboardDevice';
 import { RemoveDevice } from './RemoveDevice';
 import { ResetDevice } from './ResetDevice';
-import { isWindows } from '../../platform';
+import { isMac, isWindows } from '../../platform';
 import { Line } from '../../components/Card';
 import { toast } from '../../components/Toast';
 import { t } from '../../i18n';
@@ -52,7 +52,7 @@ export function DeviceSettings({ id }: { id: DeviceId }) {
             <div className="settings-group">
               <Toggle label={t('Standard F keys')} hint={t('F1–F12 without holding Fn')} checked={option?.standardFKeys ?? fnKeys ?? false}
                 disabled={fnKeys === null} onChange={(standardFKeys) => void changeKeyboardOption({ standardFKeys })} />
-              <Toggle label={t('{os} layout', { os: isWindows ? 'Windows' : 'Linux' })} checked={option?.osLayout ?? layout ?? false}
+              <Toggle label={t('{os} layout', { os: isMac ? 'Mac' : isWindows ? 'Windows' : 'Linux' })} checked={option?.osLayout ?? layout ?? false}
                 disabled={layout === null} onChange={(osLayout) => void changeKeyboardOption({ osLayout })} />
             </div>
           </section>

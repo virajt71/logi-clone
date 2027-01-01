@@ -350,7 +350,13 @@ button.slot.empty { background: var(--bg-app); border-style: dashed; color: var(
 button.slot.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .slot-name { position: absolute; width: 140px; margin: calc(36px * var(--k) + 4px) 0 0 -70px; text-align: center; font-size: 12px; color: var(--text-secondary); pointer-events: none; }
 @media (max-height: 640px) { .ring { transform: scale(0.8); } }
-.history { position: absolute; inset-inline-start: 20px; bottom: 20px; display: flex; gap: 8px; }
+/* One bar for the two, a line between them. */
+.history { position: absolute; inset-inline-start: 20px; bottom: 20px; display: flex; padding: 4px; border-radius: 24px; background: var(--card); border: 1px solid var(--raised); box-shadow: 0 4px 12px rgb(0 0 0 / 20%); }
+.history button { min-height: 36px; padding: 0 14px; gap: 6px; border-radius: 18px; background: transparent; font-weight: 700; }
+.history button + button { margin-inline-start: 9px; position: relative; }
+.history button + button::before { content: ''; position: absolute; inset-inline-start: -5px; top: 8px; bottom: 8px; width: 1px; background: var(--raised); }
+.history button:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
+.history button:disabled { opacity: 0.35; }
 
 /* Flow screen arrangement */
 .flow .flow-stage { position: relative; flex: 1; min-height: 240px; border-radius: 16px; background-color: var(--stage); background-image: radial-gradient(var(--stage-dot) 1px, transparent 1.5px); background-size: 22px 22px; }
@@ -419,6 +425,20 @@ button.cap.key.changed::after { content: ''; position: absolute; top: 0.3cqw; ri
 button.cap.key svg { width: 1.3cqw; height: 1.3cqw; }
 button.cap.key:hover, button.cap.key[aria-pressed='true'], .cap.outlined:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button.cap.key:hover::before, button.cap.key[aria-pressed='true']::before, .cap.outlined:hover::before { background: none; }
+/* Keys tab: what can be remapped carries the theme's accent, and everything else steps back. */
+.keys-stage span.cap { color: color-mix(in srgb, var(--legend) 45%, transparent); }
+.keys-stage button.cap.key { background: color-mix(in srgb, var(--accent) 25%, var(--key-dark)); border: 2px solid color-mix(in srgb, var(--accent) 70%, var(--legend)); color: var(--legend); }
+.keys-stage button.cap.key::before { background: none; }
+.keys-stage button.cap.key:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+/* Already remapped: a second line inside the edge, and the dot. */
+.keys-stage button.cap.key.changed { box-shadow: inset 0 0 0 2px var(--legend), 0 0.25cqw 0.35cqw rgb(0 0 0 / 55%); }
+.keys-stage button.cap.key.changed::after { width: 0.7cqw; height: 0.7cqw; background: var(--legend); }
+/* Selected, whose menu is open: filled, with a ring outside it. */
+.keys-stage button.cap.key[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 3px var(--text-primary), 0 0 14px var(--accent); }
+.keys-stage button.cap.key:hover.changed::after, .keys-stage button.cap.key[aria-pressed='true'].changed::after { background: var(--on-accent); }
+/* One this keyboard cannot remap. */
+.keys-stage button.cap.key:disabled { opacity: 1; background: var(--key-dark-side); border-color: transparent; color: color-mix(in srgb, var(--legend) 45%, transparent); transform: none; }
+
 /* Backlighting and Easy-Switch mark their keys with the same white box and teal hover as the Keys screen. */
 .cap.outlined { border: 1px solid rgb(255 255 255 / 70%); }
 .lit .cap { box-shadow: 0 0 6px var(--device-key); }
@@ -454,7 +474,7 @@ button.cap.key:hover::before, button.cap.key[aria-pressed='true']::before, .cap.
 /* Right to left (main.tsx sets `dir`): the page mirrors. What depicts a device or the desk is marked `dir="ltr"`
    and keeps its places; the words in it still read right to left. */
 :root[dir='rtl'] :is(.stage .callout, .ring .slot-name, .bubbles .ring-label, .channels li, .pad button) { direction: rtl; }
-:root[dir='rtl'] :is(button.back svg, .history button) { transform: scaleX(-1); }
+:root[dir='rtl'] :is(button.back svg, .history button svg) { transform: scaleX(-1); }
 /* A screen's name and size each order themselves. */
 .flow .flow-stage svg text { unicode-bidi: plaintext; }
 

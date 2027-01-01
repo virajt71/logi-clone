@@ -1,7 +1,7 @@
-/** The ring shortcut on Windows, where Electron's own global shortcuts work. */
+/** The ring shortcut on Windows and macOS, where Electron's own global shortcuts work. */
 import { globalShortcut } from 'electron';
-import type { ShortcutStatus } from '../../../shared/ring/bridge';
-import { toKdeKey } from '../../ring/shortcut';
+import type { ShortcutStatus } from '../../shared/ring/bridge';
+import { toKdeKey } from './shortcut';
 
 /** "Super + Shift + ArrowUp" as saved, to Electron's "Super+Shift+Up"; null when it cannot be used. */
 export function toAccelerator(shortcut: string): string | null {
@@ -19,13 +19,13 @@ export class GlobalShortcut {
     if (!shortcut) return Promise.resolve('none');
     const key = toAccelerator(shortcut);
     if (!key) return Promise.resolve('invalid');
-    // Refused when another program, or Windows itself, has these keys.
+    // Refused when another program, or the system itself, has these keys.
     if (!globalShortcut.register(key, this.onTrigger)) return Promise.resolve('taken');
     this.registered = key;
     return Promise.resolve('active');
   }
 
-  /** Windows keeps the registration across sleep. */
+  /** The registration survives sleep. */
   reload(): void {}
 
   dispose(): void {

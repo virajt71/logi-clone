@@ -26,6 +26,8 @@ export interface SavedAssignment {
   custom?: string[];
   customShortcuts?: (string | null)[];
   shortcut?: string;
+  /** What an Open action opens: a bundle id, a path or an address. macOS only. */
+  target?: string;
 }
 
 /** The saved settings the device backend acts on. A missing part was never changed by the user. */

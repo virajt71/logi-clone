@@ -29,6 +29,7 @@ const CH = {
   ringOpen: 'ring:open',
   ringClose: 'ring:close',
   ringRun: 'ring:run',
+  ringFollow: 'ring:follow',
   ringExport: 'ring:export-profile',
   ringImport: 'ring:open-profile',
   minimize: 'window:minimize',
@@ -41,6 +42,7 @@ const CH = {
   systemLayout: 'window:system-layout',
   appsList: 'apps:list',
   appsPick: 'apps:pick',
+  appsPickPath: 'apps:pick-path',
   deviceApply: 'device:apply',
   deviceList: 'device:list',
   deviceBacklight: 'device:backlight',
@@ -96,6 +98,7 @@ contextBridge.exposeInMainWorld('flowBridge', bridge);
 const ring: RingBridge = {
   setShortcut: (shortcut, size) => ipcRenderer.invoke(CH.ringShortcut, shortcut, size),
   open: () => ipcRenderer.invoke(CH.ringOpen),
+  follow: (apps) => ipcRenderer.invoke(CH.ringFollow, apps),
   close: () => ipcRenderer.invoke(CH.ringClose),
   run: (action) => ipcRenderer.invoke(CH.ringRun, action),
   exportProfile: (bytes, fileName) => ipcRenderer.invoke(CH.ringExport, bytes, fileName),
@@ -119,7 +122,8 @@ contextBridge.exposeInMainWorld('windowBridge', windowBridge);
 
 const apps: AppsBridge = {
   list: () => ipcRenderer.invoke(CH.appsList),
-  pick: () => ipcRenderer.invoke(CH.appsPick)
+  pick: () => ipcRenderer.invoke(CH.appsPick),
+  pickPath: (kind) => ipcRenderer.invoke(CH.appsPickPath, kind)
 };
 
 contextBridge.exposeInMainWorld('appsBridge', apps);

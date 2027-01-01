@@ -4,7 +4,7 @@ import { calloutStyle, dotStyle } from '../../components/hotspots';
 import { MouseAngled, type Hotspot } from '../../components/MouseArt';
 import { Popover } from '../../components/Popover';
 import { t } from '../../i18n';
-import { calloutLines, GLOBAL, mouseButtons } from '../../store/buttons';
+import { calloutLines, GLOBAL, mouseButtons, shortcutLabel } from '../../store/buttons';
 import { useReturnedPlace } from '../../store/ringReturn';
 import { ActionIcon } from '../ring/ActionIcon';
 import { ActionPicker } from './ActionPicker';
@@ -35,7 +35,7 @@ export function ButtonsScreen() {
           const assignment = mouseButtons.assignmentOf(state, profile, c.id);
           const said = calloutLines(assignment);
           // The chip says only what the control does; its name is there for those who point at it.
-          const label = assignment.action === 'Keyboard shortcut' && assignment.shortcut ? assignment.shortcut : t(said[0]!);
+          const label = assignment.action === 'Keyboard shortcut' && assignment.shortcut ? shortcutLabel(assignment.shortcut) : t(said[0]!);
           return (
             <button key={c.id} data-anchor={c.id} className="callout" style={calloutStyle(...PLACES[c.id]!)} aria-expanded={panel === c.id}
               title={t(c.name)} aria-label={`${t(c.name)}: ${said.map((l) => t(l)).join(' · ')}`} onClick={() => setPanel(panel === c.id ? null : c.id)}>

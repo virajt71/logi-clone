@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { calloutLines, gestureActions, GLOBAL, INITIAL, keyboardKeys, mouseButtons, shortcutFrom } from './buttons';
+import { calloutLines, gestureActions, GLOBAL, INITIAL, keyboardKeys, mouseButtons, shortcutFrom, shortcutLabel } from './buttons';
 
 const { use: useButtons, addApps, assign, assignmentOf, removeApp } = mouseButtons;
 const state = () => useButtons.getState();
@@ -41,8 +41,19 @@ describe('mouse buttons', () => {
     const key = { ctrlKey: true, altKey: false, shiftKey: true, metaKey: false };
     expect(shortcutFrom({ ...key, key: 'Shift' })).toBeNull();
     expect(shortcutFrom({ ...key, key: 'a' })).toBe('Ctrl + Shift + A');
+    // Option on macOS turns a letter into a symbol; the key it is on is what is meant.
+    const option = { ctrlKey: false, altKey: true, shiftKey: false, metaKey: false };
+    expect(shortcutFrom({ ...option, key: 'ç', code: 'KeyC' }, true)).toBe('Alt + C');
+    expect(shortcutFrom({ ...option, key: '¡', code: 'Digit1' }, true)).toBe('Alt + 1');
+    expect(shortcutFrom({ ...option, key: 'ç', code: 'KeyC' }, false)).toBe('Alt + Ç');
     assign(GLOBAL, 'back', { action: 'Keyboard shortcut', shortcut: 'A' });
     assign(GLOBAL, 'back', { shortcut: '' });
     expect(lines('back')).toEqual(['Keyboard shortcut', 'None']);
   });
+});
+
+it('names the keys of a shortcut as a Mac does', () => {
+  expect(shortcutLabel('Ctrl + Alt + Shift + Super + A', true)).toBe('Control + Option + Shift + Command + A');
+  expect(shortcutLabel('Super + A', false)).toBe('Super + A');
+  expect(shortcutLabel('', true)).toBe('');
 });

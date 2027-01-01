@@ -14,6 +14,8 @@
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run check:helper",
     "check:helper": "cd native/hidpp-helper && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked",
+    "dist:mac": "npm run build && cargo build --release --locked --manifest-path native/hidpp-helper/Cargo.toml && electron-builder --mac --arm64 --publish never",
+    "audit:mac": "node scripts/audit/run.mjs",
     "dist:win": "npm run build && cross-env RUSTFLAGS=-Ctarget-feature=+crt-static cargo build --release --locked --manifest-path native/hidpp-helper/Cargo.toml && electron-builder --win --x64 --publish never"
   },
   "dependencies": {
@@ -60,21 +62,36 @@
       "LICENSE",
       "package.json"
     ],
-    "extraResources": [
-      {
-        "from": "native/hidpp-helper/target/release/hidpp-helper.exe",
-        "to": "hidpp-helper.exe"
-      },
-      {
-        "from": "native/hidpp-helper/LICENSE",
-        "to": "LICENSE.mouser-rs"
-      }
-    ],
     "mac": {
-      "icon": "assets/icon.icns"
+      "icon": "assets/icon.icns",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": [
+        "dmg"
+      ],
+      "extraResources": [
+        {
+          "from": "native/hidpp-helper/target/release/hidpp-helper",
+          "to": "hidpp-helper"
+        },
+        {
+          "from": "native/hidpp-helper/LICENSE",
+          "to": "LICENSE.mouser-rs"
+        }
+      ]
     },
     "win": {
       "icon": "assets/icon.ico",
+      "extraResources": [
+        {
+          "from": "native/hidpp-helper/target/release/hidpp-helper.exe",
+          "to": "hidpp-helper.exe"
+        },
+        {
+          "from": "native/hidpp-helper/LICENSE",
+          "to": "LICENSE.mouser-rs"
+        }
+      ],
       "target": [
         "nsis",
         "portable"

@@ -3,11 +3,14 @@ import { Menu } from '../../components/Menu';
 import { DIRECTIONS, GESTURE_ACTIONS, PRESETS, type Control } from '../../../shared/catalog/buttons';
 import { ringLink } from '../../../shared/ring/bridge';
 import { t } from '../../i18n';
-import { gestureActions, keyboardKeys, presetOf, shortcutFrom, type Assignment, type Assignments } from '../../store/buttons';
+import { gestureActions, keyboardKeys, presetOf, shortcutFrom, shortcutLabel, type Assignment, type Assignments } from '../../store/buttons';
 import { openRingFrom } from '../../store/ringReturn';
 import { ActionIcon } from '../ring/ActionIcon';
 import { SPOTLIGHT_ACTION } from '../../../shared/spotlight';
 import { SpotlightSettings } from './SpotlightSettings';
+import { OpenTarget } from './OpenTarget';
+import { MAC_UNAVAILABLE, OPENERS } from '../../../shared/catalog/mac';
+import { isMac } from '../../platform';
 
 const GROUPS: readonly [name: string, match: RegExp][] = [
   ['Editing', /^(Copy|Cut|Paste|Undo|Redo|Keyboard shortcut|Right Ctrl|Insert)$/],
@@ -38,16 +41,20 @@ function useUnavailable(): ReadonlySet<string> {
   return names;
 }
 
+/** Why an action is greyed out. A gesture's direction has nowhere to keep what to open. */
+const reason = (a: string) => (!isMac ? 'Not available on this system'
+  : MAC_UNAVAILABLE[a] ?? (OPENERS[a] ? 'Assign this to a button or key itself.' : 'Not available on this system'));
+
 /** Search, a few suggestions as tiles, and everything else on request. */
-export function ActionGrid({ suggested, all, selected, onPick, group = groupOf, unavailable }:
+export function ActionGrid({ suggested, all, selected, onPick, group = groupOf, unavailable, reasonFor = reason }:
   { suggested: readonly string[]; all: readonly string[]; selected: string | null; onPick(a: string): void; group?(a: string): string;
-    unavailable?: ReadonlySet<string> }) {
+    unavailable?: ReadonlySet<string>; reasonFor?(a: string): string }) {
   const [query, setQuery] = useState('');
   const [more, setMore] = useState(false);
   const q = query.trim().toLowerCase();
   const listed = q ? all.filter((a) => t(a).toLowerCase().includes(q)) : all;
   const off = (a: string) => unavailable?.has(a) === true;
-  const why = (a: string) => (off(a) ? t('Not available on this system') : undefined);
+  const why = (a: string) => (off(a) ? t(reasonFor(a)) : undefined);
   const row = (a: string) => (
     <button key={a} className="action-row" aria-pressed={a === selected} disabled={off(a)} title={why(a)} onClick={() => onPick(a)}><ActionIcon name={a} />{t(a)}</button>
   );
@@ -77,7 +84,7 @@ export function ActionGrid({ suggested, all, selected, onPick, group = groupOf, 
 /** Takes the next combination pressed. */
 function Recorder({ value, onRecord }: { value: string | undefined; onRecord(keys: string): void }) {
   return (
-    <input className="recorder" dir={value ? 'ltr' : undefined} aria-label={t('Keyboard shortcut')} readOnly autoFocus value={value ?? ''} placeholder={t('Press keys')}
+    <input className="recorder" dir={value ? 'ltr' : undefined} aria-label={t('Keyboard shortcut')} readOnly autoFocus value={shortcutLabel(value ?? '')} placeholder={t('Press keys')}
       onKeyDown={(e) => {
         // Tab still moves focus and Escape still closes the pop-up.
         if (e.key === 'Tab' || e.key === 'Escape') return;
@@ -99,18 +106,19 @@ export function ActionPicker({ store, control, profile, onClose }:
   const off = new Set([...unavailable].filter((a) => a !== control.defaultAction));
   // Where the pointer effect cannot be drawn there is nothing to adjust.
   const detailedFor = (action: string) => action === 'Gestures' || action === 'Keyboard shortcut'
-    || (action === SPOTLIGHT_ACTION && window.spotlightBridge?.supported() === true);
+    || (action === SPOTLIGHT_ACTION && window.spotlightBridge?.supported() === true)
+    || (isMac && action in OPENERS);
   const detailed = detailedFor(current.action);
   // A number is one direction of a custom gesture: its list of actions, or the keys it sends.
   const [view, setView] = useState<'tiles' | 'detail' | number | { keys: number }>(detailed ? 'detail' : 'tiles');
 
   const change = (patch: Partial<Assignment>) => assign(profile, control.id, patch);
   const pick = (action: string) => {
-    change({ action, shortcut: undefined });
+    change({ action, shortcut: undefined, target: undefined });
     setView(detailedFor(action) ? 'detail' : 'tiles');
   };
   const reset = () => {
-    change({ action: control.defaultAction, preset: undefined, custom: undefined, customShortcuts: undefined, shortcut: undefined });
+    change({ action: control.defaultAction, preset: undefined, custom: undefined, customShortcuts: undefined, shortcut: undefined, target: undefined });
     setView('tiles');
   };
 
@@ -125,7 +133,7 @@ export function ActionPicker({ store, control, profile, onClose }:
     <>
       <PickerHeader title={t(control.name)} onReset={current.action === control.defaultAction ? undefined : reset} onClose={onClose} />
       {typeof view === 'number' ? (
-        <ActionGrid suggested={GESTURE_ACTIONS.slice(0, 6)} all={GESTURE_ACTIONS} selected={gestureActions(current)[view]!} unavailable={off}
+        <ActionGrid suggested={GESTURE_ACTIONS.slice(0, 6)} all={GESTURE_ACTIONS} selected={gestureActions(current)[view]!} unavailable={isMac ? new Set([...off, ...Object.keys(OPENERS)]) : off}
           onPick={(a) => {
             const custom = [...gestureActions(current)];
             custom[view] = a;
@@ -146,7 +154,7 @@ export function ActionPicker({ store, control, profile, onClose }:
             onPick={(preset) => change({ preset })} />
           <div className="pad" dir="ltr">
             {gestureActions(current).map((a, i) => {
-              const shown = (a === 'Keyboard shortcut' && keysOf(i)) || t(a);
+              const shown = (a === 'Keyboard shortcut' && shortcutLabel(keysOf(i) ?? '')) || t(a);
               return (
                 <button key={DIRECTIONS[i]!.label} className={`way-${i}`} disabled={presetOf(current) !== 'Custom'}
                   title={`${t(DIRECTIONS[i]!.label)}: ${shown}`} onClick={() => setView(a === 'Keyboard shortcut' ? { keys: i } : i)}>
@@ -162,6 +170,11 @@ export function ActionPicker({ store, control, profile, onClose }:
           <Recorder value={current.shortcut} onRecord={(shortcut) => change({ shortcut })} />
           <button className="more" onClick={() => setView('tiles')}>{t('Change action')}</button>
         </>
+      ) : view === 'detail' && isMac && current.action in OPENERS ? (
+        <>
+          <OpenTarget kind={OPENERS[current.action]!} value={current.target} onChange={(target) => change({ target })} />
+          <button className="more" onClick={() => setView('tiles')}>{t('Change action')}</button>
+        </>
       ) : view === 'detail' && current.action === SPOTLIGHT_ACTION && detailed ? (
         <>
           <SpotlightSettings />
@@ -170,7 +183,7 @@ export function ActionPicker({ store, control, profile, onClose }:
       ) : (
         <>
           <ActionGrid suggested={suggested} all={all} selected={current.action} onPick={pick} unavailable={off} />
-          {off.has(current.action) && <p>{t('Not available on this system')}</p>}
+          {off.has(current.action) && <p>{t(reason(current.action))}</p>}
           {current.action === 'Show Actions Ring' && (
             <button className="primary" onClick={() => {
               // Straight to the ring belonging to this button or key.

@@ -8,7 +8,9 @@ import { toast } from '../../components/Toast';
 import { useEscape } from '../../components/useEscape';
 import { DEVICES } from '../../devices';
 import { t } from '../../i18n';
-import { shortcutFrom } from '../../store/buttons';
+import { shortcutFrom, shortcutLabel } from '../../store/buttons';
+import { RING_UNAVAILABLE_MAC } from '../../../shared/catalog/mac';
+import { isMac } from '../../platform';
 import { profileOf, redo, restoreRing, setSlot, undo, useHistory, useRing, useRingView } from '../../store/ring';
 import { saveAndReturn } from '../../store/ringReturn';
 import { STATUS_TEXT, useShortcutStatus } from '../../store/ringShortcut';
@@ -20,6 +22,9 @@ const CATEGORIES = PLUGINS.flatMap((p) => p.categories);
 const ALL = [...new Set(CATEGORIES.flatMap((c) => c.actions))];
 const categoryOf = (a: string) => CATEGORIES.find((c) => c.actions.includes(a))!.name;
 const SUGGESTED = ['Play/Pause', 'Screenshot', 'Emoji', 'Calculator', 'Lock Screen', 'Keyboard shortcut'];
+
+/** macOS only, for now: elsewhere the list is as it was. */
+const DEAD: ReadonlySet<string> = new Set(isMac ? Object.keys(RING_UNAVAILABLE_MAC) : []);
 
 /** Size, keyboard shortcut, the per-application switch and the way back to the defaults. */
 function RingSettings({ profile, onClose }: { profile: string; onClose(): void }) {
@@ -42,7 +47,7 @@ function RingSettings({ profile, onClose }: { profile: string; onClose(): void }
         ))}
       </div>
       <div className="field">
-        <input className="recorder small" dir={shortcut ? 'ltr' : undefined} aria-label={t('Ring keyboard shortcut')} readOnly placeholder={t('Shortcut')} value={shortcut}
+        <input className="recorder small" dir={shortcut ? 'ltr' : undefined} aria-label={t('Ring keyboard shortcut')} readOnly placeholder={t('Shortcut')} value={shortcutLabel(shortcut)}
           onKeyDown={(e) => {
             if (e.key === 'Tab' || e.key === 'Escape') return;
             e.preventDefault();
@@ -55,7 +60,7 @@ function RingSettings({ profile, onClose }: { profile: string; onClose(): void }
           }} />
         {shortcut && <button className="icon" aria-label={t('Clear shortcut')} onClick={() => useRing.setState({ shortcut: '' })}>✕</button>}
       </div>
-      {problem && <p role="alert" className="chip-warning">{t('Add Ctrl, Alt or Super to the key.')}</p>}
+      {problem && <p role="alert" className="chip-warning">{t(isMac ? 'Add Control, Option or Command to the key.' : 'Add Ctrl, Alt or Super to the key.')}</p>}
       {shortcut && status !== 'active' && status !== 'none' && <p role="status" className="chip-warning">{t(STATUS_TEXT[status])}</p>}
       <Toggle label={t('Adapt to App')} checked={adaptToApp} onChange={(v) => useRing.setState({ adaptToApp: v })} />
       <div className="settings-actions">
@@ -101,13 +106,13 @@ export function RingEditor({ onClose }: { onClose(): void }) {
         <RingCanvas profile={profile} scale={RING_SCALE[state.size] ?? 1} selected={selected} onSelect={setSelected} />
       </div>
       <div className="history">
-        <button className="round" aria-label={t('Undo')} title={t('Undo')} disabled={!history.past.length} onClick={undo}>↶</button>
-        <button className="round" aria-label={t('Redo')} title={t('Redo')} disabled={!history.future.length} onClick={redo}>↷</button>
+        <button disabled={!history.past.length} onClick={undo}>{Icons.undo}{t('Undo')}</button>
+        <button disabled={!history.future.length} onClick={redo}>{Icons.redo}{t('Redo')}</button>
       </div>
       {selected !== null && (
         <Popover key={`${profile.id}-${selected}`} anchor={`[data-anchor=slot-${selected}]`} label={t('Slot {n}', { n: selected + 1 })} onClose={deselect}>
           <PickerHeader title={t('Slot {n}', { n: selected + 1 })} onClose={deselect} />
-          <ActionGrid suggested={SUGGESTED} all={ALL} group={categoryOf} selected={action} onPick={(a) => setSlot(profile.id, selected, a)} />
+          <ActionGrid suggested={SUGGESTED.filter((a) => !DEAD.has(a))} all={ALL} unavailable={DEAD} reasonFor={(a) => RING_UNAVAILABLE_MAC[a]!} group={categoryOf} selected={action} onPick={(a) => setSlot(profile.id, selected, a)} />
           {action && <button className="more danger" onClick={() => { setSlot(profile.id, selected, null); deselect(); }}>{t('Remove action')}</button>}
         </Popover>
       )}

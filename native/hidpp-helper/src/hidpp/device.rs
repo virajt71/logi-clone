@@ -131,6 +131,43 @@ mod nodes {
     }
 }
 
+#[cfg(target_os = "macos")]
+mod nodes {
+    use super::*;
+
+    /// macOS adds no node under a receiver for a paired device.
+    pub fn behind_a_receiver(_: &DeviceInfo) -> bool {
+        false
+    }
+
+    /// Which entries to ask: those of a vendor page HID++ travels on, once for each path.
+    fn worth_asking<'a>(entries: impl IntoIterator<Item = (&'a [u8], u16)>) -> Vec<bool> {
+        let mut seen = std::collections::HashSet::new();
+        entries.into_iter().map(|(path, page)| matches!(page, 0xFF00 | 0xFF43) && seen.insert(path)).collect()
+    }
+
+    pub fn hidpp_nodes(api: &HidApi) -> Vec<DeviceInfo> {
+        let nodes: Vec<&DeviceInfo> = api.device_list().filter(|d| d.vendor_id() == LOGI_VID).collect();
+        let mut keep = worth_asking(nodes.iter().map(|d| (d.path().to_bytes(), d.usage_page()))).into_iter();
+        nodes.into_iter().filter(|_| keep.next() == Some(true)).cloned().collect()
+    }
+
+    /// Nodes that lead to the same hardware, and are not to be probed at once.
+    pub fn interface_of(info: &DeviceInfo) -> String {
+        info.path().to_string_lossy().into_owned()
+    }
+
+    #[cfg(test)]
+    mod tests {
+        #[test]
+        fn each_vendor_path_is_asked_once() {
+            let entries: [(&[u8], u16); 5] =
+                [(b"a", 0x0001), (b"a", 0xFF00), (b"a", 0xFF00), (b"b", 0xFF43), (b"c", 0x000C)];
+            assert_eq!(super::worth_asking(entries), [false, true, false, true, false]);
+        }
+    }
+}
+
 pub use nodes::{behind_a_receiver, hidpp_nodes, interface_of};
 
 fn is_receiver(info: &DeviceInfo) -> bool {
@@ -343,8 +380,8 @@ impl HidppClient {
         if self.dpi_idx.is_some() {
             self.wheel_idx = self.find_feature(FEAT_HIRES_WHEEL)?;
             self.thumb_idx = self.find_feature(FEAT_THUMBWHEEL)?;
-            // Only Windows has the mouse hand over its ordinary buttons.
-            if cfg!(windows) {
+            // Linux takes the ordinary buttons from the input device instead.
+            if !cfg!(target_os = "linux") {
                 self.divertible = self.read_divertible()?;
             }
         }

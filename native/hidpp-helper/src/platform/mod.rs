@@ -10,3 +10,8 @@ pub use linux::{hook, inject, spotlight, transport, tray};
 mod windows;
 #[cfg(windows)]
 pub use windows::{focus, hook, inject, transport};
+
+#[cfg(target_os = "macos")]
+mod macos;
+#[cfg(target_os = "macos")]
+pub use macos::{hook, inject, permission, transport};

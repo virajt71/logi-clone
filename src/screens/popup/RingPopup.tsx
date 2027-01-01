@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { RING_WINDOW } from '../../../shared/ring/bridge';
 import { bubblePlace, labelPlace } from '../../../shared/ring/layout';
-import { profileOf, useRing } from '../../store/ring';
+import { ringToShow, useRing } from '../../store/ring';
 import { ActionIcon } from '../ring/ActionIcon';
 import { t } from '../../i18n';
 
 /** From docs/reference/popup-ring.spec.json (marked "assumed" there). */
 const CLOSE_MS = 90;
 
-/** The ring that opens at the cursor: the one linked to what was pressed, else the general one. */
+/** The ring that opens at the cursor: see `ringToShow`. */
 export function RingPopup() {
-  const link = new URLSearchParams(window.location.search).get('link');
-  const slots = useRing((s) => ((link && s.profiles.find((p) => p.link === link)) || profileOf(s, ''))?.slots ?? []);
+  // What was pressed and what was in front when it was; kept as it was should the ring switch adapting off.
+  const [opened] = useState(() => {
+    const query = new URLSearchParams(window.location.search);
+    return ringToShow(useRing.getState(), query.get('link'), query.get('app'))?.id;
+  });
+  const slots = useRing((s) => s.profiles.find((p) => p.id === opened)?.slots ?? []);
   const [current, setCurrent] = useState<number | null>(null);
   const [picked, setPicked] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -40,6 +44,11 @@ export function RingPopup() {
   // No message on picking: the ring just goes, and the item runs.
   const choose = (action: string) => {
     setPicked(true);
+    // A setting of the ring's own, so there is nothing for the app to run.
+    if (action === 'Adapt to App On/Off') {
+      useRing.setState((s) => ({ adaptToApp: !s.adaptToApp }));
+      return close();
+    }
     const bridge = window.ringBridge;
     if (!bridge) return close();
     // The app closes the ring itself before it runs the item; one it cannot run is closed here.
