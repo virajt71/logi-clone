@@ -87,8 +87,51 @@ pub(super) fn write_settings(client: &mut HidppClient, config: &Config, old: Opt
     failed
 }
 
+/// Without Accessibility macOS drops what the app sends, so a control is taken only where nothing has to be
+/// sent in its place. Of the wheels, only which way they turn is written.
+#[cfg(target_os = "macos")]
+pub(super) fn write_unsent_buttons(
+    client: &mut HidppClient,
+    config: &Config,
+) -> Vec<(&'static str, anyhow::Result<()>)> {
+    let unsent = |action: &str| {
+        matches!(
+            output(action),
+            Some(
+                Action::Ring | Action::Command(_) | Action::Backlight(_) | Action::ToggleSmartShift | Action::Spotlight
+            )
+        )
+    };
+    if !client.is_mouse() {
+        let keys = &config.keyboard.keys;
+        let wanted: Vec<u16> = HIDPP_KEYS
+            .iter()
+            .filter(|(id, _)| keys.get(*id).is_some_and(|action| unsent(action)))
+            .map(|(_, cid)| *cid)
+            .collect();
+        return vec![("keys", client.set_key_diversion(&wanted))];
+    }
+    let buttons = &config.mouse.buttons;
+    let taken = |name: &str| matches!(buttons.get(name), Some(Binding::Action { action }) if unsent(action));
+    let mut done = vec![("buttons", client.set_diversion(taken("gesture"), taken("shift")))];
+    let wanted: Vec<(u16, bool)> =
+        buttons.keys().filter(|name| taken(name)).filter_map(|name| Some((button_control(name)?, false))).collect();
+    done.push(("buttons", client.set_mouse_buttons(&wanted)));
+    if client.thumb_idx.is_some() {
+        done.push(("thumb wheel", client.set_thumb_wheel(false, config.mouse.invert_thumb)));
+    }
+    if client.wheel_idx.is_some() {
+        done.push(("scroll wheel", client.set_wheel(false, config.mouse.invert_scroll)));
+    }
+    done
+}
+
 /// Has the device hand over the buttons or keys the settings give an action of ours.
 fn write_buttons(client: &mut HidppClient, config: &Config) -> Vec<(&'static str, anyhow::Result<()>)> {
+    #[cfg(target_os = "macos")]
+    if !crate::platform::permission::may_send() {
+        return write_unsent_buttons(client, config);
+    }
     if !client.is_mouse() {
         let keys = &config.keyboard.keys;
         let wanted: Vec<u16> =
@@ -99,14 +142,14 @@ fn write_buttons(client: &mut HidppClient, config: &Config) -> Vec<(&'static str
     let (gesture, mode_shift) = (buttons.contains_key("gesture"), buttons.contains_key("shift"));
     let mut done = vec![("buttons", client.set_diversion(gesture, mode_shift))];
     let m = &config.mouse;
-    // The thumb wheel is read through HID++ on both systems, which is seven times finer than its plain input.
+    // The thumb wheel is read through HID++ on every system, which is seven times finer than its plain input.
     if client.thumb_idx.is_some() {
         let take = m.thumbwheel.is_some() || m.thumb_speed.is_some();
         // Left alone, Linux reverses the wheel on the way through instead.
-        let reverse = m.invert_thumb && (take || cfg!(windows));
+        let reverse = m.invert_thumb && (take || !cfg!(target_os = "linux"));
         done.push(("thumb wheel", client.set_thumb_wheel(take, reverse)));
     }
-    if cfg!(windows) {
+    if !cfg!(target_os = "linux") {
         let wanted: Vec<(u16, bool)> = buttons
             .iter()
             .filter_map(|(name, b)| Some((button_control(name)?, matches!(b, Binding::Gestures { .. }))))

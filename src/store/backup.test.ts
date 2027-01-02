@@ -35,6 +35,14 @@ describe('backup', () => {
     expect(saved({ standardFKeys: true, osLayout: false }).keyboard).toMatchObject({ standardFKeys: true, osLayout: false });
   });
 
+  it('keeps what a button opens', () => {
+    mouseButtons.assign(GLOBAL, 'back', { action: 'Open web page', target: 'https://x.test' });
+    const text = writeBackup({}, new Date(0));
+    reset();
+    restoreBackup(readBackup(text), PARTS);
+    expect(mouseButtons.assignmentOf(mouseButtons.use.getState(), GLOBAL, 'back')).toEqual({ action: 'Open web page', target: 'https://x.test' });
+  });
+
   it('puts everything back, storing only what had been chosen', () => {
     mouseButtons.addApps(['Brave']);
     mouseButtons.assign('Brave', 'back', { action: 'Copy' });

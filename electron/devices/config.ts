@@ -2,7 +2,9 @@
 import type { SavedAssignment, SavedProfile, SavedSettings } from '../../shared/devices';
 import { CONTROLS, GESTURE_ACTIONS, PRESETS } from '../../shared/catalog/buttons';
 import { DISABLEABLE_KEYS, KEYS } from '../../shared/catalog/keyboard';
+import { MAC_UNAVAILABLE, OPENERS } from '../../shared/catalog/mac';
 import { spotlightSupported } from '../spotlight/support';
+import { SPOTLIGHT_ACTION } from '../../shared/spotlight';
 
 type Binding = { action: string } | { gestures: { left: string; right: string; up: string; down: string; click: string } };
 
@@ -112,22 +114,38 @@ function shortcutId(shortcut: string | undefined): string | undefined {
   return shortcut ? `custom:${shortcut.split(' + ').map((k) => UNSHIFTED[k] ?? k.toLowerCase()).join('+')}` : undefined;
 }
 
-function actionId(name: string, shortcut?: string, direction?: number): string | undefined {
+/** The helper's id for something to open; only macOS has these. */
+function openerId(name: string, target: string | undefined, platform: NodeJS.Platform): string | undefined {
+  const kind = OPENERS[name];
+  if (platform !== 'darwin' || !kind || !target) return undefined;
+  return `open:${kind === 'app' || kind === 'url' ? kind : 'path'}:${target}`;
+}
+
+function actionId(name: string, platform: NodeJS.Platform, { shortcut, target, direction }: { shortcut?: string; target?: string; direction?: number } = {}): string | undefined {
   if (name === 'Keyboard shortcut') return shortcutId(shortcut);
   if (direction !== undefined && DIRECTIONAL[name]) return DIRECTIONAL[name]![direction];
+  if (platform === 'darwin') {
+    if (name === 'Input language') return 'input_language';
+    // Named here, as the table below is made for whichever system is running.
+    if (name === SPOTLIGHT_ACTION) return 'spotlight';
+    if (Object.hasOwn(MAC_UNAVAILABLE, name)) return undefined;
+    if (OPENERS[name]) return openerId(name, target, platform);
+  }
   return ACTIONS[name];
 }
 
-function binding(control: string, a: SavedAssignment): Binding | undefined {
-  if (a.action === NATIVE[control]) return undefined;
+function binding(control: string, a: SavedAssignment, platform: NodeJS.Platform): Binding | undefined {
+  // Safari and Finder ignore a mouse's back and forward buttons, so on macOS they are taken over.
+  if (a.action === NATIVE[control] && !(platform === 'darwin' && (control === 'back' || control === 'forward'))) return undefined;
   if (a.action !== 'Gestures') {
-    const id = actionId(a.action, a.shortcut);
+    const id = actionId(a.action, platform, a);
     return id ? { action: id } : undefined;
   }
   // The top button reports no movement, so it cannot gesture.
   if (control === 'shift') return undefined;
   const names = PRESETS[a.preset ?? 'Virtual desktops'] ?? a.custom ?? [];
-  const [left, right, up, down, click] = [0, 1, 2, 3, 4].map((i) => actionId(names[i] ?? 'Do nothing', a.customShortcuts?.[i] ?? undefined, i) ?? 'none');
+  const [left, right, up, down, click] = [0, 1, 2, 3, 4].map((i) =>
+    actionId(names[i] ?? 'Do nothing', platform, { shortcut: a.customShortcuts?.[i] ?? undefined, direction: i }) ?? 'none');
   // A custom preset with nothing filled in would swallow the button, so leave it as it is.
   if ([left, right, up, down, click].every((id) => id === 'none')) return undefined;
   return { gestures: { left: left!, right: right!, up: up!, down: down!, click: click! } };
@@ -181,7 +199,8 @@ export function settingsFor(saved: SavedSettings, app: string | null): SavedSett
 export const disabledIds = (names: readonly unknown[]) =>
   Object.entries(DISABLEABLE_KEYS).filter(([, name]) => names.includes(name)).map(([id]) => id);
 
-export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabledKeys }: SavedSettings): HelperConfig {
+export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabledKeys }: SavedSettings,
+  platform: NodeJS.Platform = process.platform): HelperConfig {
   const mouse: HelperConfig['mouse'] = {};
   const { pointerSpeed, smartShift, sensitivity, scrollMode } = pointScroll;
   if (typeof pointerSpeed === 'number') mouse.dpi = dpiFor(pointerSpeed);
@@ -207,7 +226,7 @@ export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabl
   // wheel is not what the mouse does by itself.
   const shown = (id: string): SavedAssignment => buttons[id] ?? { action: CONTROLS.find((c) => c.id === id)!.defaultAction };
   for (const control of ['middle', 'shift', 'forward', 'back', 'gesture']) {
-    const b = binding(control, shown(control));
+    const b = binding(control, shown(control), platform);
     if (b) bound[control] = b;
   }
   if (Object.keys(bound).length) mouse.buttons = bound;
@@ -222,7 +241,7 @@ export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabl
     const saved = keys[id];
     // A key doing what is printed on it is left to the keyboard.
     if (!saved || saved.action === defaultAction) continue;
-    const action = actionId(saved.action, saved.shortcut);
+    const action = actionId(saved.action, platform, saved);
     if (action) mapped[id] = action;
   }
   const keyboard: HelperConfig['keyboard'] = {};
@@ -237,16 +256,20 @@ export function helperConfig({ pointScroll = {}, buttons = {}, keys = {}, disabl
 const CHOICES = new Set(['Do nothing', 'Keyboard shortcut', 'Gestures', 'Horizontal scroll', ...Object.values(NATIVE),
   ...Object.keys(THUMBWHEEL), ...Object.keys(DIRECTIONAL)]);
 
-const cannot = (name: string) => !CHOICES.has(name) && !ACTIONS[name];
+const cannot = (name: string, platform: NodeJS.Platform = process.platform) => {
+  if (CHOICES.has(name)) return false;
+  if (platform !== 'darwin') return !ACTIONS[name];
+  return Object.hasOwn(MAC_UNAVAILABLE, name) || !(ACTIONS[name] || OPENERS[name] || name === 'Input language' || name === SPOTLIGHT_ACTION);
+};
 
 /** The actions the pickers offer that cannot be done on this system. */
-export function unavailableActions(): string[] {
+export function unavailableActions(platform: NodeJS.Platform = process.platform): string[] {
   const offered = [
-    ...CONTROLS.flatMap((c) => [...c.recommended, ...c.other]),
+    ...[...CONTROLS, ...KEYS].flatMap((c) => [...c.recommended, ...c.other]),
     ...GESTURE_ACTIONS,
     ...Object.values(PRESETS).flat()
   ];
-  return [...new Set(offered)].filter(cannot);
+  return [...new Set(offered)].filter((a) => cannot(a, platform));
 }
 
 /** The saved assignments that will do nothing here, so that it can be said rather than left out quietly. */

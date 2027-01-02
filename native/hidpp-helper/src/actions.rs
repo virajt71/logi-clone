@@ -14,9 +14,85 @@ pub enum Output {
     /// One step brighter or dimmer on the keyboard.
     Backlight(i8),
     Nothing,
+    /// A program to run, such as `open`. Only macOS actions use it.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    Command(Vec<String>),
+}
+
+/// What macOS does differently. `Nothing` is an action it has no way to do.
+#[cfg(any(target_os = "macos", test))]
+fn mac_output(id: &str) -> Option<Output> {
+    use Key as K;
+    let (ctrl, shift, command, func) = (K::KEY_LEFTCTRL, K::KEY_LEFTSHIFT, K::KEY_LEFTMETA, K::KEY_FN);
+    let open = |args: &[&str]| {
+        Output::Command(std::iter::once("/usr/bin/open").chain(args.iter().copied()).map(str::to_string).collect())
+    };
+    if let Some(bundle) = id.strip_prefix("open:app:") {
+        return Some(open(&["-b", bundle]));
+    }
+    if let Some(path) = id.strip_prefix("open:path:") {
+        return Some(if path.starts_with('/') { open(&[path]) } else { Output::Nothing });
+    }
+    if let Some(url) = id.strip_prefix("open:url:") {
+        let web = ["https://", "http://", "mailto:"].iter().any(|scheme| url.starts_with(scheme));
+        return Some(if web { open(&[url]) } else { Output::Nothing });
+    }
+    let keys = match id {
+        "copy" => vec![command, K::KEY_C],
+        "paste" => vec![command, K::KEY_V],
+        "cut" => vec![command, K::KEY_X],
+        "undo" => vec![command, K::KEY_Z],
+        "redo" => vec![command, shift, K::KEY_Z],
+        // Safari and Finder pay no attention to a mouse's fourth and fifth buttons.
+        "mouse_back_click" => vec![command, K::KEY_LEFTBRACE],
+        "mouse_forward_click" => vec![command, K::KEY_RIGHTBRACE],
+        "new_tab" => vec![command, K::KEY_T],
+        "tab_prev" => vec![ctrl, shift, K::KEY_TAB],
+        "tab_next" => vec![ctrl, K::KEY_TAB],
+        "switch_application" => vec![command, K::KEY_TAB],
+        "desktop_left" => vec![ctrl, K::KEY_LEFT],
+        "desktop_right" => vec![ctrl, K::KEY_RIGHT],
+        "task_view" => vec![ctrl, K::KEY_UP],
+        "show_desktop" => vec![K::KEY_F11],
+        // Window tiling, as macOS 15 and later have it.
+        "snap_left" => vec![func, ctrl, K::KEY_LEFT],
+        "snap_right" => vec![func, ctrl, K::KEY_RIGHT],
+        "maximize_window" => vec![func, ctrl, K::KEY_F],
+        "minimize_window" => vec![command, K::KEY_M],
+        "close_window" => vec![command, K::KEY_W],
+        "print_screen" => vec![command, shift, K::KEY_3],
+        "screenshot_area" => vec![command, shift, K::KEY_4],
+        "emoji" => vec![ctrl, command, K::KEY_SPACE],
+        "lock" => vec![ctrl, command, K::KEY_Q],
+        "input_language" => vec![ctrl, K::KEY_SPACE],
+        "zoom_in" => vec![command, K::KEY_EQUAL],
+        "zoom_out" => vec![command, K::KEY_MINUS],
+        "zoom_reset" => vec![command, K::KEY_0],
+        "rotate_left" => vec![command, K::KEY_L],
+        "rotate_right" => vec![command, K::KEY_R],
+        "context_menu" => return Some(Output::Mouse(K::BTN_RIGHT)),
+        // Apps took Launchpad's place in macOS 26.
+        "start_menu" => {
+            let apps = std::path::Path::new("/System/Applications/Apps.app").exists();
+            return Some(open(&["-b", if apps { "com.apple.apps.launcher" } else { "com.apple.launchpad.launcher" }]));
+        }
+        "home_folder" => return Some(open(&[&std::env::var("HOME").unwrap_or_else(|_| "/".into())])),
+        "mic_mute" => {
+            let script = "if input volume of (get volume settings) is 0 then\nset volume input volume 75\n\
+                          else\nset volume input volume 0\nend if";
+            return Some(Output::Command(["/usr/bin/osascript", "-e", script].map(str::to_string).to_vec()));
+        }
+        "stop" | "insert" => return Some(Output::Nothing),
+        _ => return None,
+    };
+    Some(Output::Keys(keys))
 }
 
 pub fn output(id: &str) -> Option<Output> {
+    #[cfg(target_os = "macos")]
+    if let Some(found) = mac_output(id) {
+        return Some(found);
+    }
     use Key as K;
     let ctrl = K::KEY_LEFTCTRL;
     let shift = K::KEY_LEFTSHIFT;
@@ -200,6 +276,24 @@ mod tests {
             Some(Output::Keys(vec![Key::KEY_LEFTCTRL, Key::KEY_LEFTSHIFT, Key::KEY_A]))
         );
         assert_eq!(output("custom:ctrl+nope"), None);
+    }
+
+    #[test]
+    fn macos_copies_with_command_and_changes_desktop_with_control() {
+        assert_eq!(mac_output("copy"), Some(Output::Keys(vec![Key::KEY_LEFTMETA, Key::KEY_C])));
+        assert_eq!(mac_output("desktop_left"), Some(Output::Keys(vec![Key::KEY_LEFTCTRL, Key::KEY_LEFT])));
+        assert_eq!(mac_output("volume_up"), None);
+    }
+
+    #[test]
+    fn macos_opens_what_a_button_names() {
+        let command = |args: &[&str]| Some(Output::Command(args.iter().map(|a| a.to_string()).collect()));
+        assert_eq!(mac_output("open:app:com.apple.Safari"), command(&["/usr/bin/open", "-b", "com.apple.Safari"]));
+        assert_eq!(mac_output("open:path:/tmp/a b"), command(&["/usr/bin/open", "/tmp/a b"]));
+        assert_eq!(mac_output("open:url:https://x.test/?a=1+b"), command(&["/usr/bin/open", "https://x.test/?a=1+b"]));
+        // A settings file may come from someone else.
+        assert_eq!(mac_output("open:url:file:///bin/sh"), Some(Output::Nothing));
+        assert_eq!(mac_output("open:path:-a Terminal"), Some(Output::Nothing));
     }
 
     #[test]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws Tactile's mark, a T built from keys, and every icon file made from it. Needs rsvg-convert.
+"""Draws Tactile's mark, a T built from keys, and every icon file made from it. Needs rsvg-convert (the macOS menu bar icon does not).
 
 The three keys across the top stand for the three computers Flow joins. Run from anywhere after changing the
 drawing; the files in assets/ are what the app and the packages use.
@@ -7,6 +7,7 @@ drawing; the files in assets/ are what the app and the packages use.
 import io
 import struct
 import subprocess
+import zlib
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / 'assets'
@@ -72,9 +73,45 @@ def icns(path):
     path.write_bytes(b'icns' + struct.pack('>I', len(body) + 8) + body)
 
 
+def menu_bar(scale):
+    """The mark for the macOS menu bar: black on nothing, which the system tints (a "template" image). Drawn
+    here, pixel by pixel, so that the keys (3 points) and gaps (1) fall on whole pixels. The T is 11 points in
+    a canvas of 18, to sit quietly beside the system's own icons."""
+    side, key, step, radius = 18 * scale, 3 * scale, 4 * scale, 0.75 * scale
+    # Centred to the nearest whole pixel.
+    edge = (side - (2 * step + key)) // 2
+    corners = [(edge + col * step, edge + row * step) for col, row in ((0, 0), (1, 0), (2, 0), (1, 1), (1, 2))]
+
+    def inside(x, y):
+        for left, top in corners:
+            if left <= x <= left + key and top <= y <= top + key:
+                dx = max(left + radius - x, 0, x - (left + key - radius))
+                dy = max(top + radius - y, 0, y - (top + key - radius))
+                return dx * dx + dy * dy <= radius * radius
+        return False
+
+    def alpha(col, row):
+        # Sixteen points in each pixel, for the rounded corners.
+        return round(255 * sum(inside(col + (i + 0.5) / 4, row + (j + 0.5) / 4) for i in range(4) for j in range(4)) / 16)
+
+    rows = b''.join(b'\0' + b''.join(bytes((0, 0, 0, alpha(x, y))) for x in range(side)) for y in range(side))
+
+    def chunk(name, data):
+        return struct.pack('>I', len(data)) + name + data + struct.pack('>I', zlib.crc32(name + data))
+
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 6, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(rows, 9)) + chunk(b'IEND', b''))
+
+
+def menu_bar_icons():
+    (ASSETS / 'trayTemplate.png').write_bytes(menu_bar(1))
+    (ASSETS / 'trayTemplate@2x.png').write_bytes(menu_bar(2))
+
+
 if __name__ == '__main__':
     (ASSETS / 'icon.svg').write_text(APP)
     (ASSETS / 'icon-symbolic.svg').write_text(SYMBOLIC)
     (ASSETS / 'icon.png').write_bytes(png(APP, 512))
     ico(ASSETS / 'icon.ico')
     icns(ASSETS / 'icon.icns')
+    menu_bar_icons()

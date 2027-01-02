@@ -42,14 +42,19 @@ export interface Desktop {
   documents: string;
 }
 
+export function sleepCommand(platform = process.platform): [string, string[]] {
+  if (platform === 'win32') {
+    return ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+      "Add-Type -AssemblyName System.Windows.Forms; [void][System.Windows.Forms.Application]::SetSuspendState('Suspend', $false, $false)"]];
+  }
+  return platform === 'darwin' ? ['/usr/bin/pmset', ['sleepnow']] : ['systemctl', ['suspend']];
+}
+
 const OWN: Record<string, (desktop: Desktop) => void> = {
   'File Manager': (d) => d.open(d.home),
   'Tactile': (d) => d.showApp(),
   Sleep: () => {
-    const [program, args]: [string, string[]] = process.platform === 'win32'
-      ? ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
-        "Add-Type -AssemblyName System.Windows.Forms; [void][System.Windows.Forms.Application]::SetSuspendState('Suspend', $false, $false)"]]
-      : ['systemctl', ['suspend']];
+    const [program, args] = sleepCommand();
     execFile(program, args, (e) => { if (e) console.warn(`[ring] could not suspend: ${e.message}`); });
   },
   'New Note': (d) => {

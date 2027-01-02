@@ -1,4 +1,4 @@
-# macOS (not started)
+# macOS
 
-To write: the list of installed applications and their icons, the application in front, the ring shortcut
-(Electron's `globalShortcut` may do) and opening Bluetooth settings. See `TODO.md`.
+`apps.ts` lists the applications and `focus.ts` says which is in front. The ring shortcut is Electron's own
+(`../../ring/global-shortcut.ts`). To write: opening Bluetooth settings. See `TODO.md`.

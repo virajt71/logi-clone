@@ -258,7 +258,7 @@ impl Worker {
             }
         }
         // One that is still listed while away answers as soon as it is back.
-        if cfg!(windows) && !self.client.online && self.last_away_ask.elapsed() >= AWAY_EVERY {
+        if !cfg!(target_os = "linux") && !self.client.online && self.last_away_ask.elapsed() >= AWAY_EVERY {
             self.last_away_ask = Instant::now();
             self.client.ask_status();
         }

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CONTROLS, DIRECTIONS, PRESETS, type Control } from '../../shared/catalog/buttons';
 import { KEYS } from '../../shared/catalog/keyboard';
+import { isMac } from '../platform';
 import { linuxNames } from './linuxNames';
 import { GLOBAL } from './profiles';
 import { localSettings } from './storage';
@@ -18,6 +19,8 @@ export interface Assignment {
   customShortcuts?: (string | null)[];
   /** Keyboard shortcut only. */
   shortcut?: string;
+  /** What an Open action opens: a bundle id, a path or an address. */
+  target?: string;
 }
 
 type Profile = Partial<Record<string, Assignment>>;
@@ -74,16 +77,25 @@ export function gestureActions(a: Assignment): readonly string[] {
   return PRESETS[presetOf(a)] ?? a.custom ?? DIRECTIONS.map(() => 'Do nothing');
 }
 
+const MAC_KEYS: Record<string, string> = { Ctrl: 'Control', Alt: 'Option', Super: 'Command' };
+
+/** A saved shortcut as shown. It is saved with the same names on every system. */
+export const shortcutLabel = (shortcut: string, mac = isMac) =>
+  (mac ? shortcut.split(' + ').map((k) => MAC_KEYS[k] ?? k).join(' + ') : shortcut);
+
 /** Lines shown on the device image, above the control's name. */
 export function calloutLines(a: Assignment): string[] {
   if (a.action === 'Gestures') return ['Gestures', presetOf(a)];
-  if (a.action === 'Keyboard shortcut') return ['Keyboard shortcut', a.shortcut || 'None'];
+  if (a.action === 'Keyboard shortcut') return ['Keyboard shortcut', shortcutLabel(a.shortcut ?? '') || 'None'];
   return [a.action];
 }
 
 /** "Ctrl + Shift + A" from a key press; null while only modifiers are held. */
-export function shortcutFrom(e: { key: string; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; metaKey: boolean }): string | null {
+export function shortcutFrom(e: { key: string; code?: string; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; metaKey: boolean },
+  mac = isMac): string | null {
   if (['Control', 'Alt', 'Shift', 'Meta', 'AltGraph'].includes(e.key)) return null;
-  const key = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+  // With Option held, macOS gives the symbol typed rather than the key it is on.
+  const held = mac && e.altKey ? /^(?:Key|Digit)(.)$/.exec(e.code ?? '')?.[1] : undefined;
+  const key = held ?? (e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key);
   return [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Super', key].filter(Boolean).join(' + ');
 }

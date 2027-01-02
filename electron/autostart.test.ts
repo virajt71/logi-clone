@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { linuxAutostart, turnOnOnce, windowsAutostart } from './autostart';
+import { linuxAutostart, macAutostart, turnOnOnce, windowsAutostart } from './autostart';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'autostart-'));
 afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -20,6 +20,18 @@ describe('starting at sign-in', () => {
     expect(autostart.enabled()).toBe(false);
     autostart.set(false);
     expect(fs.existsSync(entry)).toBe(false);
+  });
+
+  it('asks macOS, which takes neither a program nor arguments', () => {
+    const asked: unknown[] = [];
+    let on = false;
+    const autostart = macAutostart({
+      setLoginItemSettings: (s) => { asked.push(s); on = s.openAtLogin === true; },
+      getLoginItemSettings: () => ({ openAtLogin: on })
+    });
+    autostart.set(true);
+    expect(autostart.enabled()).toBe(true);
+    expect(asked).toEqual([{ openAtLogin: true }]);
   });
 
   it('asks Windows to start it without a window', () => {

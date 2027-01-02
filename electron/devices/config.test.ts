@@ -1,6 +1,15 @@
 import { spotlightSupported } from '../spotlight/support';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, afterAll, vi } from 'vitest';
 import { dpiFor, helperConfig, settingsFor, unavailableActions, unsupported } from './config';
+
+// These are about the mapping Linux and Windows share; macOS differs and has tests of its own.
+// Pinned before the imports, as the table of actions is made when the module loads.
+const here = vi.hoisted(() => {
+  const was = process.platform;
+  Object.defineProperty(process, 'platform', { value: 'linux' });
+  return was;
+});
+afterAll(() => { Object.defineProperty(process, 'platform', { value: here }); });
 
 /** What the screen shows on the two controls whose default the mouse does not do by itself. */
 const desktops = { gestures: { left: 'desktop_left', right: 'desktop_right', up: 'start_menu', down: 'show_desktop', click: 'task_view' } };

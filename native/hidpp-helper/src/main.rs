@@ -131,7 +131,7 @@ enum Request {
 static STOP: AtomicBool = AtomicBool::new(false);
 
 /// Lets an interrupted helper give the devices back before it leaves.
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn stop_on_signals() -> anyhow::Result<()> {
     use nix::sys::signal::{sigaction, SaFlags, SigAction, SigHandler, SigSet, Signal};
     extern "C" fn stop(_: std::ffi::c_int) {
@@ -196,6 +196,10 @@ fn main() -> anyhow::Result<()> {
     if std::env::args().any(|a| a == "--probe") {
         say(serde_json::json!(engine::probe()?));
         return Ok(());
+    }
+    #[cfg(target_os = "macos")]
+    if !platform::permission::request() {
+        log::warn!("[main] Input Monitoring is not allowed yet");
     }
     let (tx, rx) = channel();
     let mut engine = engine::Engine::new(tx.clone())?;

@@ -43,6 +43,14 @@ export function windowsAutostart(login: LoginItems, program: string): Autostart 
   };
 }
 
+/** macOS 13 and later keep the login items themselves; no program or arguments can be named. */
+export function macAutostart(login: LoginItems): Autostart {
+  return {
+    enabled: () => login.getLoginItemSettings({}).openAtLogin,
+    set: (on) => login.setLoginItemSettings({ openAtLogin: on })
+  };
+}
+
 /** On from the first start; what the user chooses afterwards is left alone. */
 export function turnOnOnce(autostart: Autostart, marker: string): void {
   if (fs.existsSync(marker)) return;

@@ -64,7 +64,7 @@ fn takes_commands(descriptor: &[u8]) -> bool {
     descriptor.windows(3).any(|w| w == [0x06, 0x00, 0xFF])
 }
 
-#[cfg(windows)]
+#[cfg(not(target_os = "linux"))]
 pub fn receivers() -> Vec<Receiver> {
     let Ok(api) = crate::hid::api() else { return Vec::new() };
     let mut found: Vec<Receiver> = crate::hidpp::device::hidpp_nodes(&api)

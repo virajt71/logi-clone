@@ -1,7 +1,7 @@
 import { HEALTH_CHANNELS } from '../shared/health';
 import { Health } from './health';
 import type { KdeReport } from './platform/linux/kde';
-import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, screen, session, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, nativeImage, Notification, powerMonitor, screen, session, shell, systemPreferences } from 'electron';
 import { readSpotlight, SPOTLIGHT_ACTION, SPOTLIGHT_CHANNELS } from '../shared/spotlight';
 import { Spotlight } from './spotlight/overlay';
 import { magnifySupported, spotlightSupported } from './spotlight/support';
@@ -30,14 +30,18 @@ import { CONTROLS } from '../shared/catalog/buttons';
 import { GLOBAL } from '../shared/catalog/profiles';
 import { DesktopShortcut } from './platform/linux/ring-shortcut';
 import { setUpProfileFiles } from './ring/files';
-import { GlobalShortcut } from './platform/windows/ring-shortcut';
+import { GlobalShortcut } from './ring/global-shortcut';
+import { bundle, listMacApps } from './platform/macos/apps';
+import { MacFocusWatcher } from './platform/macos/focus';
 import { closePopup, togglePopup } from './ring/popup';
+import { appInFront } from './ring/adapt';
 import { Notifier } from './notify';
 import { NOTIFY_CHANNEL, type NotifyConfig } from '../shared/notify';
 import { stepFor, type Desktop } from './ring/run';
 import { DEVICE_CHANNELS, type BacklightPatch, type KeyboardOption, type ConnectedDevice, type SavedSettings } from '../shared/devices';
 import { disabledIds, helperConfig, mouseDefaults, settingsFor, unavailableActions } from './devices/config';
 import { openBluetooth } from './platform/linux/bluetooth';
+import { openBluetooth as openMacBluetooth } from './platform/macos/bluetooth';
 import { FocusWatcher } from './platform/linux/focus';
 import { DeviceHelper, helperPath } from './devices/helper';
 import { readSaved, writeSaved } from './devices/saved';
@@ -54,9 +58,29 @@ import { windowsLayout } from './platform/windows/layout';
 import { raiseWindows, unloadRaise } from './platform/linux/raise';
 import { devServerUrl, lockNavigation } from './navigation';
 import { refreshIcons } from './platform/linux/icon-refresh';
-import { HIDDEN, linuxAutostart, turnOnOnce, windowsAutostart, type Autostart } from './autostart';
+import { HIDDEN, linuxAutostart, turnOnOnce, windowsAutostart, macAutostart, type Autostart } from './autostart';
 
 const isWindows = process.platform === 'win32';
+const isMac = process.platform === 'darwin';
+
+/** Bundle ids, lower-cased, to the names macOS applications are listed by. */
+const macNames = new Map<string, string>();
+const rememberMac = (apps: AppInfo[]) => {
+  for (const { id, name } of apps) if (id) macNames.set(id.toLowerCase(), name);
+  return apps;
+};
+
+/** The system's icon for a bundle. `getFileIcon` gives every .app the same one on macOS. */
+async function bundleIcon(file: string): Promise<string | undefined> {
+  try {
+    return (await nativeImage.createThumbnailFromPath(file, { width: 64, height: 64 })).toDataURL();
+  } catch {
+    return undefined;
+  }
+}
+
+const withIcons = (apps: AppInfo[]) =>
+  Promise.all(apps.map(async (a) => ({ ...a, icon: await bundleIcon(a.path!) })));
 
 const startMenu = () => startEntries((file) => shell.readShortcutLink(file).target);
 
@@ -68,12 +92,16 @@ async function fileIcon(file: string): Promise<string | undefined> {
   }
 }
 
-const installedApps = async (): Promise<AppInfo[]> => isWindows
-  ? Promise.all(startMenu().map(async ({ name, target }) => ({ name, icon: await fileIcon(target) })))
-  : listApps();
+const installedApps = async (): Promise<AppInfo[]> => {
+  if (isMac) return withIcons(rememberMac(await listMacApps()));
+  return isWindows
+    ? Promise.all(startMenu().map(async ({ name, target }) => ({ name, icon: await fileIcon(target) })))
+    : listApps();
+};
 
 /** A file chosen by hand: a program or a shortcut on Windows. */
 async function chosenApp(file: string): Promise<AppInfo> {
+  if (isMac) return (await withIcons(rememberMac([await bundle(file)])))[0]!;
   if (!isWindows) return appFromFile(file);
   const target = /\.lnk$/i.test(file) ? shell.readShortcutLink(file).target : file;
   // Named as the Start menu names it, where it does, so that its window is recognised.
@@ -107,7 +135,8 @@ function createWindow(engine: FlowEngine): BrowserWindow {
     backgroundColor: '#1A1A1A',
     autoHideMenuBar: true,
     // Started at sign-in, only the tray shows until the app is opened.
-    show: !process.argv.includes(HIDDEN),
+    // macOS passes no arguments to a login item, but says that it was one.
+    show: !process.argv.includes(HIDDEN) && !(isMac && app.getLoginItemSettings().wasOpenedAtLogin),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -135,20 +164,23 @@ function createWindow(engine: FlowEngine): BrowserWindow {
   return win;
 }
 
+/** The application in front that has a ring of its own; set once the devices are watching for it. */
+let ringApp: () => string = () => '';
+
 /** The ring shortcut and pop-up. The renderer owns the settings and passes them along. Returns how to open it. */
 function setUpRing(report: KdeReport): { open: (link?: string) => void; reload: () => void } {
   let size = 'Medium (Default)';
-  const toggle = () => togglePopup(size);
-  const shortcut = isWindows ? new GlobalShortcut(toggle) : new DesktopShortcut(app.getPath('userData'), toggle, report);
+  const toggle = () => togglePopup(size, '', ringApp());
+  const shortcut = isWindows || isMac ? new GlobalShortcut(() => { console.info('[ring] shortcut pressed'); toggle(); }) : new DesktopShortcut(app.getPath('userData'), toggle, report);
   ipcMain.handle(RING_CHANNELS.setShortcut, (_e, key: unknown, nextSize: unknown) => {
     if (typeof nextSize === 'string') size = nextSize;
     return shortcut.set(typeof key === 'string' ? key : '');
   });
-  ipcMain.handle(RING_CHANNELS.open, () => togglePopup(size));
+  ipcMain.handle(RING_CHANNELS.open, () => toggle());
   ipcMain.handle(RING_CHANNELS.close, () => closePopup());
   app.on('will-quit', () => shortcut.dispose());
   return {
-    open: (link) => togglePopup(size, link),
+    open: (link) => togglePopup(size, link, ringApp()),
     reload: () => shortcut.reload()
   };
 }
@@ -157,6 +189,7 @@ function setUpRing(report: KdeReport): { open: (link?: string) => void; reload: 
 function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, health: Health): { helper: DeviceHelper; reloadFocus: () => void } {
   // Each button or key has a ring of its own; which one depends on the application profile in force.
   const helper = new DeviceHelper(helperPath(app.getAppPath()), (source) => {
+    console.info(`[ring] asked for by ${source ?? 'an action'}`);
     const device = CONTROLS.some((c) => c.id === source) ? 'mouse' : 'keyboard';
     openRing(source ? ringLink(device, source, front && saved.apps?.[front] ? front : GLOBAL) : undefined);
   });
@@ -172,30 +205,39 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, h
   ipcMain.handle(SPOTLIGHT_CHANNELS.source, (e) => spotlight.sourceFor(e.sender));
   ipcMain.on(SPOTLIGHT_CHANNELS.change, (_e, settings: unknown) => spotlight.change(readSpotlight(settings)));
   let lastFocus: string[] = [];
+  let ringApps: string[] = [];
+  const nameMap = () => (names ??= isWindows ? programNames(startMenu()) : isMac ? macNames : windowNames());
+  ringApp = () => appInFront(lastFocus, nameMap(), ringApps) ?? '';
   const onFocus = (ids: string[]) => {
     lastFocus = ids;
-    names ??= isWindows ? programNames(startMenu()) : windowNames();
-    const profiles = Object.keys(saved.apps ?? {});
-    // By desktop entry, else by the name itself, for programs added by hand.
-    const next = ids.map((id) => names!.get(id.toLowerCase()) ?? profiles.find((p) => p.toLowerCase() === id.toLowerCase()))
-      .find((name) => name !== undefined && profiles.includes(name)) ?? null;
+    const next = appInFront(ids, nameMap(), Object.keys(saved.apps ?? {}));
     if (next === front) return;
     front = next;
     apply();
   };
-  const focus = new FocusWatcher(app.getPath('userData'), onFocus,
+  const focus = isMac ? new MacFocusWatcher(onFocus) : new FocusWatcher(app.getPath('userData'), onFocus,
     (message) => (message ? health.raise({ id: 'kde-profiles', area: 'desktop', message }) : health.clear('kde-profiles')));
   // Windows has no KWin to ask: the helper says which program is in front.
   helper.onFocus = onFocus;
+  // Windows are only watched while an application has a profile or a ring to switch to.
+  const watch = () => {
+    if (!Object.keys(saved.apps ?? {}).length) front = null;
+    if (!Object.keys(saved.apps ?? {}).length && !ringApps.length) return focus.stop();
+    // The names have to be known before the first application in front is looked up.
+    if (isMac && !macNames.size) void listMacApps().then(rememberMac).then(() => { focus.stop(); focus.start(); });
+    focus.start();
+  };
+  ipcMain.handle(RING_CHANNELS.follow, (_e, apps: unknown) => {
+    ringApps = Array.isArray(apps) ? apps.filter((a): a is string => typeof a === 'string') : [];
+    watch();
+  });
   const use = (settings: SavedSettings) => {
     saved = settings;
     const assigned = [saved, ...Object.values(saved.apps ?? {})]
       .flatMap((p) => Object.values({ ...p.buttons, ...p.keys }))
       .some((a) => a?.action === SPOTLIGHT_ACTION);
     spotlight.configure(readSpotlight(saved.spotlight), assigned);
-    // Windows are only watched while there is an application profile to switch to.
-    if (Object.keys(saved.apps ?? {}).length) focus.start();
-    else { focus.stop(); front = null; }
+    watch();
     apply();
     // A profile just added may be for the program already in front.
     if (lastFocus.length) onFocus(lastFocus);
@@ -239,6 +281,7 @@ function setUpDevices(openRing: (link?: string) => void, spotlight: Spotlight, h
   ipcMain.handle(DEVICE_CHANNELS.bluetooth, () => {
     // Whatever gets connected there should show up promptly.
     helper.rescan();
+    if (isMac) return openMacBluetooth((url) => shell.openExternal(url));
     if (!isWindows) return openBluetooth();
     return shell.openExternal('ms-settings:bluetooth').then(() => null, () => 'The Bluetooth settings could not be opened');
   });
@@ -271,6 +314,12 @@ function setUpRingActions(helper: DeviceHelper): void {
     const step = typeof name === 'string' ? stepFor(name) : null;
     if (!step || ('keys' in step && !helper.running)) return false;
     closePopup();
+    console.info(`[ring] running ${name}`);
+    // macOS drops input from an app that has not been allowed, without saying so; this asks for it.
+    if ('keys' in step && isMac && !systemPreferences.isTrustedAccessibilityClient(true)) {
+      console.warn('[ring] Accessibility is not allowed yet');
+      return false;
+    }
     // Time for the desktop to hand focus back to the window underneath.
     const t = setTimeout(() => {
       pendingTimers.delete(t);
@@ -289,6 +338,7 @@ function setUpRingActions(helper: DeviceHelper): void {
 function installedAutostart(): Autostart | null {
   // The portable program unpacks itself somewhere new each time, so it is the file that was run that is named.
   if (isWindows) return app.isPackaged ? windowsAutostart(app, process.env.PORTABLE_EXECUTABLE_FILE ?? process.execPath) : null;
+  if (isMac) return app.isPackaged ? macAutostart(app) : null;
   // The Arch package runs on the system's Electron, which does not call itself packaged.
   return process.platform === 'linux' && app.getAppPath().startsWith('/usr/')
     ? linuxAutostart(app.getPath('appData'), '/usr/bin/tactile')
@@ -299,7 +349,8 @@ function setUpAutostart(): void {
   const autostart = installedAutostart();
   const enabled = () => autostart?.enabled() ?? null;
   try {
-    if (autostart) turnOnOnce(autostart, path.join(app.getPath('userData'), 'autostart.chosen'));
+    // macOS: off until asked for, as a login item is shown to the person as something the app added.
+    if (autostart && !isMac) turnOnOnce(autostart, path.join(app.getPath('userData'), 'autostart.chosen'));
   } catch (err) {
     console.warn(`[app] could not set up starting at sign-in: ${(err as Error).message}`);
   }
@@ -321,7 +372,8 @@ function showWindow(): void {
   if (mainWindow.isMinimized()) mainWindow.restore();
   mainWindow.show();
   mainWindow.focus();
-  if (onDesktop) {
+  if (isMac) app.focus({ steal: true });
+  else if (onDesktop) {
     if (isWindows) mainWindow.moveTop();
     else raiseWindows(app.getPath('userData'));
   }
@@ -474,6 +526,8 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     closePopup();
     win.hide();
   });
+  // Asks once; the home screen says so for as long as it is not allowed.
+  if (isMac) systemPreferences.isTrustedAccessibilityClient(true);
   setUpAutostart();
   // Before the tray appears, so that it is drawn with this version's icon.
   if (process.platform === 'linux') {
@@ -506,8 +560,9 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
     const { filePaths } = await dialog.showOpenDialog(win, {
       title: words().addApp,
       properties: ['openFile'],
-      defaultPath: isWindows ? startMenuDirs().at(-1) : '/usr/share/applications',
-      filters: isWindows ? [{ name: words().programs, extensions: ['exe', 'lnk'] }] : [{ name: words().allFiles, extensions: ['*'] }]
+      defaultPath: isWindows ? startMenuDirs().at(-1) : isMac ? '/Applications' : '/usr/share/applications',
+      filters: isWindows ? [{ name: words().programs, extensions: ['exe', 'lnk'] }]
+        : isMac ? [{ name: words().programs, extensions: ['app'] }] : [{ name: words().allFiles, extensions: ['*'] }]
     });
     if (!filePaths[0]) return null;
     try {
@@ -516,6 +571,10 @@ async function start(helper: DeviceHelper, spotlight: Spotlight, health: Health,
       console.warn(`[apps] could not read selected application: ${(e as Error).message}`);
       return null;
     }
+  });
+  ipcMain.handle(APPS_CHANNELS.pickPath, async (_e, kind: unknown) => {
+    const { filePaths } = await dialog.showOpenDialog(win, { properties: [kind === 'folder' ? 'openDirectory' : 'openFile'] });
+    return filePaths[0] ?? null;
   });
   win.on('closed', closePopup);
 }
@@ -545,6 +604,8 @@ if (!app.requestSingleInstanceLock()) {
     if (!argv.includes(HIDDEN)) showWindow();
   });
   app.on('before-quit', () => { quitting = true; });
+  // macOS: clicking the Dock icon of a running app brings its hidden window back.
+  app.on('activate', showWindow);
   // Not waiting for Electron to be ready: the devices need no window, and are set up while it starts.
   const kde = (id: string): KdeReport => (message) => (message ? health.raise({ id, area: 'desktop', message }) : health.clear(id));
   const ring = setUpRing(kde('kde-ring'));

@@ -24,3 +24,10 @@ export function useRingShortcut(): void {
       .catch(() => useShortcutStatus.setState({ status: 'unsupported' }));
   }, [shortcut, size]);
 }
+
+/** Tells the app which applications have a ring of their own, so that it watches for them. */
+export function useRingFollow(): void {
+  // As one string, so that an edit to a ring's slots does not send it again.
+  const apps = useRing((s) => JSON.stringify(s.adaptToApp ? [...new Set(s.profiles.flatMap((p) => (p.app ? [p.app] : [])))] : []));
+  useEffect(() => void window.ringBridge?.follow(JSON.parse(apps) as string[]), [apps]);
+}

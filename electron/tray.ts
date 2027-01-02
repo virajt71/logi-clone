@@ -11,9 +11,13 @@ export const APP_NAME = 'Tactile';
 /** The app's icon, drawn by scripts/make-icons.py. Windows takes the .ico, which holds a sharp image for every size. */
 export const APP_ICON = path.join(__dirname, '../../assets', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 
-function icon() {
+/** What is shown in the tray. */
+export function trayImage(platform = process.platform) {
+  if (platform === 'win32') return APP_ICON;
+  // The menu bar wants one colour on nothing, which macOS tints to suit it; Electron knows it by its name.
+  if (platform === 'darwin') return nativeImage.createFromPath(path.join(__dirname, '../../assets/trayTemplate.png'));
   // Elsewhere the PNG is 512 px, too large for a panel.
-  return process.platform === 'win32' ? APP_ICON : nativeImage.createFromPath(APP_ICON).resize({ width: 32, height: 32 });
+  return nativeImage.createFromPath(APP_ICON).resize({ width: 32, height: 32 });
 }
 
 const openLabel = () => words().open.replace('{name}', APP_NAME);
@@ -27,7 +31,7 @@ function setMenu(tray: Tray, onOpen: () => void, onExit: () => void): void {
 
 /** Electron's own tray, for when the helper cannot show one. Its menu opens on right click only under KDE. */
 function electronTray(onOpen: () => void, onExit: () => void): Tray {
-  const tray = new Tray(icon());
+  const tray = new Tray(trayImage());
   tray.setToolTip(APP_NAME);
   setMenu(tray, onOpen, onExit);
   // Either click opens the menu, as on Linux.

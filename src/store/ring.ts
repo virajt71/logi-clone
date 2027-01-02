@@ -62,6 +62,16 @@ export const tabOf = (p: RingProfile) => (p.link ? `link:${p.link}` : p.app ?? '
 export const profileOf = (s: RingState, tab: string) =>
   s.profiles.find((p) => p.id === s.active[tab] && tabOf(p) === tab) ?? s.profiles.find((p) => tabOf(p) === tab);
 
+/**
+ * The ring to open: the one for what was pressed, else the general one. With Adapt to App on, a ring made for the
+ * application in front comes before either, but not before one made for that button in that application.
+ */
+export function ringToShow(s: RingState, link: string | null, app: string | null): RingProfile | undefined {
+  const linked = link ? s.profiles.find((p) => p.link === link) : undefined;
+  if (linked && link!.includes('@')) return linked;
+  return (s.adaptToApp && app ? profileOf(s, app) : undefined) ?? linked ?? profileOf(s, '');
+}
+
 const writeSlots = (id: string, slots: Slots) =>
   useRing.setState((s) => ({ profiles: s.profiles.map((p) => (p.id === id ? { ...p, slots } : p)) }));
 

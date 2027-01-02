@@ -260,7 +260,7 @@ impl Engine {
         }
         let since = |t: Option<Instant>| t.map(|t| t.elapsed());
         // Linux hears of a device's return from the receiver or the new node.
-        let away = cfg!(windows) && self.device_away();
+        let away = !cfg!(target_os = "linux") && self.device_away();
         if !self.scanning && scan_due(self.started.elapsed(), since(self.last_scan), since(self.scan_ended), away) {
             self.last_scan = Some(Instant::now());
             let open = self.open_slots();
@@ -310,6 +310,8 @@ fn same_device(a: &DeviceState, b: &DeviceState) -> bool {
     }
 }
 
+#[cfg(all(test, target_os = "macos"))]
+mod audit_tests;
 #[cfg(test)]
 mod tests;
 

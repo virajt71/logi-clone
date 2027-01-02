@@ -5,6 +5,7 @@ import { useConnected } from '../../store/connected';
 import { useNav } from '../../store/nav';
 import { endPairing, startPairing, usePairing } from '../../store/pairing';
 import { t } from '../../i18n';
+import { isMac } from '../../platform';
 
 const RECEIVERS: Record<ReceiverKind, { name: string; icon: ReactNode }> = {
   bolt: { name: 'Logi Bolt', icon: Icons.bolt },
@@ -39,7 +40,8 @@ export function AddDeviceScreen() {
           <small>{t('System settings')}</small>
         </button>
       </div>
-      {receivers.some((r) => !r.accessible) && <p className="chip-warning" role="alert">{t(navigator.userAgent.includes('Windows') ? 'Close other mouse software, then replug the receiver.' : 'Reinstall the udev rule, then replug the receiver.')}</p>}
+      {/* On macOS the home screen says where to allow it. */}
+      {!isMac && receivers.some((r) => !r.accessible) && <p className="chip-warning" role="alert">{t(navigator.userAgent.includes('Windows') ? 'Close other mouse software, then replug the receiver.' : 'Reinstall the udev rule, then replug the receiver.')}</p>}
       {receivers.length === 0 && <p className="hint">{t('No receiver plugged in')}</p>}
     </div>
   );

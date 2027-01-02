@@ -12,10 +12,32 @@ fn alone() -> MutexGuard<'static, ()> {
     LIBRARY.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+/// On macOS the library ties itself to the run loop of the thread that first starts it, and crashes on a later
+/// call once that thread has ended. So it is first started on a thread that never does.
+#[cfg(target_os = "macos")]
+#[allow(clippy::disallowed_methods)]
+fn anchor() {
+    static STARTED: std::sync::Once = std::sync::Once::new();
+    STARTED.call_once(|| {
+        let (ready, started) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            // A failure shows again, and is reported, on the caller's own call.
+            drop(HidApi::new());
+            let _ = ready.send(());
+            loop {
+                std::thread::park();
+            }
+        });
+        let _ = started.recv();
+    });
+}
+
 /// The library, with the devices there are now.
 #[allow(clippy::disallowed_methods)]
 pub fn api() -> HidResult<HidApi> {
     let _alone = alone();
+    #[cfg(target_os = "macos")]
+    anchor();
     HidApi::new()
 }
 

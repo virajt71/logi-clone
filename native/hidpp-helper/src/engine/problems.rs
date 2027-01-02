@@ -20,7 +20,19 @@ fn problem(id: String, area: &'static str, message: String) -> Problem {
 impl Engine {
     pub fn problems(&self) -> Vec<Problem> {
         let mut now = Vec::new();
-        if self.no_output {
+        #[cfg(target_os = "macos")]
+        {
+            if !crate::platform::permission::granted() {
+                let message = "Tactile may not read the devices. Allow it in Input Monitoring, then restart it.";
+                now.push(problem("permission".into(), "devices", message.into()));
+            }
+            if !crate::platform::permission::may_send() {
+                let message = "Allow Tactile in Accessibility to remap buttons, wheels and keys.";
+                now.push(problem("accessibility".into(), "input", message.into()));
+            }
+        }
+        // On macOS the only way it fails is the missing permission, said above.
+        if self.no_output && !cfg!(target_os = "macos") {
             let message = if cfg!(windows) {
                 "Remapping is off: the virtual input device cannot be made."
             } else {
@@ -33,7 +45,9 @@ impl Engine {
             now.push(problem("grab".into(), "input", message.into()));
         }
         for receiver in self.receivers.iter().flatten().filter(|r| !r.accessible) {
-            let message = if cfg!(windows) {
+            let message = if cfg!(target_os = "macos") {
+                "A receiver cannot be opened. Allow Tactile in Input Monitoring, then restart it."
+            } else if cfg!(windows) {
                 "A receiver cannot be opened. Close other mouse software and plug it in again."
             } else {
                 "A receiver cannot be opened. Check the udev rule and plug it in again."
@@ -53,7 +67,8 @@ impl Engine {
     }
 }
 
-#[cfg(test)]
+// macOS has a problem of its own from the start, and no virtual device to make.
+#[cfg(all(test, not(target_os = "macos")))]
 mod tests {
     use super::*;
 

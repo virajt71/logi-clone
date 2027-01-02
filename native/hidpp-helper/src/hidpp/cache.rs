@@ -43,6 +43,8 @@ pub fn path() -> Option<PathBuf> {
     let set = |name: &str| std::env::var_os(name).map(PathBuf::from).filter(|p| p.is_absolute());
     let folder = if cfg!(windows) {
         set("LOCALAPPDATA")?.join("Tactile")
+    } else if cfg!(target_os = "macos") {
+        set("HOME")?.join("Library/Caches/Tactile")
     } else {
         set("XDG_CACHE_HOME").or_else(|| Some(set("HOME")?.join(".cache")))?.join("tactile")
     };

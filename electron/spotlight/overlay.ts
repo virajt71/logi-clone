@@ -59,8 +59,8 @@ export class Spotlight {
 
   /** Call once Electron is ready. */
   ready(): void {
-    // Only Windows lets the app cover a display and follow the pointer itself.
-    if ((process.platform !== 'win32' && !this.wayland) || !this.isReady()) return;
+    // Windows and macOS let the app cover a display and follow the pointer itself.
+    if ((process.platform !== 'win32' && process.platform !== 'darwin' && !this.wayland) || !this.isReady()) return;
     if (!this.watching) {
       this.watching = true;
       const rebuild = () => { this.close(); this.ready(); };
@@ -156,6 +156,7 @@ export class Spotlight {
     });
     win.setIgnoreMouseEvents(true);
     win.setAlwaysOnTop(true, 'screen-saver');
+    if (process.platform === 'darwin') win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
     win.setBounds(bounds);
     const overlay: Overlay = { win, bounds, frame: null };
     // A press may come before the page has loaded.
