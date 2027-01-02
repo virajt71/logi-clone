@@ -16,7 +16,7 @@ describe('macOS applications', () => {
     make('A.app/Contents/Helper.app');
     make('Vendor/Tool/B.app');
     make('Vendor/notes.txt');
-    expect(bundlesUnder(root).map((p) => path.relative(root, p)).sort()).toEqual(['A.app', 'Vendor/Tool/B.app']);
+    expect(bundlesUnder(root).map((p) => path.relative(root, p).split(path.sep).join('/')).sort()).toEqual(['A.app', 'Vendor/Tool/B.app']);
     expect(bundlesUnder(path.join(root, 'missing'))).toEqual([]);
   });
 

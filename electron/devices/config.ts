@@ -4,6 +4,7 @@ import { CONTROLS, GESTURE_ACTIONS, PRESETS } from '../../shared/catalog/buttons
 import { DISABLEABLE_KEYS, KEYS } from '../../shared/catalog/keyboard';
 import { MAC_UNAVAILABLE, OPENERS } from '../../shared/catalog/mac';
 import { spotlightSupported } from '../spotlight/support';
+import { SPOTLIGHT_ACTION } from '../../shared/spotlight';
 
 type Binding = { action: string } | { gestures: { left: string; right: string; up: string; down: string; click: string } };
 
@@ -125,6 +126,8 @@ function actionId(name: string, platform: NodeJS.Platform, { shortcut, target, d
   if (direction !== undefined && DIRECTIONAL[name]) return DIRECTIONAL[name]![direction];
   if (platform === 'darwin') {
     if (name === 'Input language') return 'input_language';
+    // Named here, as the table below is made for whichever system is running.
+    if (name === SPOTLIGHT_ACTION) return 'spotlight';
     if (Object.hasOwn(MAC_UNAVAILABLE, name)) return undefined;
     if (OPENERS[name]) return openerId(name, target, platform);
   }
@@ -256,7 +259,7 @@ const CHOICES = new Set(['Do nothing', 'Keyboard shortcut', 'Gestures', 'Horizon
 const cannot = (name: string, platform: NodeJS.Platform = process.platform) => {
   if (CHOICES.has(name)) return false;
   if (platform !== 'darwin') return !ACTIONS[name];
-  return Object.hasOwn(MAC_UNAVAILABLE, name) || !(ACTIONS[name] || OPENERS[name] || name === 'Input language');
+  return Object.hasOwn(MAC_UNAVAILABLE, name) || !(ACTIONS[name] || OPENERS[name] || name === 'Input language' || name === SPOTLIGHT_ACTION);
 };
 
 /** The actions the pickers offer that cannot be done on this system. */

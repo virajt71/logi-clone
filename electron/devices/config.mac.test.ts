@@ -1,8 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { CONTROLS, GESTURE_ACTIONS, PRESETS } from '../../shared/catalog/buttons';
 import { KEYS } from '../../shared/catalog/keyboard';
 import { MAC_UNAVAILABLE } from '../../shared/catalog/mac';
 import { helperConfig, unavailableActions } from './config';
+
+// Loaded as on a Linux machine without KDE, as on CI: asking for macOS must not depend on where it is asked.
+const here = vi.hoisted(() => {
+  const was = process.platform;
+  Object.defineProperty(process, 'platform', { value: 'linux' });
+  return was;
+});
+afterAll(() => { Object.defineProperty(process, 'platform', { value: here }); });
 
 describe('what is sent to the helper on macOS', () => {
   const back = (saved: object, platform: NodeJS.Platform = 'darwin') =>
@@ -21,6 +29,8 @@ describe('what is sent to the helper on macOS', () => {
     expect(back({ action: 'Back' })).toEqual({ action: 'mouse_back_click' });
     expect(back({ action: 'Back' }, 'linux')).toBeUndefined();
   });
+
+  it('shows the pointer effect', () => expect(back({ action: 'Spotlight Effects' })).toEqual({ action: 'spotlight' }));
 
   it('changes the input language', () => expect(back({ action: 'Input language' })).toEqual({ action: 'input_language' }));
 

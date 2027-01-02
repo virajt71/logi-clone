@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { trayImage } from './tray';
+import { APP_ICON, trayImage } from './tray';
 
 vi.mock('electron', () => ({
   Menu: {}, Tray: class {},
@@ -22,7 +22,8 @@ describe('the tray icon', () => {
 
   it('is the app icon made small on Linux', () => {
     const image = trayImage('linux') as unknown as { file: string; to: object };
-    expect(path.basename(image.file)).toBe('icon.png');
+    // Which file that is was settled when the module loaded: the .ico where the test itself runs on Windows.
+    expect(image.file).toBe(APP_ICON);
     expect(image.to).toEqual({ width: 32, height: 32 });
   });
 });

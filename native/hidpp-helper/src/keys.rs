@@ -8,8 +8,8 @@ pub use evdev::Key;
 pub use self::codes::Key;
 
 #[cfg(not(target_os = "linux"))]
-// macOS names some of these only once it can send them.
-#[cfg_attr(target_os = "macos", allow(dead_code))]
+// Each system uses its own share of these: Fn, for one, only macOS.
+#[allow(dead_code)]
 mod codes {
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
     pub struct Key(pub u16);
